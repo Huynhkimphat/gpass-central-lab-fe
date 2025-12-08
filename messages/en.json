@@ -1,0 +1,9 @@
+{
+	"home": {
+		"form.title": "Centralized Form Management",
+		"form.description": "Manage centralized forms"
+	},
+	"navigation": {
+		"home": "Home"
+	}
+}
