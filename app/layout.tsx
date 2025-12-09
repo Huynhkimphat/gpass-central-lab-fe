@@ -18,7 +18,7 @@ export default async function RootLayout({
 
 	return (
 		<html lang={locale}>
-			<body className={geistSans.className}>
+			<body className={`${geistSans.className} root`}>
 				<ConfigWrapper>
 					<LocaleWrapper>{children}</LocaleWrapper>
 				</ConfigWrapper>
