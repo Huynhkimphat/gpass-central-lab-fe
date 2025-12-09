@@ -1,12 +1,12 @@
 "use client";
 
 import { Field, Form } from "@base-ui-components/react";
-import { useActionState, useEffect, useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { ZodError } from "zod";
 import { useToastManager } from "../base-ui-form/toast";
-import { addRegistration, type RegistrationResponse } from "./action";
+import { addRegistration } from "./action";
 import { FormSection } from "./form-section";
-import { registrationSchema } from "./schema";
+import { type RegistrationData, registrationSchema } from "./schema";
 
 /**
  * Utility to extract and structure form data
@@ -66,53 +66,70 @@ const TEXTAREA_STYLES =
 export default function RegistrationForm() {
 	const toastManager = useToastManager();
 	const [isPending, startTransition] = useTransition();
-	const [state, formAction] = useActionState<
-		RegistrationResponse | null,
-		FormData
-	>(addRegistration, null);
 
 	const [errors, setErrors] = useState<Record<string, string>>({});
+	const [submissions, setSubmissions] = useState<RegistrationData[]>([]);
 
-	// Handle server response
-	useEffect(() => {
-		if (!state) return;
+	// Optimistic state for showing immediate feedback
+	const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
+		submissions,
+		(currentSubmissions, newSubmission: RegistrationData) => {
+			return [...currentSubmissions, newSubmission];
+		},
+	);
 
-		setErrors(state.errors || {});
-
-		// Defer toast notification
-		queueMicrotask(() => {
-			toastManager.add({
-				type: state.success ? "success" : "error",
-				description: state.message,
-				data: state.success ? state.data : state.errors,
-			});
-		});
-	}, [state, toastManager.add]);
-
-	const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget);
 		const data = extractFormData(formData);
 
 		try {
 			// Client-side validation
-			registrationSchema.parse(data);
+			const validatedData = registrationSchema.parse(data);
 			setErrors({});
 
-			// Submit to server
-			startTransition(() => formAction(formData));
+			// Optimistically add the submission and show toast
+			startTransition(() => {
+				addOptimisticSubmission(validatedData);
+				toastManager.add({
+					type: "success",
+					description: "Submitting your application...",
+					data: validatedData,
+				});
+			});
+
+			// Reset form immediately for better UX
+			event.currentTarget.reset();
+
+			// Submit to server and handle response
+			startTransition(async () => {
+				const result = await addRegistration(null, formData);
+
+				// Update errors if validation failed
+				setErrors(result.errors || {});
+
+				// Update actual submissions list on success
+				if (result.success && result.data) {
+					const newData = result.data;
+					setSubmissions((prev) => [...prev, newData]);
+				}
+
+				// Show final result toast
+				toastManager.add({
+					type: result.success ? "success" : "error",
+					description: result.message,
+					data: result.success ? result.data : result.errors,
+				});
+			});
 		} catch (error) {
 			if (error instanceof ZodError) {
 				const formattedErrors = formatZodErrors(error);
 				setErrors(formattedErrors);
 
-				// Defer toast notification
-				queueMicrotask(() => {
-					toastManager.add({
-						type: "error",
-						description: "Please fix the errors in the form",
-						data: formattedErrors,
-					});
+				toastManager.add({
+					type: "error",
+					description: "Please fix the errors in the form",
+					data: formattedErrors,
 				});
 			}
 		}
@@ -128,6 +145,12 @@ export default function RegistrationForm() {
 				<p className="text-muted-foreground">
 					Please complete all required fields marked with an asterisk (*)
 				</p>
+				{optimisticSubmissions.length > 0 && (
+					<p className="text-sm text-green-600 mt-2">
+						{optimisticSubmissions.length} submission
+						{optimisticSubmissions.length > 1 ? "s" : ""} processed
+					</p>
+				)}
 			</div>
 			<Form onSubmit={handleSubmit} className="space-y-8">
 				{/* Personal Information Section */}
