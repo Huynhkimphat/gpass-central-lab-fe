@@ -1,0 +1,16 @@
+import z from "zod";
+import { step1LabTestInformationSchema } from "./steps/step1-lab-test-information/schema";
+import { step2SampleSchema } from "./steps/step2-sample/schema";
+import { step3OptionSchema } from "./steps/step3-option/schema";
+import { step4SummaryAndSubmitSchema } from "./steps/step4-summary-and-submit/schema";
+
+export const centralLabApplicationSchema = z.object({
+	step1LabTestInformation: step1LabTestInformationSchema,
+	step2Sample: step2SampleSchema,
+	step3Option: step3OptionSchema,
+	step4SummaryAndSubmit: step4SummaryAndSubmitSchema,
+});
+
+export type CentralLabApplicationData = z.infer<
+	typeof centralLabApplicationSchema
+>;
