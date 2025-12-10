@@ -42,8 +42,13 @@
 	--destructive: #ef4444;
 	--destructive-foreground: #ffffff;
 
-	/* Border Radius */
 	--radius: 0.5rem;
+	
+	/*
+	Portals - Base ui
+	This way, popups always appear above the page contents, and any z-index property in your styles won’t interfere with them.
+	*/
+	isolation: isolate;
 }
 
 /* ============================================
