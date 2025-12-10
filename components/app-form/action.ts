@@ -3,6 +3,7 @@
 import type { ZodError } from "zod";
 
 import { type RegistrationData, registrationSchema } from "./schema";
+import { getFormDataValue } from "./utils";
 
 export interface RegistrationResponse {
 	success: boolean;
@@ -24,38 +25,14 @@ export async function addRegistration(
 	formData: FormData,
 ): Promise<RegistrationResponse> {
 	try {
-		// Extract and structure form data
-		const category = formData.get("category") as string;
-		const comments = formData.get("comments") as string;
-
-		const rawData = {
-			fullName: formData.get("fullName") as string,
-			email: formData.get("email") as string,
-			address: {
-				street: formData.get("street") as string,
-				city: formData.get("city") as string,
-				postalCode: formData.get("postalCode") as string,
-			},
-			applicationDetail: {
-				applicationType: formData.get("applicationType") as string,
-				category: category || undefined,
-				processingPriority: formData.get("processingPriority") as string,
-			},
-			comments: comments || undefined,
-		};
-
-		// Validate data against schema
+		const rawData = getFormDataValue(formData);
 		const validatedData = registrationSchema.parse(rawData);
 
-		// TODO: Implement actual registration logic here
-		// Example: Save to database, send email confirmation, etc.
-		console.log("✅ Registration validated:", validatedData);
-
 		// Simulate async operation (e.g., database save)
-		await new Promise((resolve) => setTimeout(resolve, 500));
-
-		// TODO: Replace with actual API call or database operation
+		await new Promise((resolve) => setTimeout(resolve, 3000));
 		// const result = await saveToDatabase(validatedData);
+
+		console.log("✅ Registration validated:", validatedData);
 
 		return {
 			success: true,
@@ -68,14 +45,8 @@ export async function addRegistration(
 		// Handle Zod validation errors
 		if (error && typeof error === "object" && "issues" in error) {
 			const zodError = error as ZodError;
-			const formattedErrors: { [key: string]: string } = {};
-
-			zodError.issues.forEach((issue) => {
-				if (issue.path && issue.path.length > 0) {
-					const path = issue.path.join(".");
-					formattedErrors[path] = issue.message;
-				}
-			});
+			const { formatZodErrors } = await import("../../lib/zod");
+			const formattedErrors = formatZodErrors(zodError);
 
 			return {
 				success: false,
