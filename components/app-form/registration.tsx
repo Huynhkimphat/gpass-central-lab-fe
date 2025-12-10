@@ -45,23 +45,20 @@ export default function RegistrationForm() {
 			const validatedData = registrationSchema.parse(data);
 			setErrors({});
 
-			// Optimistically add the submission and show toast
-			startTransition(() => {
-				addOptimisticSubmission(validatedData);
-			});
-
 			// Reset form immediately for better UX
 			event.currentTarget.reset();
 
-			// Submit to server and handle response
 			startTransition(async () => {
-				const result = await addRegistration(null, formData);
-				setErrors(result.errors || {});
+				// Add optimistic submission (synchronous)
+				addOptimisticSubmission(validatedData);
 
-				// Update actual submissions list on success
+				// Submit to server and handle response
+				const result = await addRegistration(null, formData);
+
 				if (result.success && result.data) {
-					const newData = result.data;
-					setSubmissions((prev) => [...prev, newData]);
+					setSubmissions((prev) => [...prev, result.data as RegistrationData]);
+				} else {
+					setErrors(result.errors || {});
 				}
 
 				toastManager.add({
