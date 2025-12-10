@@ -3,55 +3,13 @@
 import { Field, Form } from "@base-ui-components/react";
 import { useOptimistic, useState, useTransition } from "react";
 import { ZodError } from "zod";
+import { formatZodErrors } from "@/lib/zod";
 import { useToastManager } from "../base-ui-form/toast";
+import ErrorMessageForm from "../ErrorMessageForm";
+import { FormSection } from "../FormSection";
 import { addRegistration } from "./action";
-import { FormSection } from "./form-section";
 import { type RegistrationData, registrationSchema } from "./schema";
-
-/**
- * Utility to extract and structure form data
- */
-function extractFormData(formData: FormData) {
-	const category = formData.get("category") as string;
-	const comments = formData.get("comments") as string;
-
-	return {
-		fullName: formData.get("fullName") as string,
-		email: formData.get("email") as string,
-		address: {
-			street: formData.get("street") as string,
-			city: formData.get("city") as string,
-			postalCode: formData.get("postalCode") as string,
-		},
-		applicationDetail: {
-			applicationType: formData.get("applicationType") as string,
-			category: category || undefined,
-			processingPriority: formData.get("processingPriority") as string,
-		},
-		comments: comments || undefined,
-	};
-}
-
-/**
- * Utility to format Zod errors into a flat object
- */
-function formatZodErrors(error: ZodError): Record<string, string> {
-	const formattedErrors: Record<string, string> = {};
-	error.issues.forEach((issue) => {
-		if (issue.path.length > 0) {
-			formattedErrors[issue.path.join(".")] = issue.message;
-		}
-	});
-	return formattedErrors;
-}
-
-/**
- * Reusable error message component
- */
-function ErrorMessage({ error }: { error?: string }) {
-	if (!error) return null;
-	return <span className="text-sm text-red-500">{error}</span>;
-}
+import { getFormDataValue } from "./utils";
 
 /**
  * Shared input field styles
@@ -81,21 +39,15 @@ export default function RegistrationForm() {
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget);
-		const data = extractFormData(formData);
+		const data = getFormDataValue(formData);
 
 		try {
-			// Client-side validation
 			const validatedData = registrationSchema.parse(data);
 			setErrors({});
 
 			// Optimistically add the submission and show toast
 			startTransition(() => {
 				addOptimisticSubmission(validatedData);
-				toastManager.add({
-					type: "success",
-					description: "Submitting your application...",
-					data: validatedData,
-				});
 			});
 
 			// Reset form immediately for better UX
@@ -104,8 +56,6 @@ export default function RegistrationForm() {
 			// Submit to server and handle response
 			startTransition(async () => {
 				const result = await addRegistration(null, formData);
-
-				// Update errors if validation failed
 				setErrors(result.errors || {});
 
 				// Update actual submissions list on success
@@ -114,7 +64,6 @@ export default function RegistrationForm() {
 					setSubmissions((prev) => [...prev, newData]);
 				}
 
-				// Show final result toast
 				toastManager.add({
 					type: result.success ? "success" : "error",
 					description: result.message,
@@ -152,6 +101,7 @@ export default function RegistrationForm() {
 					</p>
 				)}
 			</div>
+
 			<Form onSubmit={handleSubmit} className="space-y-8">
 				{/* Personal Information Section */}
 				<FormSection title="Personal Information">
@@ -168,7 +118,7 @@ export default function RegistrationForm() {
 						<Field.Error className="text-sm text-red-500" match="valueMissing">
 							Please enter your full name
 						</Field.Error>
-						<ErrorMessage error={errors.fullName} />
+						<ErrorMessageForm error={errors.fullName} />
 					</Field.Root>
 
 					<Field.Root className="flex w-full flex-col items-start gap-1">
@@ -188,7 +138,7 @@ export default function RegistrationForm() {
 						<Field.Error className="text-sm text-red-500" match="typeMismatch">
 							Please enter a valid email address
 						</Field.Error>
-						<ErrorMessage error={errors.email} />
+						<ErrorMessageForm error={errors.email} />
 					</Field.Root>
 				</FormSection>
 
@@ -211,7 +161,7 @@ export default function RegistrationForm() {
 							>
 								Please enter your street address
 							</Field.Error>
-							<ErrorMessage error={errors["address.street"]} />
+							<ErrorMessageForm error={errors["address.street"]} />
 						</Field.Root>
 
 						<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -231,7 +181,7 @@ export default function RegistrationForm() {
 								>
 									Please enter your city
 								</Field.Error>
-								<ErrorMessage error={errors["address.city"]} />
+								<ErrorMessageForm error={errors["address.city"]} />
 							</Field.Root>
 
 							<Field.Root className="flex w-full flex-col items-start gap-1">
@@ -250,7 +200,7 @@ export default function RegistrationForm() {
 								>
 									Please enter your postal code
 								</Field.Error>
-								<ErrorMessage error={errors["address.postalCode"]} />
+								<ErrorMessageForm error={errors["address.postalCode"]} />
 							</Field.Root>
 						</div>
 					</div>
@@ -281,7 +231,7 @@ export default function RegistrationForm() {
 							>
 								Please select an application type
 							</Field.Error>
-							<ErrorMessage
+							<ErrorMessageForm
 								error={errors["applicationDetail.applicationType"]}
 							/>
 						</Field.Root>
@@ -295,7 +245,7 @@ export default function RegistrationForm() {
 								name="category"
 								className={INPUT_STYLES}
 							/>
-							<ErrorMessage error={errors["applicationDetail.category"]} />
+							<ErrorMessageForm error={errors["applicationDetail.category"]} />
 						</Field.Root>
 
 						<Field.Root className="flex w-full flex-col items-start gap-1">
@@ -320,7 +270,7 @@ export default function RegistrationForm() {
 							>
 								Please select a processing priority
 							</Field.Error>
-							<ErrorMessage
+							<ErrorMessageForm
 								error={errors["applicationDetail.processingPriority"]}
 							/>
 						</Field.Root>
@@ -345,7 +295,7 @@ export default function RegistrationForm() {
 								/>
 							)}
 						/>
-						<ErrorMessage error={errors.comments} />
+						<ErrorMessageForm error={errors.comments} />
 					</Field.Root>
 				</FormSection>
 
