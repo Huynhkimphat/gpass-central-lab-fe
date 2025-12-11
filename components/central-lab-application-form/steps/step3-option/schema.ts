@@ -7,9 +7,10 @@ export const step3OptionSchema = z.object({
 		.string()
 		.trim()
 		.max(1000, "Remark must be less than 1000 characters")
-		.optional(),
+		.optional()
+		.or(z.literal("")),
 	payment: z.enum(
-		["cash", "cheque", "credit", "credit-card", "credit", "transfer"],
+		["cash", "cheque", "credit-card", "credit", "transfer"],
 		REQUIRED_MESSAGE,
 	),
 });
