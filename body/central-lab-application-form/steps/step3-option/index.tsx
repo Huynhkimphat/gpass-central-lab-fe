@@ -5,7 +5,7 @@ import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { RadioGroup } from "@/components/base-ui-form/radio-group";
 import { Textarea } from "@/components/base-ui-form/textarea";
-import { StepContainer } from "../../components/step-container";
+import { StepContainer } from "../../../../components/central-lab-application-form/step-container";
 
 interface Step3Props {
 	errors?: Record<string, string>;

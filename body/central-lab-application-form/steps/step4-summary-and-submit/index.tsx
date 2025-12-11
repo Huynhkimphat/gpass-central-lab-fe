@@ -3,7 +3,7 @@
 import { Edit2 } from "lucide-react";
 import * as React from "react";
 import * as Field from "@/components/base-ui-form/field";
-import { StepContainer } from "../../components/step-container";
+import { StepContainer } from "../../../../components/central-lab-application-form/step-container";
 import type { CentralLabApplicationData } from "../../schema";
 
 const INPUT_STYLES =

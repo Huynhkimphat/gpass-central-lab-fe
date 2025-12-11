@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { CentralLabApplicationData } from "../schema";
+import type { CentralLabApplicationData } from "../../../body/central-lab-application-form/schema";
 
 const STORAGE_KEY = "central-lab-application-draft";
 const DEBOUNCE_DELAY = 500;

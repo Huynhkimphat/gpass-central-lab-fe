@@ -7,7 +7,7 @@ import { CollapsibleSection } from "@/components/base-ui-form/collapsible-sectio
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { RadioGroup } from "@/components/base-ui-form/radio-group";
-import { StepContainer } from "../../components/step-container";
+import { StepContainer } from "../../../../components/central-lab-application-form/step-container";
 
 const INPUT_STYLES =
 	"h-10 w-full rounded-md border border-gray-200 pl-3.5 text-base text-gray-900 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-blue-800";

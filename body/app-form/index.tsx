@@ -1,6 +1,6 @@
-import { ToastProvider } from "../base-ui-form/toast";
+import { ToastProvider } from "../../components/base-ui-form/toast";
 import CentralLabApplicationForm from "../central-lab-application-form";
-// import RegistrationForm from "./registration";
+import RegistrationForm from "../registration-form";
 
 export default function AppForm() {
 	return (

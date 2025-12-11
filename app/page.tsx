@@ -1,4 +1,4 @@
-import AppForm from "@/components/app-form";
+import AppForm from "@/body/app-form";
 import Header from "@/components/Header";
 
 export default async function HomePage() {
