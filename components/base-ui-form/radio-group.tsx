@@ -5,7 +5,7 @@ export function RadioGroup({ className, ...props }: BaseRadioGroup.Props) {
 	return (
 		<BaseRadioGroup
 			className={clsx(
-				"w-full flex flex-row items-start gap-1 text-gray-900",
+				"w-full flex flex-col items-start gap-2 text-gray-900",
 				className,
 			)}
 			{...props}

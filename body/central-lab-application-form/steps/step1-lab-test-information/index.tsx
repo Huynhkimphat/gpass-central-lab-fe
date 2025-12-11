@@ -7,6 +7,7 @@ import { CollapsibleSection } from "@/components/base-ui-form/collapsible-sectio
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { RadioGroup } from "@/components/base-ui-form/radio-group";
+import { FormGrid } from "@/components/form-grid";
 import { StepContainer } from "../../../../components/central-lab-application-form/step-container";
 
 const INPUT_STYLES =
@@ -31,7 +32,11 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 					<Field.Label>
 						Select Central Lab <span className="text-red-500">*</span>
 					</Field.Label>
-					<RadioGroup name="step1LabTestInformation.centralLabBranch" required>
+					<RadioGroup
+						name="step1LabTestInformation.centralLabBranch"
+						required
+						className="md:grid md:grid-cols-2 md:gap-x-4"
+					>
 						<Field.Label>
 							<Radio.Root value="bangkok">
 								<Radio.Indicator />
@@ -79,7 +84,7 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 
 			{/* Company Information for Test Report */}
 			<CollapsibleSection title="For Test Report" defaultOpen>
-				<div className="space-y-4">
+				<FormGrid columns={2}>
 					<Field.Root>
 						<Field.Label>
 							Company Name (Thai) <span className="text-red-500">*</span>
@@ -93,23 +98,6 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 						{errors?.["step1LabTestInformation.companyNameTh"] && (
 							<p className="text-sm text-red-600">
 								{errors["step1LabTestInformation.companyNameTh"]}
-							</p>
-						)}
-					</Field.Root>
-
-					<Field.Root>
-						<Field.Label>
-							Company Address (Thai) <span className="text-red-500">*</span>
-						</Field.Label>
-						<Field.Control
-							name="step1LabTestInformation.companyAddressTh"
-							placeholder="Enter company address in Thai"
-							className={INPUT_STYLES}
-							required
-						/>
-						{errors?.["step1LabTestInformation.companyAddressTh"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.companyAddressTh"]}
 							</p>
 						)}
 					</Field.Root>
@@ -133,6 +121,23 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 
 					<Field.Root>
 						<Field.Label>
+							Company Address (Thai) <span className="text-red-500">*</span>
+						</Field.Label>
+						<Field.Control
+							name="step1LabTestInformation.companyAddressTh"
+							placeholder="Enter company address in Thai"
+							className={INPUT_STYLES}
+							required
+						/>
+						{errors?.["step1LabTestInformation.companyAddressTh"] && (
+							<p className="text-sm text-red-600">
+								{errors["step1LabTestInformation.companyAddressTh"]}
+							</p>
+						)}
+					</Field.Root>
+
+					<Field.Root>
+						<Field.Label>
 							Company Address (English) <span className="text-red-500">*</span>
 						</Field.Label>
 						<Field.Control
@@ -147,12 +152,12 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							</p>
 						)}
 					</Field.Root>
-				</div>
+				</FormGrid>
 			</CollapsibleSection>
 
 			{/* Tax Invoice Information */}
 			<CollapsibleSection title="For Tax Invoice" defaultOpen>
-				<div className="space-y-4">
+				<FormGrid columns={2}>
 					<Field.Root>
 						<Field.Label>
 							Company Name <span className="text-red-500">*</span>
@@ -222,7 +227,7 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							</p>
 						)}
 					</Field.Root>
-				</div>
+				</FormGrid>
 			</CollapsibleSection>
 
 			{/* Test Report Delivery */}
@@ -232,7 +237,7 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 						<Field.Label>
 							Required Report In <span className="text-red-500">*</span>
 						</Field.Label>
-						<CheckboxGroup>
+						<CheckboxGroup className="sm:flex-row sm:gap-4">
 							<Field.Label>
 								<Checkbox.Root
 									name="step1LabTestInformation.requiredReportIn"
@@ -338,6 +343,7 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							name="step1LabTestInformation.trInform"
 							required
 							onValueChange={(value: unknown) => setTrInform(value as string)}
+							className="sm:flex-row sm:gap-4"
 						>
 							<Field.Label>
 								<Radio.Root value="email">
@@ -369,7 +375,7 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 
 			{/* Contact Person */}
 			<CollapsibleSection title="Contact Person" defaultOpen>
-				<div className="space-y-4">
+				<FormGrid columns={2}>
 					<Field.Root>
 						<Field.Label>
 							Name <span className="text-red-500">*</span>
@@ -484,7 +490,7 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							)}
 						</Field.Root>
 					)}
-				</div>
+				</FormGrid>
 			</CollapsibleSection>
 		</StepContainer>
 	);

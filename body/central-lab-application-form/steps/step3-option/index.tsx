@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { RadioGroup } from "@/components/base-ui-form/radio-group";
@@ -20,7 +19,11 @@ export const Step3Option = ({ errors }: Step3Props) => {
 					<Field.Label>
 						Test Method <span className="text-red-500">*</span>
 					</Field.Label>
-					<RadioGroup name="step3Option.testMethod" required>
+					<RadioGroup
+						name="step3Option.testMethod"
+						required
+						className="sm:flex-row sm:gap-4"
+					>
 						<Field.Label>
 							<Radio.Root value="lab">
 								<Radio.Indicator />

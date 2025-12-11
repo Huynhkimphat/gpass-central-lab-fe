@@ -10,9 +10,6 @@ import { Textarea } from "@/components/base-ui-form/textarea";
 import { SampleListItem } from "../../../../components/central-lab-application-form/sample-list-item";
 import { StepContainer } from "../../../../components/central-lab-application-form/step-container";
 
-const INPUT_STYLES =
-	"h-10 w-full rounded-md border border-gray-200 pl-3.5 text-base text-gray-900 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-blue-800";
-
 interface Step2Props {
 	errors?: Record<string, string>;
 }
@@ -23,14 +20,17 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 	const [sampleDeliveryMeans, setSampleDeliveryMeans] =
 		React.useState<string>("");
 	const [sampleCount, setSampleCount] = React.useState(1);
+	const [sampleKeys, setSampleKeys] = React.useState<string[]>(["sample-0"]);
 
 	const handleAddSample = () => {
 		setSampleCount((prev) => prev + 1);
+		setSampleKeys((prev) => [...prev, `sample-${Date.now()}`]);
 	};
 
-	const handleRemoveSample = (index: number) => {
+	const handleRemoveSample = () => {
 		if (sampleCount > 1) {
 			setSampleCount((prev) => prev - 1);
+			setSampleKeys((prev) => prev.slice(0, -1));
 		}
 	};
 
@@ -47,7 +47,8 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 				<RadioGroup
 					name="step2Sample.objectives"
 					required
-					onValueChange={(value) => setObjectives(value)}
+					onValueChange={(value: unknown) => setObjectives(value as string)}
+					className="md:grid md:grid-cols-2 md:gap-x-4"
 				>
 					<Field.Label>
 						<Radio.Root value="thai-fda-submit">
@@ -123,7 +124,9 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 				<Field.Label>More Information</Field.Label>
 				<RadioGroup
 					name="step2Sample.moreInformation"
-					onValueChange={(value) => setMoreInformation(value)}
+					onValueChange={(value: unknown) =>
+						setMoreInformation(value as string)
+					}
 				>
 					<Field.Label>
 						<Radio.Root value="show-standard-limitation">
@@ -202,7 +205,11 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 				<Field.Label>
 					Temperature at Sample Received <span className="text-red-500">*</span>
 				</Field.Label>
-				<RadioGroup name="step2Sample.temperatureAtSampleReceived" required>
+				<RadioGroup
+					name="step2Sample.temperatureAtSampleReceived"
+					required
+					className="sm:flex-row sm:gap-4"
+				>
 					<Field.Label>
 						<Radio.Root value="room">
 							<Radio.Indicator />
@@ -237,7 +244,9 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 				<RadioGroup
 					name="step2Sample.sampleDeliveryMeans"
 					required
-					onValueChange={(value) => setSampleDeliveryMeans(value)}
+					onValueChange={(value: unknown) =>
+						setSampleDeliveryMeans(value as string)
+					}
 				>
 					<Field.Label>
 						<Radio.Root value="clt-staff-pickup">
@@ -318,11 +327,11 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 				)}
 
 				<div className="space-y-4">
-					{Array.from({ length: sampleCount }).map((_, index) => (
+					{sampleKeys.map((key, index) => (
 						<SampleListItem
-							key={index}
+							key={key}
 							index={index}
-							onRemove={() => handleRemoveSample(index)}
+							onRemove={handleRemoveSample}
 							errors={errors}
 						/>
 					))}
