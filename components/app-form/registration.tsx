@@ -66,6 +66,26 @@ export default function RegistrationForm() {
 					registrationSchema.shape.comments.parse(value);
 				}
 
+				/**
+				 * other approach with clean but deep understand
+				 * 
+				 * // e.g., "address.street" -> ["address", "street"]
+				const pathParts = fieldName.split(".");
+				let schema: any = registrationSchema.shape;
+
+				// Traverse the schema path dynamically
+				for (const part of pathParts) {
+					schema = schema[part];
+					// If schema is a Zod object, go into its shape
+					if (schema?.shape) {
+						schema = schema.shape;
+					}
+				}
+
+				// Validate the value with the found schema
+				schema.parse(value);
+				 */
+
 				// Validation passed! Clear the error
 				const newErrors = { ...prev };
 				delete newErrors[fieldName];
