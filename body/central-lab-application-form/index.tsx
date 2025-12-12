@@ -1,26 +1,18 @@
 "use client";
 
-import { Form } from "@base-ui-components/react";
+import { Form } from "@base-ui/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { startTransition, useState } from "react";
-import { ZodError } from "zod";
-import { formatZodErrors } from "@/lib/zod";
+import { startTransition, useCallback, useState } from "react";
 import { useToastManager } from "../../components/base-ui-form/toast";
 import { FormNavigation } from "../../components/central-lab-application-form/form-navigation";
-import { addCentralLabApplication } from "./action";
+import { addCentralLabApplication, validateStep } from "./action";
 import { FormProvider } from "./context";
 import { useFormStep } from "./hooks/use-form-step";
 import { useFormStorage } from "./hooks/use-form-storage";
-import {
-	type CentralLabApplicationData,
-	centralLabApplicationSchema,
-} from "./schema";
+import type { CentralLabApplicationData } from "./schema";
 import { Step1LabTestInformation } from "./steps/step1-lab-test-information";
-import { step1LabTestInformationSchema } from "./steps/step1-lab-test-information/schema";
 import { Step2Sample } from "./steps/step2-sample";
-import { step2SampleSchema } from "./steps/step2-sample/schema";
 import { Step3Option } from "./steps/step3-option";
-import { step3OptionSchema } from "./steps/step3-option/schema";
 import { Step4SummaryAndSubmit } from "./steps/step4-summary-and-submit";
 import { getFormDataValue } from "./utils";
 
@@ -40,64 +32,63 @@ const CentralLabApplicationForm = () => {
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	// Validate current step before navigation
-	const validateCurrentStep = (formDataToValidate: FormData) => {
-		try {
-			const data = getFormDataValue(formDataToValidate);
+	/**
+	 * Clear a specific error from the errors state
+	 * Used by step components for real-time error clearing when user fixes an invalid field
+	 */
+	const clearError = useCallback((fieldName: string) => {
+		setErrors((prev) => {
+			if (!prev[fieldName]) return prev;
+			const newErrors = { ...prev };
+			delete newErrors[fieldName];
+			return newErrors;
+		});
+	}, []);
 
-			switch (currentStep) {
-				case 1:
-					step1LabTestInformationSchema.parse(data.step1LabTestInformation);
-					break;
-				case 2:
-					step2SampleSchema.parse(data.step2Sample);
-					break;
-				case 3:
-					step3OptionSchema.parse(data.step3Option);
-					break;
-				default:
-					break;
-			}
+	/**
+	 * Handle Next button click - validates current step on server before proceeding
+	 */
+	const handleNext = async (event: React.FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const formDataToValidate = new FormData(event.currentTarget);
 
-			setErrors({});
-			return true;
-		} catch (error) {
-			if (error instanceof ZodError) {
-				const formattedErrors = formatZodErrors(error);
-				setErrors(formattedErrors);
+		// Clear previous errors
+		setErrors({});
+
+		startTransition(async () => {
+			// Validate current step on server
+			const result = await validateStep(currentStep, formDataToValidate);
+
+			if (result.success) {
+				// Save to storage - data is validated by server
+				const data = getFormDataValue(formDataToValidate);
+				updateFormData(data as Partial<CentralLabApplicationData>);
+				nextStep();
+			} else {
+				// Set errors from server validation
+				setErrors(result.errors || {});
 
 				// Scroll to first error
-				const firstErrorKey = Object.keys(formattedErrors)[0];
-				const firstErrorElement = document.querySelector(
-					`[name="${firstErrorKey}"]`,
-				);
-				if (firstErrorElement) {
-					firstErrorElement.scrollIntoView({
-						behavior: "smooth",
-						block: "center",
-					});
+				if (result.errors) {
+					const firstErrorKey = Object.keys(result.errors)[0];
+					const firstErrorElement = document.querySelector(
+						`[name="${firstErrorKey}"]`,
+					);
+					if (firstErrorElement) {
+						firstErrorElement.scrollIntoView({
+							behavior: "smooth",
+							block: "center",
+						});
+					}
 				}
 
 				toastManager.add({
 					type: "error",
-					description: "Please fix the errors in the form",
-					data: formattedErrors,
+					description: result.message,
+					data: result.errors,
 				});
 			}
-			return false;
-		}
-	};
-
-	const handleNext = (event: React.FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		const formDataToValidate = new FormData(event.currentTarget);
-
-		if (validateCurrentStep(formDataToValidate)) {
-			// Save to storage
-			const data = getFormDataValue(formDataToValidate);
-			updateFormData(data);
-			nextStep();
-		}
+		});
 	};
 
 	const handlePrevious = () => {
@@ -105,55 +96,42 @@ const CentralLabApplicationForm = () => {
 		prevStep();
 	};
 
+	/**
+	 * Handle final Submit button click - submits entire form to server
+	 */
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const formDataToSubmit = new FormData(event.currentTarget);
 
-		try {
-			const data = getFormDataValue(formDataToSubmit);
-			const validatedData = centralLabApplicationSchema.parse(data);
+		// Clear previous errors
+		setErrors({});
+		setIsSubmitting(true);
 
-			setErrors({});
-			setIsSubmitting(true);
+		startTransition(async () => {
+			const result = await addCentralLabApplication(null, formDataToSubmit);
 
-			startTransition(async () => {
-				const result = await addCentralLabApplication(null, formDataToSubmit);
+			if (result.success) {
+				clearStorage();
+				toastManager.add({
+					type: "success",
+					description: result.message,
+					data: result.data,
+				});
 
-				if (result.success) {
-					clearStorage();
-					toastManager.add({
-						type: "success",
-						description: result.message,
-						data: result.data,
-					});
-
-					// Reset form and go to step 1
-					event.currentTarget.reset();
-					goToStep(1);
-				} else {
-					setErrors(result.errors || {});
-					toastManager.add({
-						type: "error",
-						description: result.message,
-						data: result.errors,
-					});
-				}
-
-				setIsSubmitting(false);
-			});
-		} catch (error) {
-			if (error instanceof ZodError) {
-				const formattedErrors = formatZodErrors(error);
-				setErrors(formattedErrors);
-
+				// Reset form and go to step 1
+				event.currentTarget.reset();
+				goToStep(1);
+			} else {
+				setErrors(result.errors || {});
 				toastManager.add({
 					type: "error",
-					description: "Please fix the errors in the form",
-					data: formattedErrors,
+					description: result.message,
+					data: result.errors,
 				});
 			}
+
 			setIsSubmitting(false);
-		}
+		});
 	};
 
 	const handleStepClick = (step: number) => {
@@ -204,7 +182,12 @@ const CentralLabApplicationForm = () => {
 					>
 						{/* Step Content */}
 						<div className="mb-8">
-							{currentStep === 1 && <Step1LabTestInformation errors={errors} />}
+							{currentStep === 1 && (
+								<Step1LabTestInformation
+									errors={errors}
+									onClearError={clearError}
+								/>
+							)}
 							{currentStep === 2 && <Step2Sample errors={errors} />}
 							{currentStep === 3 && <Step3Option errors={errors} />}
 							{currentStep === 4 && (

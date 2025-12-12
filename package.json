@@ -21,7 +21,7 @@
 		"prepare": "node -e \"try { require('fs').mkdirSync('.git/hooks', { recursive: true }) } catch (e) {}\""
 	},
 	"dependencies": {
-		"@base-ui-components/react": "1.0.0-rc.0",
+		"@base-ui/react": "^1.0.0",
 		"@radix-ui/react-slot": "^1.2.3",
 		"@tanstack/react-form": "^1.27.1",
 		"class-variance-authority": "^0.7.1",

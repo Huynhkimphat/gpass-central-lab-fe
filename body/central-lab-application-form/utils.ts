@@ -5,8 +5,8 @@ export const REQUIRED_MESSAGE = "This field is required";
  */
 export function getFormDataValue(formData: FormData) {
 	// Helper to get array values
-	const getArray = (key: string): string[] => {
-		return formData.getAll(key) as string[];
+	const getArray = <T extends string = string>(key: string): T[] => {
+		return formData.getAll(key) as T[];
 	};
 
 	// Helper to get sample list
@@ -73,7 +73,9 @@ export function getFormDataValue(formData: FormData) {
 				"step1LabTestInformation.taxIdentificationNumber",
 			) as string,
 			branchName: formData.get("step1LabTestInformation.branchName") as string,
-			requiredReportIn: getArray("step1LabTestInformation.requiredReportIn"),
+			requiredReportIn: getArray<"th" | "en">(
+				"step1LabTestInformation.requiredReportIn",
+			),
 			originalTRTransfer:
 				formData.get("step1LabTestInformation.originalTRTransfer") === "true",
 			byPost: formData.get("step1LabTestInformation.byPost") as string,

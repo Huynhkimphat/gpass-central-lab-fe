@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@base-ui-components/react/button";
+import { Button } from "@base-ui/react/button";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import type { Locale } from "@/lib/i18n";

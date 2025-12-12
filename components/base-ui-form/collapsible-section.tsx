@@ -1,4 +1,4 @@
-import { Collapsible } from "@base-ui-components/react/collapsible";
+import { Collapsible } from "@base-ui/react/collapsible";
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
 import * as React from "react";

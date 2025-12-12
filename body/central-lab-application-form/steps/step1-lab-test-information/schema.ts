@@ -17,7 +17,13 @@ export const step1LabTestInformationSchema = z
 			centralLabEnum,
 			"Please select at least one Central Lab",
 		),
-		companyNameEn: z.string().trim().min(1, REQUIRED_MESSAGE),
+		companyNameEn: z
+			.string()
+			.trim()
+			.min(1, REQUIRED_MESSAGE)
+			.refine((val) => !/\d/.test(val), {
+				message: "Company name cannot contain numbers",
+			}),
 		companyNameTh: z.string().trim().min(1, REQUIRED_MESSAGE),
 		companyAddressEn: z.string().trim().min(1, REQUIRED_MESSAGE),
 		companyAddressTh: z.string().trim().min(1, REQUIRED_MESSAGE),

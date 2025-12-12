@@ -1,4 +1,4 @@
-import { RadioGroup as BaseRadioGroup } from "@base-ui-components/react/radio-group";
+import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import clsx from "clsx";
 
 export function RadioGroup({ className, ...props }: BaseRadioGroup.Props) {
