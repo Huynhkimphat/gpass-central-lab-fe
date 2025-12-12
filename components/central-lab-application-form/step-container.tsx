@@ -17,7 +17,7 @@ export const StepContainer = ({
 	return (
 		<div className={clsx("w-full", className)}>
 			<div className="mb-6">
-				<h2 className="text-2xl font-bold text-gray-900 mb-2">{title}</h2>
+				<h2 className="text-2xl font-bold text-primary mb-2">{title}</h2>
 				{description && <p className="text-sm text-gray-600">{description}</p>}
 			</div>
 			<div className="space-y-6">{children}</div>

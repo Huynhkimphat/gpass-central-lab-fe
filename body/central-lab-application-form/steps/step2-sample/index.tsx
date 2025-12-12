@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/components/base-ui-form/button";
 import * as Field from "@/components/base-ui-form/field";
+import { FieldError } from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { RadioGroup } from "@/components/base-ui-form/radio-group";
 import { Textarea } from "@/components/base-ui-form/textarea";
@@ -40,7 +41,10 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 			description="Please provide sample information"
 		>
 			{/* Objective */}
-			<Field.Root>
+			<Field.Root
+				name="step2Sample.objectives"
+				invalid={!!errors?.["step2Sample.objectives"]}
+			>
 				<Field.Label>
 					Objective <span className="text-red-500">*</span>
 				</Field.Label>
@@ -93,15 +97,14 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 						Other
 					</Field.Label>
 				</RadioGroup>
-				{errors?.["step2Sample.objectives"] && (
-					<p className="text-sm text-red-600">
-						{errors["step2Sample.objectives"]}
-					</p>
-				)}
+				<FieldError>{errors?.["step2Sample.objectives"]}</FieldError>
 			</Field.Root>
 
 			{objectives === "other" && (
-				<Field.Root>
+				<Field.Root
+					name="step2Sample.objectivesOther"
+					invalid={!!errors?.["step2Sample.objectivesOther"]}
+				>
 					<Field.Label>
 						Please specify <span className="text-red-500">*</span>
 					</Field.Label>
@@ -111,11 +114,7 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 						maxLength={500}
 						required
 					/>
-					{errors?.["step2Sample.objectivesOther"] && (
-						<p className="text-sm text-red-600">
-							{errors["step2Sample.objectivesOther"]}
-						</p>
-					)}
+					<FieldError>{errors?.["step2Sample.objectivesOther"]}</FieldError>
 				</Field.Root>
 			)}
 
@@ -150,7 +149,10 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 			</Field.Root>
 
 			{moreInformation === "show-standard-limitation" && (
-				<Field.Root>
+				<Field.Root
+					name="step2Sample.standardLimitation"
+					invalid={!!errors?.["step2Sample.standardLimitation"]}
+				>
 					<Field.Label>
 						Standard Limitation <span className="text-red-500">*</span>
 					</Field.Label>
@@ -160,16 +162,15 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 						maxLength={500}
 						required
 					/>
-					{errors?.["step2Sample.standardLimitation"] && (
-						<p className="text-sm text-red-600">
-							{errors["step2Sample.standardLimitation"]}
-						</p>
-					)}
+					<FieldError>{errors?.["step2Sample.standardLimitation"]}</FieldError>
 				</Field.Root>
 			)}
 
 			{/* Container After Tested */}
-			<Field.Root>
+			<Field.Root
+				name="step2Sample.containerAfterTested"
+				invalid={!!errors?.["step2Sample.containerAfterTested"]}
+			>
 				<Field.Label>
 					Container After Tested <span className="text-red-500">*</span>
 				</Field.Label>
@@ -193,15 +194,14 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 						No Return
 					</Field.Label>
 				</RadioGroup>
-				{errors?.["step2Sample.containerAfterTested"] && (
-					<p className="text-sm text-red-600">
-						{errors["step2Sample.containerAfterTested"]}
-					</p>
-				)}
+				<FieldError>{errors?.["step2Sample.containerAfterTested"]}</FieldError>
 			</Field.Root>
 
 			{/* Temperature at Sample Received */}
-			<Field.Root>
+			<Field.Root
+				name="step2Sample.temperatureAtSampleReceived"
+				invalid={!!errors?.["step2Sample.temperatureAtSampleReceived"]}
+			>
 				<Field.Label>
 					Temperature at Sample Received <span className="text-red-500">*</span>
 				</Field.Label>
@@ -229,15 +229,16 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 						Frozen
 					</Field.Label>
 				</RadioGroup>
-				{errors?.["step2Sample.temperatureAtSampleReceived"] && (
-					<p className="text-sm text-red-600">
-						{errors["step2Sample.temperatureAtSampleReceived"]}
-					</p>
-				)}
+				<FieldError>
+					{errors?.["step2Sample.temperatureAtSampleReceived"]}
+				</FieldError>
 			</Field.Root>
 
 			{/* Sample Delivery Means */}
-			<Field.Root>
+			<Field.Root
+				name="step2Sample.sampleDeliveryMeans"
+				invalid={!!errors?.["step2Sample.sampleDeliveryMeans"]}
+			>
 				<Field.Label>
 					Sample Delivery Means <span className="text-red-500">*</span>
 				</Field.Label>
@@ -279,15 +280,14 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 						Other
 					</Field.Label>
 				</RadioGroup>
-				{errors?.["step2Sample.sampleDeliveryMeans"] && (
-					<p className="text-sm text-red-600">
-						{errors["step2Sample.sampleDeliveryMeans"]}
-					</p>
-				)}
+				<FieldError>{errors?.["step2Sample.sampleDeliveryMeans"]}</FieldError>
 			</Field.Root>
 
 			{sampleDeliveryMeans === "other" && (
-				<Field.Root>
+				<Field.Root
+					name="step2Sample.sampleDeliveryMeansOther"
+					invalid={!!errors?.["step2Sample.sampleDeliveryMeansOther"]}
+				>
 					<Field.Label>
 						Please specify <span className="text-red-500">*</span>
 					</Field.Label>
@@ -297,46 +297,45 @@ export const Step2Sample = ({ errors }: Step2Props) => {
 						maxLength={500}
 						required
 					/>
-					{errors?.["step2Sample.sampleDeliveryMeansOther"] && (
-						<p className="text-sm text-red-600">
-							{errors["step2Sample.sampleDeliveryMeansOther"]}
-						</p>
-					)}
+					<FieldError>
+						{errors?.["step2Sample.sampleDeliveryMeansOther"]}
+					</FieldError>
 				</Field.Root>
 			)}
 
 			{/* Sample List */}
-			<div className="space-y-4">
-				<div className="flex items-center justify-between">
-					<h3 className="text-lg font-semibold text-gray-900">
-						รายการตัวอย่าง / Sample List <span className="text-red-500">*</span>
-					</h3>
-					<Button
-						type="button"
-						onClick={handleAddSample}
-						className="bg-green-600 text-white hover:bg-green-700 border-green-600"
-					>
-						<Plus className="size-4 mr-2" />+ เพิ่มตัวอย่าง / Add Sample
-					</Button>
-				</div>
-
-				{errors?.["step2Sample.sampleList"] && (
-					<p className="text-sm text-red-600">
-						{errors["step2Sample.sampleList"]}
-					</p>
-				)}
-
+			<Field.Root
+				name="step2Sample.sampleList"
+				invalid={!!errors?.["step2Sample.sampleList"]}
+			>
 				<div className="space-y-4">
-					{sampleKeys.map((key, index) => (
-						<SampleListItem
-							key={key}
-							index={index}
-							onRemove={handleRemoveSample}
-							errors={errors}
-						/>
-					))}
+					<div className="flex items-center justify-between">
+						<h3 className="text-lg font-semibold text-gray-900">
+							รายการตัวอย่าง / Sample List <span className="text-red-500">*</span>
+						</h3>
+						<Button
+							type="button"
+							onClick={handleAddSample}
+							className="bg-green-600 text-white hover:bg-green-700 border-green-600"
+						>
+							<Plus className="size-4 mr-2" />+ เพิ่มตัวอย่าง / Add Sample
+						</Button>
+					</div>
+
+					<FieldError>{errors?.["step2Sample.sampleList"]}</FieldError>
+
+					<div className="space-y-4">
+						{sampleKeys.map((key, index) => (
+							<SampleListItem
+								key={key}
+								index={index}
+								onRemove={handleRemoveSample}
+								errors={errors}
+							/>
+						))}
+					</div>
 				</div>
-			</div>
+			</Field.Root>
 		</StepContainer>
 	);
 };

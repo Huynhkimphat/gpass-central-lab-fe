@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import * as React from "react";
 import * as Field from "@/components/base-ui-form/field";
+import { FieldError } from "@/components/base-ui-form/field";
 import * as NumberField from "@/components/base-ui-form/number-field";
 import * as Select from "@/components/base-ui-form/select";
 
@@ -37,7 +38,10 @@ export const SampleListItem = ({
 
 			<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 				{/* Sample Name */}
-				<Field.Root>
+				<Field.Root
+					name={`sampleList.${index}.sampleName`}
+					invalid={!!errors?.[`sampleList.${index}.sampleName`]}
+				>
 					<Field.Label>
 						ชื่อตัวอย่าง / Sample Name <span className="text-red-500">*</span>
 					</Field.Label>
@@ -47,15 +51,14 @@ export const SampleListItem = ({
 						className={INPUT_STYLES}
 						required
 					/>
-					{errors?.[`sampleList.${index}.sampleName`] && (
-						<p className="text-sm text-red-600">
-							{errors[`sampleList.${index}.sampleName`]}
-						</p>
-					)}
+					<FieldError>{errors?.[`sampleList.${index}.sampleName`]}</FieldError>
 				</Field.Root>
 
 				{/* Customer Code */}
-				<Field.Root>
+				<Field.Root
+					name={`sampleList.${index}.customerCode`}
+					invalid={!!errors?.[`sampleList.${index}.customerCode`]}
+				>
 					<Field.Label>
 						รหัสลูกค้า / Customer Code <span className="text-red-500">*</span>
 					</Field.Label>
@@ -65,15 +68,16 @@ export const SampleListItem = ({
 						className={INPUT_STYLES}
 						required
 					/>
-					{errors?.[`sampleList.${index}.customerCode`] && (
-						<p className="text-sm text-red-600">
-							{errors[`sampleList.${index}.customerCode`]}
-						</p>
-					)}
+					<FieldError>
+						{errors?.[`sampleList.${index}.customerCode`]}
+					</FieldError>
 				</Field.Root>
 
 				{/* Quantity per Container */}
-				<Field.Root>
+				<Field.Root
+					name={`sampleList.${index}.quantityPerContainer`}
+					invalid={!!errors?.[`sampleList.${index}.quantityPerContainer`]}
+				>
 					<Field.Label>
 						ปริมาณ/หน่วย / Qty/Container <span className="text-red-500">*</span>
 					</Field.Label>
@@ -89,15 +93,16 @@ export const SampleListItem = ({
 							<NumberField.Increment>+</NumberField.Increment>
 						</NumberField.Group>
 					</NumberField.Root>
-					{errors?.[`sampleList.${index}.quantityPerContainer`] && (
-						<p className="text-sm text-red-600">
-							{errors[`sampleList.${index}.quantityPerContainer`]}
-						</p>
-					)}
+					<FieldError>
+						{errors?.[`sampleList.${index}.quantityPerContainer`]}
+					</FieldError>
 				</Field.Root>
 
 				{/* Container Unit */}
-				<Field.Root>
+				<Field.Root
+					name={`sampleList.${index}.containerUnit`}
+					invalid={!!errors?.[`sampleList.${index}.containerUnit`]}
+				>
 					<Field.Label>
 						หน่วยบรรจุ / Container Unit <span className="text-red-500">*</span>
 					</Field.Label>
@@ -107,15 +112,16 @@ export const SampleListItem = ({
 						className={INPUT_STYLES}
 						required
 					/>
-					{errors?.[`sampleList.${index}.containerUnit`] && (
-						<p className="text-sm text-red-600">
-							{errors[`sampleList.${index}.containerUnit`]}
-						</p>
-					)}
+					<FieldError>
+						{errors?.[`sampleList.${index}.containerUnit`]}
+					</FieldError>
 				</Field.Root>
 
 				{/* Total Container */}
-				<Field.Root>
+				<Field.Root
+					name={`sampleList.${index}.totalContainer`}
+					invalid={!!errors?.[`sampleList.${index}.totalContainer`]}
+				>
 					<Field.Label>
 						จำนวนทั้งหมด / Total <span className="text-red-500">*</span>
 					</Field.Label>
@@ -131,15 +137,16 @@ export const SampleListItem = ({
 							<NumberField.Increment>+</NumberField.Increment>
 						</NumberField.Group>
 					</NumberField.Root>
-					{errors?.[`sampleList.${index}.totalContainer`] && (
-						<p className="text-sm text-red-600">
-							{errors[`sampleList.${index}.totalContainer`]}
-						</p>
-					)}
+					<FieldError>
+						{errors?.[`sampleList.${index}.totalContainer`]}
+					</FieldError>
 				</Field.Root>
 
 				{/* Sample Condition */}
-				<Field.Root>
+				<Field.Root
+					name={`sampleList.${index}.sampleCondition`}
+					invalid={!!errors?.[`sampleList.${index}.sampleCondition`]}
+				>
 					<Field.Label>
 						สภาพ / Condition <span className="text-red-500">*</span>
 					</Field.Label>
@@ -167,17 +174,18 @@ export const SampleListItem = ({
 							</Select.Positioner>
 						</Select.Portal>
 					</Select.Root>
-					{errors?.[`sampleList.${index}.sampleCondition`] && (
-						<p className="text-sm text-red-600">
-							{errors[`sampleList.${index}.sampleCondition`]}
-						</p>
-					)}
+					<FieldError>
+						{errors?.[`sampleList.${index}.sampleCondition`]}
+					</FieldError>
 				</Field.Root>
 			</div>
 
 			{/* Test Items - Full width */}
 			<div className="mt-4">
-				<Field.Root>
+				<Field.Root
+					name={`sampleList.${index}.testItem`}
+					invalid={!!errors?.[`sampleList.${index}.testItem`]}
+				>
 					<Field.Label>
 						รายการทดสอบ / Test Items <span className="text-red-500">*</span>
 					</Field.Label>
@@ -187,11 +195,7 @@ export const SampleListItem = ({
 						className={INPUT_STYLES}
 						required
 					/>
-					{errors?.[`sampleList.${index}.testItem`] && (
-						<p className="text-sm text-red-600">
-							{errors[`sampleList.${index}.testItem`]}
-						</p>
-					)}
+					<FieldError>{errors?.[`sampleList.${index}.testItem`]}</FieldError>
 				</Field.Root>
 			</div>
 		</div>

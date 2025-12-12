@@ -5,6 +5,7 @@ import * as Checkbox from "@/components/base-ui-form/checkbox";
 import { CheckboxGroup } from "@/components/base-ui-form/checkbox-group";
 import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
 import * as Field from "@/components/base-ui-form/field";
+import { FieldError } from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { RadioGroup } from "@/components/base-ui-form/radio-group";
 import { FormGrid } from "@/components/form-grid";
@@ -17,8 +18,34 @@ interface Step1Props {
 	errors?: Record<string, string>;
 }
 
+const centralLabBranchOptions = [
+	{
+		value: "bangkok",
+		label: "Bangkok Branch",
+	},
+	{
+		value: "chiang-mai",
+		label: "Chiang Mai Branch",
+	},
+	{
+		value: "khon-kaen",
+		label: "Khon Kaen Branch",
+	},
+	{
+		value: "songkhla",
+		label: "Songkhla Branch",
+	},
+	{
+		value: "chachoengsao",
+		label: "Chachoengsao Branch",
+	},
+	{
+		value: "samut-sakhon",
+		label: "Samut Sakhon Branch",
+	},
+];
+
 export const Step1LabTestInformation = ({ errors }: Step1Props) => {
-	const [trInform, setTrInform] = useState<string>("");
 	const [byPost, setByPost] = useState<string>("");
 
 	return (
@@ -28,7 +55,10 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 		>
 			{/* Central Lab Selection */}
 			<CollapsibleSection title="Central Lab" defaultOpen>
-				<Field.Root>
+				<Field.Root
+					name="step1LabTestInformation.centralLabBranch"
+					invalid={!!errors?.["step1LabTestInformation.centralLabBranch"]}
+				>
 					<Field.Label>
 						Select Central Lab <span className="text-red-500">*</span>
 					</Field.Label>
@@ -36,56 +66,30 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 						name="step1LabTestInformation.centralLabBranch"
 						required
 						className="md:grid md:grid-cols-2 md:gap-x-4"
+						value={centralLabBranchOptions[0].value}
 					>
-						<Field.Label>
-							<Radio.Root value="bangkok">
-								<Radio.Indicator />
-							</Radio.Root>
-							Bangkok Branch
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="chiang-mai">
-								<Radio.Indicator />
-							</Radio.Root>
-							Chiang Mai Branch
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="khon-kaen">
-								<Radio.Indicator />
-							</Radio.Root>
-							Khon Kaen Branch
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="songkhla">
-								<Radio.Indicator />
-							</Radio.Root>
-							Songkhla Branch
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="chachoengsao">
-								<Radio.Indicator />
-							</Radio.Root>
-							Chachoengsao Branch
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="samut-sakhon">
-								<Radio.Indicator />
-							</Radio.Root>
-							Samut Sakhon Branch
-						</Field.Label>
+						{centralLabBranchOptions.map((option) => (
+							<Field.Label key={option.value}>
+								<Radio.Root value={option.value}>
+									<Radio.Indicator />
+								</Radio.Root>
+								{option.label}
+							</Field.Label>
+						))}
 					</RadioGroup>
-					{errors?.["step1LabTestInformation.centralLabBranch"] && (
-						<p className="text-sm text-red-600">
-							{errors["step1LabTestInformation.centralLabBranch"]}
-						</p>
-					)}
+					<FieldError>
+						{errors?.["step1LabTestInformation.centralLabBranch"]}
+					</FieldError>
 				</Field.Root>
 			</CollapsibleSection>
 
 			{/* Company Information for Test Report */}
 			<CollapsibleSection title="For Test Report" defaultOpen>
 				<FormGrid columns={2}>
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.companyNameTh"
+						invalid={!!errors?.["step1LabTestInformation.companyNameTh"]}
+					>
 						<Field.Label>
 							Company Name (Thai) <span className="text-red-500">*</span>
 						</Field.Label>
@@ -95,14 +99,16 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.companyNameTh"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.companyNameTh"]}
-							</p>
-						)}
+						<FieldError match="valueMissing">
+							err
+							{errors?.["step1LabTestInformation.companyNameTh"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.companyNameEn"
+						invalid={!!errors?.["step1LabTestInformation.companyNameEn"]}
+					>
 						<Field.Label>
 							Company Name (English) <span className="text-red-500">*</span>
 						</Field.Label>
@@ -112,14 +118,15 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.companyNameEn"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.companyNameEn"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.companyNameEn"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.companyAddressTh"
+						invalid={!!errors?.["step1LabTestInformation.companyAddressTh"]}
+					>
 						<Field.Label>
 							Company Address (Thai) <span className="text-red-500">*</span>
 						</Field.Label>
@@ -129,14 +136,15 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.companyAddressTh"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.companyAddressTh"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.companyAddressTh"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.companyAddressEn"
+						invalid={!!errors?.["step1LabTestInformation.companyAddressEn"]}
+					>
 						<Field.Label>
 							Company Address (English) <span className="text-red-500">*</span>
 						</Field.Label>
@@ -146,11 +154,9 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.companyAddressEn"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.companyAddressEn"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.companyAddressEn"]}
+						</FieldError>
 					</Field.Root>
 				</FormGrid>
 			</CollapsibleSection>
@@ -158,7 +164,10 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 			{/* Tax Invoice Information */}
 			<CollapsibleSection title="For Tax Invoice" defaultOpen>
 				<FormGrid columns={2}>
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.taxCompanyName"
+						invalid={!!errors?.["step1LabTestInformation.taxCompanyName"]}
+					>
 						<Field.Label>
 							Company Name <span className="text-red-500">*</span>
 						</Field.Label>
@@ -168,14 +177,15 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.taxCompanyName"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.taxCompanyName"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.taxCompanyName"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.taxCompanyAddress"
+						invalid={!!errors?.["step1LabTestInformation.taxCompanyAddress"]}
+					>
 						<Field.Label>
 							Company Address <span className="text-red-500">*</span>
 						</Field.Label>
@@ -185,14 +195,17 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.taxCompanyAddress"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.taxCompanyAddress"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.taxCompanyAddress"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.taxIdentificationNumber"
+						invalid={
+							!!errors?.["step1LabTestInformation.taxIdentificationNumber"]
+						}
+					>
 						<Field.Label>
 							Taxpayer Identification Number{" "}
 							<span className="text-red-500">*</span>
@@ -204,14 +217,15 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							maxLength={13}
 							required
 						/>
-						{errors?.["step1LabTestInformation.taxIdentificationNumber"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.taxIdentificationNumber"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.taxIdentificationNumber"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.branchName"
+						invalid={!!errors?.["step1LabTestInformation.branchName"]}
+					>
 						<Field.Label>
 							Branch <span className="text-red-500">*</span>
 						</Field.Label>
@@ -221,11 +235,9 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.branchName"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.branchName"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.branchName"]}
+						</FieldError>
 					</Field.Root>
 				</FormGrid>
 			</CollapsibleSection>
@@ -233,91 +245,142 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 			{/* Test Report Delivery */}
 			<CollapsibleSection title="Test Report" defaultOpen>
 				<div className="space-y-4">
-					<Field.Root>
-						<Field.Label>
-							Required Report In <span className="text-red-500">*</span>
-						</Field.Label>
-						<CheckboxGroup className="sm:flex-row sm:gap-4">
+					<FormGrid columns={2}>
+						<Field.Root
+							name="step1LabTestInformation.requiredReportIn"
+							invalid={!!errors?.["step1LabTestInformation.requiredReportIn"]}
+						>
 							<Field.Label>
-								<Checkbox.Root
-									name="step1LabTestInformation.requiredReportIn"
-									value="th"
-								>
-									<Checkbox.Indicator>✓</Checkbox.Indicator>
-								</Checkbox.Root>
-								Thai
+								Required Report In <span className="text-red-500">*</span>
 							</Field.Label>
-							<Field.Label>
-								<Checkbox.Root
-									name="step1LabTestInformation.requiredReportIn"
-									value="en"
-								>
-									<Checkbox.Indicator>✓</Checkbox.Indicator>
-								</Checkbox.Root>
-								English
-							</Field.Label>
-						</CheckboxGroup>
-						{errors?.["step1LabTestInformation.requiredReportIn"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.requiredReportIn"]}
-							</p>
-						)}
-					</Field.Root>
+							<CheckboxGroup className="sm:flex-row sm:gap-4">
+								<Field.Label>
+									<Checkbox.Root
+										name="step1LabTestInformation.requiredReportIn"
+										value="th"
+									>
+										<Checkbox.Indicator>✓</Checkbox.Indicator>
+									</Checkbox.Root>
+									Thai
+								</Field.Label>
+								<Field.Label>
+									<Checkbox.Root
+										name="step1LabTestInformation.requiredReportIn"
+										value="en"
+									>
+										<Checkbox.Indicator>✓</Checkbox.Indicator>
+									</Checkbox.Root>
+									English
+								</Field.Label>
+							</CheckboxGroup>
+							<FieldError>
+								{errors?.["step1LabTestInformation.requiredReportIn"]}
+							</FieldError>
+						</Field.Root>
 
-					<Field.Root>
-						<Field.Label>
-							Original TR Transfer <span className="text-red-500">*</span>
-						</Field.Label>
-						<RadioGroup
+						<Field.Root
+							name="step1LabTestInformation.trInform"
+							invalid={!!errors?.["step1LabTestInformation.trInform"]}
+						>
+							<Field.Label>
+								Test Report Inform via <span className="text-red-500">*</span>
+							</Field.Label>
+							<RadioGroup
+								name="step1LabTestInformation.trInform"
+								required
+								className="sm:flex-row sm:gap-4"
+							>
+								<Field.Label>
+									<Radio.Root value="email">
+										<Radio.Indicator />
+									</Radio.Root>
+									Email
+								</Field.Label>
+								<Field.Label>
+									<Radio.Root value="fax">
+										<Radio.Indicator />
+									</Radio.Root>
+									Fax
+								</Field.Label>
+								<Field.Label>
+									<Radio.Root value="line">
+										<Radio.Indicator />
+									</Radio.Root>
+									LINE
+								</Field.Label>
+							</RadioGroup>
+							<FieldError>
+								{errors?.["step1LabTestInformation.trInform"]}
+							</FieldError>
+						</Field.Root>
+					</FormGrid>
+
+					<FormGrid columns={2}>
+						<Field.Root
 							name="step1LabTestInformation.originalTRTransfer"
-							required
+							invalid={!!errors?.["step1LabTestInformation.originalTRTransfer"]}
 						>
 							<Field.Label>
-								<Radio.Root value="true">
-									<Radio.Indicator />
-								</Radio.Root>
-								By Hand
+								Original TR Transfer <span className="text-red-500">*</span>
 							</Field.Label>
-						</RadioGroup>
-					</Field.Root>
+							<RadioGroup
+								name="step1LabTestInformation.originalTRTransfer"
+								required
+							>
+								<Field.Label>
+									<Radio.Root value="true">
+										<Radio.Indicator />
+									</Radio.Root>
+									By Hand
+								</Field.Label>
+							</RadioGroup>
+							<FieldError>
+								{errors?.["step1LabTestInformation.originalTRTransfer"]}
+							</FieldError>
+						</Field.Root>
 
-					<Field.Root>
-						<Field.Label>
-							By Post <span className="text-red-500">*</span>
-						</Field.Label>
-						<RadioGroup
+						<Field.Root
 							name="step1LabTestInformation.byPost"
-							required
-							onValueChange={(value: unknown) => setByPost(value as string)}
+							invalid={!!errors?.["step1LabTestInformation.byPost"]}
 						>
 							<Field.Label>
-								<Radio.Root value="report-address">
-									<Radio.Indicator />
-								</Radio.Root>
-								Use Report Address
+								By Post <span className="text-red-500">*</span>
 							</Field.Label>
-							<Field.Label>
-								<Radio.Root value="invoice-address">
-									<Radio.Indicator />
-								</Radio.Root>
-								Use Invoice Address
-							</Field.Label>
-							<Field.Label>
-								<Radio.Root value="other">
-									<Radio.Indicator />
-								</Radio.Root>
-								Other Address
-							</Field.Label>
-						</RadioGroup>
-						{errors?.["step1LabTestInformation.byPost"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.byPost"]}
-							</p>
-						)}
-					</Field.Root>
+							<RadioGroup
+								name="step1LabTestInformation.byPost"
+								required
+								onValueChange={(value: unknown) => setByPost(value as string)}
+							>
+								<Field.Label>
+									<Radio.Root value="report-address">
+										<Radio.Indicator />
+									</Radio.Root>
+									Use Report Address
+								</Field.Label>
+								<Field.Label>
+									<Radio.Root value="invoice-address">
+										<Radio.Indicator />
+									</Radio.Root>
+									Use Invoice Address
+								</Field.Label>
+								<Field.Label>
+									<Radio.Root value="other">
+										<Radio.Indicator />
+									</Radio.Root>
+									Other Address
+								</Field.Label>
+							</RadioGroup>
+							<FieldError>
+								{errors?.["step1LabTestInformation.byPost"]}
+							</FieldError>
+						</Field.Root>
+					</FormGrid>
 
 					{byPost === "other" && (
-						<Field.Root>
+						<Field.Root
+							name="step1LabTestInformation.byPostAddress"
+							invalid={!!errors?.["step1LabTestInformation.byPostAddress"]}
+						>
 							<Field.Label>
 								Other Address <span className="text-red-500">*</span>
 							</Field.Label>
@@ -327,56 +390,21 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 								className={INPUT_STYLES}
 								required
 							/>
-							{errors?.["step1LabTestInformation.byPostAddress"] && (
-								<p className="text-sm text-red-600">
-									{errors["step1LabTestInformation.byPostAddress"]}
-								</p>
-							)}
+							<FieldError>
+								{errors?.["step1LabTestInformation.byPostAddress"]}
+							</FieldError>
 						</Field.Root>
 					)}
-
-					<Field.Root>
-						<Field.Label>
-							TR Inform <span className="text-red-500">*</span>
-						</Field.Label>
-						<RadioGroup
-							name="step1LabTestInformation.trInform"
-							required
-							onValueChange={(value: unknown) => setTrInform(value as string)}
-							className="sm:flex-row sm:gap-4"
-						>
-							<Field.Label>
-								<Radio.Root value="email">
-									<Radio.Indicator />
-								</Radio.Root>
-								Email
-							</Field.Label>
-							<Field.Label>
-								<Radio.Root value="fax">
-									<Radio.Indicator />
-								</Radio.Root>
-								Fax
-							</Field.Label>
-							<Field.Label>
-								<Radio.Root value="line">
-									<Radio.Indicator />
-								</Radio.Root>
-								LINE
-							</Field.Label>
-						</RadioGroup>
-						{errors?.["step1LabTestInformation.trInform"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.trInform"]}
-							</p>
-						)}
-					</Field.Root>
 				</div>
 			</CollapsibleSection>
 
 			{/* Contact Person */}
 			<CollapsibleSection title="Contact Person" defaultOpen>
 				<FormGrid columns={2}>
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.contactPersonName"
+						invalid={!!errors?.["step1LabTestInformation.contactPersonName"]}
+					>
 						<Field.Label>
 							Name <span className="text-red-500">*</span>
 						</Field.Label>
@@ -386,23 +414,32 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.contactPersonName"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.contactPersonName"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.contactPersonName"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.contactPersonPotision"
+						invalid={
+							!!errors?.["step1LabTestInformation.contactPersonPotision"]
+						}
+					>
 						<Field.Label>Position</Field.Label>
 						<Field.Control
 							name="step1LabTestInformation.contactPersonPotision"
 							placeholder="Enter position (optional)"
 							className={INPUT_STYLES}
 						/>
+						<FieldError>
+							{errors?.["step1LabTestInformation.contactPersonPotision"]}
+						</FieldError>
 					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.contactPersonTel"
+						invalid={!!errors?.["step1LabTestInformation.contactPersonTel"]}
+					>
 						<Field.Label>
 							Tel <span className="text-red-500">*</span>
 						</Field.Label>
@@ -412,84 +449,79 @@ export const Step1LabTestInformation = ({ errors }: Step1Props) => {
 							className={INPUT_STYLES}
 							required
 						/>
-						{errors?.["step1LabTestInformation.contactPersonTel"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.contactPersonTel"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.contactPersonTel"]}
+						</FieldError>
 					</Field.Root>
 
-					{trInform === "fax" && (
-						<Field.Root>
-							<Field.Label>
-								Fax <span className="text-red-500">*</span>
-							</Field.Label>
-							<Field.Control
-								name="step1LabTestInformation.contactPersonFax"
-								placeholder="Enter fax number"
-								className={INPUT_STYLES}
-								required
-							/>
-							{errors?.["step1LabTestInformation.contactPersonFax"] && (
-								<p className="text-sm text-red-600">
-									{errors["step1LabTestInformation.contactPersonFax"]}
-								</p>
-							)}
-						</Field.Root>
-					)}
+					<Field.Root
+						name="step1LabTestInformation.contactPersonFax"
+						invalid={!!errors?.["step1LabTestInformation.contactPersonFax"]}
+					>
+						<Field.Label>
+							Fax <span className="text-red-500">*</span>
+						</Field.Label>
+						<Field.Control
+							name="step1LabTestInformation.contactPersonFax"
+							placeholder="Enter fax number"
+							className={INPUT_STYLES}
+							required
+						/>
+						<FieldError>
+							{errors?.["step1LabTestInformation.contactPersonFax"]}
+						</FieldError>
+					</Field.Root>
 
-					<Field.Root>
+					<Field.Root
+						name="step1LabTestInformation.contactPersonMobile"
+						invalid={!!errors?.["step1LabTestInformation.contactPersonMobile"]}
+					>
 						<Field.Label>Mobile</Field.Label>
 						<Field.Control
 							name="step1LabTestInformation.contactPersonMobile"
 							placeholder="Enter mobile number (optional)"
 							className={INPUT_STYLES}
 						/>
-						{errors?.["step1LabTestInformation.contactPersonMobile"] && (
-							<p className="text-sm text-red-600">
-								{errors["step1LabTestInformation.contactPersonMobile"]}
-							</p>
-						)}
+						<FieldError>
+							{errors?.["step1LabTestInformation.contactPersonMobile"]}
+						</FieldError>
 					</Field.Root>
 
-					{trInform === "line" && (
-						<Field.Root>
-							<Field.Label>
-								LINE ID <span className="text-red-500">*</span>
-							</Field.Label>
-							<Field.Control
-								name="step1LabTestInformation.contactPersonLineId"
-								placeholder="Enter LINE ID"
-								className={INPUT_STYLES}
-								required
-							/>
-							{errors?.["step1LabTestInformation.contactPersonLineId"] && (
-								<p className="text-sm text-red-600">
-									{errors["step1LabTestInformation.contactPersonLineId"]}
-								</p>
-							)}
-						</Field.Root>
-					)}
+					<Field.Root
+						name="step1LabTestInformation.contactPersonLineId"
+						invalid={!!errors?.["step1LabTestInformation.contactPersonLineId"]}
+					>
+						<Field.Label>
+							LINE ID <span className="text-red-500">*</span>
+						</Field.Label>
+						<Field.Control
+							name="step1LabTestInformation.contactPersonLineId"
+							placeholder="Enter LINE ID"
+							className={INPUT_STYLES}
+							required
+						/>
+						<FieldError>
+							{errors?.["step1LabTestInformation.contactPersonLineId"]}
+						</FieldError>
+					</Field.Root>
 
-					{trInform === "email" && (
-						<Field.Root>
-							<Field.Label>
-								E-mail <span className="text-red-500">*</span>
-							</Field.Label>
-							<Field.Control
-								type="email"
-								name="step1LabTestInformation.contactPersonEmail"
-								placeholder="Enter email address"
-								className={INPUT_STYLES}
-								required
-							/>
-							{errors?.["step1LabTestInformation.contactPersonEmail"] && (
-								<p className="text-sm text-red-600">
-									{errors["step1LabTestInformation.contactPersonEmail"]}
-								</p>
-							)}
-						</Field.Root>
-					)}
+					<Field.Root
+						name="step1LabTestInformation.contactPersonEmail"
+						invalid={!!errors?.["step1LabTestInformation.contactPersonEmail"]}
+					>
+						<Field.Label>
+							E-mail <span className="text-red-500">*</span>
+						</Field.Label>
+						<Field.Control
+							name="step1LabTestInformation.contactPersonEmail"
+							placeholder="Enter email address"
+							className={INPUT_STYLES}
+							required
+						/>
+						<FieldError>
+							{errors?.["step1LabTestInformation.contactPersonEmail"]}
+						</FieldError>
+					</Field.Root>
 				</FormGrid>
 			</CollapsibleSection>
 		</StepContainer>

@@ -56,7 +56,6 @@ export const step1LabTestInformationSchema = z
 			.or(z.literal("")),
 		contactPersonLineId: z.string().trim().optional(),
 		contactPersonEmail: z
-			.string()
 			.email("Invalid email address")
 			.optional()
 			.or(z.literal("")),

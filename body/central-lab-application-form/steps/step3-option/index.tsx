@@ -1,6 +1,7 @@
 "use client";
 
 import * as Field from "@/components/base-ui-form/field";
+import { FieldError } from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { RadioGroup } from "@/components/base-ui-form/radio-group";
 import { Textarea } from "@/components/base-ui-form/textarea";
@@ -15,7 +16,10 @@ export const Step3Option = ({ errors }: Step3Props) => {
 		<StepContainer title="Option" description="Please select your preferences">
 			<div className="space-y-6">
 				{/* Test Method */}
-				<Field.Root>
+				<Field.Root
+					name="step3Option.testMethod"
+					invalid={!!errors?.["step3Option.testMethod"]}
+				>
 					<Field.Label>
 						Test Method <span className="text-red-500">*</span>
 					</Field.Label>
@@ -37,15 +41,14 @@ export const Step3Option = ({ errors }: Step3Props) => {
 							Customer Method
 						</Field.Label>
 					</RadioGroup>
-					{errors?.["step3Option.testMethod"] && (
-						<p className="text-sm text-red-600">
-							{errors["step3Option.testMethod"]}
-						</p>
-					)}
+					<FieldError>{errors?.["step3Option.testMethod"]}</FieldError>
 				</Field.Root>
 
 				{/* Remark */}
-				<Field.Root>
+				<Field.Root
+					name="step3Option.remark"
+					invalid={!!errors?.["step3Option.remark"]}
+				>
 					<Field.Label>Remark</Field.Label>
 					<Textarea
 						name="step3Option.remark"
@@ -53,15 +56,14 @@ export const Step3Option = ({ errors }: Step3Props) => {
 						maxLength={1000}
 						rows={6}
 					/>
-					{errors?.["step3Option.remark"] && (
-						<p className="text-sm text-red-600">
-							{errors["step3Option.remark"]}
-						</p>
-					)}
+					<FieldError>{errors?.["step3Option.remark"]}</FieldError>
 				</Field.Root>
 
 				{/* Payment */}
-				<Field.Root>
+				<Field.Root
+					name="step3Option.payment"
+					invalid={!!errors?.["step3Option.payment"]}
+				>
 					<Field.Label>
 						Payment <span className="text-red-500">*</span>
 					</Field.Label>
@@ -97,11 +99,7 @@ export const Step3Option = ({ errors }: Step3Props) => {
 							Transfer
 						</Field.Label>
 					</RadioGroup>
-					{errors?.["step3Option.payment"] && (
-						<p className="text-sm text-red-600">
-							{errors["step3Option.payment"]}
-						</p>
-					)}
+					<FieldError>{errors?.["step3Option.payment"]}</FieldError>
 				</Field.Root>
 			</div>
 		</StepContainer>
