@@ -8,6 +8,7 @@ import { FormSection } from "../FormSection";
 import FormSubmit from "../FormSubmit";
 import { addRegistration } from "./action";
 import type { RegistrationData } from "./schema";
+import { registrationSchema } from "./schema";
 
 /**
  * Shared input field styles
@@ -25,13 +26,56 @@ export default function RegistrationForm() {
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const [submissions, setSubmissions] = useState<RegistrationData[]>([]);
 
-	// Optimistic state for showing immediate feedback
 	const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
 		submissions,
 		(currentSubmissions, newSubmission: RegistrationData) => {
 			return [...currentSubmissions, newSubmission];
 		},
 	);
+
+	const validateAndClearError = (fieldName: string, value: string) => {
+		setErrors((prev) => {
+			// If no error exists for this field, don't update state
+			if (!prev[fieldName]) return prev;
+
+			// Validate just this field to check if it's now valid
+			try {
+				if (fieldName === "fullName") {
+					registrationSchema.shape.fullName.parse(value);
+				} else if (fieldName === "email") {
+					registrationSchema.shape.email.parse(value);
+				} else if (fieldName === "address.street") {
+					registrationSchema.shape.address.shape.street.parse(value);
+				} else if (fieldName === "address.city") {
+					registrationSchema.shape.address.shape.city.parse(value);
+				} else if (fieldName === "address.postalCode") {
+					registrationSchema.shape.address.shape.postalCode.parse(value);
+				} else if (fieldName === "applicationDetail.applicationType") {
+					registrationSchema.shape.applicationDetail.shape.applicationType.parse(
+						value,
+					);
+				} else if (fieldName === "applicationDetail.category") {
+					registrationSchema.shape.applicationDetail.shape.category.parse(
+						value,
+					);
+				} else if (fieldName === "applicationDetail.processingPriority") {
+					registrationSchema.shape.applicationDetail.shape.processingPriority.parse(
+						value,
+					);
+				} else if (fieldName === "comments") {
+					registrationSchema.shape.comments.parse(value);
+				}
+
+				// Validation passed! Clear the error
+				const newErrors = { ...prev };
+				delete newErrors[fieldName];
+				return newErrors;
+			} catch {
+				// Validation failed, keep the error
+				return prev;
+			}
+		});
+	};
 
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -42,7 +86,6 @@ export default function RegistrationForm() {
 		setErrors({});
 
 		startTransition(async () => {
-			// Submit to server and handle response
 			const result = await addRegistration(null, formData);
 
 			if (result.success && result.data) {
@@ -51,7 +94,6 @@ export default function RegistrationForm() {
 				setSubmissions((prev) => [...prev, result.data as RegistrationData]);
 				formElement.reset();
 			} else {
-				// Set server-side validation errors (form stays filled)
 				setErrors(result.errors || {});
 			}
 
@@ -93,6 +135,10 @@ export default function RegistrationForm() {
 							placeholder="Enter your full name"
 							name="fullName"
 							className={INPUT_STYLES}
+							{...(errors.fullName && {
+								onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+									validateAndClearError("fullName", e.target.value),
+							})}
 						/>
 						<Field.Error className="text-sm text-red-500" match="valueMissing">
 							Please enter your full name
@@ -110,6 +156,10 @@ export default function RegistrationForm() {
 							placeholder="Enter your email address"
 							name="email"
 							className={INPUT_STYLES}
+							{...(errors.email && {
+								onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+									validateAndClearError("email", e.target.value),
+							})}
 						/>
 						<Field.Error className="text-sm text-red-500" match="valueMissing">
 							Please enter your email
@@ -130,6 +180,10 @@ export default function RegistrationForm() {
 								placeholder="Enter street address"
 								name="street"
 								className={INPUT_STYLES}
+								{...(errors["address.street"] && {
+									onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+										validateAndClearError("address.street", e.target.value),
+								})}
 							/>
 							<Field.Error
 								className="text-sm text-red-500"
@@ -150,6 +204,10 @@ export default function RegistrationForm() {
 									placeholder="Enter city"
 									name="city"
 									className={INPUT_STYLES}
+									{...(errors["address.city"] && {
+										onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+											validateAndClearError("address.city", e.target.value),
+									})}
 								/>
 								<Field.Error
 									className="text-sm text-red-500"
@@ -169,6 +227,13 @@ export default function RegistrationForm() {
 									placeholder="Enter postal code"
 									name="postalCode"
 									className={INPUT_STYLES}
+									{...(errors["address.postalCode"] && {
+										onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+											validateAndClearError(
+												"address.postalCode",
+												e.target.value,
+											),
+									})}
 								/>
 								<Field.Error
 									className="text-sm text-red-500"
@@ -193,7 +258,21 @@ export default function RegistrationForm() {
 								required
 								name="applicationType"
 								render={(props) => (
-									<select {...props} className={SELECT_STYLES}>
+									<select
+										{...props}
+										className={SELECT_STYLES}
+										onChange={
+											errors["applicationDetail.applicationType"]
+												? (e) => {
+														props.onChange?.(e);
+														validateAndClearError(
+															"applicationDetail.applicationType",
+															e.target.value,
+														);
+													}
+												: props.onChange
+										}
+									>
 										<option value="">Select application type</option>
 										<option value="new">New Application</option>
 										<option value="renewal">Renewal</option>
@@ -220,6 +299,13 @@ export default function RegistrationForm() {
 								placeholder="Enter category (optional)"
 								name="category"
 								className={INPUT_STYLES}
+								{...(errors["applicationDetail.category"] && {
+									onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+										validateAndClearError(
+											"applicationDetail.category",
+											e.target.value,
+										),
+								})}
 							/>
 							<ErrorMessageForm error={errors["applicationDetail.category"]} />
 						</Field.Root>
@@ -232,7 +318,21 @@ export default function RegistrationForm() {
 								required
 								name="processingPriority"
 								render={(props) => (
-									<select {...props} className={SELECT_STYLES}>
+									<select
+										{...props}
+										className={SELECT_STYLES}
+										onChange={
+											errors["applicationDetail.processingPriority"]
+												? (e) => {
+														props.onChange?.(e);
+														validateAndClearError(
+															"applicationDetail.processingPriority",
+															e.target.value,
+														);
+													}
+												: props.onChange
+										}
+									>
 										<option value="">Select processing priority</option>
 										<option value="standard">Standard</option>
 										<option value="express">Express</option>
@@ -268,6 +368,14 @@ export default function RegistrationForm() {
 									rows={4}
 									maxLength={500}
 									className={TEXTAREA_STYLES}
+									onChange={
+										errors.comments
+											? (e) => {
+													props.onChange?.(e);
+													validateAndClearError("comments", e.target.value);
+												}
+											: props.onChange
+									}
 								/>
 							)}
 						/>
