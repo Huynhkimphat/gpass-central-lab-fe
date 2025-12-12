@@ -1,4 +1,4 @@
-import { Radio } from "@base-ui-components/react/radio";
+import { Radio } from "@base-ui/react/radio";
 import clsx from "clsx";
 
 export function Root({ className, ...props }: Radio.Root.Props) {

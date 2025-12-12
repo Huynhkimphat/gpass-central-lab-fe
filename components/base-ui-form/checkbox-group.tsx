@@ -1,4 +1,4 @@
-import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui-components/react/checkbox-group";
+import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
 import clsx from "clsx";
 import * as React from "react";
 
@@ -9,7 +9,7 @@ export function CheckboxGroup({
 	return (
 		<BaseCheckboxGroup
 			className={clsx(
-				"flex flex-col items-start gap-1 text-gray-900",
+				"flex flex-col items-start gap-2 text-gray-900",
 				className,
 			)}
 			{...props}

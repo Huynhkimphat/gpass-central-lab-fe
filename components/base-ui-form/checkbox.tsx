@@ -1,4 +1,4 @@
-import { Checkbox } from "@base-ui-components/react/checkbox";
+import { Checkbox } from "@base-ui/react/checkbox";
 import clsx from "clsx";
 
 export function Root({ className, ...props }: Checkbox.Root.Props) {

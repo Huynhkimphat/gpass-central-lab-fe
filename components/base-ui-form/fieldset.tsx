@@ -1,4 +1,4 @@
-import { Fieldset } from "@base-ui-components/react/fieldset";
+import { Fieldset } from "@base-ui/react/fieldset";
 import clsx from "clsx";
 
 export function Root(props: Fieldset.Root.Props) {

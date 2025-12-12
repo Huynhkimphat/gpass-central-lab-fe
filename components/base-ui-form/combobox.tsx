@@ -1,4 +1,4 @@
-import { Combobox } from "@base-ui-components/react/combobox";
+import { Combobox } from "@base-ui/react/combobox";
 import clsx from "clsx";
 import { X } from "lucide-react";
 import * as React from "react";

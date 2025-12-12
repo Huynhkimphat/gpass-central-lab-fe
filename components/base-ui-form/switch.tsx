@@ -1,4 +1,4 @@
-import { Switch } from "@base-ui-components/react/switch";
+import { Switch } from "@base-ui/react/switch";
 import clsx from "clsx";
 
 export function Root({ className, ...props }: Switch.Root.Props) {

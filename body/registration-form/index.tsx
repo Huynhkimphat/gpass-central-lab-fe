@@ -1,11 +1,13 @@
 "use client";
 
-import { Field, Form } from "@base-ui-components/react";
+import { Field, Form } from "@base-ui/react";
 import { startTransition, useOptimistic, useState } from "react";
-import { useToastManager } from "../base-ui-form/toast";
-import ErrorMessageForm from "../ErrorMessageForm";
-import { FormSection } from "../FormSection";
-import FormSubmit from "../FormSubmit";
+import { ZodError } from "zod";
+import { formatZodErrors } from "@/lib/zod";
+import { useToastManager } from "../../components/base-ui-form/toast";
+import ErrorMessageForm from "../../components/ErrorMessageForm";
+import { FormSection } from "../../components/FormSection";
+import FormSubmit from "../../components/FormSubmit";
 import { addRegistration } from "./action";
 import type { RegistrationData } from "./schema";
 import { registrationSchema } from "./schema";
@@ -40,36 +42,11 @@ export default function RegistrationForm() {
 
 			// Validate just this field to check if it's now valid
 			try {
-				if (fieldName === "fullName") {
-					registrationSchema.shape.fullName.parse(value);
-				} else if (fieldName === "email") {
-					registrationSchema.shape.email.parse(value);
-				} else if (fieldName === "address.street") {
-					registrationSchema.shape.address.shape.street.parse(value);
-				} else if (fieldName === "address.city") {
-					registrationSchema.shape.address.shape.city.parse(value);
-				} else if (fieldName === "address.postalCode") {
-					registrationSchema.shape.address.shape.postalCode.parse(value);
-				} else if (fieldName === "applicationDetail.applicationType") {
-					registrationSchema.shape.applicationDetail.shape.applicationType.parse(
-						value,
-					);
-				} else if (fieldName === "applicationDetail.category") {
-					registrationSchema.shape.applicationDetail.shape.category.parse(
-						value,
-					);
-				} else if (fieldName === "applicationDetail.processingPriority") {
-					registrationSchema.shape.applicationDetail.shape.processingPriority.parse(
-						value,
-					);
-				} else if (fieldName === "comments") {
-					registrationSchema.shape.comments.parse(value);
-				}
+				// below codes are equal to "if (fieldName === "email") {
+				// 	registrationSchema.shape.email.parse(value);
+				// } else if (fieldName === "address.street") {
+				// 	registrationSchema.shape.address.shape.street.parse(value);"
 
-				/**
-				 * other approach with clean but deep understand
-				 * 
-				 * // e.g., "address.street" -> ["address", "street"]
 				const pathParts = fieldName.split(".");
 				let schema: any = registrationSchema.shape;
 
@@ -84,7 +61,6 @@ export default function RegistrationForm() {
 
 				// Validate the value with the found schema
 				schema.parse(value);
-				 */
 
 				// Validation passed! Clear the error
 				const newErrors = { ...prev };

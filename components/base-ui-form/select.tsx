@@ -1,4 +1,4 @@
-import { Select } from "@base-ui-components/react/select";
+import { Select } from "@base-ui/react/select";
 import clsx from "clsx";
 
 export function Root(props: Select.Root.Props<any>) {
