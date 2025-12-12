@@ -1,16 +1,13 @@
 "use client";
 
 import { Field, Form } from "@base-ui-components/react";
-import { useOptimistic, useState, useTransition } from "react";
-import { ZodError } from "zod";
-import { formatZodErrors } from "@/lib/zod";
+import { startTransition, useState } from "react";
 import { useToastManager } from "../base-ui-form/toast";
 import ErrorMessageForm from "../ErrorMessageForm";
 import { FormSection } from "../FormSection";
 import FormSubmit from "../FormSubmit";
 import { addRegistration } from "./action";
-import { type RegistrationData, registrationSchema } from "./schema";
-import { getFormDataValue } from "./utils";
+import type { RegistrationData } from "./schema";
 
 /**
  * Shared input field styles
@@ -24,62 +21,38 @@ const TEXTAREA_STYLES =
 
 export default function RegistrationForm() {
 	const toastManager = useToastManager();
-	const [isPending, startTransition] = useTransition();
 
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const [submissions, setSubmissions] = useState<RegistrationData[]>([]);
 
-	// Optimistic state for showing immediate feedback
-	const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
-		submissions,
-		(currentSubmissions, newSubmission: RegistrationData) => {
-			return [...currentSubmissions, newSubmission];
-		},
-	);
-
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget);
-		const data = getFormDataValue(formData);
 
-		try {
-			const validatedData = registrationSchema.parse(data);
-			setErrors({});
+		// Clear previous errors
+		setErrors({});
 
-			// Reset form immediately for better UX
-			event.currentTarget.reset();
+		// Reset form immediately for better UX
+		event.currentTarget.reset();
 
-			startTransition(async () => {
-				// Add optimistic submission (synchronous)
-				addOptimisticSubmission(validatedData);
+		startTransition(async () => {
+			// Submit to server and handle response
+			const result = await addRegistration(null, formData);
 
-				// Submit to server and handle response
-				const result = await addRegistration(null, formData);
-
-				if (result.success && result.data) {
-					setSubmissions((prev) => [...prev, result.data as RegistrationData]);
-				} else {
-					setErrors(result.errors || {});
-				}
-
-				toastManager.add({
-					type: result.success ? "success" : "error",
-					description: result.message,
-					data: result.success ? result.data : result.errors,
-				});
-			});
-		} catch (error) {
-			if (error instanceof ZodError) {
-				const formattedErrors = formatZodErrors(error);
-				setErrors(formattedErrors);
-
-				toastManager.add({
-					type: "error",
-					description: "Please fix the errors in the form",
-					data: formattedErrors,
-				});
+			if (result.success && result.data) {
+				// Add successful submission to the list
+				setSubmissions((prev) => [...prev, result.data as RegistrationData]);
+			} else {
+				// Set server-side validation errors
+				setErrors(result.errors || {});
 			}
-		}
+
+			toastManager.add({
+				type: result.success ? "success" : "error",
+				description: result.message,
+				data: result.success ? result.data : result.errors,
+			});
+		});
 	};
 
 	return (
@@ -92,10 +65,10 @@ export default function RegistrationForm() {
 				<p className="text-muted-foreground">
 					Please complete all required fields marked with an asterisk (*)
 				</p>
-				{optimisticSubmissions.length > 0 && (
+				{submissions.length > 0 && (
 					<p className="text-sm text-green-600 mt-2">
-						{optimisticSubmissions.length} submission
-						{optimisticSubmissions.length > 1 ? "s" : ""} processed
+						{submissions.length} submission
+						{submissions.length > 1 ? "s" : ""} processed
 					</p>
 				)}
 			</div>
@@ -132,9 +105,6 @@ export default function RegistrationForm() {
 						/>
 						<Field.Error className="text-sm text-red-500" match="valueMissing">
 							Please enter your email
-						</Field.Error>
-						<Field.Error className="text-sm text-red-500" match="typeMismatch">
-							Please enter a valid email address
 						</Field.Error>
 						<ErrorMessageForm error={errors.email} />
 					</Field.Root>
