@@ -1,13 +1,13 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
-import * as React from "react";
 import { useFormContext } from "react-hook-form";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import * as Select from "@/components/base-ui-form/select";
+import * as Field from "@/components/base-ui-form/field";
+import * as Radio from "@/components/base-ui-form/radio";
 import {
 	InputController,
 	NumberFieldController,
+	RadioGroupController,
 } from "@/components/form-controllers";
 
 interface SampleListItemProps {
@@ -81,14 +81,27 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 					min={1}
 				/>
 
-				{/* Sample Condition - Using raw Select for now */}
-				<InputController
+				{/* Sample Condition */}
+				<RadioGroupController
 					name={`step2Sample.sampleList.${index}.sampleCondition` as any}
 					control={control}
 					label="สภาพ / Condition"
 					required
-					placeholder="normal or special"
-				/>
+					className="sm:flex-row sm:gap-4"
+				>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="normal">
+							<Radio.Indicator />
+						</Radio.Root>
+						Normal
+					</Field.Label>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="special">
+							<Radio.Indicator />
+						</Radio.Root>
+						Special
+					</Field.Label>
+				</RadioGroupController>
 			</div>
 
 			{/* Test Items - Full width */}

@@ -6,7 +6,7 @@ export default function AppForm() {
 	return (
 		<ToastProvider>
 			{/* TODO: Utilize React Activity comoponent to prevent child component rerender */}
-			<RegistrationForm />
+			{/* <RegistrationForm /> */}
 			<CentralLabApplicationForm />
 		</ToastProvider>
 	);

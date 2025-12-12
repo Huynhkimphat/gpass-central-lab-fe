@@ -164,8 +164,9 @@ const CentralLabApplicationForm = () => {
 			// Use setTimeout to ensure DOM has updated with error states
 			setTimeout(() => {
 				const firstErrorElement = document.querySelector(
-					'[data-invalid="true"], .text-red-800',
+					'[data-invalid="true"], .text-red-800, [data-error-fallback="true"]',
 				);
+
 				if (firstErrorElement) {
 					firstErrorElement.scrollIntoView({
 						behavior: "smooth",

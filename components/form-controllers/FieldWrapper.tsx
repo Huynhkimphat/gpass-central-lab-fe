@@ -38,11 +38,20 @@ export const FieldWrapper = ({
 			)}
 			{children}
 			{error && (
-				<Field.FieldError className="text-sm text-red-800">
-					{error}
-				</Field.FieldError>
+				<>
+					<Field.FieldError className="text-sm text-red-800">
+						{error}
+					</Field.FieldError>
+					{/* TODO: investigate why Field.FieldError doesn't render */}
+					{/* Fallback error display in case Field.FieldError doesn't render */}
+					<span
+						className="text-sm text-red-800 mt-1"
+						data-error-fallback="true"
+					>
+						{error}
+					</span>
+				</>
 			)}
 		</Field.Root>
 	);
 };
-
