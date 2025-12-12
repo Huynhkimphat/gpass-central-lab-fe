@@ -3,6 +3,9 @@
  * Safe to expose to client through /api/config
  */
 export interface AppConfig {
+	// Base Path
+	basePath: string;
+
 	// API Configuration
 	apiUrl: string;
 
