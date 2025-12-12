@@ -20,7 +20,8 @@ function toBool(value: string | undefined): boolean {
  */
 export function getConfig(): AppConfig {
 	return {
-		apiUrl: process.env.API_URL || "",
+		basePath: "/central-lab",
+		apiUrl: process.env.GPASS_CENTRAL_LAB_API_DOMAIN || "",
 		featureFlags: {
 			experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
 		},

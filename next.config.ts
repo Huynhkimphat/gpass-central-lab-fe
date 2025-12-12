@@ -1,12 +1,37 @@
 import type { NextConfig } from "next";
+import { getConfig } from "@/lib/config";
+
+const BASE_PATH = getConfig().basePath;
 
 const nextConfig: NextConfig = {
+	basePath: BASE_PATH,
+	assetPrefix: BASE_PATH,
 	reactStrictMode: true,
 	// Optimize images
 	images: {
-		formats: ["image/avif", "image/webp"],
-		deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-		imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+		remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "directus-asset.dt-dev.vnsilicon.cloud",
+				pathname: "/**",
+			},
+			{
+				protocol: "https",
+				hostname: "directus-asset.dt-staging.vnsilicon.cloud",
+				pathname: "/**",
+			},
+			{
+				protocol: "https",
+				hostname: "directus-asset.e-trace.bks.com",
+				pathname: "/**",
+			},
+			{
+				protocol: "https",
+				hostname: "directus-asset-sandbox.e-trace.bks.com",
+				pathname: "/**",
+			},
+		],
+		qualities: [50, 75, 100], // nextjs 16 by default set to 75 only
 	},
 	compress: true,
 	experimental: {
