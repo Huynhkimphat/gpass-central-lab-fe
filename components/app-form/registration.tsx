@@ -1,7 +1,7 @@
 "use client";
 
 import { Field, Form } from "@base-ui-components/react";
-import { startTransition, useState } from "react";
+import { startTransition, useOptimistic, useState } from "react";
 import { useToastManager } from "../base-ui-form/toast";
 import ErrorMessageForm from "../ErrorMessageForm";
 import { FormSection } from "../FormSection";
@@ -25,25 +25,33 @@ export default function RegistrationForm() {
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const [submissions, setSubmissions] = useState<RegistrationData[]>([]);
 
+	// Optimistic state for showing immediate feedback
+	const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
+		submissions,
+		(currentSubmissions, newSubmission: RegistrationData) => {
+			return [...currentSubmissions, newSubmission];
+		},
+	);
+
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const formData = new FormData(event.currentTarget);
+		const formElement = event.currentTarget;
+		const formData = new FormData(formElement);
 
 		// Clear previous errors
 		setErrors({});
-
-		// Reset form immediately for better UX
-		event.currentTarget.reset();
 
 		startTransition(async () => {
 			// Submit to server and handle response
 			const result = await addRegistration(null, formData);
 
 			if (result.success && result.data) {
-				// Add successful submission to the list
+				// Add optimistic submission (shows immediately)
+				addOptimisticSubmission(result.data);
 				setSubmissions((prev) => [...prev, result.data as RegistrationData]);
+				formElement.reset();
 			} else {
-				// Set server-side validation errors
+				// Set server-side validation errors (form stays filled)
 				setErrors(result.errors || {});
 			}
 
@@ -65,10 +73,10 @@ export default function RegistrationForm() {
 				<p className="text-muted-foreground">
 					Please complete all required fields marked with an asterisk (*)
 				</p>
-				{submissions.length > 0 && (
+				{optimisticSubmissions.length > 0 && (
 					<p className="text-sm text-green-600 mt-2">
-						{submissions.length} submission
-						{submissions.length > 1 ? "s" : ""} processed
+						{optimisticSubmissions.length} submission
+						{optimisticSubmissions.length > 1 ? "s" : ""} processed
 					</p>
 				)}
 			</div>

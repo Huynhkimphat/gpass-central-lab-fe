@@ -7,7 +7,10 @@ export const registrationSchema = z.object({
 	fullName: z
 		.string()
 		.min(1, "Full name is required")
-		.max(100, "Full name must be at maximum 100 characters"),
+		.max(100, "Full name must be at maximum 100 characters")
+		.refine((val) => !/\d/.test(val), {
+			message: "Full name cannot contain numbers",
+		}),
 	email: z.string().min(1, "Email is required").email("Invalid email address"),
 	address: z.object({
 		street: z.string().min(1, "Street is required"),
