@@ -1,17 +1,15 @@
 "use client";
 
 import type React from "react";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext } from "react";
+import {
+	FormProvider as RHFFormProvider,
+	type UseFormReturn,
+} from "react-hook-form";
 import type { CentralLabApplicationData } from "./schema";
 
 interface FormContextValue {
-	formData: Partial<CentralLabApplicationData>;
-	errors: Record<string, string>;
-	isSubmitting: boolean;
-	updateFormData: (data: Partial<CentralLabApplicationData>) => void;
-	setErrors: (errors: Record<string, string>) => void;
-	setIsSubmitting: (isSubmitting: boolean) => void;
-	clearErrors: () => void;
+	methods: UseFormReturn<CentralLabApplicationData>;
 }
 
 const FormContext = createContext<FormContextValue | undefined>(undefined);
@@ -26,33 +24,21 @@ export const useFormContext = () => {
 
 interface FormProviderProps {
 	children: React.ReactNode;
-	initialData?: Partial<CentralLabApplicationData>;
+	methods: UseFormReturn<CentralLabApplicationData>;
 }
 
-export const FormProvider = ({ children, initialData }: FormProviderProps) => {
-	const [formData, setFormData] = useState<Partial<CentralLabApplicationData>>(
-		initialData || {},
-	);
-	const [errors, setErrors] = useState<Record<string, string>>({});
-	const [isSubmitting, setIsSubmitting] = useState(false);
-
-	const updateFormData = (data: Partial<CentralLabApplicationData>) => {
-		setFormData((prev) => ({ ...prev, ...data }));
-	};
-
-	const clearErrors = () => {
-		setErrors({});
-	};
-
+/**
+ * FormProvider - Wraps react-hook-form's FormProvider
+ * Provides form methods to all child components
+ */
+export const FormProvider = ({ children, methods }: FormProviderProps) => {
 	const value: FormContextValue = {
-		formData,
-		errors,
-		isSubmitting,
-		updateFormData,
-		setErrors,
-		setIsSubmitting,
-		clearErrors,
+		methods,
 	};
 
-	return <FormContext.Provider value={value}>{children}</FormContext.Provider>;
+	return (
+		<FormContext.Provider value={value}>
+			<RHFFormProvider {...methods}>{children}</RHFFormProvider>
+		</FormContext.Provider>
+	);
 };

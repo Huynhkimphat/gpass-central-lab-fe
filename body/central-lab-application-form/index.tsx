@@ -1,20 +1,22 @@
 "use client";
 
-import { Form } from "@base-ui/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { startTransition, useCallback, useState } from "react";
-import { useToastManager } from "../../components/base-ui-form/toast";
-import { FormNavigation } from "../../components/central-lab-application-form/form-navigation";
-import { addCentralLabApplication, validateStep } from "./action";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useRef } from "react";
+import { useForm } from "react-hook-form";
+import { useToastManager } from "@/components/base-ui-form/toast";
+import { CentralLabForm } from "@/components/central-lab-application-form/form";
+import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
 import { FormProvider } from "./context";
 import { useFormStep } from "./hooks/use-form-step";
 import { useFormStorage } from "./hooks/use-form-storage";
-import type { CentralLabApplicationData } from "./schema";
+import {
+	type CentralLabApplicationData,
+	centralLabApplicationSchema,
+} from "./schema";
 import { Step1LabTestInformation } from "./steps/step1-lab-test-information";
 import { Step2Sample } from "./steps/step2-sample";
 import { Step3Option } from "./steps/step3-option";
 import { Step4SummaryAndSubmit } from "./steps/step4-summary-and-submit";
-import { getFormDataValue } from "./utils";
 
 const CentralLabApplicationForm = () => {
 	const toastManager = useToastManager();
@@ -29,115 +31,190 @@ const CentralLabApplicationForm = () => {
 	} = useFormStep();
 	const { formData, isLoaded, updateFormData, clearStorage } = useFormStorage();
 
-	const [errors, setErrors] = useState<Record<string, string>>({});
-	const [isSubmitting, setIsSubmitting] = useState(false);
+	// Initialize react-hook-form with Zod resolver
+	const methods = useForm<CentralLabApplicationData>({
+		resolver: zodResolver(centralLabApplicationSchema),
+		mode: "onChange",
+		defaultValues: {
+			step1LabTestInformation: {
+				centralLabBranch: "bangkok",
+				companyNameEn: "",
+				companyNameTh: "",
+				companyAddressEn: "",
+				companyAddressTh: "",
+				taxCompanyName: "",
+				taxCompanyAddress: "",
+				taxIdentificationNumber: "",
+				branchName: "",
+				requiredReportIn: [],
+				originalTRTransfer: false,
+				byPost: "report-address",
+				byPostAddress: "",
+				trInform: "email",
+				contactPersonName: "",
+				contactPersonPotision: "",
+				contactPersonTel: "",
+				contactPersonFax: "",
+				contactPersonMobile: "",
+				contactPersonLineId: "",
+				contactPersonEmail: "",
+			},
+			step2Sample: {
+				objectives: "thai-fda-submit",
+				objectivesOther: "",
+				moreInformation: undefined,
+				standardLimitation: "",
+				containerAfterTested: "sample-return",
+				temperatureAtSampleReceived: "room",
+				sampleDeliveryMeans: "clt-staff-pickup",
+				sampleDeliveryMeansOther: "",
+				sampleList: [
+					{
+						sampleName: "",
+						customerCode: "",
+						quantityPerContainer: 1,
+						containerUnit: "",
+						totalContainer: 1,
+						sampleCondition: "normal",
+						testItem: "",
+					},
+				],
+			},
+			step3Option: {
+				testMethod: "lab",
+				remark: "",
+				payment: "cash",
+			},
+			step4SummaryAndSubmit: {
+				sendBy: "",
+			},
+			...formData,
+		},
+	});
 
-	/**
-	 * Clear a specific error from the errors state
-	 * Used by step components for real-time error clearing when user fixes an invalid field
-	 */
-	const clearError = useCallback((fieldName: string) => {
-		setErrors((prev) => {
-			if (!prev[fieldName]) return prev;
-			const newErrors = { ...prev };
-			delete newErrors[fieldName];
-			return newErrors;
-		});
-	}, []);
+	const {
+		handleSubmit,
+		trigger,
+		getValues,
+		reset,
+		formState: { isSubmitting },
+	} = methods;
 
-	/**
-	 * Handle Next button click - validates current step on server before proceeding
-	 */
-	const handleNext = async (event: React.FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		const formDataToValidate = new FormData(event.currentTarget);
+	// Use ref to track if initial data has been loaded
+	const isInitializedRef = useRef(false);
 
-		// Clear previous errors
-		setErrors({});
+	// Sync form data with localStorage only on mount
+	useEffect(() => {
+		if (
+			isLoaded &&
+			!isInitializedRef.current &&
+			formData &&
+			Object.keys(formData).length > 0
+		) {
+			reset(formData);
+			isInitializedRef.current = true;
+		}
+	}, [isLoaded, formData, reset]);
 
-		startTransition(async () => {
-			// Validate current step on server
-			const result = await validateStep(currentStep, formDataToValidate);
-
-			if (result.success) {
-				// Save to storage - data is validated by server
-				const data = getFormDataValue(formDataToValidate);
-				updateFormData(data as Partial<CentralLabApplicationData>);
-				nextStep();
-			} else {
-				// Set errors from server validation
-				setErrors(result.errors || {});
-
-				// Scroll to first error
-				if (result.errors) {
-					const firstErrorKey = Object.keys(result.errors)[0];
-					const firstErrorElement = document.querySelector(
-						`[name="${firstErrorKey}"]`,
-					);
-					if (firstErrorElement) {
-						firstErrorElement.scrollIntoView({
-							behavior: "smooth",
-							block: "center",
-						});
-					}
-				}
-
-				toastManager.add({
-					type: "error",
-					description: result.message,
-					data: result.errors,
-				});
+	// Save form data to localStorage on change (debounced)
+	useEffect(() => {
+		let timeoutId: NodeJS.Timeout;
+		const subscription = methods.watch((value) => {
+			// Only save if form has been initialized
+			if (isInitializedRef.current) {
+				// Debounce the update to avoid infinite loops
+				clearTimeout(timeoutId);
+				timeoutId = setTimeout(() => {
+					updateFormData(value as Partial<CentralLabApplicationData>);
+				}, 300);
 			}
 		});
+		return () => {
+			clearTimeout(timeoutId);
+			subscription.unsubscribe();
+		};
+	}, [methods, updateFormData]);
+
+	/**
+	 * Handle Next button click - validates current step before proceeding
+	 */
+	const handleNext = async () => {
+		// Get the current step's field names to validate
+		const stepFieldMap: Record<number, string[]> = {
+			1: ["step1LabTestInformation"],
+			2: ["step2Sample"],
+			3: ["step3Option"],
+			4: ["step4SummaryAndSubmit"],
+		};
+
+		const fieldsToValidate = stepFieldMap[
+			currentStep
+		] as (keyof CentralLabApplicationData)[];
+
+		// Trigger validation for current step fields
+		const isValid = await trigger(fieldsToValidate);
+
+		if (isValid) {
+			// Save current step data
+			const currentData = getValues();
+			updateFormData(currentData);
+			nextStep();
+		} else {
+			// Scroll to first error field for better UX
+			// Use setTimeout to ensure DOM has updated with error states
+			setTimeout(() => {
+				const firstErrorElement = document.querySelector(
+					'[data-invalid="true"], .text-red-800',
+				);
+				if (firstErrorElement) {
+					firstErrorElement.scrollIntoView({
+						behavior: "smooth",
+						block: "center",
+					});
+				}
+			}, 100);
+		}
 	};
 
 	const handlePrevious = () => {
-		setErrors({});
 		prevStep();
 	};
 
 	/**
-	 * Handle final Submit button click - submits entire form to server
+	 * Handle final Submit button click - submits entire form
 	 */
-	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		const formDataToSubmit = new FormData(event.currentTarget);
+	const onSubmit = async (data: CentralLabApplicationData) => {
+		try {
+			// Simulate async operation (e.g., API call)
+			await new Promise((resolve) => setTimeout(resolve, 2000));
 
-		// Clear previous errors
-		setErrors({});
-		setIsSubmitting(true);
+			console.log("✅ Central Lab Application validated:", data);
 
-		startTransition(async () => {
-			const result = await addCentralLabApplication(null, formDataToSubmit);
+			clearStorage();
+			toastManager.add({
+				type: "success",
+				description: "Central Lab Application submitted successfully!",
+			});
 
-			if (result.success) {
-				clearStorage();
-				toastManager.add({
-					type: "success",
-					description: result.message,
-					data: result.data,
-				});
+			// Reset form and go to step 1
+			reset();
+			goToStep(1);
+		} catch (error) {
+			console.error("❌ Central Lab Application error:", error);
 
-				// Reset form and go to step 1
-				event.currentTarget.reset();
-				goToStep(1);
-			} else {
-				setErrors(result.errors || {});
-				toastManager.add({
-					type: "error",
-					description: result.message,
-					data: result.errors,
-				});
-			}
-
-			setIsSubmitting(false);
-		});
+			toastManager.add({
+				type: "error",
+				description:
+					error instanceof Error
+						? error.message
+						: "An unexpected error occurred. Please try again.",
+			});
+		}
 	};
 
 	const handleStepClick = (step: number) => {
 		if (step < currentStep) {
 			goToStep(step);
-			setErrors({});
 		}
 	};
 
@@ -153,7 +230,7 @@ const CentralLabApplicationForm = () => {
 	}
 
 	return (
-		<FormProvider initialData={formData}>
+		<FormProvider methods={methods}>
 			<div className="min-h-screen bg-gray-50 py-4 px-4 md:py-8 md:px-6">
 				<div className="mx-auto max-w-4xl">
 					{/* Header */}
@@ -176,53 +253,36 @@ const CentralLabApplicationForm = () => {
 					</div>
 
 					{/* Form */}
-					<Form
-						onSubmit={isLastStep ? handleSubmit : handleNext}
+					<CentralLabForm
+						onSubmit={
+							isLastStep
+								? handleSubmit(onSubmit)
+								: (e) => {
+										e.preventDefault();
+										handleNext();
+									}
+						}
+						currentStep={currentStep}
+						totalSteps={totalSteps}
+						isFirstStep={isFirstStep}
+						isLastStep={isLastStep}
+						onStepClick={handleStepClick}
+						onPrevious={handlePrevious}
+						onNext={handleNext}
+						isSubmitting={isSubmitting}
 						className="bg-white rounded-lg shadow-sm p-6"
 					>
-						{/* Step Content */}
-						<div className="mb-8">
-							{currentStep === 1 && (
-								<Step1LabTestInformation
-									errors={errors}
-									onClearError={clearError}
-								/>
-							)}
-							{currentStep === 2 && <Step2Sample errors={errors} />}
-							{currentStep === 3 && <Step3Option errors={errors} />}
+						<CentralLabForm.Content>
+							{currentStep === 1 && <Step1LabTestInformation />}
+							{currentStep === 2 && <Step2Sample />}
+							{currentStep === 3 && <Step3Option />}
 							{currentStep === 4 && (
-								<Step4SummaryAndSubmit
-									formData={formData}
-									errors={errors}
-									onEditStep={goToStep}
-									isSubmitting={isSubmitting}
-								/>
+								<Step4SummaryAndSubmit onEditStep={goToStep} />
 							)}
-						</div>
+						</CentralLabForm.Content>
 
-						{/* Navigation Buttons */}
-						<div className="flex items-center justify-between pt-6 border-t border-gray-200">
-							<button
-								type="button"
-								onClick={handlePrevious}
-								disabled={isFirstStep}
-								className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-							>
-								<ArrowLeft className="size-4" />
-								Previous
-							</button>
-
-							{!isLastStep ? (
-								<button
-									type="submit"
-									className="flex items-center gap-2 px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold"
-								>
-									Next
-									<ArrowRight className="size-4" />
-								</button>
-							) : null}
-						</div>
-					</Form>
+						<CentralLabForm.Actions />
+					</CentralLabForm>
 				</div>
 			</div>
 		</FormProvider>

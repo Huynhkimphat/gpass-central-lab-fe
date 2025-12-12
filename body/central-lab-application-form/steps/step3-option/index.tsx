@@ -1,106 +1,91 @@
 "use client";
 
+import { useFormContext } from "react-hook-form";
 import * as Field from "@/components/base-ui-form/field";
-import { FieldError } from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
-import { RadioGroup } from "@/components/base-ui-form/radio-group";
-import { Textarea } from "@/components/base-ui-form/textarea";
-import { StepContainer } from "../../../../components/central-lab-application-form/step-container";
+import { StepContainer } from "@/components/central-lab-application-form/step-container";
+import {
+	RadioGroupController,
+	TextareaController,
+} from "@/components/form-controllers";
+import type { CentralLabApplicationData } from "../../schema";
 
-interface Step3Props {
-	errors?: Record<string, string>;
-}
+export const Step3Option = () => {
+	const { control } = useFormContext<CentralLabApplicationData>();
 
-export const Step3Option = ({ errors }: Step3Props) => {
 	return (
 		<StepContainer title="Option" description="Please select your preferences">
 			<div className="space-y-6">
 				{/* Test Method */}
-				<Field.Root
+				<RadioGroupController
 					name="step3Option.testMethod"
-					invalid={!!errors?.["step3Option.testMethod"]}
+					control={control}
+					label="Test Method"
+					required
+					className="sm:flex-row sm:gap-4"
 				>
-					<Field.Label>
-						Test Method <span className="text-red-500">*</span>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="lab">
+							<Radio.Indicator />
+						</Radio.Root>
+						Laboratory Method
 					</Field.Label>
-					<RadioGroup
-						name="step3Option.testMethod"
-						required
-						className="sm:flex-row sm:gap-4"
-					>
-						<Field.Label>
-							<Radio.Root value="lab">
-								<Radio.Indicator />
-							</Radio.Root>
-							Laboratory Method
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="customer">
-								<Radio.Indicator />
-							</Radio.Root>
-							Customer Method
-						</Field.Label>
-					</RadioGroup>
-					<FieldError>{errors?.["step3Option.testMethod"]}</FieldError>
-				</Field.Root>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="customer">
+							<Radio.Indicator />
+						</Radio.Root>
+						Customer Method
+					</Field.Label>
+				</RadioGroupController>
 
 				{/* Remark */}
-				<Field.Root
+				<TextareaController
 					name="step3Option.remark"
-					invalid={!!errors?.["step3Option.remark"]}
-				>
-					<Field.Label>Remark</Field.Label>
-					<Textarea
-						name="step3Option.remark"
-						placeholder="Enter any remarks (max 1000 characters)"
-						maxLength={1000}
-						rows={6}
-					/>
-					<FieldError>{errors?.["step3Option.remark"]}</FieldError>
-				</Field.Root>
+					control={control}
+					label="Remark"
+					placeholder="Enter any remarks (max 1000 characters)"
+					maxLength={1000}
+					rows={6}
+				/>
 
 				{/* Payment */}
-				<Field.Root
+				<RadioGroupController
 					name="step3Option.payment"
-					invalid={!!errors?.["step3Option.payment"]}
+					control={control}
+					label="Payment"
+					required
 				>
-					<Field.Label>
-						Payment <span className="text-red-500">*</span>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="cash">
+							<Radio.Indicator />
+						</Radio.Root>
+						Cash
 					</Field.Label>
-					<RadioGroup name="step3Option.payment" required>
-						<Field.Label>
-							<Radio.Root value="cash">
-								<Radio.Indicator />
-							</Radio.Root>
-							Cash
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="cheque">
-								<Radio.Indicator />
-							</Radio.Root>
-							Cheque
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="credit-card">
-								<Radio.Indicator />
-							</Radio.Root>
-							Credit Card
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="credit">
-								<Radio.Indicator />
-							</Radio.Root>
-							Credit
-						</Field.Label>
-						<Field.Label>
-							<Radio.Root value="transfer">
-								<Radio.Indicator />
-							</Radio.Root>
-							Transfer
-						</Field.Label>
-					</RadioGroup>
-					<FieldError>{errors?.["step3Option.payment"]}</FieldError>
-				</Field.Root>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="cheque">
+							<Radio.Indicator />
+						</Radio.Root>
+						Cheque
+					</Field.Label>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="credit-card">
+							<Radio.Indicator />
+						</Radio.Root>
+						Credit Card
+					</Field.Label>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="credit">
+							<Radio.Indicator />
+						</Radio.Root>
+						Credit
+					</Field.Label>
+					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Radio.Root value="transfer">
+							<Radio.Indicator />
+						</Radio.Root>
+						Transfer
+					</Field.Label>
+				</RadioGroupController>
 			</div>
 		</StepContainer>
 	);

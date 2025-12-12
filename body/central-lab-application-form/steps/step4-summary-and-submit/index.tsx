@@ -1,27 +1,21 @@
 "use client";
 
 import { Edit2 } from "lucide-react";
-import * as React from "react";
-import * as Field from "@/components/base-ui-form/field";
-import { StepContainer } from "../../../../components/central-lab-application-form/step-container";
+import { useFormContext, useWatch } from "react-hook-form";
+import { StepContainer } from "@/components/central-lab-application-form/step-container";
+import { InputController } from "@/components/form-controllers";
 import type { CentralLabApplicationData } from "../../schema";
 
-const INPUT_STYLES =
-	"h-10 w-full rounded-md border border-gray-200 pl-3.5 text-base text-gray-900 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-blue-800";
-
 interface Step4Props {
-	formData?: Partial<CentralLabApplicationData>;
-	errors?: Record<string, string>;
 	onEditStep?: (step: number) => void;
-	isSubmitting?: boolean;
 }
 
-export const Step4SummaryAndSubmit = ({
-	formData,
-	errors,
-	onEditStep,
-	isSubmitting,
-}: Step4Props) => {
+export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
+	const { control } = useFormContext<CentralLabApplicationData>();
+
+	// Watch all form data for display
+	const formData = useWatch({ control });
+
 	const handleEdit = (step: number) => {
 		if (onEditStep) {
 			onEditStep(step);
@@ -146,34 +140,14 @@ export const Step4SummaryAndSubmit = ({
 				</div>
 
 				{/* Send By Field */}
-				<Field.Root>
-					<Field.Label>
-						Send By <span className="text-red-500">*</span>
-					</Field.Label>
-					<Field.Control
-						name="step4SummaryAndSubmit.sendBy"
-						placeholder="Enter your name (max 50 characters)"
-						className={INPUT_STYLES}
-						maxLength={50}
-						required
-					/>
-					{errors?.["step4SummaryAndSubmit.sendBy"] && (
-						<p className="text-sm text-red-600">
-							{errors["step4SummaryAndSubmit.sendBy"]}
-						</p>
-					)}
-				</Field.Root>
-
-				{/* Submit Button */}
-				<div className="flex justify-end pt-4">
-					<button
-						type="submit"
-						disabled={isSubmitting}
-						className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-					>
-						{isSubmitting ? "Submitting..." : "Submit Application"}
-					</button>
-				</div>
+				<InputController
+					name="step4SummaryAndSubmit.sendBy"
+					control={control}
+					label="Send By"
+					required
+					placeholder="Enter your name (max 50 characters)"
+					maxLength={50}
+				/>
 			</div>
 		</StepContainer>
 	);
