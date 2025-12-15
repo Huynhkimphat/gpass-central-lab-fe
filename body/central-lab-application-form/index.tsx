@@ -62,7 +62,7 @@ const CentralLabApplicationForm = () => {
 			step2Sample: {
 				objectives: "thai-fda-submit",
 				objectivesOther: "",
-				moreInformation: undefined,
+				moreInformation: "show-standard-limitation",
 				standardLimitation: "",
 				containerAfterTested: "sample-return",
 				temperatureAtSampleReceived: "room",

@@ -10,6 +10,11 @@ import {
 	RadioGroupController,
 } from "@/components/form-controllers";
 
+const sampleConditionOptions = [
+	{ value: "normal", label: "Normal" },
+	{ value: "special", label: "Special" },
+];
+
 interface SampleListItemProps {
 	index: number;
 	onRemove: () => void;
@@ -89,18 +94,16 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 					required
 					className="sm:flex-row sm:gap-4"
 				>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="normal">
-							<Radio.Indicator />
-						</Radio.Root>
-						Normal
-					</Field.Label>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="special">
-							<Radio.Indicator />
-						</Radio.Root>
-						Special
-					</Field.Label>
+					{sampleConditionOptions.map((option) => (
+						<Field.Item key={option.value}>
+							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+								<Radio.Root value={option.value}>
+									<Radio.Indicator />
+								</Radio.Root>
+								{option.label}
+							</Field.Label>
+						</Field.Item>
+					))}
 				</RadioGroupController>
 			</div>
 
