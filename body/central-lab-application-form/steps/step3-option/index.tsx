@@ -1,6 +1,7 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
@@ -8,7 +9,6 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
-import type { CentralLabApplicationData } from "../../schema";
 
 const testMethodOptions = [
 	{ value: "lab", label: "Laboratory Method" },

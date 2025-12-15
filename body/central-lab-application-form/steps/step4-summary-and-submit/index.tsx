@@ -2,9 +2,9 @@
 
 import { Edit2 } from "lucide-react";
 import { useFormContext, useWatch } from "react-hook-form";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
 import { InputController } from "@/components/form-controllers";
-import type { CentralLabApplicationData } from "../../schema";
 
 interface Step4Props {
 	onEditStep?: (step: number) => void;

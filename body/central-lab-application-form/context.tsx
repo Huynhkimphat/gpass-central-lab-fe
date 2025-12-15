@@ -6,7 +6,7 @@ import {
 	FormProvider as RHFFormProvider,
 	type UseFormReturn,
 } from "react-hook-form";
-import type { CentralLabApplicationData } from "./schema";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 
 interface FormContextValue {
 	methods: UseFormReturn<CentralLabApplicationData>;

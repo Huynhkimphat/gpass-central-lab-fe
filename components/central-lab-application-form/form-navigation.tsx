@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { ProgressBar } from "@/components/base-ui-form/progress-bar";
 import { Stepper } from "@/components/base-ui-form/stepper";
 

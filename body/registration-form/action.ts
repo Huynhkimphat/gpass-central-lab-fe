@@ -1,9 +1,11 @@
 "use server";
 
 import type { ZodError } from "zod";
-
-import { type RegistrationData, registrationSchema } from "./schema";
-import { getFormDataValue } from "./utils";
+import {
+	type RegistrationData,
+	registrationSchema,
+} from "@/body/registration-form/schema";
+import { getFormDataValue } from "@/body/registration-form/utils";
 
 export interface RegistrationResponse {
 	success: boolean;

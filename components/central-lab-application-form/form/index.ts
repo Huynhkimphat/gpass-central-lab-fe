@@ -1,8 +1,8 @@
-import { CentralLabFormRoot } from "./CentralLabForm";
-import { FormActions } from "./FormActions";
-import { FormContent } from "./FormContent";
+import { CentralLabFormRoot } from "@/components/central-lab-application-form/form/CentralLabForm";
+import { FormActions } from "@/components/central-lab-application-form/form/FormActions";
+import { FormContent } from "@/components/central-lab-application-form/form/FormContent";
 
-export { useCentralLabFormContext } from "./CentralLabForm";
+export { useCentralLabFormContext } from "@/components/central-lab-application-form/form/CentralLabForm";
 
 /**
  * CentralLabForm - Compound component for the Central Lab Application form

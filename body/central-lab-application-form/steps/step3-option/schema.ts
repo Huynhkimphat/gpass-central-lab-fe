@@ -1,5 +1,5 @@
 import z from "zod";
-import { REQUIRED_MESSAGE } from "../../utils";
+import { REQUIRED_MESSAGE } from "@/body/central-lab-application-form/utils";
 
 export const step3OptionSchema = z.object({
 	testMethod: z.enum(["lab", "customer"], REQUIRED_MESSAGE),

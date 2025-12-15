@@ -3,20 +3,20 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
-import { useToastManager } from "@/components/base-ui-form/toast";
-import { CentralLabForm } from "@/components/central-lab-application-form/form";
-import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
-import { FormProvider } from "./context";
-import { useFormStep } from "./hooks/use-form-step";
-import { useFormStorage } from "./hooks/use-form-storage";
+import { FormProvider } from "@/body/central-lab-application-form/context";
+import { useFormStep } from "@/body/central-lab-application-form/hooks/use-form-step";
+import { useFormStorage } from "@/body/central-lab-application-form/hooks/use-form-storage";
 import {
 	type CentralLabApplicationData,
 	centralLabApplicationSchema,
-} from "./schema";
-import { Step1LabTestInformation } from "./steps/step1-lab-test-information";
-import { Step2Sample } from "./steps/step2-sample";
-import { Step3Option } from "./steps/step3-option";
-import { Step4SummaryAndSubmit } from "./steps/step4-summary-and-submit";
+} from "@/body/central-lab-application-form/schema";
+import { Step1LabTestInformation } from "@/body/central-lab-application-form/steps/step1-lab-test-information";
+import { Step2Sample } from "@/body/central-lab-application-form/steps/step2-sample";
+import { Step3Option } from "@/body/central-lab-application-form/steps/step3-option";
+import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps/step4-summary-and-submit";
+import { useToastManager } from "@/components/base-ui-form/toast";
+import { CentralLabForm } from "@/components/central-lab-application-form/form";
+import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
 
 const CentralLabApplicationForm = () => {
 	const toastManager = useToastManager();

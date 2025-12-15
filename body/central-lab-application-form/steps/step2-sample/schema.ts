@@ -1,5 +1,5 @@
 import z from "zod";
-import { REQUIRED_MESSAGE } from "../../utils";
+import { REQUIRED_MESSAGE } from "@/body/central-lab-application-form/utils";
 
 const objectives = [
 	"thai-fda-submit",

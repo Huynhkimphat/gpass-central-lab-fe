@@ -3,14 +3,14 @@
 import { Field, Form } from "@base-ui/react";
 import { startTransition, useOptimistic, useState } from "react";
 import { ZodError } from "zod";
+import { addRegistration } from "@/body/registration-form/action";
+import type { RegistrationData } from "@/body/registration-form/schema";
+import { registrationSchema } from "@/body/registration-form/schema";
+import { useToastManager } from "@/components/base-ui-form/toast";
+import ErrorMessageForm from "@/components/ErrorMessageForm";
+import { FormSection } from "@/components/FormSection";
+import FormSubmit from "@/components/FormSubmit";
 import { formatZodErrors } from "@/lib/zod";
-import { useToastManager } from "../../components/base-ui-form/toast";
-import ErrorMessageForm from "../../components/ErrorMessageForm";
-import { FormSection } from "../../components/FormSection";
-import FormSubmit from "../../components/FormSubmit";
-import { addRegistration } from "./action";
-import type { RegistrationData } from "./schema";
-import { registrationSchema } from "./schema";
 
 /**
  * Shared input field styles

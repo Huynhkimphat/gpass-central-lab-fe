@@ -8,7 +8,7 @@ import {
 	useController,
 } from "react-hook-form";
 import { CheckboxGroup } from "@/components/base-ui-form/checkbox-group";
-import { FieldWrapper } from "./FieldWrapper";
+import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
 
 interface CheckboxGroupControllerProps<T extends FieldValues> {
 	name: Path<T>;

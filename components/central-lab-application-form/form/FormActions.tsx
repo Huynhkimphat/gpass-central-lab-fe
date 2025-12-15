@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useCentralLabFormContext } from "./CentralLabForm";
+import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/CentralLabForm";
 
 interface FormActionsProps {
 	children?: React.ReactNode;

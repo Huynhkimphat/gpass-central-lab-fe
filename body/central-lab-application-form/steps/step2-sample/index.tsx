@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import { Button } from "@/components/base-ui-form/button";
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
@@ -11,7 +12,6 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
-import type { CentralLabApplicationData } from "../../schema";
 
 const objectivesOptions = [
 	{ value: "thai-fda-submit", label: "Thai FDA Submit" },
