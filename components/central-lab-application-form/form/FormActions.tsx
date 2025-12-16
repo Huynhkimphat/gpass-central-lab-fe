@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useCentralLabFormContext } from "./CentralLabForm";
+import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/CentralLabForm";
 
 interface FormActionsProps {
 	children?: React.ReactNode;
@@ -24,32 +24,32 @@ export const FormActions = ({ children }: FormActionsProps) => {
 	}
 
 	return (
-		<div className="flex items-center justify-between pt-6 border-t border-gray-200">
+		<div className="flex items-center justify-between pt-6 border-t border-gray-200 text-lg">
 			<button
 				type="button"
 				onClick={onPrevious}
 				disabled={isFirstStep}
-				className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+				className="flex items-center justify-center gap-2 px-6 py-3 w-[40%] text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 			>
-				<ArrowLeft className="size-4" />
+				<ArrowLeft className="size-5" />
 				Previous
 			</button>
 
 			{!isLastStep ? (
 				<button
 					type="submit"
-					className="flex items-center gap-2 px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold"
+					className="flex items-center justify-center gap-2 px-6 py-3 w-[40%] bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold"
 				>
 					Next
-					<ArrowRight className="size-4" />
+					<ArrowRight className="size-5" />
 				</button>
 			) : (
 				<button
 					type="submit"
 					disabled={isSubmitting}
-					className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+					className="px-6 py-3 bg-primary justify-center text-primary-foreground w-[40%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 				>
-					{isSubmitting ? "Submitting..." : "Submit Application"}
+					{isSubmitting ? "Submitting..." : "Submit"}
 				</button>
 			)}
 		</div>

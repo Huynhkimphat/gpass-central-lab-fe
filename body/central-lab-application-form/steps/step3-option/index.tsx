@@ -1,6 +1,11 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
+import {
+	paymentOptions,
+	testMethodOptions,
+} from "@/body/central-lab-application-form/form-options";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
@@ -8,34 +13,31 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
-import type { CentralLabApplicationData } from "../../schema";
 
 export const Step3Option = () => {
 	const { control } = useFormContext<CentralLabApplicationData>();
 
 	return (
 		<StepContainer title="Option" description="Please select your preferences">
-			<div className="space-y-6">
+			<div className="space-y-7">
 				{/* Test Method */}
 				<RadioGroupController
 					name="step3Option.testMethod"
 					control={control}
 					label="Test Method"
 					required
-					className="sm:flex-row sm:gap-4"
+					className="sm:flex-row sm:gap-8"
 				>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="lab">
-							<Radio.Indicator />
-						</Radio.Root>
-						Laboratory Method
-					</Field.Label>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="customer">
-							<Radio.Indicator />
-						</Radio.Root>
-						Customer Method
-					</Field.Label>
+					{testMethodOptions.map((option) => (
+						<Field.Item key={option.value}>
+							<Field.Label className="cla-field-value flex items-center cursor-pointer">
+								<Radio.Root value={option.value}>
+									<Radio.Indicator />
+								</Radio.Root>
+								{option.label}
+							</Field.Label>
+						</Field.Item>
+					))}
 				</RadioGroupController>
 
 				{/* Remark */}
@@ -55,36 +57,16 @@ export const Step3Option = () => {
 					label="Payment"
 					required
 				>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="cash">
-							<Radio.Indicator />
-						</Radio.Root>
-						Cash
-					</Field.Label>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="cheque">
-							<Radio.Indicator />
-						</Radio.Root>
-						Cheque
-					</Field.Label>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="credit-card">
-							<Radio.Indicator />
-						</Radio.Root>
-						Credit Card
-					</Field.Label>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="credit">
-							<Radio.Indicator />
-						</Radio.Root>
-						Credit
-					</Field.Label>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="transfer">
-							<Radio.Indicator />
-						</Radio.Root>
-						Transfer
-					</Field.Label>
+					{paymentOptions.map((option) => (
+						<Field.Item key={option.value}>
+							<Field.Label className="cla-field-value flex items-center cursor-pointer">
+								<Radio.Root value={option.value}>
+									<Radio.Indicator />
+								</Radio.Root>
+								{option.label}
+							</Field.Label>
+						</Field.Item>
+					))}
 				</RadioGroupController>
 			</div>
 		</StepContainer>

@@ -9,6 +9,12 @@ import {
 	NumberFieldController,
 	RadioGroupController,
 } from "@/components/form-controllers";
+import { FormGrid } from "@/components/form-grid";
+
+const sampleConditionOptions = [
+	{ value: "normal", label: "Normal" },
+	{ value: "special", label: "Special" },
+];
 
 interface SampleListItemProps {
 	index: number;
@@ -35,12 +41,13 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 				)}
 			</div>
 
-			<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+			{/* <div className="grid grid-cols-1 md:grid-cols-3 gap-6"> */}
+			<FormGrid columns={3}>
 				{/* Sample Name */}
 				<InputController
 					name={`step2Sample.sampleList.${index}.sampleName` as any}
 					control={control}
-					label="ชื่อตัวอย่าง / Sample Name"
+					label="Sample Name"
 					required
 					placeholder="Enter sample name"
 				/>
@@ -49,7 +56,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 				<InputController
 					name={`step2Sample.sampleList.${index}.customerCode` as any}
 					control={control}
-					label="รหัสลูกค้า / Customer Code"
+					label="Customer Code"
 					required
 					placeholder="Enter customer code"
 				/>
@@ -58,7 +65,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 				<NumberFieldController
 					name={`step2Sample.sampleList.${index}.quantityPerContainer` as any}
 					control={control}
-					label="ปริมาณ/หน่วย / Qty/Container"
+					label="Qty/Container"
 					required
 					min={1}
 				/>
@@ -67,7 +74,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 				<InputController
 					name={`step2Sample.sampleList.${index}.containerUnit` as any}
 					control={control}
-					label="หน่วยบรรจุ / Container Unit"
+					label="Container Unit"
 					required
 					placeholder="Enter container unit"
 				/>
@@ -76,7 +83,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 				<NumberFieldController
 					name={`step2Sample.sampleList.${index}.totalContainer` as any}
 					control={control}
-					label="จำนวนทั้งหมด / Total"
+					label="Total"
 					required
 					min={1}
 				/>
@@ -85,31 +92,28 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 				<RadioGroupController
 					name={`step2Sample.sampleList.${index}.sampleCondition` as any}
 					control={control}
-					label="สภาพ / Condition"
+					label="Condition"
 					required
-					className="sm:flex-row sm:gap-4"
+					className="sm:flex-row sm:gap-6"
 				>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="normal">
-							<Radio.Indicator />
-						</Radio.Root>
-						Normal
-					</Field.Label>
-					<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-						<Radio.Root value="special">
-							<Radio.Indicator />
-						</Radio.Root>
-						Special
-					</Field.Label>
+					{sampleConditionOptions.map((option) => (
+						<Field.Item key={option.value}>
+							<Field.Label className="cla-field-value flex items-center cursor-pointer">
+								<Radio.Root value={option.value}>
+									<Radio.Indicator />
+								</Radio.Root>
+								{option.label}
+							</Field.Label>
+						</Field.Item>
+					))}
 				</RadioGroupController>
-			</div>
-
+			</FormGrid>
 			{/* Test Items - Full width */}
 			<div className="mt-4">
 				<InputController
 					name={`step2Sample.sampleList.${index}.testItem` as any}
 					control={control}
-					label="รายการทดสอบ / Test Items"
+					label="Test Items"
 					required
 					placeholder="Enter test items"
 				/>

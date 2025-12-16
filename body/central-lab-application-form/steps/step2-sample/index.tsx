@@ -2,6 +2,14 @@
 
 import { Plus } from "lucide-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
+import {
+	containerAfterTestedOptions,
+	moreInformationOptions,
+	objectivesOptions,
+	sampleDeliveryMeansOptions,
+	temperatureAtSampleReceivedOptions,
+} from "@/body/central-lab-application-form/form-options";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import { Button } from "@/components/base-ui-form/button";
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
@@ -11,7 +19,6 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
-import type { CentralLabApplicationData } from "../../schema";
 
 export const Step2Sample = () => {
 	const { control, watch } = useFormContext<CentralLabApplicationData>();
@@ -58,48 +65,16 @@ export const Step2Sample = () => {
 				required
 				className="md:grid md:grid-cols-2 md:gap-x-4"
 			>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="thai-fda-submit">
-						<Radio.Indicator />
-					</Radio.Root>
-					Thai FDA Submit
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="general-information">
-						<Radio.Indicator />
-					</Radio.Root>
-					General Information
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="research">
-						<Radio.Indicator />
-					</Radio.Root>
-					Research
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="health-certificate">
-						<Radio.Indicator />
-					</Radio.Root>
-					Health Certificate
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="domestic-consume">
-						<Radio.Indicator />
-					</Radio.Root>
-					Domestic Consume
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="export-to-country">
-						<Radio.Indicator />
-					</Radio.Root>
-					Export to Country
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="other">
-						<Radio.Indicator />
-					</Radio.Root>
-					Other
-				</Field.Label>
+				{objectivesOptions.map((option) => (
+					<Field.Item key={option.value}>
+						<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
+							<Radio.Root value={option.value}>
+								<Radio.Indicator />
+							</Radio.Root>
+							{option.label}
+						</Field.Label>
+					</Field.Item>
+				))}
 			</RadioGroupController>
 
 			{objectives === "other" && (
@@ -119,24 +94,16 @@ export const Step2Sample = () => {
 				control={control}
 				label="More Information"
 			>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="show-standard-limitation">
-						<Radio.Indicator />
-					</Radio.Root>
-					Show Standard Limitation (please specify)
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="show-standard-values-and-statement-of-conformity">
-						<Radio.Indicator />
-					</Radio.Root>
-					Show Standard Values and Statement of Conformity (Charge)
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="the-measurement-uncertainty">
-						<Radio.Indicator />
-					</Radio.Root>
-					The Measurement Uncertainty (Charge)
-				</Field.Label>
+				{moreInformationOptions.map((option) => (
+					<Field.Item key={option.value}>
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
+							<Radio.Root value={option.value}>
+								<Radio.Indicator />
+							</Radio.Root>
+							{option.label}
+						</Field.Label>
+					</Field.Item>
+				))}
 			</RadioGroupController>
 
 			{moreInformation === "show-standard-limitation" && (
@@ -157,24 +124,16 @@ export const Step2Sample = () => {
 				label="Container After Tested"
 				required
 			>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="sample-return">
-						<Radio.Indicator />
-					</Radio.Root>
-					Sample Return (Within 15 days after sample submission)
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="container-return">
-						<Radio.Indicator />
-					</Radio.Root>
-					Container Return Only
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="no-return">
-						<Radio.Indicator />
-					</Radio.Root>
-					No Return
-				</Field.Label>
+				{containerAfterTestedOptions.map((option) => (
+					<Field.Item key={option.value}>
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
+							<Radio.Root value={option.value}>
+								<Radio.Indicator />
+							</Radio.Root>
+							{option.label}
+						</Field.Label>
+					</Field.Item>
+				))}
 			</RadioGroupController>
 
 			{/* Temperature at Sample Received */}
@@ -183,26 +142,18 @@ export const Step2Sample = () => {
 				control={control}
 				label="Temperature at Sample Received"
 				required
-				className="sm:flex-row sm:gap-4"
+				className="sm:flex-row sm:gap-8"
 			>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="room">
-						<Radio.Indicator />
-					</Radio.Root>
-					Room Temperature
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="chilled">
-						<Radio.Indicator />
-					</Radio.Root>
-					Chilled
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="frozen">
-						<Radio.Indicator />
-					</Radio.Root>
-					Frozen
-				</Field.Label>
+				{temperatureAtSampleReceivedOptions.map((option) => (
+					<Field.Item key={option.value}>
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
+							<Radio.Root value={option.value}>
+								<Radio.Indicator />
+							</Radio.Root>
+							{option.label}
+						</Field.Label>
+					</Field.Item>
+				))}
 			</RadioGroupController>
 
 			{/* Sample Delivery Means */}
@@ -212,36 +163,16 @@ export const Step2Sample = () => {
 				label="Sample Delivery Means"
 				required
 			>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="clt-staff-pickup">
-						<Radio.Indicator />
-					</Radio.Root>
-					Pickup by CLT Staff
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="clt-staff-sampling">
-						<Radio.Indicator />
-					</Radio.Root>
-					By CLT Staff Sampling
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="hand">
-						<Radio.Indicator />
-					</Radio.Root>
-					By Hand
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="logistic">
-						<Radio.Indicator />
-					</Radio.Root>
-					By Logistic
-				</Field.Label>
-				<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-					<Radio.Root value="other">
-						<Radio.Indicator />
-					</Radio.Root>
-					Other
-				</Field.Label>
+				{sampleDeliveryMeansOptions.map((option) => (
+					<Field.Item key={option.value}>
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
+							<Radio.Root value={option.value}>
+								<Radio.Indicator />
+							</Radio.Root>
+							{option.label}
+						</Field.Label>
+					</Field.Item>
+				))}
 			</RadioGroupController>
 
 			{sampleDeliveryMeans === "other" && (
@@ -259,14 +190,14 @@ export const Step2Sample = () => {
 			<div className="space-y-4">
 				<div className="flex items-center justify-between">
 					<h3 className="text-lg font-semibold text-gray-900">
-						รายการตัวอย่าง / Sample List <span className="text-red-500">*</span>
+						Sample List <span className="text-red-500">*</span>
 					</h3>
 					<Button
 						type="button"
 						onClick={handleAddSample}
 						className="bg-green-600 text-white hover:bg-green-700 border-green-600"
 					>
-						<Plus className="size-4 mr-2" />+ เพิ่มตัวอย่าง / Add Sample
+						<Plus className="size-4 mr-2" /> Add Sample
 					</Button>
 				</div>
 

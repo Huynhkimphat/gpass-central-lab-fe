@@ -1,10 +1,16 @@
 "use client";
 
-import { Edit2 } from "lucide-react";
 import { useFormContext, useWatch } from "react-hook-form";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
+import type { Step1LabTestInformationData } from "@/body/central-lab-application-form/steps/step1-lab-test-information/schema";
+import type { Step2SampleData } from "@/body/central-lab-application-form/steps/step2-sample/schema";
+import type { Step3OptionData } from "@/body/central-lab-application-form/steps/step3-option/schema";
+import { ImportantNotice } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/important-notice";
+import { SummaryStep1 } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-step-1";
+import { SummaryStep2 } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-step-2";
+import { SummaryStep3 } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-step-3";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
 import { InputController } from "@/components/form-controllers";
-import type { CentralLabApplicationData } from "../../schema";
 
 interface Step4Props {
 	onEditStep?: (step: number) => void;
@@ -16,128 +22,38 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 	// Watch all form data for display
 	const formData = useWatch({ control });
 
-	const handleEdit = (step: number) => {
+	const onHandleEdit = (step: number) => {
 		if (onEditStep) {
 			onEditStep(step);
 		}
 	};
+
+	const { step1LabTestInformation, step2Sample, step3Option } = formData;
 
 	return (
 		<StepContainer
 			title="Summary and Submit"
 			description="Please review your information before submitting"
 		>
-			<div className="space-y-6">
-				{/* Important Notice */}
-				<div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-					<p className="text-sm text-gray-700">
-						If you have any questions about the test results, please contact us
-						within 7 days of receiving the test report.
-					</p>
-				</div>
+			<div className="space-y-7">
+				<ImportantNotice />
 
-				{/* Step 1 Summary */}
-				<div className="border border-gray-200 rounded-lg p-4">
-					<div className="flex items-center justify-between mb-3">
-						<h3 className="text-lg font-semibold text-gray-900">
-							Lab Test Information
-						</h3>
-						<button
-							type="button"
-							onClick={() => handleEdit(1)}
-							className="flex items-center gap-1 text-sm text-primary hover:text-primary/80"
-						>
-							<Edit2 className="size-4" />
-							Edit
-						</button>
-					</div>
-					<div className="space-y-2 text-sm">
-						{formData?.step1LabTestInformation && (
-							<div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-								<div>
-									<span className="font-medium">Central Lab:</span>{" "}
-									{formData.step1LabTestInformation.centralLabBranch}
-								</div>
-								<div>
-									<span className="font-medium">Company (TH):</span>{" "}
-									{formData.step1LabTestInformation.companyNameTh}
-								</div>
-								<div>
-									<span className="font-medium">Company (EN):</span>{" "}
-									{formData.step1LabTestInformation.companyNameEn}
-								</div>
-								<div>
-									<span className="font-medium">Contact:</span>{" "}
-									{formData.step1LabTestInformation.contactPersonName}
-								</div>
-							</div>
-						)}
-					</div>
-				</div>
+				<SummaryStep1
+					onHandleEdit={onHandleEdit}
+					step1LabTestInformation={
+						step1LabTestInformation as Step1LabTestInformationData
+					}
+				/>
 
-				{/* Step 2 Summary */}
-				<div className="border border-gray-200 rounded-lg p-4">
-					<div className="flex items-center justify-between mb-3">
-						<h3 className="text-lg font-semibold text-gray-900">Sample</h3>
-						<button
-							type="button"
-							onClick={() => handleEdit(2)}
-							className="flex items-center gap-1 text-sm text-primary hover:text-primary/80"
-						>
-							<Edit2 className="size-4" />
-							Edit
-						</button>
-					</div>
-					<div className="space-y-2 text-sm">
-						{formData?.step2Sample && (
-							<>
-								<div>
-									<span className="font-medium">Objective:</span>{" "}
-									{formData.step2Sample.objectives}
-								</div>
-								<div>
-									<span className="font-medium">Samples:</span>{" "}
-									{formData.step2Sample.sampleList?.length || 0} sample(s)
-								</div>
-							</>
-						)}
-					</div>
-				</div>
+				<SummaryStep2
+					onHandleEdit={onHandleEdit}
+					step2Sample={step2Sample as Step2SampleData}
+				/>
 
-				{/* Step 3 Summary */}
-				<div className="border border-gray-200 rounded-lg p-4">
-					<div className="flex items-center justify-between mb-3">
-						<h3 className="text-lg font-semibold text-gray-900">Option</h3>
-						<button
-							type="button"
-							onClick={() => handleEdit(3)}
-							className="flex items-center gap-1 text-sm text-primary hover:text-primary/80"
-						>
-							<Edit2 className="size-4" />
-							Edit
-						</button>
-					</div>
-					<div className="space-y-2 text-sm">
-						{formData?.step3Option && (
-							<>
-								<div>
-									<span className="font-medium">Test Method:</span>{" "}
-									{formData.step3Option.testMethod}
-								</div>
-								<div>
-									<span className="font-medium">Payment:</span>{" "}
-									{formData.step3Option.payment}
-								</div>
-								{formData.step3Option.remark && (
-									<div>
-										<span className="font-medium">Remark:</span>{" "}
-										{formData.step3Option.remark}
-									</div>
-								)}
-							</>
-						)}
-					</div>
-				</div>
+				<SummaryStep3
+					onHandleEdit={onHandleEdit}
+					step3Option={step3Option as Step3OptionData}
+				/>
 
 				{/* Send By Field */}
 				<InputController

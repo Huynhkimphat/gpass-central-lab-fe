@@ -8,7 +8,7 @@ import {
 	useController,
 } from "react-hook-form";
 import { CheckboxGroup } from "@/components/base-ui-form/checkbox-group";
-import { FieldWrapper } from "./FieldWrapper";
+import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
 
 interface CheckboxGroupControllerProps<T extends FieldValues> {
 	name: Path<T>;
@@ -45,14 +45,15 @@ export const CheckboxGroupController = <T extends FieldValues>({
 
 	const handleCheckedChange = (value: string, checked: boolean) => {
 		const currentValue = Array.isArray(field.value) ? field.value : [];
+		const valueSet = new Set<string>(currentValue);
 
 		if (checked) {
-			// Add value to array
-			field.onChange([...currentValue, value]);
+			valueSet.add(value);
 		} else {
-			// Remove value from array
-			field.onChange(currentValue.filter((v: string) => v !== value));
+			valueSet.delete(value);
 		}
+
+		field.onChange(Array.from(valueSet));
 	};
 
 	return (

@@ -24,11 +24,11 @@ export const CollapsibleSection = ({
 			onOpenChange={setOpen}
 			className={clsx("border border-gray-200 rounded-lg", className)}
 		>
-			<Collapsible.Trigger className="flex w-full items-center justify-between bg-gray-50 px-4 py-3 text-left hover:bg-gray-100 transition-colors rounded-t-lg">
-				<h3 className="text-base font-semibold text-gray-900">{title}</h3>
+			<Collapsible.Trigger className="flex w-full items-center justify-between bg-gray-50 px-5 py-3 text-left hover:bg-gray-100 transition-colors rounded-t-lg">
+				<h3 className="text-lg font-semibold text-gray-900">{title}</h3>
 				<ChevronDown
 					className={clsx(
-						"size-5 text-gray-500 transition-transform duration-200",
+						"size-6 text-gray-600 transition-transform duration-300",
 						{
 							"rotate-180": open,
 						},
@@ -37,7 +37,7 @@ export const CollapsibleSection = ({
 				/>
 			</Collapsible.Trigger>
 			<Collapsible.Panel className="overflow-hidden data-[ending-style]:animate-collapsible-up data-[starting-style]:animate-collapsible-down">
-				<div className="p-4 space-y-4">{children}</div>
+				<div className="p-5 space-y-5">{children}</div>
 			</Collapsible.Panel>
 		</Collapsible.Root>
 	);

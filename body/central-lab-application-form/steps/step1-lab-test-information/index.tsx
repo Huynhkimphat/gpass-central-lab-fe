@@ -1,6 +1,13 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
+import {
+	byPostOptions,
+	centralLabBranchOptions,
+	requiredReportInOptions,
+	trInformOptions,
+} from "@/body/central-lab-application-form/form-options";
+import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import * as Checkbox from "@/components/base-ui-form/checkbox";
 import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
 import * as Field from "@/components/base-ui-form/field";
@@ -12,16 +19,6 @@ import {
 	RadioGroupController,
 } from "@/components/form-controllers";
 import { FormGrid } from "@/components/form-grid";
-import type { CentralLabApplicationData } from "../../schema";
-
-const centralLabBranchOptions = [
-	{ value: "bangkok", label: "Bangkok Branch" },
-	{ value: "chiang-mai", label: "Chiang Mai Branch" },
-	{ value: "khon-kaen", label: "Khon Kaen Branch" },
-	{ value: "songkhla", label: "Songkhla Branch" },
-	{ value: "chachoengsao", label: "Chachoengsao Branch" },
-	{ value: "samut-sakhon", label: "Samut Sakhon Branch" },
-];
 
 export const Step1LabTestInformation = () => {
 	const { control, watch } = useFormContext<CentralLabApplicationData>();
@@ -45,15 +42,14 @@ export const Step1LabTestInformation = () => {
 					className="md:grid md:grid-cols-2 md:gap-x-4"
 				>
 					{centralLabBranchOptions.map((option) => (
-						<Field.Label
-							key={option.value}
-							className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer"
-						>
-							<Radio.Root value={option.value}>
-								<Radio.Indicator />
-							</Radio.Root>
-							{option.label}
-						</Field.Label>
+						<Field.Item key={option.value}>
+							<Field.Label className="cla-field-value flex items-center gap-3 cursor-pointer">
+								<Radio.Root value={option.value}>
+									<Radio.Indicator />
+								</Radio.Root>
+								{option.label}
+							</Field.Label>
+						</Field.Item>
 					))}
 				</RadioGroupController>
 			</CollapsibleSection>
@@ -73,7 +69,6 @@ export const Step1LabTestInformation = () => {
 						name="step1LabTestInformation.companyNameEn"
 						control={control}
 						label="Company Name (English)"
-						// required
 						placeholder="Enter company name in English"
 					/>
 
@@ -89,7 +84,6 @@ export const Step1LabTestInformation = () => {
 						name="step1LabTestInformation.companyAddressEn"
 						control={control}
 						label="Company Address (English)"
-						required
 						placeholder="Enter company address in English"
 					/>
 				</FormGrid>
@@ -142,36 +136,31 @@ export const Step1LabTestInformation = () => {
 							control={control}
 							label="Required Report In"
 							required
-							className="sm:flex-row sm:gap-4"
+							className="sm:flex-row sm:gap-8"
 						>
-							{({ value, onChange }) => (
-								<>
-									<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-										<Checkbox.Root
-											value="th"
-											checked={value?.includes("th")}
-											onCheckedChange={(checked) =>
-												onChange("th", checked as boolean)
-											}
-										>
-											<Checkbox.Indicator>✓</Checkbox.Indicator>
-										</Checkbox.Root>
-										Thai
-									</Field.Label>
-									<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-										<Checkbox.Root
-											value="en"
-											checked={value?.includes("en")}
-											onCheckedChange={(checked) =>
-												onChange("en", checked as boolean)
-											}
-										>
-											<Checkbox.Indicator>✓</Checkbox.Indicator>
-										</Checkbox.Root>
-										English
-									</Field.Label>
-								</>
-							)}
+							{({ value, onChange }) => {
+								const valueSet = new Set(value);
+								return (
+									<>
+										{requiredReportInOptions.map((option) => (
+											<Field.Item key={option.value}>
+												<Field.Label className="cla-field-value flex items-center cursor-pointer">
+													<Checkbox.Root
+														value={option.value}
+														checked={valueSet.has(option.value)}
+														onCheckedChange={(checked) =>
+															onChange(option.value, checked as boolean)
+														}
+													>
+														<Checkbox.Indicator>✓</Checkbox.Indicator>
+													</Checkbox.Root>
+													{option.label}
+												</Field.Label>
+											</Field.Item>
+										))}
+									</>
+								);
+							}}
 						</CheckboxGroupController>
 
 						<RadioGroupController
@@ -179,41 +168,30 @@ export const Step1LabTestInformation = () => {
 							control={control}
 							label="Test Report Inform via"
 							required
-							className="sm:flex-row sm:gap-4"
+							className="sm:flex-row sm:gap-8"
 						>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-								<Radio.Root value="email">
-									<Radio.Indicator />
-								</Radio.Root>
-								Email
-							</Field.Label>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-								<Radio.Root value="fax">
-									<Radio.Indicator />
-								</Radio.Root>
-								Fax
-							</Field.Label>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-								<Radio.Root value="line">
-									<Radio.Indicator />
-								</Radio.Root>
-								LINE
-							</Field.Label>
+							{trInformOptions.map((option) => (
+								<Field.Item key={option.value}>
+									<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
+										<Radio.Root value={option.value}>
+											<Radio.Indicator />
+										</Radio.Root>
+										{option.label}
+									</Field.Label>
+								</Field.Item>
+							))}
 						</RadioGroupController>
-					</FormGrid>
-
-					<FormGrid columns={2}>
 						<RadioGroupController
 							name="step1LabTestInformation.originalTRTransfer"
 							control={control}
 							label="Original TR Transfer"
 							required
 						>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+							<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
 								<Radio.Root value={true}>
 									<Radio.Indicator />
 								</Radio.Root>
-								By Hand
+								By hand
 							</Field.Label>
 						</RadioGroupController>
 
@@ -223,24 +201,16 @@ export const Step1LabTestInformation = () => {
 							label="By Post"
 							required
 						>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-								<Radio.Root value="report-address">
-									<Radio.Indicator />
-								</Radio.Root>
-								Use Report Address
-							</Field.Label>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-								<Radio.Root value="invoice-address">
-									<Radio.Indicator />
-								</Radio.Root>
-								Use Invoice Address
-							</Field.Label>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
-								<Radio.Root value="other">
-									<Radio.Indicator />
-								</Radio.Root>
-								Other Address
-							</Field.Label>
+							{byPostOptions.map((option) => (
+								<Field.Item key={option.value}>
+									<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
+										<Radio.Root value={option.value}>
+											<Radio.Indicator />
+										</Radio.Root>
+										{option.label}
+									</Field.Label>
+								</Field.Item>
+							))}
 						</RadioGroupController>
 					</FormGrid>
 

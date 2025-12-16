@@ -8,7 +8,7 @@ import {
 	useController,
 } from "react-hook-form";
 import * as Field from "@/components/base-ui-form/field";
-import { FieldWrapper } from "./FieldWrapper";
+import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
 
 interface InputControllerProps<T extends FieldValues>
 	extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "name"> {

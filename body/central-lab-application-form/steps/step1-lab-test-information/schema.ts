@@ -1,6 +1,6 @@
 import z from "zod";
+import { REQUIRED_MESSAGE } from "@/body/central-lab-application-form/utils";
 import { phoneNumberRegex } from "@/lib/constant";
-import { REQUIRED_MESSAGE } from "../../utils";
 
 const centralLabEnum = [
 	"bangkok",

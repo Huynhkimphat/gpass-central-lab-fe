@@ -3,20 +3,20 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
-import { useToastManager } from "@/components/base-ui-form/toast";
-import { CentralLabForm } from "@/components/central-lab-application-form/form";
-import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
-import { FormProvider } from "./context";
-import { useFormStep } from "./hooks/use-form-step";
-import { useFormStorage } from "./hooks/use-form-storage";
+import { FormProvider } from "@/body/central-lab-application-form/context";
+import { useFormStep } from "@/body/central-lab-application-form/hooks/use-form-step";
+import { useFormStorage } from "@/body/central-lab-application-form/hooks/use-form-storage";
 import {
 	type CentralLabApplicationData,
 	centralLabApplicationSchema,
-} from "./schema";
-import { Step1LabTestInformation } from "./steps/step1-lab-test-information";
-import { Step2Sample } from "./steps/step2-sample";
-import { Step3Option } from "./steps/step3-option";
-import { Step4SummaryAndSubmit } from "./steps/step4-summary-and-submit";
+} from "@/body/central-lab-application-form/schema";
+import { Step1LabTestInformation } from "@/body/central-lab-application-form/steps/step1-lab-test-information";
+import { Step2Sample } from "@/body/central-lab-application-form/steps/step2-sample";
+import { Step3Option } from "@/body/central-lab-application-form/steps/step3-option";
+import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps/step4-summary-and-submit";
+import { useToastManager } from "@/components/base-ui-form/toast";
+import { CentralLabForm } from "@/components/central-lab-application-form/form";
+import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
 
 const CentralLabApplicationForm = () => {
 	const toastManager = useToastManager();
@@ -62,7 +62,7 @@ const CentralLabApplicationForm = () => {
 			step2Sample: {
 				objectives: "thai-fda-submit",
 				objectivesOther: "",
-				moreInformation: undefined,
+				moreInformation: "show-standard-limitation",
 				standardLimitation: "",
 				containerAfterTested: "sample-return",
 				temperatureAtSampleReceived: "room",
@@ -235,17 +235,17 @@ const CentralLabApplicationForm = () => {
 			<div className="min-h-screen bg-gray-50 py-4 px-4 md:py-8 md:px-6">
 				<div className="mx-auto max-w-4xl">
 					{/* Header */}
-					<div className="bg-white rounded-lg shadow-sm p-6 mb-6">
-						<h1 className="text-2xl md:text-3xl font-bold text-primary mb-2">
+					<div className="bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6">
+						<h1 className="text-3xl md:text-4xl font-bold text-primary mb-2">
 							Central Lab Application Form
 						</h1>
-						<p className="text-sm text-gray-600">
+						<p className="text-base text-gray-600">
 							Please complete all required fields marked with an asterisk (*)
 						</p>
 					</div>
 
 					{/* Navigation */}
-					<div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+					<div className="bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6">
 						<FormNavigation
 							currentStep={currentStep}
 							totalSteps={totalSteps}
@@ -271,7 +271,7 @@ const CentralLabApplicationForm = () => {
 						onPrevious={handlePrevious}
 						onNext={handleNext}
 						isSubmitting={isSubmitting}
-						className="bg-white rounded-lg shadow-sm p-6"
+						className="bg-white rounded-lg shadow-sm p-5 md:p-6"
 					>
 						<CentralLabForm.Content>
 							{currentStep === 1 && <Step1LabTestInformation />}

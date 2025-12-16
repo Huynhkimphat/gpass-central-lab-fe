@@ -7,7 +7,7 @@ import {
 	useController,
 } from "react-hook-form";
 import * as NumberField from "@/components/base-ui-form/number-field";
-import { FieldWrapper } from "./FieldWrapper";
+import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
 
 interface NumberFieldControllerProps<T extends FieldValues> {
 	name: Path<T>;

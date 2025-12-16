@@ -1,5 +1,6 @@
 import type React from "react";
 import * as Field from "@/components/base-ui-form/field";
+import ErrorMessage from "@/components/ErrorMessageForm";
 
 interface FieldWrapperProps {
 	children: React.ReactNode;
@@ -27,7 +28,7 @@ export const FieldWrapper = ({
 	return (
 		<Field.Root invalid={invalid} className={className}>
 			{label && (
-				<Field.Label className="text-sm font-medium text-gray-900">
+				<Field.Label className="cla-field-label">
 					{label} {required && <span className="text-red-500">*</span>}
 				</Field.Label>
 			)}
@@ -44,12 +45,7 @@ export const FieldWrapper = ({
 					</Field.FieldError>
 					{/* TODO: investigate why Field.FieldError doesn't render */}
 					{/* Fallback error display in case Field.FieldError doesn't render */}
-					<span
-						className="text-sm text-red-800 mt-1"
-						data-error-fallback="true"
-					>
-						{error}
-					</span>
+					<ErrorMessage data-error-fallback="true" error={error} />
 				</>
 			)}
 		</Field.Root>
