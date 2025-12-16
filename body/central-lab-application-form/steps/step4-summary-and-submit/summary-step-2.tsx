@@ -1,5 +1,31 @@
 import { Edit2 } from "lucide-react";
 import type { Step2SampleData } from "@/body/central-lab-application-form/steps/step2-sample/schema";
+import { SummaryField } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-field";
+import {
+	getContainerAfterTestedDisplayName,
+	getMoreInformationDisplayName,
+	getObjectivesDisplayName,
+	getSampleConditionDisplayName,
+	getSampleDeliveryMeansDisplayName,
+	getTemperatureDisplayName,
+} from "@/body/central-lab-application-form/steps/step4-summary-and-submit/utils";
+
+interface SummarySectionProps {
+	title: string;
+	children: React.ReactNode;
+	className?: string;
+}
+
+const SummarySection = ({
+	title,
+	children,
+	className = "",
+}: SummarySectionProps) => (
+	<div className={className}>
+		<h4 className="text-lg font-medium text-gray-900 mb-2">{title}</h4>
+		<div className="pl-4">{children}</div>
+	</div>
+);
 
 interface SummaryStep2Props {
 	handleEdit: (step: number) => void;
@@ -12,8 +38,8 @@ export const SummaryStep2 = ({
 }: SummaryStep2Props) => {
 	return (
 		<div className="border border-gray-200 rounded-lg p-4">
-			<div className="flex items-center justify-between mb-3">
-				<h3 className="text-xl font-semibold text-gray-900">Sample</h3>
+			<div className="flex items-center justify-between mb-4">
+				<h3 className="text-xl font-semibold text-primary">Sample</h3>
 				<button
 					type="button"
 					onClick={() => handleEdit(2)}
@@ -23,17 +49,130 @@ export const SummaryStep2 = ({
 					Edit
 				</button>
 			</div>
-			<div className="space-y-2 text-base">
+			<div className="space-y-6 text-base">
 				{step2Sample && (
 					<>
-						<div>
-							<span className="font-medium">Objective: </span>
-							{step2Sample.objectives}
-						</div>
-						<div>
-							<span className="font-medium">Samples: </span>
-							{step2Sample.sampleList?.length || 0} sample(s)
-						</div>
+						{/* Objective */}
+						<SummarySection title="Objective">
+							<SummaryField
+								label="Selected Objective"
+								value={step2Sample.objectives}
+								formatter={getObjectivesDisplayName}
+							/>
+							{step2Sample.objectives === "other" && (
+								<SummaryField
+									label="Other Objective"
+									value={step2Sample.objectivesOther}
+									isOptional
+									className="mt-2"
+								/>
+							)}
+						</SummarySection>
+
+						{/* More Information */}
+						{step2Sample.moreInformation && (
+							<SummarySection title="More Information">
+								<SummaryField
+									label="Selected Option"
+									value={step2Sample.moreInformation}
+									formatter={getMoreInformationDisplayName}
+								/>
+								{step2Sample.moreInformation === "show-standard-limitation" && (
+									<SummaryField
+										label="Standard Limitation"
+										value={step2Sample.standardLimitation}
+										isOptional
+										className="mt-2"
+									/>
+								)}
+							</SummarySection>
+						)}
+
+						{/* Container After Tested */}
+						<SummarySection title="Container After Tested">
+							<SummaryField
+								label="Selected Option"
+								value={step2Sample.containerAfterTested}
+								formatter={getContainerAfterTestedDisplayName}
+							/>
+						</SummarySection>
+
+						{/* Temperature at Sample Received */}
+						<SummarySection title="Temperature at Sample Received">
+							<SummaryField
+								label="Temperature"
+								value={step2Sample.temperatureAtSampleReceived}
+								formatter={getTemperatureDisplayName}
+							/>
+						</SummarySection>
+
+						{/* Sample Delivery Means */}
+						<SummarySection title="Sample Delivery Means">
+							<SummaryField
+								label="Delivery Method"
+								value={step2Sample.sampleDeliveryMeans}
+								formatter={getSampleDeliveryMeansDisplayName}
+							/>
+							{step2Sample.sampleDeliveryMeans === "other" && (
+								<SummaryField
+									label="Other Method"
+									value={step2Sample.sampleDeliveryMeansOther}
+									isOptional
+									className="mt-2"
+								/>
+							)}
+						</SummarySection>
+
+						{/* Sample List */}
+						<SummarySection
+							title={`Sample List (${step2Sample.sampleList?.length || 0} sample${
+								(step2Sample.sampleList?.length || 0) !== 1 ? "s" : ""
+							})`}
+							className="space-y-4"
+						>
+							{step2Sample.sampleList?.map((sample, index) => (
+								<div
+									key={`${sample.sampleName}-${sample.customerCode}-${index}`}
+									className="border border-gray-100 rounded-lg p-3 bg-gray-50"
+								>
+									<h5 className="font-medium text-gray-800 mb-2">
+										Sample {index + 1}
+									</h5>
+									<div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+										<SummaryField
+											label="Sample Name"
+											value={sample.sampleName}
+										/>
+										<SummaryField
+											label="Customer Code"
+											value={sample.customerCode}
+										/>
+										<SummaryField
+											label="Qty/Container"
+											value={sample.quantityPerContainer}
+										/>
+										<SummaryField
+											label="Container Unit"
+											value={sample.containerUnit}
+										/>
+										<SummaryField
+											label="Total Containers"
+											value={sample.totalContainer}
+										/>
+										<SummaryField
+											label="Condition"
+											value={sample.sampleCondition}
+											formatter={getSampleConditionDisplayName}
+										/>
+										<SummaryField
+											label="Test Items"
+											value={sample.testItem}
+											colSpan={2}
+										/>
+									</div>
+								</div>
+							))}
+						</SummarySection>
 					</>
 				)}
 			</div>

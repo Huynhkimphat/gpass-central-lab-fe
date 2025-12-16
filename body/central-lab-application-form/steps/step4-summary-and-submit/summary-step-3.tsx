@@ -1,5 +1,23 @@
 import { Edit2 } from "lucide-react";
 import type { Step3OptionData } from "@/body/central-lab-application-form/steps/step3-option/schema";
+import { SummaryField } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-field";
+
+interface SummarySectionProps {
+	title: string;
+	children: React.ReactNode;
+	className?: string;
+}
+
+const SummarySection = ({
+	title,
+	children,
+	className = "",
+}: SummarySectionProps) => (
+	<div className={className}>
+		<h4 className="text-lg font-medium text-gray-900 mb-2">{title}</h4>
+		<div className="pl-4">{children}</div>
+	</div>
+);
 
 interface SummaryStep3Props {
 	handleEdit: (step: number) => void;
@@ -13,7 +31,7 @@ export const SummaryStep3 = ({
 	return (
 		<div className="border border-gray-200 rounded-lg p-4">
 			<div className="flex items-center justify-between mb-3">
-				<h3 className="text-xl font-semibold text-gray-900">Option</h3>
+				<h3 className="text-xl font-semibold text-primary">Option</h3>
 				<button
 					type="button"
 					onClick={() => handleEdit(3)}
@@ -23,24 +41,24 @@ export const SummaryStep3 = ({
 					Edit
 				</button>
 			</div>
-			<div className="space-y-2 text-base">
+			<div className="space-y-6 text-base">
 				{step3Option && (
-					<>
-						<div>
-							<span className="font-medium">Test Method: </span>
-							{step3Option.testMethod}
+					<SummarySection title="Test Options">
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+							<SummaryField
+								label="Test Method"
+								value={step3Option.testMethod}
+							/>
+							<SummaryField label="Payment" value={step3Option.payment} />
+							{step3Option.remark && (
+								<SummaryField
+									label="Remark"
+									value={step3Option.remark}
+									colSpan={2}
+								/>
+							)}
 						</div>
-						<div>
-							<span className="font-medium">Payment: </span>
-							{step3Option.payment}
-						</div>
-						{step3Option.remark && (
-							<div>
-								<span className="font-medium">Remark: </span>
-								{step3Option.remark}
-							</div>
-						)}
-					</>
+					</SummarySection>
 				)}
 			</div>
 		</div>

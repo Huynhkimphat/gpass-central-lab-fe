@@ -1,18 +1,43 @@
 import { Edit2 } from "lucide-react";
 import type { Step1LabTestInformationData } from "@/body/central-lab-application-form/steps/step1-lab-test-information/schema";
+import { SummaryField } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-field";
+import {
+	formatRequiredReportIn,
+	getByPostDisplayName,
+	getCentralLabDisplayName,
+	getTrInformDisplayName,
+} from "@/body/central-lab-application-form/steps/step4-summary-and-submit/utils";
+
+interface SummarySectionProps {
+	title: string;
+	children: React.ReactNode;
+	className?: string;
+}
+
+const SummarySection = ({
+	title,
+	children,
+	className = "",
+}: SummarySectionProps) => (
+	<div className={className}>
+		<h4 className="text-lg font-medium text-gray-900 mb-2">{title}</h4>
+		<div className="pl-4">{children}</div>
+	</div>
+);
 
 interface SummaryStep1Props {
 	handleEdit: (step: number) => void;
 	step1LabTestInformation: Step1LabTestInformationData;
 }
+
 export const SummaryStep1 = ({
 	handleEdit,
 	step1LabTestInformation,
 }: SummaryStep1Props) => {
 	return (
 		<div className="border border-gray-200 rounded-lg p-4">
-			<div className="flex items-center justify-between mb-3">
-				<h3 className="text-xl font-semibold text-gray-900">
+			<div className="flex items-center justify-between mb-4">
+				<h3 className="text-xl font-semibold text-primary">
 					Lab Test Information
 				</h3>
 				<button
@@ -24,26 +49,144 @@ export const SummaryStep1 = ({
 					Edit
 				</button>
 			</div>
-			<div className="space-y-2 text-base">
+			<div className="space-y-6 text-base">
 				{step1LabTestInformation && (
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-						<div>
-							<span className="font-medium">Central Lab: </span>
-							{step1LabTestInformation.centralLabBranch}
-						</div>
-						<div>
-							<span className="font-medium">Company (TH): </span>
-							{step1LabTestInformation.companyNameTh}
-						</div>
-						<div>
-							<span className="font-medium">Company (EN): </span>
-							{step1LabTestInformation.companyNameEn}
-						</div>
-						<div>
-							<span className="font-medium">Contact: </span>
-							{step1LabTestInformation.contactPersonName}
-						</div>
-					</div>
+					<>
+						{/* Central Lab Selection */}
+						<SummarySection title="Central Lab">
+							<SummaryField
+								label="Selected Branch"
+								value={step1LabTestInformation.centralLabBranch}
+								formatter={getCentralLabDisplayName}
+							/>
+						</SummarySection>
+
+						{/* Company Information for Test Report */}
+						<SummarySection title="Company Information (For Test Report)">
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+								<SummaryField
+									label="Company Name (Thai)"
+									value={step1LabTestInformation.companyNameTh}
+								/>
+								<SummaryField
+									label="Company Name (English)"
+									value={step1LabTestInformation.companyNameEn}
+									isOptional
+								/>
+								<SummaryField
+									label="Company Address (Thai)"
+									value={step1LabTestInformation.companyAddressTh}
+									colSpan={2}
+								/>
+								<SummaryField
+									label="Company Address (English)"
+									value={step1LabTestInformation.companyAddressEn}
+									isOptional
+									colSpan={2}
+								/>
+							</div>
+						</SummarySection>
+
+						{/* Tax Invoice Information */}
+						<SummarySection title="Tax Invoice Information">
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+								<SummaryField
+									label="Company Name"
+									value={step1LabTestInformation.taxCompanyName}
+								/>
+								<SummaryField
+									label="Branch"
+									value={step1LabTestInformation.branchName}
+								/>
+								<SummaryField
+									label="Company Address"
+									value={step1LabTestInformation.taxCompanyAddress}
+									colSpan={2}
+								/>
+								<SummaryField
+									label="Tax ID"
+									value={step1LabTestInformation.taxIdentificationNumber}
+								/>
+							</div>
+						</SummarySection>
+
+						{/* Test Report Delivery */}
+						<SummarySection title="Test Report Delivery">
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+								<SummaryField
+									label="Required Report In"
+									value={step1LabTestInformation.requiredReportIn}
+									formatter={formatRequiredReportIn}
+								/>
+								<SummaryField
+									label="Report Delivery Method"
+									value={step1LabTestInformation.trInform}
+									formatter={getTrInformDisplayName}
+								/>
+								<SummaryField
+									label="Original TR Transfer"
+									value={
+										step1LabTestInformation.originalTRTransfer
+											? "By hand"
+											: "Other"
+									}
+								/>
+								<SummaryField
+									label="By Post"
+									value={step1LabTestInformation.byPost}
+									formatter={getByPostDisplayName}
+								/>
+								{step1LabTestInformation.byPost === "other" && (
+									<SummaryField
+										label="Other Address"
+										value={step1LabTestInformation.byPostAddress}
+										isOptional
+										colSpan={2}
+									/>
+								)}
+							</div>
+						</SummarySection>
+
+						{/* Contact Person */}
+						<SummarySection title="Contact Person">
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+								<SummaryField
+									label="Name"
+									value={step1LabTestInformation.contactPersonName}
+								/>
+								<SummaryField
+									label="Position"
+									value={step1LabTestInformation.contactPersonPotision}
+									isOptional
+								/>
+								<SummaryField
+									label="Tel"
+									value={step1LabTestInformation.contactPersonTel}
+								/>
+								<SummaryField
+									label="Mobile"
+									value={step1LabTestInformation.contactPersonMobile}
+									isOptional
+								/>
+								<SummaryField
+									label="Fax"
+									value={step1LabTestInformation.contactPersonFax}
+									isOptional
+								/>
+								<SummaryField
+									label="LINE ID"
+									value={step1LabTestInformation.contactPersonLineId}
+									isOptional
+								/>
+								<SummaryField
+									label="Email"
+									value={step1LabTestInformation.contactPersonEmail}
+									isOptional
+									colSpan={2}
+								/>
+							</div>
+						</SummarySection>
+					</>
 				)}
 			</div>
 		</div>
