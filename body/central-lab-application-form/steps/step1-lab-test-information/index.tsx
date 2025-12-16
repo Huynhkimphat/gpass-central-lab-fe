@@ -138,26 +138,29 @@ export const Step1LabTestInformation = () => {
 							required
 							className="sm:flex-row sm:gap-8"
 						>
-							{({ value, onChange }) => (
-								<>
-									{requiredReportInOptions.map((option) => (
-										<Field.Item key={option.value}>
-											<Field.Label className="cla-field-value flex items-center cursor-pointer">
-												<Checkbox.Root
-													value={option.value}
-													checked={value?.includes(option.value)}
-													onCheckedChange={(checked) =>
-														onChange(option.value, checked as boolean)
-													}
-												>
-													<Checkbox.Indicator>✓</Checkbox.Indicator>
-												</Checkbox.Root>
-												{option.label}
-											</Field.Label>
-										</Field.Item>
-									))}
-								</>
-							)}
+							{({ value, onChange }) => {
+								const valueSet = new Set(value);
+								return (
+									<>
+										{requiredReportInOptions.map((option) => (
+											<Field.Item key={option.value}>
+												<Field.Label className="cla-field-value flex items-center cursor-pointer">
+													<Checkbox.Root
+														value={option.value}
+														checked={valueSet.has(option.value)}
+														onCheckedChange={(checked) =>
+															onChange(option.value, checked as boolean)
+														}
+													>
+														<Checkbox.Indicator>✓</Checkbox.Indicator>
+													</Checkbox.Root>
+													{option.label}
+												</Field.Label>
+											</Field.Item>
+										))}
+									</>
+								);
+							}}
 						</CheckboxGroupController>
 
 						<RadioGroupController

@@ -45,14 +45,15 @@ export const CheckboxGroupController = <T extends FieldValues>({
 
 	const handleCheckedChange = (value: string, checked: boolean) => {
 		const currentValue = Array.isArray(field.value) ? field.value : [];
+		const valueSet = new Set<string>(currentValue);
 
 		if (checked) {
-			// Add value to array
-			field.onChange([...currentValue, value]);
+			valueSet.add(value);
 		} else {
-			// Remove value from array
-			field.onChange(currentValue.filter((v: string) => v !== value));
+			valueSet.delete(value);
 		}
+
+		field.onChange(Array.from(valueSet));
 	};
 
 	return (
