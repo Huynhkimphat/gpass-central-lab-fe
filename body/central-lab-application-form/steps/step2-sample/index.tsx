@@ -105,7 +105,7 @@ export const Step2Sample = () => {
 			>
 				{objectivesOptions.map((option) => (
 					<Field.Item key={option.value}>
-						<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
 							<Radio.Root value={option.value}>
 								<Radio.Indicator />
 							</Radio.Root>
@@ -134,7 +134,7 @@ export const Step2Sample = () => {
 			>
 				{moreInformationOptions.map((option) => (
 					<Field.Item key={option.value}>
-						<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
 							<Radio.Root value={option.value}>
 								<Radio.Indicator />
 							</Radio.Root>
@@ -164,7 +164,7 @@ export const Step2Sample = () => {
 			>
 				{containerAfterTestedOptions.map((option) => (
 					<Field.Item key={option.value}>
-						<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
 							<Radio.Root value={option.value}>
 								<Radio.Indicator />
 							</Radio.Root>
@@ -180,11 +180,11 @@ export const Step2Sample = () => {
 				control={control}
 				label="Temperature at Sample Received"
 				required
-				className="sm:flex-row sm:gap-4"
+				className="sm:flex-row sm:gap-8"
 			>
 				{temperatureAtSampleReceivedOptions.map((option) => (
 					<Field.Item key={option.value}>
-						<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
 							<Radio.Root value={option.value}>
 								<Radio.Indicator />
 							</Radio.Root>
@@ -203,7 +203,7 @@ export const Step2Sample = () => {
 			>
 				{sampleDeliveryMeansOptions.map((option) => (
 					<Field.Item key={option.value}>
-						<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+						<Field.Label className="cla-field-value flex items-center cursor-pointer">
 							<Radio.Root value={option.value}>
 								<Radio.Indicator />
 							</Radio.Root>

@@ -361,3 +361,11 @@
     animation: collapsible-up 0.2s ease-out;
   }
 }
+
+.cla-field-label {
+  @apply text-lg font-medium text-gray-800;
+}
+
+.cla-field-value {
+  @apply text-lg font-normal text-gray-800;
+}

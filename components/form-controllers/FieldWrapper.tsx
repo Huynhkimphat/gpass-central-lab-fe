@@ -28,7 +28,7 @@ export const FieldWrapper = ({
 	return (
 		<Field.Root invalid={invalid} className={className}>
 			{label && (
-				<Field.Label className="text-sm font-medium text-gray-900">
+				<Field.Label className="cla-field-label">
 					{label} {required && <span className="text-red-500">*</span>}
 				</Field.Label>
 			)}

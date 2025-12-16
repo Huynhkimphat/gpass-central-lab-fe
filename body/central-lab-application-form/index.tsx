@@ -235,17 +235,17 @@ const CentralLabApplicationForm = () => {
 			<div className="min-h-screen bg-gray-50 py-4 px-4 md:py-8 md:px-6">
 				<div className="mx-auto max-w-4xl">
 					{/* Header */}
-					<div className="bg-white rounded-lg shadow-sm p-6 mb-6">
-						<h1 className="text-2xl md:text-3xl font-bold text-primary mb-2">
+					<div className="bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6">
+						<h1 className="text-3xl md:text-4xl font-bold text-primary mb-2">
 							Central Lab Application Form
 						</h1>
-						<p className="text-sm text-gray-600">
+						<p className="text-base text-gray-600">
 							Please complete all required fields marked with an asterisk (*)
 						</p>
 					</div>
 
 					{/* Navigation */}
-					<div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+					<div className="bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6">
 						<FormNavigation
 							currentStep={currentStep}
 							totalSteps={totalSteps}
@@ -271,7 +271,7 @@ const CentralLabApplicationForm = () => {
 						onPrevious={handlePrevious}
 						onNext={handleNext}
 						isSubmitting={isSubmitting}
-						className="bg-white rounded-lg shadow-sm p-6"
+						className="bg-white rounded-lg shadow-sm p-5 md:p-6"
 					>
 						<CentralLabForm.Content>
 							{currentStep === 1 && <Step1LabTestInformation />}

@@ -28,18 +28,18 @@ export const Step3Option = () => {
 
 	return (
 		<StepContainer title="Option" description="Please select your preferences">
-			<div className="space-y-6">
+			<div className="space-y-7">
 				{/* Test Method */}
 				<RadioGroupController
 					name="step3Option.testMethod"
 					control={control}
 					label="Test Method"
 					required
-					className="sm:flex-row sm:gap-4"
+					className="sm:flex-row sm:gap-8"
 				>
 					{testMethodOptions.map((option) => (
 						<Field.Item key={option.value}>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+							<Field.Label className="cla-field-value flex items-center cursor-pointer">
 								<Radio.Root value={option.value}>
 									<Radio.Indicator />
 								</Radio.Root>
@@ -68,7 +68,7 @@ export const Step3Option = () => {
 				>
 					{paymentOptions.map((option) => (
 						<Field.Item key={option.value}>
-							<Field.Label className="flex items-center gap-2 text-sm font-normal text-gray-900 cursor-pointer">
+							<Field.Label className="cla-field-value flex items-center cursor-pointer">
 								<Radio.Root value={option.value}>
 									<Radio.Indicator />
 								</Radio.Root>
