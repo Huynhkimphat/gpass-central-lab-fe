@@ -2,12 +2,13 @@ import { Edit2 } from "lucide-react";
 import type { Step2SampleData } from "@/body/central-lab-application-form/steps/step2-sample/schema";
 import { SummaryField } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-field";
 import {
-	getContainerAfterTestedDisplayName,
-	getMoreInformationDisplayName,
-	getObjectivesDisplayName,
-	getSampleConditionDisplayName,
-	getSampleDeliveryMeansDisplayName,
-	getTemperatureDisplayName,
+	containerAfterTestedOptions,
+	getDisplayNameFromOptions,
+	moreInformationOptions,
+	objectivesOptions,
+	sampleConditionOptions,
+	sampleDeliveryMeansOptions,
+	temperatureAtSampleReceivedOptions,
 } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/utils";
 
 interface SummarySectionProps {
@@ -28,12 +29,12 @@ const SummarySection = ({
 );
 
 interface SummaryStep2Props {
-	handleEdit: (step: number) => void;
+	onHandleEdit: (step: number) => void;
 	step2Sample: Step2SampleData;
 }
 
 export const SummaryStep2 = ({
-	handleEdit,
+	onHandleEdit,
 	step2Sample,
 }: SummaryStep2Props) => {
 	return (
@@ -42,7 +43,7 @@ export const SummaryStep2 = ({
 				<h3 className="text-xl font-semibold text-primary">Sample</h3>
 				<button
 					type="button"
-					onClick={() => handleEdit(2)}
+					onClick={() => onHandleEdit(2)}
 					className="flex items-center gap-1 text-sm text-primary hover:text-primary/80"
 				>
 					<Edit2 className="size-4" />
@@ -57,7 +58,9 @@ export const SummaryStep2 = ({
 							<SummaryField
 								label="Selected Objective"
 								value={step2Sample.objectives}
-								formatter={getObjectivesDisplayName}
+								formatter={(value) =>
+									getDisplayNameFromOptions(objectivesOptions, value)
+								}
 							/>
 							{step2Sample.objectives === "other" && (
 								<SummaryField
@@ -75,7 +78,9 @@ export const SummaryStep2 = ({
 								<SummaryField
 									label="Selected Option"
 									value={step2Sample.moreInformation}
-									formatter={getMoreInformationDisplayName}
+									formatter={(value) =>
+										getDisplayNameFromOptions(moreInformationOptions, value)
+									}
 								/>
 								{step2Sample.moreInformation === "show-standard-limitation" && (
 									<SummaryField
@@ -93,7 +98,9 @@ export const SummaryStep2 = ({
 							<SummaryField
 								label="Selected Option"
 								value={step2Sample.containerAfterTested}
-								formatter={getContainerAfterTestedDisplayName}
+								formatter={(value) =>
+									getDisplayNameFromOptions(containerAfterTestedOptions, value)
+								}
 							/>
 						</SummarySection>
 
@@ -102,7 +109,12 @@ export const SummaryStep2 = ({
 							<SummaryField
 								label="Temperature"
 								value={step2Sample.temperatureAtSampleReceived}
-								formatter={getTemperatureDisplayName}
+								formatter={(value) =>
+									getDisplayNameFromOptions(
+										temperatureAtSampleReceivedOptions,
+										value,
+									)
+								}
 							/>
 						</SummarySection>
 
@@ -111,7 +123,9 @@ export const SummaryStep2 = ({
 							<SummaryField
 								label="Delivery Method"
 								value={step2Sample.sampleDeliveryMeans}
-								formatter={getSampleDeliveryMeansDisplayName}
+								formatter={(value) =>
+									getDisplayNameFromOptions(sampleDeliveryMeansOptions, value)
+								}
 							/>
 							{step2Sample.sampleDeliveryMeans === "other" && (
 								<SummaryField
@@ -162,7 +176,9 @@ export const SummaryStep2 = ({
 										<SummaryField
 											label="Condition"
 											value={sample.sampleCondition}
-											formatter={getSampleConditionDisplayName}
+											formatter={(value) =>
+												getDisplayNameFromOptions(sampleConditionOptions, value)
+											}
 										/>
 										<SummaryField
 											label="Test Items"

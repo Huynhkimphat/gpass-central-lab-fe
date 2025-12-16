@@ -1,6 +1,10 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
+import {
+	paymentOptions,
+	testMethodOptions,
+} from "@/body/central-lab-application-form/form-options";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
@@ -9,19 +13,6 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
-
-const testMethodOptions = [
-	{ value: "lab", label: "Laboratory Method" },
-	{ value: "customer", label: "Customer Method" },
-];
-
-const paymentOptions = [
-	{ value: "cash", label: "Cash" },
-	{ value: "cheque", label: "Cheque" },
-	{ value: "credit-card", label: "Credit Card" },
-	{ value: "credit", label: "Credit" },
-	{ value: "transfer", label: "Transfer" },
-];
 
 export const Step3Option = () => {
 	const { control } = useFormContext<CentralLabApplicationData>();

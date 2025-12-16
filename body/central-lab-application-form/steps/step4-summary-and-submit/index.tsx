@@ -22,7 +22,7 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 	// Watch all form data for display
 	const formData = useWatch({ control });
 
-	const handleEdit = (step: number) => {
+	const onHandleEdit = (step: number) => {
 		if (onEditStep) {
 			onEditStep(step);
 		}
@@ -39,19 +39,19 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 				<ImportantNotice />
 
 				<SummaryStep1
-					handleEdit={handleEdit}
+					onHandleEdit={onHandleEdit}
 					step1LabTestInformation={
 						step1LabTestInformation as Step1LabTestInformationData
 					}
 				/>
 
 				<SummaryStep2
-					handleEdit={handleEdit}
+					onHandleEdit={onHandleEdit}
 					step2Sample={step2Sample as Step2SampleData}
 				/>
 
 				<SummaryStep3
-					handleEdit={handleEdit}
+					onHandleEdit={onHandleEdit}
 					step3Option={step3Option as Step3OptionData}
 				/>
 

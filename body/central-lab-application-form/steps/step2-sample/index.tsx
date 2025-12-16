@@ -2,6 +2,13 @@
 
 import { Plus } from "lucide-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
+import {
+	containerAfterTestedOptions,
+	moreInformationOptions,
+	objectivesOptions,
+	sampleDeliveryMeansOptions,
+	temperatureAtSampleReceivedOptions,
+} from "@/body/central-lab-application-form/form-options";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import { Button } from "@/components/base-ui-form/button";
 import * as Field from "@/components/base-ui-form/field";
@@ -12,51 +19,6 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
-
-const objectivesOptions = [
-	{ value: "thai-fda-submit", label: "Thai FDA Submit" },
-	{ value: "general-information", label: "General Information" },
-	{ value: "research", label: "Research" },
-	{ value: "health-certificate", label: "Health Certificate" },
-	{ value: "domestic-consume", label: "Domestic Consume" },
-	{ value: "export-to-country", label: "Export to Country" },
-	{ value: "other", label: "Other" },
-];
-const moreInformationOptions = [
-	{
-		value: "show-standard-limitation",
-		label: "Show Standard Limitation (please specify)",
-	},
-	{
-		value: "show-standard-values-and-statement-of-conformity",
-		label: "Show Standard Values and Statement of Conformity (Charge)",
-	},
-	{
-		value: "the-measurement-uncertainty",
-		label: "The Measurement Uncertainty (Charge)",
-	},
-];
-const containerAfterTestedOptions = [
-	{
-		value: "sample-return",
-		label: "Sample Return (Within 15 days after sample submission)",
-	},
-	{ value: "container-return", label: "Container Return Only" },
-	{ value: "no-return", label: "No Return" },
-];
-
-const temperatureAtSampleReceivedOptions = [
-	{ value: "room", label: "Room Temperature" },
-	{ value: "chilled", label: "Chilled" },
-	{ value: "frozen", label: "Frozen" },
-];
-const sampleDeliveryMeansOptions = [
-	{ value: "clt-staff-pickup", label: "Pickup by CLT Staff" },
-	{ value: "clt-staff-sampling", label: "By CLT Staff Sampling" },
-	{ value: "hand", label: "By Hand" },
-	{ value: "logistic", label: "By Logistic" },
-	{ value: "other", label: "Other" },
-];
 
 export const Step2Sample = () => {
 	const { control, watch } = useFormContext<CentralLabApplicationData>();

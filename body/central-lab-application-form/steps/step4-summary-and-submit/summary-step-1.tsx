@@ -2,10 +2,11 @@ import { Edit2 } from "lucide-react";
 import type { Step1LabTestInformationData } from "@/body/central-lab-application-form/steps/step1-lab-test-information/schema";
 import { SummaryField } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/summary-field";
 import {
+	byPostOptions,
+	centralLabBranchOptions,
 	formatRequiredReportIn,
-	getByPostDisplayName,
-	getCentralLabDisplayName,
-	getTrInformDisplayName,
+	getDisplayNameFromOptions,
+	trInformOptions,
 } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/utils";
 
 interface SummarySectionProps {
@@ -26,12 +27,12 @@ const SummarySection = ({
 );
 
 interface SummaryStep1Props {
-	handleEdit: (step: number) => void;
+	onHandleEdit: (step: number) => void;
 	step1LabTestInformation: Step1LabTestInformationData;
 }
 
 export const SummaryStep1 = ({
-	handleEdit,
+	onHandleEdit,
 	step1LabTestInformation,
 }: SummaryStep1Props) => {
 	return (
@@ -42,7 +43,7 @@ export const SummaryStep1 = ({
 				</h3>
 				<button
 					type="button"
-					onClick={() => handleEdit(1)}
+					onClick={() => onHandleEdit(1)}
 					className="flex items-center gap-1 text-sm text-primary hover:text-primary/80"
 				>
 					<Edit2 className="size-4" />
@@ -57,7 +58,9 @@ export const SummaryStep1 = ({
 							<SummaryField
 								label="Selected Branch"
 								value={step1LabTestInformation.centralLabBranch}
-								formatter={getCentralLabDisplayName}
+								formatter={(value) =>
+									getDisplayNameFromOptions(centralLabBranchOptions, value)
+								}
 							/>
 						</SummarySection>
 
@@ -121,7 +124,9 @@ export const SummaryStep1 = ({
 								<SummaryField
 									label="Report Delivery Method"
 									value={step1LabTestInformation.trInform}
-									formatter={getTrInformDisplayName}
+									formatter={(value) =>
+										getDisplayNameFromOptions(trInformOptions, value)
+									}
 								/>
 								<SummaryField
 									label="Original TR Transfer"
@@ -134,7 +139,9 @@ export const SummaryStep1 = ({
 								<SummaryField
 									label="By Post"
 									value={step1LabTestInformation.byPost}
-									formatter={getByPostDisplayName}
+									formatter={(value) =>
+										getDisplayNameFromOptions(byPostOptions, value)
+									}
 								/>
 								{step1LabTestInformation.byPost === "other" && (
 									<SummaryField

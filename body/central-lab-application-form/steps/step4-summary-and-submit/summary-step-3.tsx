@@ -20,12 +20,12 @@ const SummarySection = ({
 );
 
 interface SummaryStep3Props {
-	handleEdit: (step: number) => void;
+	onHandleEdit: (step: number) => void;
 	step3Option: Step3OptionData;
 }
 
 export const SummaryStep3 = ({
-	handleEdit,
+	onHandleEdit,
 	step3Option,
 }: SummaryStep3Props) => {
 	return (
@@ -34,7 +34,7 @@ export const SummaryStep3 = ({
 				<h3 className="text-xl font-semibold text-primary">Option</h3>
 				<button
 					type="button"
-					onClick={() => handleEdit(3)}
+					onClick={() => onHandleEdit(3)}
 					className="flex items-center gap-1 text-sm text-primary hover:text-primary/80"
 				>
 					<Edit2 className="size-4" />

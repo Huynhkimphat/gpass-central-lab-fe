@@ -1,6 +1,12 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
+import {
+	byPostOptions,
+	centralLabBranchOptions,
+	requiredReportInOptions,
+	trInformOptions,
+} from "@/body/central-lab-application-form/form-options";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import * as Checkbox from "@/components/base-ui-form/checkbox";
 import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
@@ -13,32 +19,6 @@ import {
 	RadioGroupController,
 } from "@/components/form-controllers";
 import { FormGrid } from "@/components/form-grid";
-
-const centralLabBranchOptions = [
-	{ value: "bangkok", label: "Bangkok Branch" },
-	{ value: "chiang-mai", label: "Chiang Mai Branch" },
-	{ value: "khon-kaen", label: "Khon Kaen Branch" },
-	{ value: "songkhla", label: "Songkhla Branch" },
-	{ value: "chachoengsao", label: "Chachoengsao Branch" },
-	{ value: "samut-sakhon", label: "Samut Sakhon Branch" },
-];
-
-const requiredReportInOptions = [
-	{ value: "th", label: "Thai" },
-	{ value: "en", label: "English" },
-];
-
-const trInformOptions = [
-	{ value: "email", label: "Email" },
-	{ value: "fax", label: "Fax" },
-	{ value: "line", label: "LINE" },
-];
-
-const byPostOptions = [
-	{ value: "report-address", label: "Use Report Address" },
-	{ value: "invoice-address", label: "Use Invoice Address" },
-	{ value: "other", label: "Other Address" },
-];
 
 export const Step1LabTestInformation = () => {
 	const { control, watch } = useFormContext<CentralLabApplicationData>();
