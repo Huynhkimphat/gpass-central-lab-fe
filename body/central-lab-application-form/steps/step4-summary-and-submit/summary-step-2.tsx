@@ -38,7 +38,7 @@ export const SummaryStep2 = ({
 	step2Sample,
 }: SummaryStep2Props) => {
 	return (
-		<div className="border border-gray-200 rounded-lg p-4">
+		<div className="border border-gray-200 rounded-lg p-8">
 			<div className="flex items-center justify-between mb-4">
 				<h3 className="text-xl font-semibold text-primary">Sample</h3>
 				<button
@@ -147,7 +147,7 @@ export const SummaryStep2 = ({
 							{step2Sample.sampleList?.map((sample, index) => (
 								<div
 									key={`${sample.sampleName}-${sample.customerCode}-${index}`}
-									className="border border-gray-100 rounded-lg p-3 bg-gray-50"
+									className="border border-gray-100 rounded-lg p-3 bg-gray-50 not-first:mt-4"
 								>
 									<h5 className="font-medium text-gray-800 mb-2">
 										Sample {index + 1}

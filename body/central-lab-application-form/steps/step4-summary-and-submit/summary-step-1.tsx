@@ -36,7 +36,7 @@ export const SummaryStep1 = ({
 	step1LabTestInformation,
 }: SummaryStep1Props) => {
 	return (
-		<div className="border border-gray-200 rounded-lg p-4">
+		<div className="border border-gray-200 rounded-lg p-8">
 			<div className="flex items-center justify-between mb-4">
 				<h3 className="text-xl font-semibold text-primary">
 					Lab Test Information
