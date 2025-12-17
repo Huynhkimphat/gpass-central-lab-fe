@@ -187,6 +187,7 @@ const CentralLabApplicationForm = () => {
 	const onSubmit = async (data: CentralLabApplicationData) => {
 		try {
 			// Simulate async operation (e.g., API call)
+			// remove this, call server action to submit the form
 			await new Promise((resolve) => setTimeout(resolve, 2000));
 
 			console.log("✅ Central Lab Application validated:", data);
@@ -240,7 +241,8 @@ const CentralLabApplicationForm = () => {
 							Central Lab Application Form
 						</h1>
 						<p className="text-base text-gray-600">
-							Please complete all required fields marked with an asterisk (*)
+							Please complete all required fields marked with an asterisk
+							<span className="text-red-500 ml-1">*</span>
 						</p>
 					</div>
 

@@ -55,6 +55,7 @@ export const SummaryStep3 = ({
 									label="Remark"
 									value={step3Option.remark}
 									colSpan={2}
+									className="wrap-break-word"
 								/>
 							)}
 						</div>

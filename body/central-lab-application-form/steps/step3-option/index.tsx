@@ -44,7 +44,7 @@ export const Step3Option = () => {
 				<TextareaController
 					name="step3Option.remark"
 					control={control}
-					label="Remark"
+					label="Note"
 					placeholder="Enter any remarks (max 1000 characters)"
 					maxLength={1000}
 					rows={6}
