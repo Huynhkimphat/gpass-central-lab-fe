@@ -25,6 +25,7 @@
 		"@hookform/resolvers": "^5.2.2",
 		"@radix-ui/react-slot": "^1.2.3",
 		"@tanstack/react-form": "^1.27.1",
+		"change-case": "^5.4.4",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"framer-motion": "^12.23.25",

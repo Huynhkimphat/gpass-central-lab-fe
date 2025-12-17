@@ -1,8 +1,15 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef } from "react";
+import {
+	startTransition,
+	useEffect,
+	useOptimistic,
+	useRef,
+	useState,
+} from "react";
 import { useForm } from "react-hook-form";
+import { submitCentralLabApplication } from "@/body/central-lab-application-form/action";
 import { FormProvider } from "@/body/central-lab-application-form/context";
 import { useFormStep } from "@/body/central-lab-application-form/hooks/use-form-step";
 import { useFormStorage } from "@/body/central-lab-application-form/hooks/use-form-storage";
@@ -18,7 +25,7 @@ import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
 
-const CentralLabApplicationForm = () => {
+const CentralLabApplicationForm = ({ apiUrl }: { apiUrl: string }) => {
 	const toastManager = useToastManager();
 	const {
 		currentStep,
@@ -30,6 +37,17 @@ const CentralLabApplicationForm = () => {
 		isLastStep,
 	} = useFormStep();
 	const { formData, isLoaded, updateFormData, clearStorage } = useFormStorage();
+
+	// Track submissions with optimistic updates
+	const [submissions, setSubmissions] = useState<CentralLabApplicationData[]>(
+		[],
+	);
+	const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
+		submissions,
+		(currentSubmissions, newSubmission: CentralLabApplicationData) => {
+			return [...currentSubmissions, newSubmission];
+		},
+	);
 
 	// Initialize react-hook-form with Zod resolver
 	const methods = useForm<CentralLabApplicationData>({
@@ -185,33 +203,42 @@ const CentralLabApplicationForm = () => {
 	 * Handle final Submit button click - submits entire form
 	 */
 	const onSubmit = async (data: CentralLabApplicationData) => {
-		try {
-			// Simulate async operation (e.g., API call)
-			// remove this, call server action to submit the form
-			await new Promise((resolve) => setTimeout(resolve, 2000));
+		startTransition(async () => {
+			addOptimisticSubmission(data);
 
-			console.log("✅ Central Lab Application validated:", data);
+			const result = await submitCentralLabApplication(data);
 
-			clearStorage();
-			toastManager.add({
-				type: "success",
-				description: "Central Lab Application submitted successfully!",
-			});
+			if (result.success && result.data) {
+				// Update actual submissions state
+				setSubmissions((prev) => [
+					...prev,
+					result.data.validatedData as CentralLabApplicationData,
+				]);
 
-			// Reset form and go to step 1
-			reset();
-			goToStep(1);
-		} catch (error) {
-			console.error("❌ Central Lab Application error:", error);
+				// Clear form storage and reset
+				clearStorage();
+				reset();
+				goToStep(1);
 
-			toastManager.add({
-				type: "error",
-				description:
-					error instanceof Error
-						? error.message
-						: "An unexpected error occurred. Please try again.",
-			});
-		}
+				// TODO: For testing only, remove this later
+				toastManager.add({
+					type: "success",
+					description: result.message,
+					data: {
+						title: "Follow below url to view your application",
+						url: `${apiUrl}/central-lab/v1/applications/${result.id}`,
+					},
+				});
+			} else {
+				// Remove optimistic update on error by resetting submissions
+				// (optimistic state will sync with actual state)
+				toastManager.add({
+					type: "error",
+					description: result.message,
+					data: result.errors,
+				});
+			}
+		});
 	};
 
 	const handleStepClick = (step: number) => {
@@ -244,6 +271,12 @@ const CentralLabApplicationForm = () => {
 							Please complete all required fields marked with an asterisk
 							<span className="text-red-500 ml-1">*</span>
 						</p>
+						{optimisticSubmissions.length > 0 && (
+							<p className="text-sm text-green-600 mt-2">
+								{optimisticSubmissions.length} submission
+								{optimisticSubmissions.length > 1 ? "s" : ""} processed
+							</p>
+						)}
 					</div>
 
 					{/* Navigation */}
