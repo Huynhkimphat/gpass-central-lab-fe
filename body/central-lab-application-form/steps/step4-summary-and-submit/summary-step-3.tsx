@@ -29,7 +29,7 @@ export const SummaryStep3 = ({
 	step3Option,
 }: SummaryStep3Props) => {
 	return (
-		<div className="border border-gray-200 rounded-lg p-4">
+		<div className="border border-gray-200 rounded-lg p-8">
 			<div className="flex items-center justify-between mb-3">
 				<h3 className="text-xl font-semibold text-primary">Option</h3>
 				<button
@@ -55,6 +55,7 @@ export const SummaryStep3 = ({
 									label="Remark"
 									value={step3Option.remark}
 									colSpan={2}
+									className="wrap-break-word"
 								/>
 							)}
 						</div>

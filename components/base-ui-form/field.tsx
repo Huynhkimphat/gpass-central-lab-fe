@@ -41,7 +41,7 @@ export const Control = React.forwardRef<HTMLInputElement, Field.Control.Props>(
 			<Field.Control
 				ref={forwardedRef}
 				className={clsx(
-					"h-10 md:h-12 w-full rounded-lg bg-[canvas] border border-gray-200 px-3.5 text-lg text-gray-900 focus:outline focus:outline-2 focus:-outline-offset-1 focus:outline-blue-800",
+					"h-10 md:h-12 w-full rounded-lg bg-[canvas] border border-gray-200 px-3.5 text-lg text-gray-900 focus:outline-2 focus:-outline-offset-1 focus:outline-blue-800",
 					className,
 				)}
 				{...props}
