@@ -1,45 +1,23 @@
-import liff from "@line/liff";
-import { useEffect, useState } from "react";
-import { initLiff } from "@/lib/liff";
+import { useEffect } from "react";
+import { useLiffContext } from "@/providers/liff-context";
 
-interface LiffAppProfile {
-	userId: string;
-	displayName: string;
-	pictureUrl?: string;
-}
-
-export const useLiffApp = (liffId: string) => {
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
-	const [profile, setProfile] = useState<LiffAppProfile | null>(null);
+/**
+ * Hook to access LIFF functionality with conditional initialization
+ * @param shouldInit - Whether to initialize LIFF on mount (default: false)
+ */
+export const useLiff = (shouldInit = false) => {
+	const { isLoading, error, profile, initializeLiff } = useLiffContext();
 
 	useEffect(() => {
-		const run = async () => {
-			try {
-				await initLiff(liffId);
+		if (shouldInit) {
+			initializeLiff();
+		}
+	}, [shouldInit, initializeLiff]);
 
-				if (!liff.isInClient()) {
-					setError("NOT_IN_LINE");
-					return;
-				}
-
-				if (!liff.isLoggedIn()) {
-					liff.login(); // redirect to LINE login
-					return;
-				}
-
-				const profile = await liff.getProfile();
-				setProfile(profile);
-			} catch (err) {
-				console.error(err);
-				setError("LIFF_INIT_FAILED");
-			} finally {
-				setLoading(false);
-			}
-		};
-
-		run();
-	}, [liffId]);
-
-	return { loading, error, profile };
+	return {
+		loading: isLoading,
+		error,
+		profile,
+		initializeLiff,
+	};
 };

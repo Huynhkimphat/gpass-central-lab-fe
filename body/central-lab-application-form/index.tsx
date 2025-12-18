@@ -24,22 +24,12 @@ import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps
 import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
-import { useLiffApp } from "@/hooks/useLiffApp";
+import { useLiff } from "@/hooks/useLiff";
+import { useConfig } from "@/providers/config-context";
 
-interface CentralLabApplicationFormProps {
-	readonly apiUrl: string;
-	readonly liffId: string;
-}
+export default function CentralLabApplicationForm() {
+	const { apiUrl } = useConfig();
 
-const CentralLabApplicationForm = ({
-	apiUrl,
-	liffId,
-}: CentralLabApplicationFormProps) => {
-	const {
-		loading: lineLoading,
-		error: lineError,
-		profile: lineProfile,
-	} = useLiffApp(liffId);
 	const toastManager = useToastManager();
 	const {
 		currentStep,
@@ -50,6 +40,14 @@ const CentralLabApplicationForm = ({
 		isFirstStep,
 		isLastStep,
 	} = useFormStep();
+
+	// Initialize LIFF only on steps 1 and 4 to minimize re-renders
+	const shouldInitLiff = currentStep === 1 || currentStep === 4;
+	const {
+		loading: lineLoading,
+		error: lineError,
+		profile: lineProfile,
+	} = useLiff(shouldInitLiff);
 	const { formData, isLoaded, updateFormData, clearStorage } = useFormStorage();
 
 	// Track submissions with optimistic updates
@@ -275,6 +273,48 @@ const CentralLabApplicationForm = ({
 		);
 	}
 
+	if (lineError) {
+		return (
+			<div className="flex items-center justify-center min-h-screen">
+				<div className="text-center max-w-md mx-auto p-6">
+					<div className="text-red-500 mb-4">
+						<svg
+							className="w-16 h-16 mx-auto"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+							role="img"
+							aria-label="Error"
+						>
+							<title>Error icon</title>
+							<path
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								strokeWidth={2}
+								d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+							/>
+						</svg>
+					</div>
+					<h2 className="text-xl font-semibold text-gray-800 mb-2">
+						LINE Login Failed
+					</h2>
+					<p className="text-gray-600 mb-6">
+						{lineError === "LIFF_ID_NOT_CONFIGURED"
+							? "LINE login is not configured. Please contact support."
+							: "Failed to initialize LINE login. Please try again."}
+					</p>
+					<button
+						type="button"
+						onClick={() => window.location.reload()}
+						className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
+					>
+						Retry
+					</button>
+				</div>
+			</div>
+		);
+	}
+
 	return (
 		<FormProvider methods={methods}>
 			<div className="min-h-screen bg-gray-50 py-4 px-4 md:py-8 md:px-6">
@@ -289,9 +329,14 @@ const CentralLabApplicationForm = ({
 							<span className="text-red-500 ml-1">*</span>
 						</p>
 						{lineProfile && (
-							<p className="text-lg font-semibold text-green-600 mt-2">
-								Logged in as {lineProfile.displayName}
-							</p>
+							<div className="mt-2">
+								<p className="text-lg font-semibold text-green-600">
+									Logged in as {lineProfile.displayName}
+								</p>
+								<p className="text-sm text-gray-500 mt-1">
+									Your LINE ID will be used to track this application.
+								</p>
+							</div>
 						)}
 						{optimisticSubmissions.length > 0 && (
 							<p className="text-sm text-green-600 mt-2">
@@ -345,6 +390,4 @@ const CentralLabApplicationForm = ({
 			</div>
 		</FormProvider>
 	);
-};
-
-export default CentralLabApplicationForm;
+}

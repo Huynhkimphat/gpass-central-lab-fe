@@ -28,9 +28,18 @@ export interface CentralLabApplicationResponse {
  */
 export async function submitCentralLabApplication(
 	data: CentralLabApplicationData,
-	lineUserId: string = "",
+	lineUserId?: string,
 ) {
 	try {
+		// Validate LINE user ID is provided
+		if (!lineUserId) {
+			return {
+				success: false,
+				message:
+					"LINE login is required to submit this application. Please ensure you are logged in.",
+			};
+		}
+
 		const validatedData = centralLabApplicationSchema.parse(data);
 
 		const payload = {
