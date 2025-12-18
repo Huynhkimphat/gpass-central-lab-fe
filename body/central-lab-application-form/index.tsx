@@ -25,6 +25,7 @@ import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
 import { useLiffApp } from "@/hooks/useLiffApp";
+import { EMPTY_VALUE } from "@/lib/constant";
 import { useConfig } from "@/providers/config-context";
 
 export default function CentralLabApplicationForm() {
@@ -334,6 +335,10 @@ export default function CentralLabApplicationForm() {
 							<div className="mt-2">
 								<p className="text-lg font-semibold text-green-600">
 									Logged in as {lineProfile.displayName}
+								</p>
+								{/* TODO: For testing only, remove this later */}
+								<p className="text-lg font-semibold text-green-600">
+									ID Token: {lineIdToken || EMPTY_VALUE}
 								</p>
 								<p className="text-sm text-gray-500 mt-1">
 									Your LINE ID will be used to track this application.
