@@ -5,8 +5,9 @@ import { useLiffContext } from "@/providers/liff-context";
  * Hook to access LIFF functionality with conditional initialization
  * @param shouldInit - Whether to initialize LIFF on mount (default: false)
  */
-export const useLiff = (shouldInit = false) => {
-	const { isLoading, error, profile, initializeLiff } = useLiffContext();
+export const useLiffApp = (shouldInit = false) => {
+	const { isLoading, error, profile, initializeLiff, idToken } =
+		useLiffContext();
 
 	useEffect(() => {
 		if (shouldInit) {
@@ -19,5 +20,6 @@ export const useLiff = (shouldInit = false) => {
 		error,
 		profile,
 		initializeLiff,
+		idToken,
 	};
 };

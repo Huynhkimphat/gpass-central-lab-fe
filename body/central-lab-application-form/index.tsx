@@ -24,7 +24,7 @@ import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps
 import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
-import { useLiff } from "@/hooks/useLiff";
+import { useLiffApp } from "@/hooks/useLiffApp";
 import { useConfig } from "@/providers/config-context";
 
 export default function CentralLabApplicationForm() {
@@ -47,7 +47,8 @@ export default function CentralLabApplicationForm() {
 		loading: lineLoading,
 		error: lineError,
 		profile: lineProfile,
-	} = useLiff(shouldInitLiff);
+		idToken: lineIdToken,
+	} = useLiffApp(shouldInitLiff);
 	const { formData, isLoaded, updateFormData, clearStorage } = useFormStorage();
 
 	// Track submissions with optimistic updates
@@ -221,6 +222,7 @@ export default function CentralLabApplicationForm() {
 			const result = await submitCentralLabApplication(
 				data,
 				lineProfile?.userId,
+				lineIdToken || undefined,
 			);
 
 			if (result.success && result.data) {

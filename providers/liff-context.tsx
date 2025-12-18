@@ -25,6 +25,7 @@ interface LiffContextValue {
 	error: string | null;
 	isLoggedIn: boolean;
 	profile: LiffProfile | null;
+	idToken: string | null;
 	login: () => void;
 	logout: () => void;
 	initializeLiff: () => Promise<void>;
@@ -43,6 +44,7 @@ export function LiffProvider({ children }: { children: React.ReactNode }) {
 	const [error, setError] = useState<string | null>(null);
 	const [isLoggedIn, setIsLoggedIn] = useState(false);
 	const [profile, setProfile] = useState<LiffProfile | null>(null);
+	const [idToken, setIdToken] = useState<string | null>(null);
 	const initializingRef = useRef(false);
 	const initializedRef = useRef(false);
 
@@ -72,8 +74,10 @@ export function LiffProvider({ children }: { children: React.ReactNode }) {
 
 			if (liffInstance.isLoggedIn()) {
 				const profileData = await liffInstance.getProfile();
+				const idToken = liffInstance.getIDToken();
 				startTransition(() => {
 					setProfile(profileData);
+					setIdToken(idToken);
 				});
 			}
 
@@ -100,6 +104,7 @@ export function LiffProvider({ children }: { children: React.ReactNode }) {
 			startTransition(() => {
 				setIsLoggedIn(false);
 				setProfile(null);
+				setIdToken(null);
 			});
 		}
 	}, [liff]);
@@ -110,6 +115,7 @@ export function LiffProvider({ children }: { children: React.ReactNode }) {
 		error,
 		isLoggedIn,
 		profile,
+		idToken,
 		login,
 		logout,
 		initializeLiff,

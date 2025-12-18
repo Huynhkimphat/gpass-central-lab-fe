@@ -29,10 +29,11 @@ export interface CentralLabApplicationResponse {
 export async function submitCentralLabApplication(
 	data: CentralLabApplicationData,
 	lineUserId?: string,
+	lineIdToken?: string,
 ) {
 	try {
 		// Validate LINE user ID is provided
-		if (!lineUserId) {
+		if (!lineUserId || !lineIdToken) {
 			return {
 				success: false,
 				message:
@@ -45,6 +46,7 @@ export async function submitCentralLabApplication(
 		const payload = {
 			content: validatedData,
 			userLineId: lineUserId,
+			userLineIdToken: lineIdToken,
 			status: "draft",
 		};
 
