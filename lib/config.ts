@@ -25,5 +25,6 @@ export function getConfig(): AppConfig {
 		featureFlags: {
 			experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
 		},
+		liffId: process.env.GPASS_CENTRAL_LAB_LIFF_ID || "",
 	};
 }

@@ -13,4 +13,7 @@ export interface AppConfig {
 	featureFlags: {
 		[key: string]: boolean;
 	};
+
+	// LIFF Configuration
+	liffId: string;
 }

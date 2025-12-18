@@ -24,8 +24,20 @@ import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps
 import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
+import { useLiff } from "@/hooks/useLiff";
 
-const CentralLabApplicationForm = ({ apiUrl }: { apiUrl: string }) => {
+const CentralLabApplicationForm = ({
+	apiUrl,
+	liffId,
+}: {
+	apiUrl: string;
+	liffId: string;
+}) => {
+	const {
+		loading: lineLoading,
+		error: lineError,
+		profile: lineProfile,
+	} = useLiff(liffId);
 	const toastManager = useToastManager();
 	const {
 		currentStep,
@@ -206,7 +218,10 @@ const CentralLabApplicationForm = ({ apiUrl }: { apiUrl: string }) => {
 		startTransition(async () => {
 			addOptimisticSubmission(data);
 
-			const result = await submitCentralLabApplication(data);
+			const result = await submitCentralLabApplication(
+				data,
+				lineProfile?.userId,
+			);
 
 			if (result.success && result.data) {
 				// Update actual submissions state
@@ -247,7 +262,7 @@ const CentralLabApplicationForm = ({ apiUrl }: { apiUrl: string }) => {
 		}
 	};
 
-	if (!isLoaded) {
+	if (!isLoaded || lineLoading) {
 		return (
 			<div className="flex items-center justify-center min-h-screen">
 				<div className="text-center">
@@ -271,6 +286,11 @@ const CentralLabApplicationForm = ({ apiUrl }: { apiUrl: string }) => {
 							Please complete all required fields marked with an asterisk
 							<span className="text-red-500 ml-1">*</span>
 						</p>
+						{lineProfile && (
+							<p className="text-lg font-semibold text-green-600 mt-2">
+								Logged in as {lineProfile.displayName}
+							</p>
+						)}
 						{optimisticSubmissions.length > 0 && (
 							<p className="text-sm text-green-600 mt-2">
 								{optimisticSubmissions.length} submission

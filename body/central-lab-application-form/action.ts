@@ -28,13 +28,14 @@ export interface CentralLabApplicationResponse {
  */
 export async function submitCentralLabApplication(
 	data: CentralLabApplicationData,
+	lineUserId: string = "",
 ) {
 	try {
 		const validatedData = centralLabApplicationSchema.parse(data);
 
 		const payload = {
 			content: validatedData,
-			userLineId: "", // TODO: get line id from liff
+			userLineId: lineUserId,
 			status: "draft",
 		};
 
