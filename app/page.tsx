@@ -1,6 +1,5 @@
 import AppForm from "@/body/app-form";
 import Header from "@/components/Header";
-import { useLiff } from "@/hooks/useLiff";
 import { getConfig } from "@/lib/config";
 
 export default async function HomePage() {

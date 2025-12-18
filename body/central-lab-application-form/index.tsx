@@ -24,20 +24,22 @@ import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps
 import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
-import { useLiff } from "@/hooks/useLiff";
+import { useLiffApp } from "@/hooks/useLiffApp";
+
+interface CentralLabApplicationFormProps {
+	readonly apiUrl: string;
+	readonly liffId: string;
+}
 
 const CentralLabApplicationForm = ({
 	apiUrl,
 	liffId,
-}: {
-	apiUrl: string;
-	liffId: string;
-}) => {
+}: CentralLabApplicationFormProps) => {
 	const {
 		loading: lineLoading,
 		error: lineError,
 		profile: lineProfile,
-	} = useLiff(liffId);
+	} = useLiffApp(liffId);
 	const toastManager = useToastManager();
 	const {
 		currentStep,

@@ -2,14 +2,16 @@ import liff from "@line/liff";
 import { useEffect, useState } from "react";
 import { initLiff } from "@/lib/liff";
 
-export const useLiff = (liffId: string) => {
+interface LiffAppProfile {
+	userId: string;
+	displayName: string;
+	pictureUrl?: string;
+}
+
+export const useLiffApp = (liffId: string) => {
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);
-	const [profile, setProfile] = useState<{
-		userId: string;
-		displayName: string;
-		pictureUrl?: string;
-	} | null>(null);
+	const [profile, setProfile] = useState<LiffAppProfile | null>(null);
 
 	useEffect(() => {
 		const run = async () => {
