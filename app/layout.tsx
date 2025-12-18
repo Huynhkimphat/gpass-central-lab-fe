@@ -1,6 +1,7 @@
 import { Geist } from "next/font/google";
 import { getLocale } from "@/lib/server-i18n";
 import ConfigWrapper from "@/providers/config-wrapper";
+import { LiffProvider } from "@/providers/liff-context";
 import LocaleWrapper from "@/providers/locale-wrapper";
 import "./globals.css";
 
@@ -20,7 +21,9 @@ export default async function RootLayout({
 		<html lang={locale}>
 			<body className={`${geistSans.className} root`}>
 				<ConfigWrapper>
-					<LocaleWrapper>{children}</LocaleWrapper>
+					<LiffProvider>
+						<LocaleWrapper>{children}</LocaleWrapper>
+					</LiffProvider>
 				</ConfigWrapper>
 			</body>
 		</html>

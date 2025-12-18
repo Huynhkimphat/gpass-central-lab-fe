@@ -28,13 +28,25 @@ export interface CentralLabApplicationResponse {
  */
 export async function submitCentralLabApplication(
 	data: CentralLabApplicationData,
+	lineUserId?: string,
+	lineIdToken?: string,
 ) {
 	try {
+		// Validate LINE user ID is provided
+		if (!lineUserId || !lineIdToken) {
+			return {
+				success: false,
+				message:
+					"LINE login is required to submit this application. Please ensure you are logged in.",
+			};
+		}
+
 		const validatedData = centralLabApplicationSchema.parse(data);
 
 		const payload = {
 			content: validatedData,
-			userLineId: "", // TODO: get line id from liff
+			userLineId: lineUserId,
+			userLineIdToken: lineIdToken,
 			status: "draft",
 		};
 
