@@ -332,9 +332,9 @@ export default function CentralLabApplicationForm() {
 							<span className="text-red-500 ml-1">*</span>
 						</p>
 						{lineProfile && (
-							<div className="mt-2">
+							<div className="mt-2 wrap-break-word">
 								<p className="text-lg font-semibold text-green-600">
-									Logged in as {lineProfile.displayName}
+									Logged in as {lineProfile.displayName} - {lineProfile.userId}
 								</p>
 								{/* TODO: For testing only, remove this later */}
 								<p className="text-lg font-semibold text-green-600">
