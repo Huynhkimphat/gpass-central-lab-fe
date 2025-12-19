@@ -15,6 +15,7 @@ import { useFormStep } from "@/body/central-lab-application-form/hooks/use-form-
 import { useFormStorage } from "@/body/central-lab-application-form/hooks/use-form-storage";
 import {
 	type CentralLabApplicationData,
+	centralLabApplicationDefaultValues,
 	centralLabApplicationSchema,
 } from "@/body/central-lab-application-form/schema";
 import { Step1LabTestInformation } from "@/body/central-lab-application-form/steps/step1-lab-test-information";
@@ -68,58 +69,7 @@ export default function CentralLabApplicationForm() {
 		resolver: zodResolver(centralLabApplicationSchema),
 		mode: "onChange",
 		defaultValues: {
-			step1LabTestInformation: {
-				centralLabBranch: "bangkok",
-				companyNameEn: "",
-				companyNameTh: "",
-				companyAddressEn: "",
-				companyAddressTh: "",
-				taxCompanyName: "",
-				taxCompanyAddress: "",
-				taxIdentificationNumber: "",
-				branchName: "",
-				requiredReportIn: [],
-				originalTRTransfer: false,
-				byPost: "report-address",
-				byPostAddress: "",
-				trInform: "email",
-				contactPersonName: "",
-				contactPersonPotision: "",
-				contactPersonTel: "",
-				contactPersonFax: "",
-				contactPersonMobile: "",
-				contactPersonLineId: "",
-				contactPersonEmail: "",
-			},
-			step2Sample: {
-				objectives: "thai-fda-submit",
-				objectivesOther: "",
-				moreInformation: "show-standard-limitation",
-				standardLimitation: "",
-				containerAfterTested: "sample-return",
-				temperatureAtSampleReceived: "room",
-				sampleDeliveryMeans: "clt-staff-pickup",
-				sampleDeliveryMeansOther: "",
-				sampleList: [
-					{
-						sampleName: "",
-						customerCode: "",
-						quantityPerContainer: 1,
-						containerUnit: "",
-						totalContainer: 1,
-						sampleCondition: "normal",
-						testItem: "",
-					},
-				],
-			},
-			step3Option: {
-				testMethod: "lab",
-				remark: "",
-				payment: "cash",
-			},
-			step4SummaryAndSubmit: {
-				sendBy: "",
-			},
+			...centralLabApplicationDefaultValues,
 			...formData,
 		},
 	});

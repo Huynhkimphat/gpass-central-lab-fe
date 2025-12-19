@@ -14,3 +14,58 @@ export const centralLabApplicationSchema = z.object({
 export type CentralLabApplicationData = z.infer<
 	typeof centralLabApplicationSchema
 >;
+
+export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
+	step1LabTestInformation: {
+		centralLabBranch: "bangkok",
+		companyNameEn: "",
+		companyNameTh: "",
+		companyAddressEn: "",
+		companyAddressTh: "",
+		taxCompanyName: "",
+		taxCompanyAddress: "",
+		taxIdentificationNumber: "",
+		branchName: "",
+		requiredReportIn: [],
+		originalTRTransfer: true,
+		byPost: "report-address",
+		byPostAddress: "",
+		trInform: "email",
+		contactPersonName: "",
+		contactPersonPotision: "",
+		contactPersonTel: "",
+		contactPersonFax: "",
+		contactPersonMobile: "",
+		contactPersonLineId: "",
+		contactPersonEmail: "",
+	},
+	step2Sample: {
+		objectives: "thai-fda-submit",
+		objectivesOther: "",
+		moreInformation: "show-standard-limitation",
+		standardLimitation: "",
+		containerAfterTested: "sample-return",
+		temperatureAtSampleReceived: "room",
+		sampleDeliveryMeans: "clt-staff-pickup",
+		sampleDeliveryMeansOther: "",
+		sampleList: [
+			{
+				sampleName: "",
+				customerCode: "",
+				quantityPerContainer: 1,
+				containerUnit: "",
+				totalContainer: 1,
+				sampleCondition: "normal",
+				testItem: "",
+			},
+		],
+	},
+	step3Option: {
+		testMethod: "lab",
+		remark: "",
+		payment: "cash",
+	},
+	step4SummaryAndSubmit: {
+		sendBy: "",
+	},
+};
