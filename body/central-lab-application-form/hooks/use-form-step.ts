@@ -21,7 +21,7 @@ export const useFormStep = () => {
 			if (step >= 1 && step <= TOTAL_STEPS) {
 				const params = new URLSearchParams(searchParams.toString());
 				params.set("step", step.toString());
-				router.push(`?${params.toString()}`, { scroll: false });
+				router.push(`?${params.toString()}`);
 			}
 		},
 		[router, searchParams],

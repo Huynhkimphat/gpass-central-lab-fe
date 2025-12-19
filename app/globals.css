@@ -362,6 +362,10 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .cla-field-label {
   @apply text-lg font-medium text-gray-800;
 }
