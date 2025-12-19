@@ -27,7 +27,6 @@ export const FormActions = ({ children }: FormActionsProps) => {
 				// isSticky is true when the natural position is NOT visible in the viewport
 				// We use a small threshold and rootMargin to ensure it feels smooth
 				setIsSticky(!entry.isIntersecting);
-				console.log(entry.isIntersecting);
 			},
 			{
 				threshold: 0,
@@ -120,7 +119,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
 			<div
 				className={cn(
 					"fixed bottom-0 left-0 right-0 z-50 p-4 pb-6 md:pb-4 ",
-					"bg-white border-none shadow-[0_0_15px_20px_rgba(255,255,255,0.8)] ",
+					"bg-white border-none shadow-[0_0_6px_10px_rgba(255,255,255,0.8)]",
 					"transition-all duration-300 ease-in-out",
 					isSticky
 						? "translate-y-0 opacity-100 visible"
