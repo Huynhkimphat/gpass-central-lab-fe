@@ -3,6 +3,19 @@ import { step1LabTestInformationSchema } from "@/body/central-lab-application-fo
 import { step2SampleSchema } from "@/body/central-lab-application-form/steps/step2-sample/schema";
 import { step3OptionSchema } from "@/body/central-lab-application-form/steps/step3-option/schema";
 import { step4SummaryAndSubmitSchema } from "@/body/central-lab-application-form/steps/step4-summary-and-submit/schema";
+import {
+	ByPostOption,
+	CentralLabBranch,
+	ContainerAfterTested,
+	DeliveryMeans,
+	MoreInformation,
+	Objective,
+	PaymentMethod,
+	SampleCondition,
+	SampleTemperature,
+	TestMethod,
+	TRInformChannel,
+} from "@/types/central-lab-form";
 
 export const centralLabApplicationSchema = z.object({
 	step1LabTestInformation: step1LabTestInformationSchema,
@@ -17,7 +30,7 @@ export type CentralLabApplicationData = z.infer<
 
 export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
 	step1LabTestInformation: {
-		centralLabBranch: "bangkok",
+		centralLabBranch: CentralLabBranch.BANGKOK,
 		companyNameEn: "",
 		companyNameTh: "",
 		companyAddressEn: "",
@@ -28,9 +41,9 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
 		branchName: "",
 		requiredReportIn: [],
 		originalTRTransfer: true,
-		byPost: "report-address",
+		byPost: ByPostOption.REPORT_ADDRESS,
 		byPostAddress: "",
-		trInform: "email",
+		trInform: TRInformChannel.EMAIL,
 		contactPersonName: "",
 		contactPersonPotision: "",
 		contactPersonTel: "",
@@ -40,13 +53,13 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
 		contactPersonEmail: "",
 	},
 	step2Sample: {
-		objectives: "thai-fda-submit",
+		objectives: Objective.THAI_FDA_SUBMIT,
 		objectivesOther: "",
-		moreInformation: "show-standard-limitation",
+		moreInformation: MoreInformation.SHOW_STANDARD_LIMITATION,
 		standardLimitation: "",
-		containerAfterTested: "sample-return",
-		temperatureAtSampleReceived: "room",
-		sampleDeliveryMeans: "clt-staff-pickup",
+		containerAfterTested: ContainerAfterTested.SAMPLE_RETURN,
+		temperatureAtSampleReceived: SampleTemperature.ROOM,
+		sampleDeliveryMeans: DeliveryMeans.CLT_STAFF_PICKUP,
 		sampleDeliveryMeansOther: "",
 		sampleList: [
 			{
@@ -55,15 +68,15 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
 				quantityPerContainer: 1,
 				containerUnit: "",
 				totalContainer: 1,
-				sampleCondition: "normal",
+				sampleCondition: SampleCondition.NORMAL,
 				testItem: "",
 			},
 		],
 	},
 	step3Option: {
-		testMethod: "lab",
+		testMethod: TestMethod.LAB,
 		remark: "",
-		payment: "cash",
+		payment: PaymentMethod.CASH,
 	},
 	step4SummaryAndSubmit: {
 		sendBy: "",

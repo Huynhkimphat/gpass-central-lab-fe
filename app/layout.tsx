@@ -4,11 +4,23 @@ import ConfigWrapper from "@/providers/config-wrapper";
 import { LiffProvider } from "@/providers/liff-context";
 import LocaleWrapper from "@/providers/locale-wrapper";
 import "./globals.css";
+import type { Metadata, Viewport } from "next";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
 	subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	maximumScale: 1,
+};
+
+export const metadata: Metadata = {
+	title: "Central Lab Application Form",
+	description: "Central Lab Application Form",
+};
 
 export default async function RootLayout({
 	children,

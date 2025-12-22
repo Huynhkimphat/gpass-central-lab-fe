@@ -1,25 +1,21 @@
 import z from "zod";
 import { REQUIRED_MESSAGE } from "@/body/central-lab-application-form/utils";
 import { phoneNumberRegex } from "@/lib/constant";
-
-const centralLabEnum = [
-	"bangkok",
-	"chiang-mai",
-	"khon-kaen",
-	"songkhla",
-	"chachoengsao",
-	"samut-sakhon",
-];
+import {
+	ByPostOption,
+	CentralLabBranch,
+	ReportLanguage,
+	TRInformChannel,
+} from "@/types/central-lab-form";
 
 export const step1LabTestInformationSchema = z
 	.object({
-		centralLabBranch: z.enum(
-			centralLabEnum,
-			"Please select at least one Central Lab",
-		),
-		companyNameEn: z.string().trim().min(1, REQUIRED_MESSAGE),
+		centralLabBranch: z.enum(CentralLabBranch, {
+			message: "Please select at least one Central Lab",
+		}),
+		companyNameEn: z.string().trim().optional(),
 		companyNameTh: z.string().trim().min(1, REQUIRED_MESSAGE),
-		companyAddressEn: z.string().trim().min(1, REQUIRED_MESSAGE),
+		companyAddressEn: z.string().trim().optional(),
 		companyAddressTh: z.string().trim().min(1, REQUIRED_MESSAGE),
 
 		taxCompanyName: z.string().trim().min(1, REQUIRED_MESSAGE),
@@ -30,15 +26,18 @@ export const step1LabTestInformationSchema = z
 		branchName: z.string().trim().min(1, REQUIRED_MESSAGE),
 
 		requiredReportIn: z
-			.array(z.enum(["en", "th"], REQUIRED_MESSAGE))
+			.array(z.enum(ReportLanguage), {
+				message: REQUIRED_MESSAGE,
+			})
 			.min(1, REQUIRED_MESSAGE),
 		originalTRTransfer: z.boolean(),
-		byPost: z.enum(
-			["report-address", "invoice-address", "other"],
-			REQUIRED_MESSAGE,
-		),
+		byPost: z.enum(ByPostOption, {
+			message: REQUIRED_MESSAGE,
+		}),
 		byPostAddress: z.string().trim().optional(),
-		trInform: z.enum(["email", "fax", "line"], REQUIRED_MESSAGE),
+		trInform: z.enum(TRInformChannel, {
+			message: REQUIRED_MESSAGE,
+		}),
 
 		contactPersonName: z.string().trim().min(1, REQUIRED_MESSAGE),
 		contactPersonPotision: z.string().trim().optional(),
@@ -62,7 +61,7 @@ export const step1LabTestInformationSchema = z
 	})
 	.refine(
 		(data) => {
-			if (data.byPost === "other") {
+			if (data.byPost === ByPostOption.OTHER) {
 				return data.byPostAddress && data.byPostAddress.trim().length > 0;
 			}
 			return true;
@@ -74,7 +73,7 @@ export const step1LabTestInformationSchema = z
 	)
 	.refine(
 		(data) => {
-			if (data.trInform === "fax") {
+			if (data.trInform === TRInformChannel.FAX) {
 				return data.contactPersonFax && data.contactPersonFax.trim().length > 0;
 			}
 			return true;
@@ -86,7 +85,7 @@ export const step1LabTestInformationSchema = z
 	)
 	.refine(
 		(data) => {
-			if (data.trInform === "line") {
+			if (data.trInform === TRInformChannel.LINE) {
 				return (
 					data.contactPersonLineId && data.contactPersonLineId.trim().length > 0
 				);
@@ -100,7 +99,7 @@ export const step1LabTestInformationSchema = z
 	)
 	.refine(
 		(data) => {
-			if (data.trInform === "email") {
+			if (data.trInform === TRInformChannel.EMAIL) {
 				return (
 					data.contactPersonEmail && data.contactPersonEmail.trim().length > 0
 				);
