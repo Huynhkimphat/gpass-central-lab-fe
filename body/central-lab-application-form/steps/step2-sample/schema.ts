@@ -1,45 +1,39 @@
 import z from "zod";
 import { REQUIRED_MESSAGE } from "@/body/central-lab-application-form/utils";
+import {
+	ContainerAfterTested,
+	DeliveryMeans,
+	MoreInformation,
+	Objective,
+	SampleCondition,
+	SampleTemperature,
+} from "@/types/central-lab-form";
 
-const objectives = [
-	"thai-fda-submit",
-	"general-information",
-	"research",
-	"health-certificate",
-	"domestic-consume",
-	"export-to-country",
-	"other",
-];
-
-const moreInformation = [
-	"show-standard-limitation",
-	"show-standard-values-and-statement-of-conformity",
-	"the-measurement-uncertainty",
-];
-
-const containerAfterTested = ["sample-return", "container-return", "no-return"];
-
-const temperatureAtSampleReceived = ["room", "chilled", "frozen"];
-const sampleDeliveryMeans = [
-	"clt-staff-pickup",
-	"clt-staff-sampling",
-	"hand",
-	"logistic",
-	"other",
-];
+// Helper to convert Enum to Zod-friendly tuple for z.enum()
+const enumToValues = <T extends Record<string, string>>(e: T) =>
+	Object.values(e) as [string, ...string[]];
 
 export const step2SampleSchema = z
 	.object({
-		objectives: z.enum(objectives, REQUIRED_MESSAGE),
+		objectives: z.enum(enumToValues(Objective), {
+			message: REQUIRED_MESSAGE,
+		}),
 		objectivesOther: z.string().trim().optional(),
-		moreInformation: z.enum(moreInformation).optional(),
+		moreInformation: z
+			.enum(MoreInformation, {
+				message: REQUIRED_MESSAGE,
+			})
+			.optional(),
 		standardLimitation: z.string().trim().optional(),
-		containerAfterTested: z.enum(containerAfterTested, REQUIRED_MESSAGE),
-		temperatureAtSampleReceived: z.enum(
-			temperatureAtSampleReceived,
-			REQUIRED_MESSAGE,
-		),
-		sampleDeliveryMeans: z.enum(sampleDeliveryMeans, REQUIRED_MESSAGE),
+		containerAfterTested: z.enum(enumToValues(ContainerAfterTested), {
+			message: REQUIRED_MESSAGE,
+		}),
+		temperatureAtSampleReceived: z.enum(enumToValues(SampleTemperature), {
+			message: REQUIRED_MESSAGE,
+		}),
+		sampleDeliveryMeans: z.enum(enumToValues(DeliveryMeans), {
+			message: REQUIRED_MESSAGE,
+		}),
 		sampleDeliveryMeansOther: z.string().trim().optional(),
 		sampleList: z
 			.array(
@@ -49,7 +43,9 @@ export const step2SampleSchema = z
 					quantityPerContainer: z.number().min(1, REQUIRED_MESSAGE),
 					containerUnit: z.string().trim().min(1, REQUIRED_MESSAGE),
 					totalContainer: z.number().min(1, REQUIRED_MESSAGE),
-					sampleCondition: z.enum(["normal", "special"], REQUIRED_MESSAGE),
+					sampleCondition: z.enum(enumToValues(SampleCondition), {
+						message: REQUIRED_MESSAGE,
+					}),
 					testItem: z.string().trim().min(1, REQUIRED_MESSAGE),
 				}),
 			)
@@ -57,7 +53,7 @@ export const step2SampleSchema = z
 	})
 	.refine(
 		(data) => {
-			if (data.objectives === "other") {
+			if (data.objectives === Objective.OTHER) {
 				return data.objectivesOther && data.objectivesOther.trim().length > 0;
 			}
 			return true;
@@ -69,7 +65,7 @@ export const step2SampleSchema = z
 	)
 	.refine(
 		(data) => {
-			if (data.moreInformation === "show-standard-limitation") {
+			if (data.moreInformation === MoreInformation.SHOW_STANDARD_LIMITATION) {
 				return (
 					data.standardLimitation && data.standardLimitation.trim().length > 0
 				);
@@ -83,7 +79,7 @@ export const step2SampleSchema = z
 	)
 	.refine(
 		(data) => {
-			if (data.sampleDeliveryMeans === "other") {
+			if (data.sampleDeliveryMeans === DeliveryMeans.OTHER) {
 				return (
 					data.sampleDeliveryMeansOther &&
 					data.sampleDeliveryMeansOther.trim().length > 0
