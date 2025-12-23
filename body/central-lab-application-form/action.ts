@@ -8,7 +8,7 @@ import {
 import { getConfig } from "@/lib/config";
 import { toCamel, toSnake } from "@/utils/transform";
 
-const { apiUrl } = getConfig();
+const { apiUrl, isLocalDev } = getConfig();
 
 export interface CentralLabApplicationResponse {
 	success: boolean;
@@ -28,12 +28,13 @@ export interface CentralLabApplicationResponse {
  */
 export async function submitCentralLabApplication(
 	data: CentralLabApplicationData,
-	lineUserId?: string,
-	lineIdToken?: string,
+	userLineId?: string,
+	userLineIdToken?: string,
 ) {
 	try {
 		// Validate LINE user ID is provided
-		if (!lineUserId || !lineIdToken) {
+		// Bypass validation for local development
+		if (!isLocalDev && (!userLineId || !userLineIdToken)) {
 			return {
 				success: false,
 				message:
@@ -45,8 +46,10 @@ export async function submitCentralLabApplication(
 
 		const payload = {
 			content: validatedData,
-			userLineId: lineUserId,
-			userLineIdToken: lineIdToken,
+			userLineId,
+			userLineIdToken,
+			contactLineId:
+				validatedData.step1LabTestInformation.contactPersonLineId || "",
 			status: "draft",
 		};
 
