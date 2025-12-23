@@ -16,4 +16,7 @@ export interface AppConfig {
 
 	// LIFF Configuration
 	liffId: string;
+
+	// Is Local Dev
+	isLocalDev: boolean;
 }
