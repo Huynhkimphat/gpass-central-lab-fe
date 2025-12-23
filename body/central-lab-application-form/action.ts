@@ -34,7 +34,7 @@ export async function submitCentralLabApplication(
 	try {
 		// Validate LINE user ID is provided
 		// Bypass validation for local development
-		if (!isLocalDev && (!userLineId || !userLineIdToken)) {
+		if (!isLocalDev && !userLineIdToken) {
 			return {
 				success: false,
 				message:
@@ -47,7 +47,6 @@ export async function submitCentralLabApplication(
 		const payload = {
 			content: validatedData,
 			userLineId,
-			userLineIdToken,
 			contactLineId:
 				validatedData.step1LabTestInformation.contactPersonLineId || "",
 			status: "draft",
@@ -57,6 +56,7 @@ export async function submitCentralLabApplication(
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
+				Authorization: `Bearer ${userLineIdToken}`,
 			},
 			body: JSON.stringify(toSnake(payload)),
 		});
