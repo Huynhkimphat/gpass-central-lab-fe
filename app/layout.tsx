@@ -5,6 +5,7 @@ import { LiffProvider } from "@/providers/liff-context";
 import LocaleWrapper from "@/providers/locale-wrapper";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import { ToastProvider } from "@/components/base-ui-form/toast";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -34,7 +35,9 @@ export default async function RootLayout({
 			<body className={`${geistSans.className} root`}>
 				<ConfigWrapper>
 					<LiffProvider>
-						<LocaleWrapper>{children}</LocaleWrapper>
+						<ToastProvider>
+							<LocaleWrapper>{children}</LocaleWrapper>
+						</ToastProvider>
 					</LiffProvider>
 				</ConfigWrapper>
 			</body>

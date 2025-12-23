@@ -28,7 +28,6 @@ export interface CentralLabApplicationResponse {
  */
 export async function submitCentralLabApplication(
 	data: CentralLabApplicationData,
-	userLineId?: string,
 	userLineIdToken?: string,
 ) {
 	try {
@@ -46,7 +45,6 @@ export async function submitCentralLabApplication(
 
 		const payload = {
 			content: validatedData,
-			userLineId,
 			contactLineId:
 				validatedData.step1LabTestInformation.contactPersonLineId || "",
 			status: "draft",
