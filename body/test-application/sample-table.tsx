@@ -1,75 +1,92 @@
+import { cn } from "@/lib/utils";
+
 export default function TestApplicationSampleTable() {
+	const headerClass =
+		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold";
+	const subHeaderStaffClass =
+		"bg-gray-50 border-b border-r border-black flex flex-col items-center justify-center p-1 text-center font-bold text-[8px]";
+	const conditionHeaderClass =
+		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal text-[7px]";
+	const cellClass =
+		"border-b border-r border-black h-8 flex items-center justify-center";
+	const lastCellInRowClass =
+		"border-b border-black h-8 flex items-center justify-center";
+
 	return (
 		<div className="col-span-12 border-r border-b border-black">
-			<table className="w-full text-[10px] border-collapse">
-				<thead>
-					{/* Row 1: Main Headers */}
-					<tr className="bg-gray-50 border-b border-black text-center font-bold">
-						<th rowSpan={3} className="border-r border-black p-1 w-8">
-							ลำดับ <br /> No.
-						</th>
-						<th rowSpan={3} className="border-r border-black p-1">
-							ชื่อตัวอย่าง / รหัสตัวอย่างลูกค้า <br /> Sample & code Names
-						</th>
-						<th rowSpan={3} className="border-r border-black p-1 w-20">
-							ปริมาณต่อ <br /> หน่วยบรรจุ / <br /> Quantity per <br /> Container
-						</th>
-						<th rowSpan={3} className="border-r border-black p-1 w-20">
-							จำนวนหน่วย <br /> บรรจุทั้งหมด / <br /> Total <br /> Container
-						</th>
-						<th rowSpan={3} className="border-r border-black p-1">
-							รายการทดสอบ / Test item
-						</th>
-						<th rowSpan={3} className="border-r border-black p-1 w-16">
-							หน่วย <br /> ทดสอบ / <br /> Unit of <br /> Testing
-						</th>
-						<th colSpan={4} className="p-1 border-black">
-							สำหรับเจ้าหน้าที่ / Staff Only
-						</th>
-					</tr>
-					{/* Row 2: Staff Sub-headers */}
-					<tr className="bg-gray-50 border-b border-black text-center text-[8px] font-bold">
-						<th rowSpan={2} className="border-l border-r border-black p-1 w-24">
-							รหัสตัวอย่าง/ <br /> Sample code
-							<div className="mt-0.5 underline">___/______</div>
-						</th>
-						<th colSpan={2} className="border-r border-black p-1">
-							สภาพตัวอย่าง
-						</th>
-						<th rowSpan={2} className="p-1 w-20 font-bold">
-							ราคา (บาท) <br /> Price (Baht)
-						</th>
-					</tr>
-					{/* Row 3: Condition Sub-headers */}
-					<tr className="bg-gray-50 border-b border-black text-center text-[7px] font-normal">
-						<th className="border-r border-black p-0.5 w-10">
-							ปกติ <br /> Normal
-						</th>
-						<th className="border-r border-black p-0.5 w-10">
-							ไม่ปกติ <br /> Defect
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					{[...Array(10)].map((_, i) => (
-						<tr
-							key={`sample-row-${i + 1}`}
-							className="border-b border-black h-8"
-						>
-							<td className="border-r border-black text-center">{i + 1}</td>
-							<td className="border-r border-black"></td>
-							<td className="border-r border-black"></td>
-							<td className="border-r border-black"></td>
-							<td className="border-r border-black"></td>
-							<td className="border-r border-black"></td>
-							<td className="border-r border-black"></td>
-							<td className="border-r border-black"></td>
-							<td className="border-r border-black"></td>
-							<td className=""></td>
-						</tr>
-					))}
-				</tbody>
-			</table>
+			<div
+				className="grid text-[10px]"
+				style={{
+					// gridTemplateColumns:
+					// 	"32px 1fr 80px 80px 1fr 64px 96px 40px 40px 80px",
+					gridTemplateColumns:
+						"0.5fr 1.5fr 0.5fr 0.5fr 2.5fr 0.5fr 1fr 0.5fr 0.5fr 1fr",
+				}}
+			>
+				{/* Row 1: Main Headers */}
+				<div className={cn(headerClass, "row-span-3")}>
+					ลำดับ <br /> No.
+				</div>
+				<div className={cn(headerClass, "row-span-3")}>
+					ชื่อตัวอย่าง / รหัสตัวอย่างลูกค้า <br /> Sample & code Names
+				</div>
+				<div className={cn(headerClass, "row-span-3")}>
+					ปริมาณต่อ <br /> หน่วยบรรจุ / <br /> Quantity per <br /> Container
+				</div>
+				<div className={cn(headerClass, "row-span-3")}>
+					จำนวนหน่วย <br /> บรรจุทั้งหมด / <br /> Total <br /> Container
+				</div>
+				<div className={cn(headerClass, "row-span-3")}>
+					รายการทดสอบ / Test item
+				</div>
+				<div className={cn(headerClass, "row-span-3")}>
+					หน่วย <br /> ทดสอบ / <br /> Unit of <br /> Testing
+				</div>
+				<div className="bg-gray-50 border-b border-black flex items-center justify-center p-1 text-center font-bold col-span-4">
+					สำหรับเจ้าหน้าที่ / Staff Only
+				</div>
+
+				{/* Row 2: Staff Sub-headers */}
+				<div
+					className={cn(
+						subHeaderStaffClass,
+						"row-span-2 col-start-7 row-start-2",
+					)}
+				>
+					รหัสตัวอย่าง/ <br /> Sample code
+					<div className="mt-0.5 underline">___/______</div>
+				</div>
+				<div className="bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold text-[8px] col-span-2 col-start-8 row-start-2">
+					สภาพตัวอย่าง
+				</div>
+				<div className="bg-gray-50 border-b border-black flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2 text-[8px]">
+					ราคา (บาท) <br /> Price (Baht)
+				</div>
+
+				{/* Row 3: Condition Sub-headers */}
+				<div className={cn(conditionHeaderClass, "col-start-8 row-start-3")}>
+					ปกติ <br /> Normal
+				</div>
+				<div className={cn(conditionHeaderClass, "col-start-9 row-start-3")}>
+					ไม่ปกติ <br /> Defect
+				</div>
+
+				{/* Body Rows */}
+				{[...Array(10)].map((_, i) => (
+					<div key={`sample-row-${i + 1}`} className="contents">
+						<div className={cellClass}>{i + 1}</div>
+						<div className={cellClass} />
+						<div className={cellClass} />
+						<div className={cellClass} />
+						<div className={cellClass} />
+						<div className={cellClass} />
+						<div className={cellClass} />
+						<div className={cellClass} />
+						<div className={cellClass} />
+						<div className={lastCellInRowClass} />
+					</div>
+				))}
+			</div>
 		</div>
 	);
 }
