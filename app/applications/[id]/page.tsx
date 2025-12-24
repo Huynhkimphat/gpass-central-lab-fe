@@ -22,24 +22,29 @@ export default function ApplicationPage({
 						rowSpan={6}
 					>
 						<div className="grid grid-cols-[auto,1fr] gap-x-2 gap-y-1 text-[10px]">
-							<span>ต้องการในรายงานผลเป็น :</span>
 							<div className="flex gap-4">
-								<span className="flex items-center gap-1">
-									<div className="w-3 h-3 border border-black" /> ไทย / Thai
-								</span>
-								<span className="flex items-center gap-1">
-									<div className="w-3 h-3 border border-black" /> อังกฤษ /
-									English
-								</span>
+								<span>ต้องการในรายงานผลเป็น :</span>
+								<div className="flex gap-4">
+									<span className="flex items-center gap-1">
+										<div className="w-3 h-3 border border-black" /> ไทย / Thai
+									</span>
+									<span className="flex items-center gap-1">
+										<div className="w-3 h-3 border border-black" /> อังกฤษ /
+										English
+									</span>
+								</div>
 							</div>
-							<span>ชื่อ-ที่อยู่ (ภาษาไทย/Thai) :</span>
-							<div className="border-b border-black border-dotted h-4 w-full" />
-							<div />
-							<div className="border-b border-black border-dotted h-4 w-full" />
-							<span>ชื่อ-ที่อยู่ (อังกฤษ/English) :</span>
-							<div className="border-b border-black border-dotted h-4 w-full" />
-							<div />
-							<div className="border-b border-black border-dotted h-4 w-full" />
+							<div className="flex gap-2">
+								<span>ชื่อ-ที่อยู่ (ภาษาไทย/Thai) :</span>
+								<div className="border-b border-black border-dotted h-4 flex-1" />
+							</div>
+							<div className="border-b border-black border-dotted h-4 w-full]" />
+
+							<div className="flex gap-2">
+								<span>ชื่อ-ที่อยู่ (อังกฤษ/English) :</span>
+								<div className="border-b border-black border-dotted h-4 flex-1" />
+							</div>
+							<div className="border-b border-black border-dotted h-4 w-full]" />
 						</div>
 					</TestApplication.Section>
 
@@ -269,40 +274,7 @@ export default function ApplicationPage({
 					</TestApplication.Section>
 
 					{/* Row 25-26: Sample Delivery Means */}
-					<TestApplication.Section
-						title="วิธีการจัดส่งตัวอย่าง / Sample Delivery Means :"
-						colSpan={12}
-						rowSpan={2}
-						layout="horizontal"
-					>
-						<div className="grid grid-cols-[1fr,1fr,auto] gap-x-8 gap-y-1 text-[9px] w-full items-start">
-							<div className="space-y-1">
-								<div className="flex items-center gap-2">
-									<div className="w-3.5 h-3.5 border border-black shrink-0 bg-[#f0f4ff]" />
-									<span>เจ้าหน้าที่ CLT ไปรับ / Pickup by CLT Staff</span>
-								</div>
-								<div className="flex items-center gap-2">
-									<div className="w-3.5 h-3.5 border border-black shrink-0 bg-[#f0f4ff]" />
-									<span>เจ้าหน้าที่ CLT ไปสุ่ม / By CLT Staff Sampling</span>
-								</div>
-							</div>
-							<div className="space-y-1">
-								<div className="flex items-center gap-2">
-									<div className="w-3.5 h-3.5 border border-black shrink-0 bg-[#f0f4ff]" />
-									<span>ส่งด้วยตนเอง / By hand</span>
-								</div>
-								<div className="flex items-center gap-2">
-									<div className="w-3.5 h-3.5 border border-black shrink-0 bg-[#f0f4ff]" />
-									<span>ส่งทางบริการขนส่งสินค้า / By Logistic</span>
-								</div>
-							</div>
-							<div className="flex items-center gap-2 h-full">
-								<div className="w-3.5 h-3.5 border border-black shrink-0 bg-[#f0f4ff]" />
-								<span className="whitespace-nowrap">อื่นๆ / Other :</span>
-								<div className="border-b border-black w-32 h-4 flex-1" />
-							</div>
-						</div>
-					</TestApplication.Section>
+					<TestApplication.SampleDeliveryMeans />
 
 					{/* Row 6: Sample Table */}
 					<TestApplication.SampleTable />
@@ -312,6 +284,7 @@ export default function ApplicationPage({
 						title="วิธีการทดสอบ / Test method :"
 						colSpan={10}
 						layout="horizontal"
+						className="-mr-px"
 					>
 						<div className="flex gap-4 text-[10px] w-full items-center">
 							<div className="flex items-center gap-1">
@@ -323,7 +296,6 @@ export default function ApplicationPage({
 								<span className="whitespace-nowrap">
 									วิธีของลูกค้า / Customer method (โปรดระบุ)
 								</span>
-								<div className="border-b border-black border-dotted flex-1 h-4" />
 							</div>
 						</div>
 					</TestApplication.Section>
@@ -334,22 +306,17 @@ export default function ApplicationPage({
 						rowSpan={3}
 						className="p-0"
 					>
-						<div className="grid grid-cols-[1fr,auto] divide-x divide-black h-full text-[10px]">
+						<div className="grid grid-cols-[1fr,auto] h-full text-[10px]">
 							<div className="flex flex-col">
-								<div className="border-b border-black p-1 flex justify-between h-[21px] items-center">
+								<div className="border-b border-black p-1 flex justify-between items-center">
 									<span>ราคา / Price</span>
 								</div>
-								<div className="border-b border-black p-1 flex justify-between h-[21px] items-center">
+								<div className="border-b border-black p-1 flex justify-between items-center">
 									<span>Vat 7%</span>
 								</div>
-								<div className="p-1 flex justify-between font-bold h-[21px] items-center">
+								<div className="p-1 flex justify-between font-bold items-center">
 									<span>รวม / Total</span>
 								</div>
-							</div>
-							<div className="w-24">
-								{/* <div className="border-b border-black h-[21px]"></div> */}
-								{/* <div className="border-b border-black h-[21px]"></div> */}
-								{/* <div className="h-[21px]"></div> */}
 							</div>
 						</div>
 					</TestApplication.Section>
@@ -358,17 +325,19 @@ export default function ApplicationPage({
 						title="หมายเหตุ/Remark :"
 						colSpan={10}
 						rowSpan={2}
+						className="-mr-px"
 						layout="horizontal"
 					>
 						<div className="flex-1 flex flex-col h-full justify-between">
-							<div className="border-b border-black border-dotted h-[21px] w-full" />
-							<div className="border-b border-black border-dotted h-[21px] w-full" />
+							<div className="border-b border-black border-dotted w-full py-1" />
+							<div className="border-b border-black border-dotted w-full py-1" />
 						</div>
 					</TestApplication.Section>
 
 					{/* Row 8: Footer */}
 					<TestApplication.Footer />
 				</TestApplication.InfoGrid>
+				<TestApplication.DocumentNumber />
 			</TestApplication>
 		</main>
 	);

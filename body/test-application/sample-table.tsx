@@ -13,16 +13,8 @@ export default function TestApplicationSampleTable() {
 		"border-b border-black h-8 flex items-center justify-center";
 
 	return (
-		<div className="col-span-12 border-r border-b border-black">
-			<div
-				className="grid text-[10px]"
-				style={{
-					// gridTemplateColumns:
-					// 	"32px 1fr 80px 80px 1fr 64px 96px 40px 40px 80px",
-					gridTemplateColumns:
-						"0.5fr 1.5fr 0.5fr 0.5fr 2.5fr 0.5fr 1fr 0.5fr 0.5fr 1fr",
-				}}
-			>
+		<div className="col-span-12 border-r border-black">
+			<div className="grid text-[10px] grid-cols-[0.5fr_1.5fr_0.5fr_0.5fr_2.5fr_0.5fr_1fr_0.5fr_0.5fr_1fr]">
 				{/* Row 1: Main Headers */}
 				<div className={cn(headerClass, "row-span-3")}>
 					ลำดับ <br /> No.
