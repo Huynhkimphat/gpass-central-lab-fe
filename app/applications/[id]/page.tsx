@@ -1,11 +1,14 @@
 import TestApplication from "@/body/test-application";
 
-export default function ApplicationPage({
-	params: _params,
-}: {
-	params: { id: string };
-}) {
-	// _params.id is available if needed for fetching data later
+export default async function ApplicationPage({
+	params,
+}: PageProps<"/applications/[id]">) {
+	const paramItems = await params;
+	const { id } = paramItems;
+
+	// TODO: fetch application data from API
+	console.log("RS id: ", id);
+
 	return (
 		<main className="min-h-screen bg-gray-100 py-8 px-4">
 			<TestApplication>
