@@ -1,10 +1,16 @@
+import Image from "@/components/image";
+
 export default function TestApplicationHeader() {
 	return (
 		<div className="flex justify-between items-start border-b pb-4 mb-4">
 			<div className="flex gap-4">
-				<div className="w-16 h-16 bg-gray-200 flex items-center justify-center text-[10px] font-bold border border-black">
-					LOGO
-				</div>
+				<Image
+					internalAsset
+					src={`/assets/central-lab-logo.png`}
+					alt="Logo"
+					width={92}
+					height={92}
+				/>
 				<div className="leading-tight">
 					<h1 className="text-xl font-bold">
 						บริษัท ห้องปฏิบัติการกลาง (ประเทศไทย) จำกัด
@@ -19,13 +25,13 @@ export default function TestApplicationHeader() {
 					สำหรับเจ้าหน้าที่ / Staff only
 				</div>
 				<div className="grid grid-cols-[auto,1fr] gap-x-2 gap-y-1">
-					<span>TA :</span>{" "}
+					<span>TA :</span>
 					<span className="border-b border-black border-dotted h-3 w-full"></span>
-					<span>วันที่รับตัวอย่าง :</span>{" "}
+					<span>วันที่รับตัวอย่าง :</span>
 					<span className="border-b border-black border-dotted h-3 w-full"></span>
-					<span>วันที่นัดรับผล :</span>{" "}
+					<span>วันที่นัดรับผล :</span>
 					<span className="border-b border-black border-dotted h-3 w-full"></span>
-					<span>SO :</span>{" "}
+					<span>SO :</span>
 					<span className="border-b border-black border-dotted h-3 w-full"></span>
 				</div>
 			</div>

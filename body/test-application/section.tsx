@@ -55,7 +55,7 @@ export default function TestApplicationSection({
 				<div className="p-1 flex  justify-center font-bold text-[10px]  text-center">
 					{title}
 				</div>
-				<div className="flex-1 p-1 flex items-center">{children}</div>
+				<div className="flex-1 p-1 flex items-start">{children}</div>
 			</div>
 		);
 	}
@@ -74,7 +74,7 @@ export default function TestApplicationSection({
 					{title}
 				</div>
 			)}
-			<div className="min-h-[40px]">{children}</div>
+			<div>{children}</div>
 		</div>
 	);
 }

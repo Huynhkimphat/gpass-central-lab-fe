@@ -283,8 +283,8 @@ export default function ApplicationPage({
 					<TestApplication.Section
 						title="วิธีการทดสอบ / Test method :"
 						colSpan={10}
+						rowSpan={1}
 						layout="horizontal"
-						className="-mr-px"
 					>
 						<div className="flex gap-4 text-[10px] w-full items-center">
 							<div className="flex items-center gap-1">
@@ -325,7 +325,6 @@ export default function ApplicationPage({
 						title="หมายเหตุ/Remark :"
 						colSpan={10}
 						rowSpan={2}
-						className="-mr-px"
 						layout="horizontal"
 					>
 						<div className="flex-1 flex flex-col h-full justify-between">
