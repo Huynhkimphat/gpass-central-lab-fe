@@ -35,9 +35,9 @@ export default async function RootLayout({
 			<body className={`${geistSans.className} root`}>
 				<ConfigWrapper>
 					<LiffProvider>
-						<ToastProvider>
-							<LocaleWrapper>{children}</LocaleWrapper>
-						</ToastProvider>
+						<LocaleWrapper>
+							<ToastProvider>{children}</ToastProvider>
+						</LocaleWrapper>
 					</LiffProvider>
 				</ConfigWrapper>
 			</body>

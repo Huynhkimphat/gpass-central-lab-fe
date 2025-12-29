@@ -1,4 +1,3 @@
-"use client";
 import TestApplication from "@/body/test-application";
 
 export default function ApplicationPage({
