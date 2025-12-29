@@ -4,9 +4,9 @@ export default function TestApplicationSampleTable() {
 	const headerClass =
 		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold";
 	const subHeaderStaffClass =
-		"bg-gray-50 border-b border-r border-black flex flex-col items-center justify-center p-1 text-center font-bold text-[8px]";
+		"bg-gray-50 border-b border-r border-black flex flex-col items-center justify-center p-1 text-center font-bold";
 	const conditionHeaderClass =
-		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal text-[7px]";
+		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal";
 	const cellClass =
 		"border-b border-r border-black h-8 flex items-center justify-center";
 	const lastCellInRowClass =
@@ -14,7 +14,12 @@ export default function TestApplicationSampleTable() {
 
 	return (
 		<div className="col-span-12 border-r border-black">
-			<div className="grid text-[10px] grid-cols-[0.5fr_1.5fr_0.5fr_0.5fr_2.5fr_0.5fr_1fr_0.5fr_0.5fr_1fr]">
+			<div
+				className={cn(
+					"grid grid-cols-[0.5fr_1.5fr_0.5fr_0.5fr_2.5fr_0.5fr_1fr_0.5fr_0.5fr_1fr]",
+					"cla-review-form-section-field-label",
+				)}
+			>
 				{/* Row 1: Main Headers */}
 				<div className={cn(headerClass, "row-span-3")}>
 					ลำดับ <br /> No.
@@ -43,23 +48,46 @@ export default function TestApplicationSampleTable() {
 					className={cn(
 						subHeaderStaffClass,
 						"row-span-2 col-start-7 row-start-2",
+						"cla-review-form-section-field-label",
 					)}
 				>
 					รหัสตัวอย่าง/ <br /> Sample code
 					<div className="mt-0.5 underline">___/______</div>
 				</div>
-				<div className="bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold text-[8px] col-span-2 col-start-8 row-start-2">
+				<div
+					className={cn(
+						"bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold col-span-2 col-start-8 row-start-2",
+						"cla-review-form-section-field-label",
+					)}
+				>
 					สภาพตัวอย่าง
 				</div>
-				<div className="bg-gray-50 border-b border-black flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2 text-[8px]">
+				<div
+					className={cn(
+						"bg-gray-50 border-b border-black flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2",
+						"cla-review-form-section-field-label",
+					)}
+				>
 					ราคา (บาท) <br /> Price (Baht)
 				</div>
 
 				{/* Row 3: Condition Sub-headers */}
-				<div className={cn(conditionHeaderClass, "col-start-8 row-start-3")}>
+				<div
+					className={cn(
+						conditionHeaderClass,
+						"col-start-8 row-start-3",
+						"cla-review-form-section-field-label",
+					)}
+				>
 					ปกติ <br /> Normal
 				</div>
-				<div className={cn(conditionHeaderClass, "col-start-9 row-start-3")}>
+				<div
+					className={cn(
+						conditionHeaderClass,
+						"col-start-9 row-start-3",
+						"cla-review-form-section-field-label",
+					)}
+				>
 					ไม่ปกติ <br /> Defect
 				</div>
 

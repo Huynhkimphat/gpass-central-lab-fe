@@ -1,4 +1,4 @@
-const leftBranches = [
+const branches = [
 	{
 		name: "TABK สาขากรุงเทพ / Bangkok Branch",
 		address: "2179 ถ.พหลโยธิน แขวงลาดยาว เขตจตุจักร กรุงเทพมหานคร 10900",
@@ -20,9 +20,6 @@ const leftBranches = [
 		fax: "038-533475",
 		email: "sample_cs@centrallabthai.com",
 	},
-];
-
-const rightBranches = [
 	{
 		name: "TACM สาขาเชียงใหม่ / Chiang Mai Branch",
 		address: "164/86 หมู่ 3 ต.ดอนแก้ว อ.แม่ริม จ.เชียงใหม่ 50180",
@@ -56,7 +53,7 @@ type Branch = {
 
 const BranchItem = ({ branch }: { branch: Branch }) => {
 	return (
-		<div className="flex items-start gap-2">
+		<div className="flex items-start gap-2 w-[45%]">
 			<div className="w-4 h-4 border border-black shrink-0" />
 			<div>
 				<p className="font-bold">{branch.name}</p>
@@ -71,19 +68,10 @@ const BranchItem = ({ branch }: { branch: Branch }) => {
 
 export default function TestApplicationBranches() {
 	return (
-		<div className="grid grid-cols-2 gap-4 text-[10px] mb-4">
-			{/* Column 1 */}
-			<div className="space-y-1">
-				{leftBranches.map((branch) => (
-					<BranchItem key={branch.name} branch={branch} />
-				))}
-			</div>
-			{/* Column 2 */}
-			<div className="space-y-1">
-				{rightBranches.map((branch) => (
-					<BranchItem key={branch.name} branch={branch} />
-				))}
-			</div>
+		<div className="flex justify-between flex-wrap text-[12px] mb-4 space-y-2">
+			{branches.map((branch) => (
+				<BranchItem key={branch.name} branch={branch} />
+			))}
 		</div>
 	);
 }

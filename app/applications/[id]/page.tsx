@@ -1,4 +1,5 @@
 import TestApplication from "@/body/test-application";
+import { cn } from "@/lib/utils";
 
 export default async function ApplicationPage({
 	params,
@@ -23,7 +24,12 @@ export default async function ApplicationPage({
 						colSpan={10}
 						rowSpan={6}
 					>
-						<div className="grid grid-cols-[auto,1fr] gap-x-2 gap-y-1 text-[10px]">
+						<div
+							className={cn(
+								"grid grid-cols-[auto,1fr] gap-x-2 gap-y-1",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							<div className="flex gap-4">
 								<span>ต้องการในรายงานผลเป็น :</span>
 								<div className="flex gap-4">
@@ -55,7 +61,9 @@ export default async function ApplicationPage({
 						colSpan={2}
 						rowSpan={6}
 					>
-						<div className="space-y-1 text-[9px]">
+						<div
+							className={cn("space-y-1", "cla-review-form-section-field-label")}
+						>
 							<div className="flex items-center gap-2">
 								<div className="w-3 h-3 border border-black" />
 								<span>มารับด้วยตัวเอง / By hand</span>
@@ -82,7 +90,12 @@ export default async function ApplicationPage({
 						colSpan={10}
 						rowSpan={3}
 					>
-						<div className="grid grid-cols-[auto,1fr,auto,1fr] gap-x-2 gap-y-1 text-[10px]">
+						<div
+							className={cn(
+								"grid grid-cols-[auto,1fr,auto,1fr] gap-x-2 gap-y-1",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							<span>เลขประจำตัวผู้เสียภาษี :</span>
 							<div className="border-b border-black border-dotted" />
 							<span>สาขาที่ :</span>
@@ -97,7 +110,12 @@ export default async function ApplicationPage({
 						colSpan={2}
 						rowSpan={2}
 					>
-						<div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] mt-1">
+						<div
+							className={cn(
+								"grid grid-cols-2 gap-x-2 gap-y-1 mt-1",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							<div className="flex items-center gap-1">
 								<div className="w-3 h-3 border border-black" /> E-mail
 							</div>
@@ -115,7 +133,12 @@ export default async function ApplicationPage({
 						colSpan={2}
 						rowSpan={2}
 					>
-						<div className="flex items-baseline gap-1 text-[10px]">
+						<div
+							className={cn(
+								"flex items-baseline gap-1",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							<span>Quotation no.:</span>
 							<span className="flex-1 border-b border-black border-dotted"></span>
 						</div>
@@ -127,7 +150,9 @@ export default async function ApplicationPage({
 						colSpan={2}
 						rowSpan={10}
 					>
-						<div className="space-y-1 text-[9px]">
+						<div
+							className={cn("space-y-1", "cla-review-form-section-field-label")}
+						>
 							{[
 								"ชื่อ-สกุล / Name :",
 								"ตำแหน่ง / Position :",
@@ -153,12 +178,17 @@ export default async function ApplicationPage({
 						colSpan={8}
 						rowSpan={4}
 					>
-						<div className="grid grid-cols-2 gap-1 text-[8px]">
+						<div
+							className={cn(
+								"grid grid-cols-2 gap-1",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							{[
 								"เพื่อยื่น ขอ อย. / Thai FDA submit",
 								"เพื่อทราบผล / General information",
 								"ขอใบรับรองสุขอนามัย / Health Certificate",
-								"งานวิจัย / Reserch",
+								"งานวิจัย / Research",
 								"จำหน่ายในประเทศ / Domestic Consume",
 								"อื่นๆ / Other :",
 								"ส่งออก / Export to Country :",
@@ -178,7 +208,12 @@ export default async function ApplicationPage({
 						// rowSpan={4} // TODO: review here
 						rowSpan={3}
 					>
-						<div className="flex items-baseline gap-1 text-[10px]">
+						<div
+							className={cn(
+								"flex items-baseline gap-1",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							<span>Name:</span>
 							<span className="flex-1 border-b border-black border-dotted"></span>
 						</div>
@@ -189,7 +224,9 @@ export default async function ApplicationPage({
 						colSpan={10}
 						rowSpan={6}
 					>
-						<div className="space-y-1 text-[9px]">
+						<div
+							className={cn("space-y-1", "cla-review-form-section-field-label")}
+						>
 							<div className="flex items-center gap-1">
 								<div className="w-3 h-3 border border-black shrink-0" />
 								<span>
@@ -221,7 +258,12 @@ export default async function ApplicationPage({
 						colSpan={2}
 						rowSpan={4}
 					>
-						<div className="grid grid-cols-1 gap-x-1 gap-y-0.5 text-[8px]">
+						<div
+							className={cn(
+								"grid grid-cols-[1fr_1fr] gap-x-1 gap-y-0.5",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							{[
 								"เงินสด / Cash",
 								"เครดิต / Credit",
@@ -231,7 +273,7 @@ export default async function ApplicationPage({
 							].map((l) => (
 								<div key={l} className="flex items-center gap-0.5">
 									<div className="w-2.5 h-2.5 border border-black shrink-0" />
-									<span className="leading-none">{l}</span>
+									<span>{l}</span>
 								</div>
 							))}
 						</div>
@@ -242,7 +284,12 @@ export default async function ApplicationPage({
 						colSpan={5}
 						rowSpan={4}
 					>
-						<div className="space-y-0.5 text-[8px]">
+						<div
+							className={cn(
+								"space-y-0.5",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							{[
 								"ขอรับคืนตัวอย่าง / Sample return (ภายใน 15 วันหลังส่งตัวอย่าง)",
 								"ขอรับคืนภาชนะบรรจุ / Container return only",
@@ -250,7 +297,7 @@ export default async function ApplicationPage({
 							].map((l) => (
 								<div key={l} className="flex items-center gap-1">
 									<div className="w-2.5 h-2.5 border border-black shrink-0" />
-									<span className="leading-none">{l}</span>
+									<span>{l}</span>
 								</div>
 							))}
 						</div>
@@ -261,7 +308,12 @@ export default async function ApplicationPage({
 						colSpan={5}
 						rowSpan={4}
 					>
-						<div className="space-y-0.5 text-[8px]">
+						<div
+							className={cn(
+								"space-y-0.5",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							{[
 								"อุณหภูมิห้อง / Room temperature",
 								"แช่เย็น / Chilled",
@@ -269,7 +321,7 @@ export default async function ApplicationPage({
 							].map((l) => (
 								<div key={l} className="flex items-center gap-1">
 									<div className="w-2.5 h-2.5 border border-black shrink-0" />
-									<span className="leading-none">{l}</span>
+									<span>{l}</span>
 								</div>
 							))}
 						</div>
@@ -288,7 +340,12 @@ export default async function ApplicationPage({
 						rowSpan={1}
 						layout="horizontal"
 					>
-						<div className="flex gap-4 text-[10px] w-full items-center">
+						<div
+							className={cn(
+								"flex gap-4 w-full items-center",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							<div className="flex items-center gap-1">
 								<div className="w-3 h-3 border border-black" />
 								<span>วิธีของห้องปฏิบัติการ / Laboratory method</span>
@@ -308,7 +365,12 @@ export default async function ApplicationPage({
 						rowSpan={3}
 						className="p-0"
 					>
-						<div className="grid grid-cols-[1fr,auto] h-full text-[10px]">
+						<div
+							className={cn(
+								"grid grid-cols-[1fr,auto] h-full",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							<div className="flex flex-col">
 								<div className="border-b border-black p-1 flex justify-between items-center">
 									<span>ราคา / Price</span>

@@ -1,5 +1,6 @@
 import TestApplication from "@/body/test-application";
 import SquareCheckbox from "@/body/test-application/square-checkbox";
+import { cn } from "@/lib/utils";
 
 export default function TestApplicationSampleDeliveryMeans() {
 	return (
@@ -9,7 +10,12 @@ export default function TestApplicationSampleDeliveryMeans() {
 			rowSpan={2}
 			layout="horizontal"
 		>
-			<div className="grid grid-cols-[1fr_1fr_1fr] gap-x-8 gap-y-1 text-[9px] w-full items-start ml-2">
+			<div
+				className={cn(
+					"grid grid-cols-[1fr_1fr_1fr] gap-x-8 gap-y-1 w-full items-start ml-2",
+					"cla-review-form-section-field-label",
+				)}
+			>
 				<div className="space-y-1">
 					<div className="flex items-center gap-2">
 						<SquareCheckbox bgColor="#f0f4ff" />

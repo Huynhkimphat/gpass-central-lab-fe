@@ -52,7 +52,12 @@ export default function TestApplicationSection({
 					className,
 				)}
 			>
-				<div className="p-1 flex  justify-center font-bold text-[10px]  text-center">
+				<div
+					className={cn(
+						"cla-review-form-section-title",
+						"p-1 flex justify-center text-center",
+					)}
+				>
 					{title}
 				</div>
 				<div className="flex-1 p-1 flex items-start">{children}</div>
@@ -70,7 +75,12 @@ export default function TestApplicationSection({
 			)}
 		>
 			{title && (
-				<div className="bg-gray-100 -m-1 mb-1 p-0.5 text-center font-bold text-[10px] border-b border-black">
+				<div
+					className={cn(
+						"cla-review-form-section-title",
+						"bg-gray-100 -m-1 mb-1 p-0.5 text-center border-b border-black",
+					)}
+				>
 					{title}
 				</div>
 			)}

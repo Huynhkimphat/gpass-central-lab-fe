@@ -373,3 +373,11 @@ html {
 .cla-field-value {
   @apply text-lg font-normal text-gray-800;
 }
+
+.cla-review-form-section-title {
+  @apply font-semibold text-sm;
+}
+
+.cla-review-form-section-field-label {
+  @apply text-xs;
+}
