@@ -172,7 +172,6 @@ export default function CentralLabApplicationForm() {
 
 			const result = await submitCentralLabApplication(
 				data,
-				lineProfile?.userId,
 				lineIdToken || undefined,
 			);
 
