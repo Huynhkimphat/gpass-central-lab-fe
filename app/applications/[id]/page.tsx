@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import TestApplication from "@/body/test-application";
+import { getApplicationById } from "@/body/test-application/action";
 import { cn } from "@/lib/utils";
 
 export default async function ApplicationPage({
@@ -7,8 +9,15 @@ export default async function ApplicationPage({
 	const paramItems = await params;
 	const { id } = paramItems;
 
-	// TODO: fetch application data from API
-	console.log("RS id: ", id);
+	try {
+		const data = await getApplicationById(id);
+		if (!data) {
+			return notFound();
+		}
+	} catch (error) {
+		console.error("Failed to fetch application detail:", error);
+		return notFound();
+	}
 
 	return (
 		<main className="min-h-screen bg-gray-100 py-8 px-4">
