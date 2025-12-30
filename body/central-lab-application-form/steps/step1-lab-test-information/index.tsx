@@ -1,290 +1,42 @@
 "use client";
 
-import { useFormContext } from "react-hook-form";
-import {
-	byPostOptions,
-	centralLabBranchOptions,
-	requiredReportInOptions,
-	trInformOptions,
-} from "@/body/central-lab-application-form/form-options";
-import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import * as Checkbox from "@/components/base-ui-form/checkbox";
-import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
-import * as Field from "@/components/base-ui-form/field";
-import * as Radio from "@/components/base-ui-form/radio";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
-import {
-	CheckboxGroupController,
-	InputController,
-	RadioGroupController,
-} from "@/components/form-controllers";
-import { FormGrid } from "@/components/form-grid";
+import { CentralLabSection } from "./components/CentralLabSection";
+import { ContactPersonSection } from "./components/ContactPersonSection";
+import { DeliverySection } from "./components/DeliverySection";
+import { TaxInvoiceSection } from "./components/TaxInvoiceSection";
+import { TestReportSection } from "./components/TestReportSection";
+import { useTaxInvoiceLogic } from "./hooks/use-tax-invoice-logic";
 
 export const Step1LabTestInformation = () => {
-	const { control, watch } = useFormContext<CentralLabApplicationData>();
-
-	// Watch conditional fields
-	const byPost = watch("step1LabTestInformation.byPost");
-	const trInform = watch("step1LabTestInformation.trInform");
+	const {
+		control,
+		sameCompanyForTaxReport,
+		setSameCompanyForTaxReport,
+		isTaxInfoRequired,
+	} = useTaxInvoiceLogic();
 
 	return (
 		<StepContainer
 			title="Lab Test Information"
 			description="Please provide your laboratory test information"
 		>
-			{/* Central Lab Selection */}
-			<CollapsibleSection title="Central Lab" defaultOpen>
-				<RadioGroupController
-					name="step1LabTestInformation.centralLabBranch"
-					control={control}
-					label="Select Central Lab"
-					required
-					className="md:grid md:grid-cols-2 md:gap-x-4"
-				>
-					{centralLabBranchOptions.map((option) => (
-						<Field.Item key={option.value}>
-							<Field.Label className="cla-field-value flex items-center gap-3 cursor-pointer">
-								<Radio.Root value={option.value}>
-									<Radio.Indicator />
-								</Radio.Root>
-								{option.label}
-							</Field.Label>
-						</Field.Item>
-					))}
-				</RadioGroupController>
-			</CollapsibleSection>
+			<CentralLabSection />
 
-			{/* Company Information for Test Report */}
-			<CollapsibleSection title="For Test Report" defaultOpen>
-				<FormGrid columns={2}>
-					<InputController
-						name="step1LabTestInformation.companyNameTh"
-						control={control}
-						label="Company Name (Thai)"
-						required
-						placeholder="Enter company name in Thai"
-					/>
+			<TestReportSection
+				sameCompanyForTaxReport={sameCompanyForTaxReport}
+				setSameCompanyForTaxReport={setSameCompanyForTaxReport}
+			/>
 
-					<InputController
-						name="step1LabTestInformation.companyNameEn"
-						control={control}
-						label="Company Name (English)"
-						placeholder="Enter company name in English"
-					/>
+			<TaxInvoiceSection
+				control={control}
+				sameCompanyForTaxReport={sameCompanyForTaxReport}
+				isTaxInfoRequired={isTaxInfoRequired}
+			/>
 
-					<InputController
-						name="step1LabTestInformation.companyAddressTh"
-						control={control}
-						label="Company Address (Thai)"
-						required
-						placeholder="Enter company address in Thai"
-					/>
+			<DeliverySection />
 
-					<InputController
-						name="step1LabTestInformation.companyAddressEn"
-						control={control}
-						label="Company Address (English)"
-						placeholder="Enter company address in English"
-					/>
-				</FormGrid>
-			</CollapsibleSection>
-
-			{/* Tax Invoice Information */}
-			<CollapsibleSection title="For Tax Invoice" defaultOpen>
-				<FormGrid columns={2}>
-					<InputController
-						name="step1LabTestInformation.taxCompanyName"
-						control={control}
-						label="Company Name"
-						required
-						placeholder="Enter company name for tax invoice"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.taxCompanyAddress"
-						control={control}
-						label="Company Address"
-						required
-						placeholder="Enter company address for tax invoice"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.taxIdentificationNumber"
-						control={control}
-						label="Taxpayer Identification Number"
-						required
-						placeholder="Enter 13-digit tax ID"
-						maxLength={13}
-					/>
-
-					<InputController
-						name="step1LabTestInformation.branchName"
-						control={control}
-						label="Branch"
-						required
-						placeholder="Enter branch name"
-					/>
-				</FormGrid>
-			</CollapsibleSection>
-
-			{/* Test Report Delivery */}
-			<CollapsibleSection title="Test Report" defaultOpen>
-				<div className="space-y-4">
-					<FormGrid columns={2}>
-						<CheckboxGroupController
-							name="step1LabTestInformation.requiredReportIn"
-							control={control}
-							label="Required Report In"
-							required
-							className="sm:flex-row sm:gap-8"
-						>
-							{({ value, onChange }) => {
-								const valueSet = new Set(value);
-								return (
-									<>
-										{requiredReportInOptions.map((option) => (
-											<Field.Item key={option.value}>
-												<Field.Label className="cla-field-value flex items-center cursor-pointer">
-													<Checkbox.Root
-														value={option.value}
-														checked={valueSet.has(option.value)}
-														onCheckedChange={(checked) =>
-															onChange(option.value, checked as boolean)
-														}
-													>
-														<Checkbox.Indicator>✓</Checkbox.Indicator>
-													</Checkbox.Root>
-													{option.label}
-												</Field.Label>
-											</Field.Item>
-										))}
-									</>
-								);
-							}}
-						</CheckboxGroupController>
-
-						<RadioGroupController
-							name="step1LabTestInformation.trInform"
-							control={control}
-							label="Test Report Inform via"
-							required
-							className="sm:flex-row sm:gap-8"
-						>
-							{trInformOptions.map((option) => (
-								<Field.Item key={option.value}>
-									<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
-										<Radio.Root value={option.value}>
-											<Radio.Indicator />
-										</Radio.Root>
-										{option.label}
-									</Field.Label>
-								</Field.Item>
-							))}
-						</RadioGroupController>
-						<RadioGroupController
-							name="step1LabTestInformation.originalTRTransfer"
-							control={control}
-							label="Original TR Transfer"
-							required
-						>
-							<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
-								<Radio.Root value={true}>
-									<Radio.Indicator />
-								</Radio.Root>
-								By hand
-							</Field.Label>
-						</RadioGroupController>
-
-						<RadioGroupController
-							name="step1LabTestInformation.byPost"
-							control={control}
-							label="By Post"
-							required
-						>
-							{byPostOptions.map((option) => (
-								<Field.Item key={option.value}>
-									<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
-										<Radio.Root value={option.value}>
-											<Radio.Indicator />
-										</Radio.Root>
-										{option.label}
-									</Field.Label>
-								</Field.Item>
-							))}
-						</RadioGroupController>
-					</FormGrid>
-
-					{byPost === "other" && (
-						<InputController
-							name="step1LabTestInformation.byPostAddress"
-							control={control}
-							label="Other Address"
-							required
-							placeholder="Enter other address"
-						/>
-					)}
-				</div>
-			</CollapsibleSection>
-
-			{/* Contact Person */}
-			<CollapsibleSection title="Contact Person" defaultOpen>
-				<FormGrid columns={2}>
-					<InputController
-						name="step1LabTestInformation.contactPersonName"
-						control={control}
-						label="Name"
-						required
-						placeholder="Enter contact person name"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.contactPersonPotision"
-						control={control}
-						label="Position"
-						placeholder="Enter position (optional)"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.contactPersonTel"
-						control={control}
-						label="Tel"
-						required
-						placeholder="Enter phone number"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.contactPersonFax"
-						control={control}
-						label="Fax"
-						required={trInform === "fax"}
-						placeholder="Enter fax number"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.contactPersonMobile"
-						control={control}
-						label="Mobile"
-						placeholder="Enter mobile number (optional)"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.contactPersonLineId"
-						control={control}
-						label="LINE ID"
-						required={trInform === "line"}
-						placeholder="Enter LINE ID"
-					/>
-
-					<InputController
-						name="step1LabTestInformation.contactPersonEmail"
-						control={control}
-						label="E-mail"
-						required={trInform === "email"}
-						type="email"
-						placeholder="Enter email address"
-					/>
-				</FormGrid>
-			</CollapsibleSection>
+			<ContactPersonSection />
 		</StepContainer>
 	);
 };

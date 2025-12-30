@@ -18,12 +18,10 @@ export const step1LabTestInformationSchema = z
 		companyAddressEn: z.string().trim().optional(),
 		companyAddressTh: z.string().trim().min(1, REQUIRED_MESSAGE),
 
-		taxCompanyName: z.string().trim().min(1, REQUIRED_MESSAGE),
-		taxCompanyAddress: z.string().trim().min(1, REQUIRED_MESSAGE),
-		taxIdentificationNumber: z
-			.string()
-			.regex(/^[0-9]{13}$/, "Invalid tax identification number"),
-		branchName: z.string().trim().min(1, REQUIRED_MESSAGE),
+		taxCompanyName: z.string().trim().optional().or(z.literal("")),
+		taxCompanyAddress: z.string().trim().optional().or(z.literal("")),
+		taxIdentificationNumber: z.string().trim().optional().or(z.literal("")),
+		branchName: z.string().trim().optional().or(z.literal("")),
 
 		requiredReportIn: z
 			.array(z.enum(ReportLanguage), {
@@ -110,7 +108,47 @@ export const step1LabTestInformationSchema = z
 			message: REQUIRED_MESSAGE,
 			path: ["contactPersonEmail"],
 		},
-	);
+	)
+	.superRefine((data, ctx) => {
+		const taxFields = [
+			{ key: "taxCompanyName", value: data.taxCompanyName },
+			{ key: "taxCompanyAddress", value: data.taxCompanyAddress },
+			{ key: "taxIdentificationNumber", value: data.taxIdentificationNumber },
+			{ key: "branchName", value: data.branchName },
+		] as const;
+
+		const filledTaxFields = taxFields.filter(
+			(field) => field.value && field.value.trim().length > 0,
+		);
+
+		if (
+			filledTaxFields.length > 0 &&
+			filledTaxFields.length < taxFields.length
+		) {
+			for (const field of taxFields) {
+				if (!field.value || field.value.trim().length === 0) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						message: REQUIRED_MESSAGE,
+						path: [field.key],
+					});
+				}
+			}
+		}
+
+		if (
+			data.taxIdentificationNumber &&
+			data.taxIdentificationNumber.trim().length > 0
+		) {
+			if (!/^[0-9]{13}$/.test(data.taxIdentificationNumber.trim())) {
+				ctx.addIssue({
+					code: z.ZodIssueCode.custom,
+					message: "Invalid tax identification number",
+					path: ["taxIdentificationNumber"],
+				});
+			}
+		}
+	});
 
 export type Step1LabTestInformationData = z.infer<
 	typeof step1LabTestInformationSchema

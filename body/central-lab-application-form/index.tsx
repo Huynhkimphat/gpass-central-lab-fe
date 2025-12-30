@@ -25,6 +25,7 @@ import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps
 import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
+import CentralLabInfo from "@/components/central-lab-info";
 import { useLiffApp } from "@/hooks/useLiffApp";
 import { EMPTY_VALUE } from "@/lib/constant";
 import { useConfig } from "@/providers/config-context";
@@ -273,6 +274,8 @@ export default function CentralLabApplicationForm() {
 				<div className="mx-auto max-w-4xl">
 					{/* Header */}
 					<div className="bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6">
+						<CentralLabInfo className="mb-8" />
+
 						<h1 className="text-3xl md:text-4xl font-bold text-primary mb-2">
 							Central Lab Application Form
 						</h1>
