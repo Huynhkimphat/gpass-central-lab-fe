@@ -71,8 +71,10 @@ export const FormActions = ({ children }: FormActionsProps) => {
 					<button
 						type="button"
 						onClick={onPrevious}
-						disabled={isFirstStep}
-						className="flex items-center justify-center gap-2 px-6 py-3 w-[45%] md:w-[40%] text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+						className={cn(
+							"flex items-center justify-center gap-2 px-6 py-3 w-[45%] md:w-[40%] text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors",
+							isFirstStep && "invisible",
+						)}
 					>
 						<ArrowLeft className="size-5" />
 						Previous
