@@ -1,4 +1,4 @@
-import SelectedStatus from "@/components/application-detail/selected-status";
+import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
 import { CentralLabBranch } from "@/types/central-lab-form";
 
 const branches = [
@@ -70,7 +70,7 @@ const BranchItem = ({
 }) => {
 	return (
 		<div className="flex items-start gap-2 w-[45%]">
-			<SelectedStatus isSelected={isSelected} />
+			<DisplayCheckboxField isSelected={isSelected} />
 			<div>
 				<p className="font-bold">{branch.name}</p>
 				<p>{branch.address}</p>
@@ -82,14 +82,19 @@ const BranchItem = ({
 	);
 };
 
-export default function TestApplicationBranches() {
+export default function TestApplicationBranches({
+	selectedBranch,
+}: {
+	selectedBranch: string;
+}) {
+	console.log(selectedBranch);
 	return (
 		<div className="flex justify-between flex-wrap text-[12px] mb-4 space-y-2">
 			{branches.map((branch) => (
 				<BranchItem
 					key={branch.name}
 					branch={branch}
-					isSelected={branch.value === CentralLabBranch.BANGKOK}
+					isSelected={branch.value === selectedBranch}
 				/>
 			))}
 		</div>

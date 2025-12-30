@@ -1,6 +1,11 @@
 import { cn } from "@/lib/utils";
+import type { SampleListItem } from "@/types/application";
 
-export default function TestApplicationSampleTable() {
+export default function TestApplicationSampleTable({
+	sampleList = [],
+}: {
+	sampleList?: SampleListItem[];
+}) {
 	const headerClass =
 		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold";
 	const subHeaderStaffClass =
@@ -8,9 +13,15 @@ export default function TestApplicationSampleTable() {
 	const conditionHeaderClass =
 		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal";
 	const cellClass =
-		"border-b border-r border-black h-8 flex items-center justify-center";
+		"border-b border-r border-black h-8 flex items-center justify-center px-1 text-center overflow-hidden";
 	const lastCellInRowClass =
 		"border-b border-black h-8 flex items-center justify-center";
+
+	// Ensure we always show at least 10 rows
+	const displayRows = [...sampleList];
+	while (displayRows.length < 10) {
+		displayRows.push({} as SampleListItem);
+	}
 
 	return (
 		<div className="col-span-12 border-r border-black">
@@ -92,14 +103,19 @@ export default function TestApplicationSampleTable() {
 				</div>
 
 				{/* Body Rows */}
-				{[...Array(10)].map((_, i) => (
+				{displayRows.map((sample, i) => (
 					<div key={`sample-row-${i + 1}`} className="contents">
 						<div className={cellClass}>{i + 1}</div>
-						<div className={cellClass} />
-						<div className={cellClass} />
-						<div className={cellClass} />
-						<div className={cellClass} />
-						<div className={cellClass} />
+						<div className={cellClass}>
+							{sample.sampleName}{" "}
+							{sample.customerCode ? `(${sample.customerCode})` : ""}
+						</div>
+						<div className={cellClass}>
+							{sample.quantityPerContainer} {sample.containerUnit}
+						</div>
+						<div className={cellClass}>{sample.totalContainer}</div>
+						<div className={cellClass}>{sample.testItem}</div>
+						<div className={cellClass}>{sample.containerUnit}</div>
 						<div className={cellClass} />
 						<div className={cellClass} />
 						<div className={cellClass} />

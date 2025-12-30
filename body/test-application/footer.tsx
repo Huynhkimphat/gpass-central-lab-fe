@@ -5,7 +5,13 @@ const BlackEmptyLine = () => {
 	return <div className="border-b border-black w-10 h-4" />;
 };
 
-export default function TestApplicationFooter() {
+export default function TestApplicationFooter({
+	sendBy,
+	tel,
+}: {
+	sendBy?: string;
+	tel?: string;
+}) {
 	return (
 		<div className="col-span-12 border-r border-b border-black bg-white">
 			{/* Top Banner */}
@@ -20,7 +26,11 @@ export default function TestApplicationFooter() {
 						<div className="flex items-center gap-1">
 							<span className="whitespace-nowrap">ผู้ส่งตัวอย่าง / Sent by :</span>
 							<div className="flex-1 flex items-center">
-								( <div className="flex-1 border-b border-black h-4" /> )
+								(
+								<div className="flex-1 border-b border-black h-4 text-center">
+									{sendBy}
+								</div>
+								)
 							</div>
 						</div>
 						<div
@@ -43,7 +53,7 @@ export default function TestApplicationFooter() {
 						</div>
 						<div className="flex items-center gap-1">
 							<span className="whitespace-nowrap">โทรศัพท์ / Tel :</span>
-							<div className="flex-1 border-b border-black h-4" />
+							<div className="flex-1 border-b border-black h-4 px-1">{tel}</div>
 						</div>
 					</div>
 				</div>

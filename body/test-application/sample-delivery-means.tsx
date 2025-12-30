@@ -1,8 +1,15 @@
 import TestApplication from "@/body/test-application";
-import SquareCheckbox from "@/body/test-application/square-checkbox";
+import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
 import { cn } from "@/lib/utils";
+import { DeliveryMeans } from "@/types/central-lab-form";
 
-export default function TestApplicationSampleDeliveryMeans() {
+export default function TestApplicationSampleDeliveryMeans({
+	deliveryMeans,
+	deliveryMeansOther,
+}: {
+	deliveryMeans?: DeliveryMeans;
+	deliveryMeansOther?: string;
+}) {
 	return (
 		<TestApplication.Section
 			title="วิธีการจัดส่งตัวอย่าง / Sample Delivery Means :"
@@ -17,29 +24,33 @@ export default function TestApplicationSampleDeliveryMeans() {
 				)}
 			>
 				<div className="space-y-1">
-					<div className="flex items-center gap-2">
-						<SquareCheckbox bgColor="#f0f4ff" />
-						<span>เจ้าหน้าที่ CLT ไปรับ / Pickup by CLT Staff</span>
-					</div>
-					<div className="flex items-center gap-2">
-						<SquareCheckbox bgColor="#f0f4ff" />
-						<span>เจ้าหน้าที่ CLT ไปสุ่ม / By CLT Staff Sampling</span>
-					</div>
+					<DisplayCheckboxField
+						isSelected={deliveryMeans === DeliveryMeans.CLT_STAFF_PICKUP}
+						label="เจ้าหน้าที่ CLT ไปรับ / Pickup by CLT Staff"
+					/>
+					<DisplayCheckboxField
+						isSelected={deliveryMeans === DeliveryMeans.CLT_STAFF_SAMPLING}
+						label="เจ้าหน้าที่ CLT ไปสุ่ม / By CLT Staff Sampling"
+					/>
 				</div>
 				<div className="space-y-1">
-					<div className="flex items-center gap-2">
-						<SquareCheckbox bgColor="#f0f4ff" />
-						<span>ส่งด้วยตนเอง / By hand</span>
-					</div>
-					<div className="flex items-center gap-2">
-						<SquareCheckbox bgColor="#f0f4ff" />
-						<span>ส่งทางบริการขนส่งสินค้า / By Logistic</span>
-					</div>
+					<DisplayCheckboxField
+						isSelected={deliveryMeans === DeliveryMeans.HAND}
+						label="ส่งด้วยตนเอง / By hand"
+					/>
+					<DisplayCheckboxField
+						isSelected={deliveryMeans === DeliveryMeans.LOGISTIC}
+						label="ส่งทางบริการขนส่งสินค้า / By Logistic"
+					/>
 				</div>
 				<div className="flex items-start gap-2 h-full">
-					<SquareCheckbox bgColor="#f0f4ff" />
-					<span className="whitespace-nowrap">อื่นๆ / Other :</span>
-					<div className="border-b border-black w-32 h-4 flex-1" />
+					<DisplayCheckboxField
+						isSelected={deliveryMeans === DeliveryMeans.OTHER}
+						label="อื่นๆ / Other :"
+					/>
+					<div className="border-b border-black w-32 h-4 flex-1">
+						{deliveryMeansOther}
+					</div>
 				</div>
 			</div>
 		</TestApplication.Section>
