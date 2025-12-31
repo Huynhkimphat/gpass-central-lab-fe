@@ -107,8 +107,8 @@ export default function TestApplicationSampleTable({
 					<div key={`sample-row-${i + 1}`} className="contents">
 						<div className={cellClass}>{i + 1}</div>
 						<div className={cellClass}>
-							{sample.sampleName}{" "}
-							{sample.customerCode ? `(${sample.customerCode})` : ""}
+							{sample.sampleName &&
+								`${sample.sampleName} (${sample.customerCode})`}
 						</div>
 						<div className={cellClass}>
 							{sample.quantityPerContainer} {sample.containerUnit}

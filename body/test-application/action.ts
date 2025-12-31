@@ -21,7 +21,7 @@ export const getApplicationById = async (
 				},
 				next: {
 					revalidate: 60,
-					tags: ["applications"],
+					tags: ["application-id"],
 				},
 			},
 		);
