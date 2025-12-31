@@ -1,10 +1,14 @@
-const leftBranches = [
+import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
+import { CentralLabBranch } from "@/types/central-lab-form";
+
+const branches = [
 	{
 		name: "TABK สาขากรุงเทพ / Bangkok Branch",
 		address: "2179 ถ.พหลโยธิน แขวงลาดยาว เขตจตุจักร กรุงเทพมหานคร 10900",
 		phone: "02-9406881-3, 02-5614388",
 		fax: "02-5794895",
 		email: "sample_bk1@centrallabthai.com",
+		value: CentralLabBranch.BANGKOK,
 	},
 	{
 		name: "TAKK สาขาขอนแก่น / Khon Kaen Branch",
@@ -12,6 +16,7 @@ const leftBranches = [
 		phone: "043-247704-6, 086-3419272",
 		fax: "043-247703",
 		email: "centrallabthai-kk@hotmail.com",
+		value: CentralLabBranch.KHON_KAEN,
 	},
 	{
 		name: "TACS สาขาฉะเชิงเทรา / Chachoengsao Branch",
@@ -19,16 +24,15 @@ const leftBranches = [
 		phone: "038-533476-9",
 		fax: "038-533475",
 		email: "sample_cs@centrallabthai.com",
+		value: CentralLabBranch.CHACHOENGSAO,
 	},
-];
-
-const rightBranches = [
 	{
 		name: "TACM สาขาเชียงใหม่ / Chiang Mai Branch",
 		address: "164/86 หมู่ 3 ต.ดอนแก้ว อ.แม่ริม จ.เชียงใหม่ 50180",
 		phone: "053-896131, 086-3419271",
 		fax: "053-896052",
 		email: "sample_cm@centrallabthai.com",
+		value: CentralLabBranch.CHIANG_MAI,
 	},
 	{
 		name: "TASK สาขาสงขลา / Songkhla Branch",
@@ -36,6 +40,7 @@ const rightBranches = [
 		phone: "074-558871-3, 086-3771636",
 		fax: "074-558870",
 		email: "sample_sk@centrallabthai.com",
+		value: CentralLabBranch.SONGKHLA,
 	},
 	{
 		name: "TASS สาขาสมุทรสาคร / Samut Sakhon Branch",
@@ -43,6 +48,7 @@ const rightBranches = [
 		phone: "034-410881-3",
 		fax: "034-410884",
 		email: "sample_ss@centrallabthai.com",
+		value: CentralLabBranch.SAMUT_SAKHON,
 	},
 ];
 
@@ -52,12 +58,19 @@ type Branch = {
 	phone: string;
 	fax: string;
 	email: string;
+	value: CentralLabBranch;
 };
 
-const BranchItem = ({ branch }: { branch: Branch }) => {
+const BranchItem = ({
+	branch,
+	isSelected,
+}: {
+	branch: Branch;
+	isSelected: boolean;
+}) => {
 	return (
-		<div className="flex items-start gap-2">
-			<div className="w-4 h-4 border border-black shrink-0" />
+		<div className="flex items-start gap-2 w-[45%]">
+			<DisplayCheckboxField isSelected={isSelected} />
 			<div>
 				<p className="font-bold">{branch.name}</p>
 				<p>{branch.address}</p>
@@ -69,21 +82,21 @@ const BranchItem = ({ branch }: { branch: Branch }) => {
 	);
 };
 
-export default function TestApplicationBranches() {
+export default function TestApplicationBranches({
+	selectedBranch,
+}: {
+	selectedBranch: string;
+}) {
+	console.log(selectedBranch);
 	return (
-		<div className="grid grid-cols-2 gap-4 text-[10px] mb-4">
-			{/* Column 1 */}
-			<div className="space-y-1">
-				{leftBranches.map((branch) => (
-					<BranchItem key={branch.name} branch={branch} />
-				))}
-			</div>
-			{/* Column 2 */}
-			<div className="space-y-1">
-				{rightBranches.map((branch) => (
-					<BranchItem key={branch.name} branch={branch} />
-				))}
-			</div>
+		<div className="flex justify-between flex-wrap text-[12px] mb-4 space-y-2">
+			{branches.map((branch) => (
+				<BranchItem
+					key={branch.name}
+					branch={branch}
+					isSelected={branch.value === selectedBranch}
+				/>
+			))}
 		</div>
 	);
 }

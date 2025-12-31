@@ -1,28 +1,44 @@
 import SquareCheckbox from "@/body/test-application/square-checkbox";
+import { cn } from "@/lib/utils";
 
 const BlackEmptyLine = () => {
 	return <div className="border-b border-black w-10 h-4" />;
 };
 
-export default function TestApplicationFooter() {
+export default function TestApplicationFooter({
+	sendBy,
+	tel,
+}: {
+	sendBy?: string;
+	tel?: string;
+}) {
 	return (
 		<div className="col-span-12 border-r border-b border-black bg-white">
 			{/* Top Banner */}
-			<div className="text-center font-bold text-[11px] py-1 border-b border-black bg-white">
+			<div className="text-center font-bold text-xs py-1 border-b border-black bg-white">
 				หากสงสัยเกี่ยวกับผลการทดสอบ กรุณาติดต่อกลับภายใน 7 วัน หลังจากได้รับใบรายงานผลทดสอบ
 			</div>
 
-			<div className="flex text-[10px]">
+			<div className={cn("cla-review-form-section-field-label", "flex")}>
 				{/* Column 1: Sent by - 30% width */}
 				<div className="w-[30%] px-2 py-2 flex flex-col justify-between border-r border-black">
 					<div className="space-y-1">
 						<div className="flex items-center gap-1">
 							<span className="whitespace-nowrap">ผู้ส่งตัวอย่าง / Sent by :</span>
 							<div className="flex-1 flex items-center">
-								( <div className="flex-1 border-b border-black h-4" /> )
+								(
+								<div className="flex-1 border-b border-black h-4 text-center">
+									{sendBy}
+								</div>
+								)
 							</div>
 						</div>
-						<div className="text-center italic text-[9px]">
+						<div
+							className={cn(
+								"text-center italic",
+								"cla-review-form-section-field-label",
+							)}
+						>
 							(ชื่อ-นามสกุล ตัวบรรจง)
 						</div>
 					</div>
@@ -37,14 +53,19 @@ export default function TestApplicationFooter() {
 						</div>
 						<div className="flex items-center gap-1">
 							<span className="whitespace-nowrap">โทรศัพท์ / Tel :</span>
-							<div className="flex-1 border-b border-black h-4" />
+							<div className="flex-1 border-b border-black h-4 px-1">{tel}</div>
 						</div>
 					</div>
 				</div>
 
 				{/* Column 2: Staff only - 30% width */}
 				<div className="w-[30%] px-2 py-2 flex flex-col">
-					<div className="text-center font-bold text-[11px] mb-1 underline">
+					<div
+						className={cn(
+							"cla-review-form-section-field-label",
+							"text-center font-bold mb-1 underline",
+						)}
+					>
 						Staff only
 					</div>
 					<div className="space-y-2 flex-1 flex flex-col">
@@ -70,7 +91,12 @@ export default function TestApplicationFooter() {
 
 				{/* Column 3: Review - 40% width */}
 				<div className="w-[40%] px-2 py-2 flex flex-col">
-					<div className="text-center font-bold underline text-[11px] mb-2">
+					<div
+						className={cn(
+							"cla-review-form-section-field-label",
+							"text-center font-bold underline mb-2",
+						)}
+					>
 						ทบทวนคำขอรับบริการ
 					</div>
 					<div
@@ -79,25 +105,47 @@ export default function TestApplicationFooter() {
 					>
 						<div className="flex items-end gap-1">
 							<SquareCheckbox />
-							<span className="text-[8.5px] leading-tight">
+							<span
+								className={cn(
+									"cla-review-form-section-field-label",
+									"leading-tight",
+								)}
+							>
 								สามารถให้บริการได้ทั้งหมด
 							</span>
 						</div>
 						<div className="flex items-end gap-1">
 							<SquareCheckbox />
-							<span className="text-[8.5px] leading-tight">
+							<span
+								className={cn(
+									"cla-review-form-section-field-label",
+									"leading-tight",
+								)}
+							>
 								ไม่สามารถให้บริการได้
 							</span>
 						</div>
 						<div className="flex items-end gap-1">
 							<SquareCheckbox />
-							<span className="text-[8.5px] leading-tight text-wrap">
+							<span
+								className={cn(
+									"cla-review-form-section-field-label",
+									"leading-tight text-wrap",
+								)}
+							>
 								สามารถให้บริการได้บางส่วนและส่งทดสอบภายนอกบางส่วน
 							</span>
 						</div>
 						<div className="flex items-end gap-1">
 							<SquareCheckbox />
-							<span className="text-[8.5px] leading-tight">ส่งทดสอบภายนอก</span>
+							<span
+								className={cn(
+									"cla-review-form-section-field-label",
+									"leading-tight",
+								)}
+							>
+								ส่งทดสอบภายนอก
+							</span>
 						</div>
 					</div>
 					<div className="m-auto">
