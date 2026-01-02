@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/base-ui-form/button";
 import Image from "@/components/image";
@@ -24,14 +25,8 @@ export const NotFound = async () => {
 					</p>
 					<Link href="/">
 						<Button className="gap-2 text-blue-500 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-base font-bold border border-blue-500">
-							Back to Homepage
-							<Image
-								internalAsset
-								src="/home.svg"
-								width={22}
-								height={22}
-								alt="Home"
-							/>
+							<ArrowLeft size={22} />
+							Back
 						</Button>
 					</Link>
 				</div>
