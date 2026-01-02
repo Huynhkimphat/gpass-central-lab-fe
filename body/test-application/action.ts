@@ -26,12 +26,13 @@ export const getApplicationById = async (
 			},
 		);
 
-		if (response.status === 404) {
-			return null;
-		}
-
 		if (!response.ok) {
-			throw new Error("Failed to fetch application data");
+			console.error(
+				`Failed to fetch application ${id}:`,
+				response.status,
+				response.statusText,
+			);
+			return null;
 		}
 
 		const result = await response.json();
@@ -39,6 +40,7 @@ export const getApplicationById = async (
 
 		return formatData.data;
 	} catch (error) {
-		throw error;
+		console.error(`Error in getApplicationById for ID ${id}:`, error);
+		return null;
 	}
 };

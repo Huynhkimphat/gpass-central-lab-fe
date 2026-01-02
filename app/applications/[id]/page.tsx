@@ -1,8 +1,8 @@
-import { notFound } from "next/navigation";
 import TestApplication from "@/body/test-application";
 import { getApplicationById } from "@/body/test-application/action";
 import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
 import DisplayTextField from "@/components/application-detail/display-text-field";
+import { NotFound } from "@/components/not-found";
 import { cn } from "@/lib/utils";
 import type { ApplicationContent } from "@/types/application";
 import {
@@ -25,7 +25,7 @@ export default async function ApplicationPage({
 
 	const applicationData = await getApplicationById(id);
 	if (!applicationData?.content) {
-		return notFound();
+		return <NotFound />;
 	}
 
 	const data: ApplicationContent = applicationData.content;
