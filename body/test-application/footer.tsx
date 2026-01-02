@@ -1,4 +1,5 @@
 import SquareCheckbox from "@/body/test-application/square-checkbox";
+import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
 import { cn } from "@/lib/utils";
 
 const BlackEmptyLine = () => {
@@ -22,7 +23,7 @@ export default function TestApplicationFooter({
 			<div className={cn("cla-review-form-section-field-label", "flex")}>
 				{/* Column 1: Sent by - 30% width */}
 				<div className="w-[30%] px-2 py-2 flex flex-col justify-between border-r border-black">
-					<div className="space-y-1">
+					<div className="space-y-1 mt-6">
 						<div className="flex items-center gap-1">
 							<span className="whitespace-nowrap">ผู้ส่งตัวอย่าง / Sent by :</span>
 							<div className="flex-1 flex items-center">
@@ -43,7 +44,7 @@ export default function TestApplicationFooter({
 						</div>
 					</div>
 					<div className="space-y-1">
-						<div className="flex items-center gap-1">
+						<div className="flex items-center justify-between gap-1">
 							<span className="whitespace-nowrap">วันที่ / Date :</span>
 							<div className="flex items-center gap-1">
 								<BlackEmptyLine /> /
@@ -51,9 +52,9 @@ export default function TestApplicationFooter({
 								<BlackEmptyLine />
 							</div>
 						</div>
-						<div className="flex items-center gap-1">
+						<div className="flex items-center justify-between gap-1">
 							<span className="whitespace-nowrap">โทรศัพท์ / Tel :</span>
-							<div className="flex-1 border-b border-black h-4 px-1">{tel}</div>
+							<div className="flex h-4 px-1">{tel}</div>
 						</div>
 					</div>
 				</div>
@@ -63,7 +64,7 @@ export default function TestApplicationFooter({
 					<div
 						className={cn(
 							"cla-review-form-section-field-label",
-							"text-center font-bold mb-1 underline",
+							"text-center font-bold mb-2 underline",
 						)}
 					>
 						Staff only
@@ -103,50 +104,19 @@ export default function TestApplicationFooter({
 						className="grid gap-x-2 gap-y-1 mb-2"
 						style={{ gridTemplateColumns: "1.4fr 0.6fr" }}
 					>
-						<div className="flex items-end gap-1">
-							<SquareCheckbox />
-							<span
-								className={cn(
-									"cla-review-form-section-field-label",
-									"leading-tight",
-								)}
-							>
-								สามารถให้บริการได้ทั้งหมด
-							</span>
-						</div>
-						<div className="flex items-end gap-1">
-							<SquareCheckbox />
-							<span
-								className={cn(
-									"cla-review-form-section-field-label",
-									"leading-tight",
-								)}
-							>
-								ไม่สามารถให้บริการได้
-							</span>
-						</div>
-						<div className="flex items-end gap-1">
-							<SquareCheckbox />
-							<span
-								className={cn(
-									"cla-review-form-section-field-label",
-									"leading-tight text-wrap",
-								)}
-							>
-								สามารถให้บริการได้บางส่วนและส่งทดสอบภายนอกบางส่วน
-							</span>
-						</div>
-						<div className="flex items-end gap-1">
-							<SquareCheckbox />
-							<span
-								className={cn(
-									"cla-review-form-section-field-label",
-									"leading-tight",
-								)}
-							>
-								ส่งทดสอบภายนอก
-							</span>
-						</div>
+						<DisplayCheckboxField
+							label="สามารถให้บริการได้ทั้งหมด"
+							isSelected={false}
+						/>
+						<DisplayCheckboxField
+							label="ไม่สามารถให้บริการได้"
+							isSelected={false}
+						/>
+						<DisplayCheckboxField
+							label="สามารถให้บริการได้บางส่วนและส่งทดสอบภายนอกบางส่วน"
+							isSelected={false}
+						/>
+						<DisplayCheckboxField label="ส่งทดสอบภายนอก" isSelected={false} />
 					</div>
 					<div className="m-auto">
 						<div className="flex items-center gap-1">
