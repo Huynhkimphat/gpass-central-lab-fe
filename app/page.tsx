@@ -1,6 +1,5 @@
 import AppForm from "@/body/app-form";
 import Header from "@/components/Header";
-import { getConfig } from "@/lib/config";
 
 export default async function HomePage() {
 	return (

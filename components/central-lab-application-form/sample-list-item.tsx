@@ -25,7 +25,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 	const { control } = useFormContext<CentralLabApplicationData>();
 
 	return (
-		<div className="border border-gray-200 rounded-lg p-4 bg-white">
+		<div className="border border-gray-200 rounded-lg p-4 bg-neutral-100">
 			<div className="flex items-center justify-between mb-4">
 				<h4 className="text-base font-semibold text-gray-900">
 					ตัวอย่างที่ {index + 1}
@@ -68,6 +68,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 					label="Qty/Container"
 					required
 					min={1}
+					className="bg-white"
 				/>
 
 				{/* Container Unit */}
@@ -86,6 +87,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 					label="Total"
 					required
 					min={1}
+					className="bg-white"
 				/>
 
 				{/* Sample Condition */}
