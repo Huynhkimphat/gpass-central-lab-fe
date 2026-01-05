@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/CentralLabForm";
+import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/central-lab-form";
 import { cn } from "@/lib/utils";
 
 interface FormActionsProps {
@@ -64,7 +64,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
 			return (
 				<div
 					className={cn(
-						"flex items-center justify-between text-lg",
+						"flex items-center justify-between text-lg gap-6 md:gap-8",
 						!isStickyMode && "pt-6 border-t border-gray-200",
 					)}
 				>
@@ -72,7 +72,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
 						type="button"
 						onClick={onPrevious}
 						className={cn(
-							"flex items-center justify-center gap-2 px-6 py-3 w-[45%] md:w-[40%] text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors",
+							"flex items-center justify-center gap-2 p-3 w-[50%] text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors",
 							isFirstStep && "invisible",
 						)}
 					>
@@ -83,7 +83,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
 					{!isLastStep ? (
 						<button
 							type="submit"
-							className="flex items-center justify-center gap-2 px-6 py-3 w-[45%] md:w-[40%] bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm"
+							className="flex items-center justify-center gap-2 p-3 w-[50%] border border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm"
 						>
 							Next
 							<ArrowRight className="size-5" />
@@ -92,7 +92,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
 						<button
 							type="submit"
 							disabled={isSubmitting}
-							className="px-6 py-3 bg-primary justify-center text-primary-foreground w-[45%] md:w-[40%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+							className="p-3 bg-primary border border-primary justify-center text-primary-foreground w-[50%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
 						>
 							{isSubmitting ? "Submitting..." : "Submit"}
 						</button>

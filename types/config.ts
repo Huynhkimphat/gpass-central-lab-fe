@@ -9,6 +9,9 @@ export interface AppConfig {
 	// Asset Domain
 	assetDomain: string;
 
+	// Public Domain
+	publicDomain: string;
+
 	// API Configuration
 	apiUrl: string;
 

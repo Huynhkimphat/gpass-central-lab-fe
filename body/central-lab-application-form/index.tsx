@@ -31,7 +31,7 @@ import { EMPTY_VALUE } from "@/lib/constant";
 import { useConfig } from "@/providers/config-context";
 
 export default function CentralLabApplicationForm() {
-	const { apiUrl } = useConfig();
+	const { publicDomain } = useConfig();
 
 	const toastManager = useToastManager();
 	const {
@@ -194,7 +194,7 @@ export default function CentralLabApplicationForm() {
 					description: result.message,
 					data: {
 						title: "Follow below url to view your application",
-						url: `${apiUrl}/central-lab/v1/applications/${result.id}`,
+						url: `${publicDomain}/applications/${result.id}`,
 					},
 				});
 			} else {

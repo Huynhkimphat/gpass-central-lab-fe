@@ -1,6 +1,7 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
+import { useState } from "react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 import {
 	containerAfterTestedOptions,
@@ -19,9 +20,11 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
+import { SampleCondition } from "@/types/central-lab-form";
 
 export const Step2Sample = () => {
 	const { control, watch } = useFormContext<CentralLabApplicationData>();
+	const [isAdding, setIsAdding] = useState(false);
 
 	// Watch conditional fields
 	const objectives = watch("step2Sample.objectives");
@@ -35,15 +38,23 @@ export const Step2Sample = () => {
 	});
 
 	const handleAddSample = () => {
+		if (isAdding) return;
+
+		setIsAdding(true);
+
 		append({
 			sampleName: "",
 			customerCode: "",
 			quantityPerContainer: 1,
 			containerUnit: "",
 			totalContainer: 1,
-			sampleCondition: "normal" as "normal" | "special",
+			sampleCondition: SampleCondition.NORMAL,
 			testItem: "",
 		});
+
+		setTimeout(() => {
+			setIsAdding(false);
+		}, 300);
 	};
 
 	const handleRemoveSample = (index: number) => {
@@ -195,9 +206,15 @@ export const Step2Sample = () => {
 					<Button
 						type="button"
 						onClick={handleAddSample}
-						className="bg-green-600 text-white hover:bg-green-700 border-green-600"
+						disabled={isAdding}
+						className="bg-white text-primary hover:bg-blue-100 border-primary p-2 transition-all duration-200"
 					>
-						<Plus className="size-4 mr-2" /> Add Sample
+						{isAdding ? (
+							<Loader2 className="size-5 mr-2 animate-spin" />
+						) : (
+							<Plus className="size-5 mr-2" />
+						)}
+						Add Sample
 					</Button>
 				</div>
 
