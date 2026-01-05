@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/CentralLabForm";
+import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/central-lab-form";
 import { cn } from "@/lib/utils";
 
 interface FormActionsProps {

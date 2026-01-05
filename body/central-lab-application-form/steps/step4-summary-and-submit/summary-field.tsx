@@ -37,7 +37,7 @@ export const SummaryField = ({
 
 	return (
 		<div className={`${colSpanClass} ${className}`.trim()}>
-			<span className="font-medium">{label}: </span>
+			<span>{label}: </span>
 			{displayValue()}
 		</div>
 	);

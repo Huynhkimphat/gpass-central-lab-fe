@@ -22,7 +22,7 @@ const SummarySection = ({
 }: SummarySectionProps) => (
 	<div className={className}>
 		<h4 className="text-lg font-medium text-gray-900 mb-2">{title}</h4>
-		<div className="pl-4">{children}</div>
+		<div>{children}</div>
 	</div>
 );
 
@@ -37,7 +37,7 @@ export const SummaryStep1 = ({
 }: SummaryStep1Props) => {
 	return (
 		<div className="border border-gray-200 rounded-lg p-8">
-			<div className="flex items-center justify-between mb-4">
+			<div className="flex items-center justify-between mb-6">
 				<h3 className="text-xl font-semibold text-primary">
 					Lab Test Information
 				</h3>
@@ -50,7 +50,7 @@ export const SummaryStep1 = ({
 					Edit
 				</button>
 			</div>
-			<div className="space-y-6 text-base">
+			<div className="space-y-10 text-base">
 				{step1LabTestInformation && (
 					<>
 						{/* Central Lab Selection */}
