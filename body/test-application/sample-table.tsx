@@ -7,11 +7,11 @@ export default function TestApplicationSampleTable({
 	sampleList?: SampleListItem[];
 }) {
 	const headerClass =
-		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold";
+		"border-b border-r border-black flex items-center justify-center p-1 text-center font-bold";
 	const subHeaderStaffClass =
-		"bg-gray-50 border-b border-r border-black flex flex-col items-center justify-center p-1 text-center font-bold";
+		"border-b border-r border-black flex flex-col items-center justify-center p-1 text-center font-bold";
 	const conditionHeaderClass =
-		"bg-gray-50 border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal";
+		"border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal";
 	const cellClass =
 		"border-b border-r border-black h-8 flex items-center justify-center px-1 text-center overflow-hidden";
 	const lastCellInRowClass =
@@ -50,7 +50,7 @@ export default function TestApplicationSampleTable({
 				<div className={cn(headerClass, "row-span-3")}>
 					หน่วย <br /> ทดสอบ / <br /> Unit of <br /> Testing
 				</div>
-				<div className="bg-gray-50 border-b border-black flex items-center justify-center p-1 text-center font-bold col-span-4">
+				<div className="border-b border-black flex items-center justify-center p-1 text-center font-bold col-span-4">
 					สำหรับเจ้าหน้าที่ / Staff Only
 				</div>
 
@@ -67,7 +67,7 @@ export default function TestApplicationSampleTable({
 				</div>
 				<div
 					className={cn(
-						"bg-gray-50 border-b border-r border-black flex items-center justify-center p-1 text-center font-bold col-span-2 col-start-8 row-start-2",
+						"border-b border-r border-black flex items-center justify-center p-1 text-center font-bold col-span-2 col-start-8 row-start-2",
 						"cla-review-form-section-field-label",
 					)}
 				>
@@ -75,7 +75,7 @@ export default function TestApplicationSampleTable({
 				</div>
 				<div
 					className={cn(
-						"bg-gray-50 border-b border-black flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2",
+						"border-b border-black flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2",
 						"cla-review-form-section-field-label",
 					)}
 				>

@@ -278,6 +278,12 @@
     scrollbar-width: none;
     /* Firefox */
   }
+
+  .no-print {
+    @media print {
+      display: none !important;
+    }
+  }
 }
 
 /* ============================================
