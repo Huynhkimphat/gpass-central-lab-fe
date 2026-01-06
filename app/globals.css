@@ -387,3 +387,15 @@ html {
 .cla-review-form-section-field-label {
   @apply text-xs;
 }
+
+/* PDF Export compatible text container with dotted underline */
+/* Use this class for text elements with bottom dotted borders */
+.pdf-text-underline {
+  @apply border-b border-black border-dotted px-1;
+  /* Explicit line-height helps html2canvas render text correctly */
+  line-height: 1.35;
+  /* Small top padding to prevent text from touching top edge */
+  padding-top: 1px;
+  /* Bottom padding to prevent text from overlapping with border */
+  padding-bottom: 2px;
+}

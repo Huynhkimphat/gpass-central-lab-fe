@@ -6,6 +6,144 @@ import { Download, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Applies CSS fixes to the cloned document for html2canvas compatibility.
+ * html2canvas has known issues with:
+ * - Flexbox baseline alignment (items-baseline)
+ * - Text vertical positioning with small font sizes
+ * - Line-height calculations
+ * - Text inside dotted border containers
+ * - CSS Grid alignment
+ */
+const applyHtml2CanvasFixes = (clonedDoc: Document) => {
+	const clonedElement = clonedDoc.getElementById("printable-form");
+	if (!clonedElement) return;
+
+	// Ensure the cloned element has fixed width for capture
+	clonedElement.style.width = "1280px";
+	clonedElement.style.margin = "0";
+
+	// Remove shadows that shouldn't appear in PDF
+	const shadowElements = clonedElement.querySelectorAll(".shadow-lg");
+	for (const el of shadowElements) {
+		el.classList.remove("shadow-lg");
+	}
+
+	// Fix 1: Convert items-baseline to items-start for flex containers
+	// html2canvas doesn't properly calculate baseline alignment
+	const baselineFlexElements =
+		clonedElement.querySelectorAll(".items-baseline");
+	for (const el of baselineFlexElements) {
+		const htmlEl = el as HTMLElement;
+		htmlEl.style.alignItems = "flex-start";
+	}
+
+	// Fix 2: Fix ALL elements with bottom dotted borders
+	// These are the main culprits for text overlap
+	const allElements = clonedElement.querySelectorAll("*");
+	for (const el of allElements) {
+		const htmlEl = el as HTMLElement;
+		const computedStyle = window.getComputedStyle(htmlEl);
+
+		// Check if element has a dotted bottom border
+		if (computedStyle.borderBottomStyle === "dotted") {
+			console.log(htmlEl);
+			const hasTextContent =
+				htmlEl.childNodes.length > 0 &&
+				Array.from(htmlEl.childNodes).some(
+					(node) =>
+						node.nodeType === Node.TEXT_NODE && node.textContent?.trim() !== "",
+				);
+
+			if (hasTextContent || htmlEl.innerText?.trim()) {
+				// Use transform to shift text up slightly - this is more reliable than padding
+				// because html2canvas renders text lower than browsers do
+				htmlEl.style.position = "relative";
+				htmlEl.style.top = "-1px";
+				// Add extra padding to compensate
+				htmlEl.style.paddingBottom = "3px";
+				htmlEl.style.paddingTop = "1px";
+			}
+		}
+	}
+
+	// Fix 3: Inject comprehensive CSS fixes
+	const styleEl = clonedDoc.createElement("style");
+	styleEl.textContent = `
+		/* Force all text to render with consistent metrics */
+		#printable-form * {
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+			text-rendering: geometricPrecision;
+		}
+
+		/* Fix line-height for small text classes */
+		#printable-form .leading-tight {
+			line-height: 1.25 !important;
+		}
+
+		#printable-form .text-xs,
+		#printable-form .cla-review-form-section-field-label {
+			line-height: 1.3 !important;
+		}
+
+		#printable-form .text-sm {
+			line-height: 1.3 !important;
+		}
+
+		/* Fix PDF text underline elements - shift text up */
+		#printable-form .pdf-text-underline {
+			position: relative;
+			top: -2px;
+			padding-bottom: 4px !important;
+			line-height: 1.2 !important;
+		}
+
+		/* Fix grid items alignment - align to start instead of stretch */
+		#printable-form .grid > .border-dotted,
+		#printable-form .grid > [class*="border-dotted"],
+		#printable-form .grid > .pdf-text-underline {
+			align-self: start;
+		}
+
+		/* Fix flex containers with dotted borders */
+		#printable-form .pdf-display-field {
+			align-items: flex-start !important;
+		}
+
+		#printable-form .pdf-display-field > div {
+			position: relative;
+			top: -2px;
+			padding-bottom: 4px !important;
+		}
+
+		/* Ensure min-height elements don't cause overflow */
+		#printable-form .min-h-5,
+		#printable-form [class*="min-h-"] {
+			padding-top: 0;
+		}
+
+		/* Fix h-4 containers (16px height) with text */
+		#printable-form .h-4.border-dotted,
+		#printable-form .h-3.border-dotted,
+		#printable-form .min-h-4.pdf-text-underline {
+			overflow: visible;
+		}
+
+		/* Global fix: all elements with dotted bottom borders containing text */
+		#printable-form [class*="border-dotted"]:not(:empty) {
+			position: relative;
+			top: -1px;
+		}
+
+        #printable-form .cla-review-form-section-title {
+            margin-top: -4px;
+            margin-bottom: 12px;
+        }
+	`;
+	clonedDoc.head.appendChild(styleEl);
+};
+
 export default function DownloadPdfButton() {
 	const [isGenerating, setIsGenerating] = useState(false);
 
@@ -26,20 +164,7 @@ export default function DownloadPdfButton() {
 				logging: false,
 				backgroundColor: "#ffffff",
 				width: 1280, // Force the width to match the form container precisely
-				onclone: (clonedDoc) => {
-					const clonedElement = clonedDoc.getElementById("printable-form");
-					if (clonedElement) {
-						// Ensure the cloned element has fixed width for capture
-						clonedElement.style.width = "1280px";
-						clonedElement.style.margin = "0";
-
-						// Remove shadows and potentially other UI elements that shouldn't be in the PDF
-						const shadowElements = clonedElement.querySelectorAll(".shadow-lg");
-						for (const el of shadowElements) {
-							el.classList.remove("shadow-lg");
-						}
-					}
-				},
+				onclone: applyHtml2CanvasFixes,
 			});
 
 			const imgData = canvas.toDataURL("image/png");

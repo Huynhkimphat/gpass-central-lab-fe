@@ -103,7 +103,7 @@ export default async function ApplicationPage({
 									isSelected={step1?.originalTRTransfer}
 									label="มารับด้วยตัวเอง / By hand"
 								/>
-								<p className="font-bold underline">ส่งทางไปรษณีย์ / By post</p>
+								<p className="font-bold">ส่งทางไปรษณีย์ / By post</p>
 								<div className="space-y-1 ml-2">
 									<DisplayCheckboxField
 										isSelected={step1?.byPost === ByPostOption.REPORT_ADDRESS}
@@ -119,7 +119,7 @@ export default async function ApplicationPage({
 											label="ตามที่อยู่อื่นๆ (ระบุหมายเหตุ)"
 										/>
 										{step1?.byPost === ByPostOption.OTHER && (
-											<div className="border-b border-black border-dotted text-[10px] ml-6">
+											<div className="pdf-text-underline text-[10px] ml-6">
 												{step1?.byPostAddress}
 											</div>
 										)}
@@ -141,18 +141,16 @@ export default async function ApplicationPage({
 								)}
 							>
 								<span className="whitespace-nowrap">เลขประจำตัวผู้เสียภาษี :</span>
-								<div className="border-b border-black border-dotted px-1">
+								<div className="pdf-text-underline">
 									{step1?.taxIdentificationNumber}
 								</div>
 								<span className="whitespace-nowrap">สาขาที่ :</span>
-								<div className="border-b border-black border-dotted px-1">
-									{step1?.branchName}
-								</div>
+								<div className="pdf-text-underline">{step1?.branchName}</div>
 							</div>
-							<div className="border-b border-black border-dotted h-4 mt-2 px-1">
+							<div className="pdf-text-underline min-h-4 mt-2">
 								{step1?.taxCompanyName}
 							</div>
-							<div className="border-b border-black border-dotted h-4 mt-2 px-1">
+							<div className="pdf-text-underline min-h-4 mt-2">
 								{step1?.taxCompanyAddress}
 							</div>
 						</TestApplication.Section>
@@ -286,7 +284,7 @@ export default async function ApplicationPage({
 										label="อื่นๆ / Other :"
 									/>
 									{step2?.objectives === Objective.OTHER && (
-										<div className="border-b border-black border-dotted text-[10px] ml-6">
+										<div className="pdf-text-underline text-[10px] ml-6">
 											{step2?.objectivesOther}
 										</div>
 									)}
@@ -299,7 +297,7 @@ export default async function ApplicationPage({
 										label="ส่งออก / Export to Country :"
 									/>
 									{step2?.objectives === Objective.EXPORT_TO_COUNTRY && (
-										<div className="border-b border-black border-dotted text-[10px] ml-6">
+										<div className="pdf-text-underline text-[10px] ml-6">
 											{step2?.objectivesOther}
 										</div>
 									)}
@@ -344,7 +342,7 @@ export default async function ApplicationPage({
 									{step2?.moreInformation?.includes(
 										MoreInformation.SHOW_STANDARD_LIMITATION,
 									) && (
-										<div className="border-b border-black border-dotted h-3 ml-6">
+										<div className="pdf-text-underline min-h-3 ml-6">
 											{step2?.standardLimitation}
 										</div>
 									)}
