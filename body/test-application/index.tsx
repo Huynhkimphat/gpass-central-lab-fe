@@ -14,7 +14,7 @@ export default function TestApplication({
 	children: React.ReactNode;
 }) {
 	return (
-		<div className="w-[1280px] mx-auto p-8 bg-white shadow-lg border border-black text-sm font-sans min-h-[1414px]">
+		<div className="application-root w-[1280px] mx-auto p-8 bg-white shadow-lg border border-black text-sm font-sans min-h-[1414px]">
 			{children}
 		</div>
 	);

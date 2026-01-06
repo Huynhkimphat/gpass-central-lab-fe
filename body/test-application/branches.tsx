@@ -87,7 +87,6 @@ export default function TestApplicationBranches({
 }: {
 	selectedBranch: string;
 }) {
-	console.log(selectedBranch);
 	return (
 		<div className="flex justify-between flex-wrap text-[12px] mb-4 space-y-2">
 			{branches.map((branch) => (

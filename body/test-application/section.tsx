@@ -78,7 +78,7 @@ export default function TestApplicationSection({
 				<div
 					className={cn(
 						"cla-review-form-section-title",
-						"bg-gray-100 -m-1 mb-1 p-0.5 text-center border-b border-black",
+						"mt-1 mb-2 text-center",
 					)}
 				>
 					{title}
