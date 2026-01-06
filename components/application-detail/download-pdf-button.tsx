@@ -38,35 +38,7 @@ const applyHtml2CanvasFixes = (clonedDoc: Document) => {
 		htmlEl.style.alignItems = "flex-start";
 	}
 
-	// Fix 2: Fix ALL elements with bottom dotted borders
-	// These are the main culprits for text overlap
-	const allElements = clonedElement.querySelectorAll("*");
-	for (const el of allElements) {
-		const htmlEl = el as HTMLElement;
-		const computedStyle = window.getComputedStyle(htmlEl);
-
-		// Check if element has a dotted bottom border
-		if (computedStyle.borderBottomStyle === "dotted") {
-			const hasTextContent =
-				htmlEl.childNodes.length > 0 &&
-				Array.from(htmlEl.childNodes).some(
-					(node) =>
-						node.nodeType === Node.TEXT_NODE && node.textContent?.trim() !== "",
-				);
-
-			if (hasTextContent || htmlEl.innerText?.trim()) {
-				// Use transform to shift text up slightly - this is more reliable than padding
-				// because html2canvas renders text lower than browsers do
-				htmlEl.style.position = "relative";
-				htmlEl.style.top = "-1px";
-				// Add extra padding to compensate
-				htmlEl.style.paddingBottom = "3px";
-				htmlEl.style.paddingTop = "1px";
-			}
-		}
-	}
-
-	// Fix 3: Inject comprehensive CSS fixes
+	// Fix 2: Inject comprehensive CSS fixes
 	const styleEl = clonedDoc.createElement("style");
 	styleEl.textContent = `
 		/* Force all text to render with consistent metrics */
