@@ -47,7 +47,6 @@ const applyHtml2CanvasFixes = (clonedDoc: Document) => {
 
 		// Check if element has a dotted bottom border
 		if (computedStyle.borderBottomStyle === "dotted") {
-			console.log(htmlEl);
 			const hasTextContent =
 				htmlEl.childNodes.length > 0 &&
 				Array.from(htmlEl.childNodes).some(
@@ -140,6 +139,16 @@ const applyHtml2CanvasFixes = (clonedDoc: Document) => {
             margin-top: -4px;
             margin-bottom: 12px;
         }
+
+        #printable-form .display-checkbox-field {
+            margin-top: 8px !important;
+        }
+
+		#printable-form .application-root {
+			border: none;
+		}
+
+
 	`;
 	clonedDoc.head.appendChild(styleEl);
 };

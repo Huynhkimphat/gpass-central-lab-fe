@@ -48,7 +48,7 @@ export default async function ApplicationPage({
 						{/* Row 1-6: Report Info & Delivery */}
 						<TestApplication.Section
 							title="ชื่อบริษัทและที่อยู่ที่ระบุในใบรายงานผล / Company name and address for Test report"
-							colSpan={10}
+							colSpan={9}
 							rowSpan={6}
 						>
 							<div
@@ -90,7 +90,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="ผลฉบับจริง / Original TR Transfer"
-							colSpan={2}
+							colSpan={3}
 							rowSpan={6}
 						>
 							<div
@@ -103,8 +103,10 @@ export default async function ApplicationPage({
 									isSelected={step1?.originalTRTransfer}
 									label="มารับด้วยตัวเอง / By hand"
 								/>
-								<p className="font-bold">ส่งทางไปรษณีย์ / By post</p>
-								<div className="space-y-1 ml-2">
+								<p className="font-bold text-center mt-2">
+									ส่งทางไปรษณีย์ / By post
+								</p>
+								<div className="space-y-1">
 									<DisplayCheckboxField
 										isSelected={step1?.byPost === ByPostOption.REPORT_ADDRESS}
 										label="ตามที่อยู่ในรายงานผล"
@@ -131,7 +133,7 @@ export default async function ApplicationPage({
 						{/* Row 7-10: Invoice & Notifications & Price Quote */}
 						<TestApplication.Section
 							title="ชื่อบริษัทและที่อยู่ที่ระบุในใบกำกับภาษี / Company name and address for Tax invoice"
-							colSpan={10}
+							colSpan={9}
 							rowSpan={3}
 						>
 							<div
@@ -157,7 +159,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="การแจ้งผลทดสอบ / TR Inform"
-							colSpan={2}
+							colSpan={3}
 							rowSpan={2}
 						>
 							<div
@@ -184,7 +186,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="อ้างอิงราคาจาก / Price Quote"
-							colSpan={2}
+							colSpan={3}
 							rowSpan={2}
 						>
 							<div
@@ -201,7 +203,7 @@ export default async function ApplicationPage({
 						{/* Row 11-20: Contact Person, Objective, Sale, More Info */}
 						<TestApplication.Section
 							title="ผู้ติดต่อ / Contact person :"
-							colSpan={2}
+							colSpan={3}
 							rowSpan={10}
 						>
 							<div
@@ -245,7 +247,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="วัตถุประสงค์ / Objective :"
-							colSpan={8}
+							colSpan={6}
 							rowSpan={4}
 						>
 							<div
@@ -307,7 +309,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="เจ้าหน้าที่งานขายที่ติดต่อ / Contact Person (Sale)"
-							colSpan={2}
+							colSpan={3}
 							rowSpan={3}
 						>
 							<div
@@ -323,7 +325,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="ข้อมูลเพิ่มเติม / More information :"
-							colSpan={10}
+							colSpan={9}
 							rowSpan={6}
 						>
 							<div
@@ -365,7 +367,7 @@ export default async function ApplicationPage({
 						{/* Row 21-24: Logistics Details */}
 						<TestApplication.Section
 							title="การชำระเงิน / Payment :"
-							colSpan={2}
+							colSpan={3}
 							rowSpan={4}
 						>
 							<div
@@ -435,7 +437,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="อุณหภูมิขณะรับตัวอย่าง / Temperature at Sample Received :"
-							colSpan={5}
+							colSpan={4}
 							rowSpan={4}
 						>
 							<div
@@ -480,7 +482,7 @@ export default async function ApplicationPage({
 						{/* Row 7: Method & Remark & Totals */}
 						<TestApplication.Section
 							title="วิธีการทดสอบ / Test method :"
-							colSpan={10}
+							colSpan={9}
 							rowSpan={1}
 							layout="horizontal"
 						>
@@ -503,7 +505,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title=""
-							colSpan={2}
+							colSpan={3}
 							rowSpan={3}
 							className="p-0"
 						>
@@ -529,7 +531,7 @@ export default async function ApplicationPage({
 
 						<TestApplication.Section
 							title="หมายเหตุ/Remark :"
-							colSpan={10}
+							colSpan={9}
 							rowSpan={2}
 							layout="horizontal"
 						>

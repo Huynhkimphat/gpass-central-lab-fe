@@ -196,6 +196,7 @@ export default function CentralLabApplicationForm() {
 						title: "Follow below url to view your application",
 						url: `${publicDomain}/applications/${result.id}`,
 					},
+					timeout: 0,
 				});
 			} else {
 				// Remove optimistic update on error by resetting submissions

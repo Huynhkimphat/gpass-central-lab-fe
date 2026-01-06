@@ -7,6 +7,8 @@ interface DisplayCheckboxFieldProps {
 	className?: string;
 }
 
+const checkboxClasses = "w-5 h-5 shrink-0 display-checkbox-field";
+
 export default function DisplayCheckboxField({
 	label,
 	isSelected,
@@ -15,9 +17,9 @@ export default function DisplayCheckboxField({
 	return (
 		<div className={cn("flex items-center gap-2", className)}>
 			{isSelected ? (
-				<SquareCheckBig strokeWidth={3} className="w-5 h-5 shrink-0" />
+				<SquareCheckBig strokeWidth={3} className={checkboxClasses} />
 			) : (
-				<Square className="w-5 h-5 shrink-0" />
+				<Square className={checkboxClasses} />
 			)}
 			{label && <span className="leading-tight">{label}</span>}
 		</div>
