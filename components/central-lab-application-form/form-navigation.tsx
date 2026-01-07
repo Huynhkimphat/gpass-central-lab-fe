@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Stepper } from "@/components/base-ui-form/stepper";
 import { MobileStepProgressBar } from "@/components/central-lab-application-form/mobile-step-progress-bar";
+import { Stepper } from "@/components/stepper";
 import { cn } from "@/lib/utils";
 
 interface FormNavigationProps {
