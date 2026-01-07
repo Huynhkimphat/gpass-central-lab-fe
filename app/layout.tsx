@@ -1,4 +1,4 @@
-import { Geist } from "next/font/google";
+import { Kanit } from "next/font/google";
 import { getLocale } from "@/lib/server-i18n";
 import ConfigWrapper from "@/providers/config-wrapper";
 import { LiffProvider } from "@/providers/liff-context";
@@ -7,9 +7,11 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { ToastProvider } from "@/components/base-ui-form/toast";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
+const primaryFont = Kanit({
 	subsets: ["latin"],
+	weight: ["300", "400", "500", "600", "700", "800", "900"],
+	display: "swap",
+	variable: "--font-primary",
 });
 
 export const viewport: Viewport = {
@@ -32,7 +34,7 @@ export default async function RootLayout({
 
 	return (
 		<html lang={locale}>
-			<body className={`${geistSans.className} root`}>
+			<body className={`${primaryFont.className} root`}>
 				<ConfigWrapper>
 					<LiffProvider>
 						<LocaleWrapper>
