@@ -2,6 +2,31 @@ import type { NextConfig } from "next";
 import { getConfig } from "@/lib/config";
 
 const BASE_PATH = getConfig().basePath;
+const CSP_ALLOWED_DOMAIN = getConfig().cspAllowedDomain;
+
+const CSP_ALLOWED_DOMAINS = [
+	CSP_ALLOWED_DOMAIN,
+	// Add more here if needed
+].join(' ');
+
+const ALLOWED_ORIGIN = 
+	`'self' http://localhost:* ${CSP_ALLOWED_DOMAINS}`;
+
+
+const cspHeader = `
+    default-src 'self';
+    script-src 'self' 'unsafe-eval' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' blob: data:;
+    font-src 'self';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+    frame-ancestors ${ALLOWED_ORIGIN};
+    upgrade-insecure-requests;
+`;
+
+
 
 const nextConfig: NextConfig = {
 	basePath: BASE_PATH,
@@ -41,28 +66,28 @@ const nextConfig: NextConfig = {
 
 	// Headers for better caching and security
 	async headers() {
-		return [
-			{
-				source: "/:path*",
-				headers: [
-					{
-						key: "X-DNS-Prefetch-Control",
-						value: "on",
-					},
-					{
-						key: "X-Frame-Options",
-						value: "SAMEORIGIN",
-					},
-					{
-						key: "X-Content-Type-Options",
-						value: "nosniff",
-					},
-					{
-						key: "Referrer-Policy",
-						value: "origin-when-cross-origin",
-					},
-				],
-			},
+			return [
+				{
+					source: "/:path*",
+					headers: [
+						{
+							key: "X-DNS-Prefetch-Control",
+							value: "on",
+						},
+						{
+							key: 'Content-Security-Policy',
+							value: cspHeader.replace(/\n/g, ''),
+						},
+						{
+							key: "X-Content-Type-Options",
+							value: "nosniff",
+						},
+						{
+							key: "Referrer-Policy",
+							value: "origin-when-cross-origin",
+						},
+					],
+				},
 			{
 				source: "/fonts/:path*",
 				headers: [
