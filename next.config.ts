@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { getConfig } from "@/lib/config";
 
 const BASE_PATH = getConfig().basePath;
+const CSP_ALLOWED_DOMAIN = getConfig().cspAllowedDomain;
 
 const nextConfig: NextConfig = {
 	basePath: BASE_PATH,
@@ -41,30 +42,34 @@ const nextConfig: NextConfig = {
 
 	// Headers for better caching and security
 	async headers() {
-		const allowedOrigins = 
-			"'self' http://localhost:* https://dt-dev.vnsilicon.cloud/";
-		return [
-			{
-				source: "/:path*",
-				headers: [
-					{
-						key: "X-DNS-Prefetch-Control",
-						value: "on",
-					},
-					{
-           				 key: 'Content-Security-Policy',
-						value: `frame-ancestors ${allowedOrigins};`,
-					},
-					{
-						key: "X-Content-Type-Options",
-						value: "nosniff",
-					},
-					{
-						key: "Referrer-Policy",
-						value: "origin-when-cross-origin",
-					},
-				],
-			},
+			const CSP_ALLOWED_DOMAINS = [
+				CSP_ALLOWED_DOMAIN,
+			].join(' ');
+
+			const allowedOrigins = 
+				`'self' http://localhost:* ${CSP_ALLOWED_DOMAINS}`;
+			return [
+				{
+					source: "/:path*",
+					headers: [
+						{
+							key: "X-DNS-Prefetch-Control",
+							value: "on",
+						},
+						{
+							key: 'Content-Security-Policy',
+							value: `frame-ancestors ${allowedOrigins};`,
+						},
+						{
+							key: "X-Content-Type-Options",
+							value: "nosniff",
+						},
+						{
+							key: "Referrer-Policy",
+							value: "origin-when-cross-origin",
+						},
+					],
+				},
 			{
 				source: "/fonts/:path*",
 				headers: [
