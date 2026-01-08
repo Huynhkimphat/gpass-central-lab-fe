@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
 
 	// Headers for better caching and security
 	async headers() {
+		const allowedOrigins = 
+			"'self' http://localhost:* https://dt-dev.vnsilicon.cloud/";
 		return [
 			{
 				source: "/:path*",
@@ -50,8 +52,8 @@ const nextConfig: NextConfig = {
 						value: "on",
 					},
 					{
-						key: "X-Frame-Options",
-						value: "SAMEORIGIN",
+           				 key: 'Content-Security-Policy',
+						value: `frame-ancestors ${allowedOrigins};`,
 					},
 					{
 						key: "X-Content-Type-Options",
