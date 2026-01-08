@@ -11,7 +11,6 @@ import {
 	temperatureAtSampleReceivedOptions,
 } from "@/body/central-lab-application-form/form-options";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import { Button } from "@/components/base-ui-form/button";
 import * as Field from "@/components/base-ui-form/field";
 import * as Radio from "@/components/base-ui-form/radio";
 import { SampleListItem } from "@/components/central-lab-application-form/sample-list-item";
@@ -20,6 +19,7 @@ import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
+import { Button } from "@/components/ui/button";
 import { SampleCondition } from "@/types/central-lab-form";
 
 export const Step2Sample = () => {
@@ -205,9 +205,10 @@ export const Step2Sample = () => {
 					</h3>
 					<Button
 						type="button"
+						variant="outline"
+						size="lg"
 						onClick={handleAddSample}
 						disabled={isAdding}
-						className="bg-white text-primary hover:bg-blue-100 border-primary p-2 transition-all duration-200"
 					>
 						{isAdding ? (
 							<Loader2 className="size-5 mr-2 animate-spin" />
