@@ -6,13 +6,13 @@ import {
 	testMethodOptions,
 } from "@/body/central-lab-application-form/form-options";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import * as Field from "@/components/base-ui-form/field";
-import * as Radio from "@/components/base-ui-form/radio";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
 import {
 	RadioGroupController,
 	TextareaController,
 } from "@/components/form-controllers";
+import { FieldLabel } from "@/components/ui/field";
+import { RadioGroupItem } from "@/components/ui/radio-group";
 
 export const Step3Option = () => {
 	const { control } = useFormContext<CentralLabApplicationData>();
@@ -29,14 +29,13 @@ export const Step3Option = () => {
 					className="sm:flex-row sm:gap-8"
 				>
 					{testMethodOptions.map((option) => (
-						<Field.Item key={option.value}>
-							<Field.Label className="cla-field-value flex items-center cursor-pointer">
-								<Radio.Root value={option.value}>
-									<Radio.Indicator />
-								</Radio.Root>
-								{option.label}
-							</Field.Label>
-						</Field.Item>
+						<FieldLabel
+							key={option.value}
+							className="cla-field-value flex items-center cursor-pointer font-normal"
+						>
+							<RadioGroupItem value={option.value} />
+							{option.label}
+						</FieldLabel>
 					))}
 				</RadioGroupController>
 
@@ -58,14 +57,13 @@ export const Step3Option = () => {
 					required
 				>
 					{paymentOptions.map((option) => (
-						<Field.Item key={option.value}>
-							<Field.Label className="cla-field-value flex items-center cursor-pointer">
-								<Radio.Root value={option.value}>
-									<Radio.Indicator />
-								</Radio.Root>
-								{option.label}
-							</Field.Label>
-						</Field.Item>
+						<FieldLabel
+							key={option.value}
+							className="cla-field-value flex items-center cursor-pointer font-normal"
+						>
+							<RadioGroupItem value={option.value} />
+							{option.label}
+						</FieldLabel>
 					))}
 				</RadioGroupController>
 			</div>

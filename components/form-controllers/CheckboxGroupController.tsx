@@ -7,8 +7,8 @@ import {
 	type Path,
 	useController,
 } from "react-hook-form";
-import { CheckboxGroup } from "@/components/base-ui-form/checkbox-group";
 import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
+import { FieldGroup } from "@/components/ui/field";
 
 interface CheckboxGroupControllerProps<T extends FieldValues> {
 	name: Path<T>;
@@ -26,7 +26,7 @@ interface CheckboxGroupControllerProps<T extends FieldValues> {
 }
 
 /**
- * CheckboxGroupController - Controller layer wrapping CheckboxGroup with react-hook-form
+ * CheckboxGroupController - Controller layer wrapping Checkbox with react-hook-form
  * Handles multi-select checkbox validation and state management
  */
 export const CheckboxGroupController = <T extends FieldValues>({
@@ -64,14 +64,14 @@ export const CheckboxGroupController = <T extends FieldValues>({
 			description={description}
 			invalid={!!error}
 		>
-			<CheckboxGroup className={className}>
+			<FieldGroup className={className}>
 				{typeof children === "function"
 					? children({
 							value: field.value,
 							onChange: handleCheckedChange,
 						})
 					: children}
-			</CheckboxGroup>
+			</FieldGroup>
 		</FieldWrapper>
 	);
 };

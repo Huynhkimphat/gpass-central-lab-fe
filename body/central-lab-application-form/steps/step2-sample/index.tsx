@@ -11,8 +11,6 @@ import {
 	temperatureAtSampleReceivedOptions,
 } from "@/body/central-lab-application-form/form-options";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import * as Field from "@/components/base-ui-form/field";
-import * as Radio from "@/components/base-ui-form/radio";
 import { SampleListItem } from "@/components/central-lab-application-form/sample-list-item";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
 import {
@@ -20,6 +18,8 @@ import {
 	TextareaController,
 } from "@/components/form-controllers";
 import { Button } from "@/components/ui/button";
+import { FieldLabel } from "@/components/ui/field";
+import { RadioGroupItem } from "@/components/ui/radio-group";
 import { SampleCondition } from "@/types/central-lab-form";
 
 export const Step2Sample = () => {
@@ -77,14 +77,13 @@ export const Step2Sample = () => {
 				className="md:grid md:grid-cols-2 md:gap-x-4"
 			>
 				{objectivesOptions.map((option) => (
-					<Field.Item key={option.value}>
-						<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
-							<Radio.Root value={option.value}>
-								<Radio.Indicator />
-							</Radio.Root>
-							{option.label}
-						</Field.Label>
-					</Field.Item>
+					<FieldLabel
+						key={option.value}
+						className="cla-field-value flex items-center gap-2 cursor-pointer font-normal"
+					>
+						<RadioGroupItem value={option.value} />
+						{option.label}
+					</FieldLabel>
 				))}
 			</RadioGroupController>
 
@@ -106,14 +105,13 @@ export const Step2Sample = () => {
 				label="More Information"
 			>
 				{moreInformationOptions.map((option) => (
-					<Field.Item key={option.value}>
-						<Field.Label className="cla-field-value flex items-center cursor-pointer">
-							<Radio.Root value={option.value}>
-								<Radio.Indicator />
-							</Radio.Root>
-							{option.label}
-						</Field.Label>
-					</Field.Item>
+					<FieldLabel
+						key={option.value}
+						className="cla-field-value flex items-center cursor-pointer font-normal"
+					>
+						<RadioGroupItem value={option.value} />
+						{option.label}
+					</FieldLabel>
 				))}
 			</RadioGroupController>
 
@@ -136,14 +134,13 @@ export const Step2Sample = () => {
 				required
 			>
 				{containerAfterTestedOptions.map((option) => (
-					<Field.Item key={option.value}>
-						<Field.Label className="cla-field-value flex items-center cursor-pointer">
-							<Radio.Root value={option.value}>
-								<Radio.Indicator />
-							</Radio.Root>
-							{option.label}
-						</Field.Label>
-					</Field.Item>
+					<FieldLabel
+						key={option.value}
+						className="cla-field-value flex items-center cursor-pointer font-normal"
+					>
+						<RadioGroupItem value={option.value} />
+						{option.label}
+					</FieldLabel>
 				))}
 			</RadioGroupController>
 
@@ -156,14 +153,13 @@ export const Step2Sample = () => {
 				className="sm:flex-row sm:gap-8"
 			>
 				{temperatureAtSampleReceivedOptions.map((option) => (
-					<Field.Item key={option.value}>
-						<Field.Label className="cla-field-value flex items-center cursor-pointer">
-							<Radio.Root value={option.value}>
-								<Radio.Indicator />
-							</Radio.Root>
-							{option.label}
-						</Field.Label>
-					</Field.Item>
+					<FieldLabel
+						key={option.value}
+						className="cla-field-value flex items-center cursor-pointer font-normal"
+					>
+						<RadioGroupItem value={option.value} />
+						{option.label}
+					</FieldLabel>
 				))}
 			</RadioGroupController>
 
@@ -175,14 +171,13 @@ export const Step2Sample = () => {
 				required
 			>
 				{sampleDeliveryMeansOptions.map((option) => (
-					<Field.Item key={option.value}>
-						<Field.Label className="cla-field-value flex items-center cursor-pointer">
-							<Radio.Root value={option.value}>
-								<Radio.Indicator />
-							</Radio.Root>
-							{option.label}
-						</Field.Label>
-					</Field.Item>
+					<FieldLabel
+						key={option.value}
+						className="cla-field-value flex items-center cursor-pointer font-normal"
+					>
+						<RadioGroupItem value={option.value} />
+						{option.label}
+					</FieldLabel>
 				))}
 			</RadioGroupController>
 

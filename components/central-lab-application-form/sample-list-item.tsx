@@ -2,14 +2,14 @@
 
 import { useFormContext } from "react-hook-form";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import * as Field from "@/components/base-ui-form/field";
-import * as Radio from "@/components/base-ui-form/radio";
 import {
 	InputController,
 	NumberFieldController,
 	RadioGroupController,
 } from "@/components/form-controllers";
 import { FormGrid } from "@/components/form-grid";
+import { FieldLabel } from "@/components/ui/field";
+import { RadioGroupItem } from "@/components/ui/radio-group";
 
 const sampleConditionOptions = [
 	{ value: "normal", label: "Normal" },
@@ -99,14 +99,13 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
 					className="sm:flex-row sm:gap-6"
 				>
 					{sampleConditionOptions.map((option) => (
-						<Field.Item key={option.value}>
-							<Field.Label className="cla-field-value flex items-center cursor-pointer">
-								<Radio.Root value={option.value}>
-									<Radio.Indicator />
-								</Radio.Root>
-								{option.label}
-							</Field.Label>
-						</Field.Item>
+						<FieldLabel
+							key={option.value}
+							className="cla-field-value flex items-center cursor-pointer font-normal"
+						>
+							<RadioGroupItem value={option.value} />
+							{option.label}
+						</FieldLabel>
 					))}
 				</RadioGroupController>
 			</FormGrid>

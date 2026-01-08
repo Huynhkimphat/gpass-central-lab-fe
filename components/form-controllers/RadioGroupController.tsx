@@ -7,8 +7,8 @@ import {
 	type Path,
 	useController,
 } from "react-hook-form";
-import { RadioGroup } from "@/components/base-ui-form/radio-group";
 import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
+import { RadioGroup } from "@/components/ui/radio-group";
 
 interface RadioGroupControllerProps<T extends FieldValues> {
 	name: Path<T>;

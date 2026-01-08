@@ -1,10 +1,10 @@
 import { useFormContext } from "react-hook-form";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import * as Checkbox from "@/components/base-ui-form/checkbox";
 import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
-import * as Field from "@/components/base-ui-form/field";
 import { InputController } from "@/components/form-controllers";
 import { FormGrid } from "@/components/form-grid";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 interface TestReportSectionProps {
 	sameCompanyForTaxReport: boolean;
@@ -52,19 +52,17 @@ export const TestReportSection = ({
 					/>
 				</FormGrid>
 
-				<Field.Root>
-					<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer w-fit">
-						<Checkbox.Root
+				<Field>
+					<FieldLabel className="cla-field-value flex items-center gap-2 cursor-pointer w-fit font-normal">
+						<Checkbox
 							checked={sameCompanyForTaxReport}
 							onCheckedChange={(checked) =>
 								setSameCompanyForTaxReport(checked as boolean)
 							}
-						>
-							<Checkbox.Indicator>✓</Checkbox.Indicator>
-						</Checkbox.Root>
+						/>
 						Same company for tax report
-					</Field.Label>
-				</Field.Root>
+					</FieldLabel>
+				</Field>
 			</div>
 		</CollapsibleSection>
 	);

@@ -36,7 +36,7 @@ export async function submitCentralLabApplication(
 			content: validatedData,
 			contactLineId:
 				validatedData.step1LabTestInformation.contactPersonLineId || "",
-			status: "draft",
+			status: "new",
 		};
 
 		const response = await fetch(`${apiUrl}/central-lab/v1/applications`, {

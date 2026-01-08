@@ -7,8 +7,8 @@ import {
 	type Path,
 	useController,
 } from "react-hook-form";
-import * as Field from "@/components/base-ui-form/field";
 import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
+import { Input } from "@/components/ui/input";
 
 interface InputControllerProps<T extends FieldValues>
 	extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "name"> {
@@ -20,7 +20,7 @@ interface InputControllerProps<T extends FieldValues>
 }
 
 /**
- * InputController - Controller layer wrapping Field.Control with react-hook-form
+ * InputController - Controller layer wrapping Input with react-hook-form
  * Handles validation state and error display automatically
  */
 export const InputController = <T extends FieldValues>({
@@ -45,7 +45,7 @@ export const InputController = <T extends FieldValues>({
 			description={description}
 			invalid={!!error}
 		>
-			<Field.Control
+			<Input
 				{...field}
 				{...props}
 				className={className}

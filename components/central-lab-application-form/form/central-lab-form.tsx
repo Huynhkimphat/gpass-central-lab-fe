@@ -1,6 +1,5 @@
 "use client";
 
-import { Form } from "@base-ui/react";
 import type React from "react";
 import { createContext, useContext } from "react";
 
@@ -73,9 +72,9 @@ export const CentralLabFormRoot = ({
 				isSubmitting,
 			}}
 		>
-			<Form onSubmit={onSubmit} className={className}>
+			<form onSubmit={onSubmit} className={className}>
 				{children}
-			</Form>
+			</form>
 		</CentralLabFormContext.Provider>
 	);
 };

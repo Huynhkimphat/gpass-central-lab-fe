@@ -4,7 +4,7 @@ import ConfigWrapper from "@/providers/config-wrapper";
 import LocaleWrapper from "@/providers/locale-wrapper";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { ToastProvider } from "@/components/base-ui-form/toast";
+import { Toaster } from "@/components/ui/sonner";
 
 const primaryFont = Kanit({
 	subsets: ["latin"],
@@ -36,7 +36,8 @@ export default async function RootLayout({
 			<body className={`${primaryFont.className} root`}>
 				<ConfigWrapper>
 					<LocaleWrapper>
-						<ToastProvider>{children}</ToastProvider>
+						{children}
+						<Toaster />
 					</LocaleWrapper>
 				</ConfigWrapper>
 			</body>
