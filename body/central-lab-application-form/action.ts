@@ -28,19 +28,8 @@ export interface CentralLabApplicationResponse {
  */
 export async function submitCentralLabApplication(
 	data: CentralLabApplicationData,
-	userLineIdToken?: string,
 ) {
 	try {
-		// Validate LINE user ID is provided
-		// Bypass validation for local development
-		if (!isLocalDev && !userLineIdToken) {
-			return {
-				success: false,
-				message:
-					"LINE login is required to submit this application. Please ensure you are logged in.",
-			};
-		}
-
 		const validatedData = centralLabApplicationSchema.parse(data);
 
 		const payload = {
@@ -54,7 +43,6 @@ export async function submitCentralLabApplication(
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
-				Authorization: `Bearer ${userLineIdToken}`,
 			},
 			body: JSON.stringify(toSnake(payload)),
 		});

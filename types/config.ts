@@ -20,9 +20,6 @@ export interface AppConfig {
 		[key: string]: boolean;
 	};
 
-	// LIFF Configuration
-	liffId: string;
-
 	// Is Local Dev
 	isLocalDev: boolean;
 }
