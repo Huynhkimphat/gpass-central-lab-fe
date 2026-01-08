@@ -23,7 +23,7 @@ export function getConfig(): AppConfig {
 		basePath: "/central-lab",
 		assetDomain: process.env.GPASS_CENTRAL_LAB_ASSET_DOMAIN || "",
 		publicDomain: process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN || "",
-		cspAllowedDomain: process.env.CSP_ALLOWED_DOMAIN || "",
+		cspAllowedDomain: process.env.GPASS_CENTRAL_LAB_CSP_ALLOWED_DOMAIN || "",
 		apiUrl: process.env.GPASS_CENTRAL_LAB_API_DOMAIN || "",
 		featureFlags: {
 			experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
