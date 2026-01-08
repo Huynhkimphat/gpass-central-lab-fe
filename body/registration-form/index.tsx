@@ -2,11 +2,11 @@
 
 import { Field, Form } from "@base-ui/react";
 import { startTransition, useOptimistic, useState } from "react";
+import { toast } from "sonner";
 import { ZodError } from "zod";
 import { addRegistration } from "@/body/registration-form/action";
 import type { RegistrationData } from "@/body/registration-form/schema";
 import { registrationSchema } from "@/body/registration-form/schema";
-import { useToastManager } from "@/components/base-ui-form/toast";
 import ErrorMessageForm from "@/components/ErrorMessageForm";
 import { FormSection } from "@/components/FormSection";
 import FormSubmit from "@/components/FormSubmit";
@@ -23,8 +23,6 @@ const TEXTAREA_STYLES =
 	"w-full rounded-md border border-gray-200 p-3 text-base text-gray-900 focus:outline-2 focus:-outline-offset-1 focus:outline-blue-800";
 
 export default function RegistrationForm() {
-	const toastManager = useToastManager();
-
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const [submissions, setSubmissions] = useState<RegistrationData[]>([]);
 
@@ -93,11 +91,15 @@ export default function RegistrationForm() {
 				setErrors(result.errors || {});
 			}
 
-			toastManager.add({
-				type: result.success ? "success" : "error",
-				description: result.message,
-				data: result.success ? result.data : result.errors,
-			});
+			if (result.success) {
+				toast.success(result.message, {
+					description: JSON.stringify(result.data, null, 2),
+				});
+			} else {
+				toast.error(result.message, {
+					description: JSON.stringify(result.errors, null, 2),
+				});
+			}
 		});
 	};
 

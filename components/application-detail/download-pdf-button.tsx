@@ -1,9 +1,9 @@
 "use client";
-import { Button } from "@base-ui/react/button";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import { Download, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**

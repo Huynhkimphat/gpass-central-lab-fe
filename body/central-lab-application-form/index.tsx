@@ -9,6 +9,7 @@ import {
 	useState,
 } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { submitCentralLabApplication } from "@/body/central-lab-application-form/action";
 import { FormProvider } from "@/body/central-lab-application-form/context";
 import { useFormStep } from "@/body/central-lab-application-form/hooks/use-form-step";
@@ -22,18 +23,14 @@ import { Step1LabTestInformation } from "@/body/central-lab-application-form/ste
 import { Step2Sample } from "@/body/central-lab-application-form/steps/step2-sample";
 import { Step3Option } from "@/body/central-lab-application-form/steps/step3-option";
 import { Step4SummaryAndSubmit } from "@/body/central-lab-application-form/steps/step4-summary-and-submit";
-import { useToastManager } from "@/components/base-ui-form/toast";
 import { CentralLabForm } from "@/components/central-lab-application-form/form";
 import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
 import CentralLabInfo from "@/components/central-lab-info";
-import { useLiffApp } from "@/hooks/useLiffApp";
-import { EMPTY_VALUE } from "@/lib/constant";
 import { useConfig } from "@/providers/config-context";
 
 export default function CentralLabApplicationForm() {
 	const { publicDomain } = useConfig();
 
-	const toastManager = useToastManager();
 	const {
 		currentStep,
 		totalSteps,
@@ -44,14 +41,6 @@ export default function CentralLabApplicationForm() {
 		isLastStep,
 	} = useFormStep();
 
-	// Initialize LIFF only on steps 1 and 4 to minimize re-renders
-	const shouldInitLiff = currentStep === 1 || currentStep === 4;
-	const {
-		loading: lineLoading,
-		error: lineError,
-		profile: lineProfile,
-		idToken: lineIdToken,
-	} = useLiffApp(shouldInitLiff);
 	const { formData, isLoaded, updateFormData, clearStorage } = useFormStorage();
 
 	// Track submissions with optimistic updates
@@ -171,10 +160,7 @@ export default function CentralLabApplicationForm() {
 		startTransition(async () => {
 			addOptimisticSubmission(data);
 
-			const result = await submitCentralLabApplication(
-				data,
-				lineIdToken || undefined,
-			);
+			const result = await submitCentralLabApplication(data);
 
 			if (result.success && result.data) {
 				// Update actual submissions state
@@ -189,22 +175,27 @@ export default function CentralLabApplicationForm() {
 				goToStep(1);
 
 				// TODO: For testing only, remove this later
-				toastManager.add({
-					type: "success",
-					description: result.message,
-					data: {
-						title: "Follow below url to view your application",
-						url: `${publicDomain}/applications/${result.id}`,
-					},
-					timeout: 0,
+				toast.success(result.message, {
+					description: (
+						<div className="flex flex-col gap-1">
+							<p>Follow below url to view your application</p>
+							<a
+								href={`${publicDomain}/applications/${result.id}`}
+								className="text-blue-600 underline"
+								target="_blank"
+								rel="noreferrer"
+							>
+								{`${publicDomain}/applications/${result.id}`}
+							</a>
+						</div>
+					),
+					duration: 0,
 				});
 			} else {
 				// Remove optimistic update on error by resetting submissions
 				// (optimistic state will sync with actual state)
-				toastManager.add({
-					type: "error",
-					description: result.message,
-					data: result.errors,
+				toast.error(result.message, {
+					description: JSON.stringify(result.errors, null, 2),
 				});
 			}
 		});
@@ -216,54 +207,12 @@ export default function CentralLabApplicationForm() {
 		}
 	};
 
-	if (!isLoaded || lineLoading) {
+	if (!isLoaded) {
 		return (
 			<div className="flex items-center justify-center min-h-screen">
 				<div className="text-center">
 					<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto" />
 					<p className="mt-4 text-gray-600">Loading...</p>
-				</div>
-			</div>
-		);
-	}
-
-	if (lineError) {
-		return (
-			<div className="flex items-center justify-center min-h-screen">
-				<div className="text-center max-w-md mx-auto p-6">
-					<div className="text-red-500 mb-4">
-						<svg
-							className="w-16 h-16 mx-auto"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-							role="img"
-							aria-label="Error"
-						>
-							<title>Error icon</title>
-							<path
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								strokeWidth={2}
-								d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-							/>
-						</svg>
-					</div>
-					<h2 className="text-xl font-semibold text-gray-800 mb-2">
-						LINE Login Failed
-					</h2>
-					<p className="text-gray-600 mb-6">
-						{lineError === "LIFF_ID_NOT_CONFIGURED"
-							? "LINE login is not configured. Please contact support."
-							: "Failed to initialize LINE login. Please try again."}
-					</p>
-					<button
-						type="button"
-						onClick={() => window.location.reload()}
-						className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
-					>
-						Retry
-					</button>
 				</div>
 			</div>
 		);
@@ -284,20 +233,6 @@ export default function CentralLabApplicationForm() {
 							Please complete all required fields marked with an asterisk
 							<span className="text-red-500 ml-1">*</span>
 						</p>
-						{lineProfile && (
-							<div className="mt-2 wrap-break-word">
-								<p className="text-lg font-semibold text-green-600">
-									Logged in as {lineProfile.displayName} - {lineProfile.userId}
-								</p>
-								{/* TODO: For testing only, remove this later */}
-								<p className="text-lg font-semibold text-green-600">
-									ID Token: {lineIdToken || EMPTY_VALUE}
-								</p>
-								<p className="text-sm text-gray-500 mt-1">
-									Your LINE ID will be used to track this application.
-								</p>
-							</div>
-						)}
 						{optimisticSubmissions.length > 0 && (
 							<p className="text-sm text-green-600 mt-2">
 								{optimisticSubmissions.length} submission

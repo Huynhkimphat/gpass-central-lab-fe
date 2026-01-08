@@ -5,16 +5,16 @@ import {
 	trInformOptions,
 } from "@/body/central-lab-application-form/form-options";
 import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
-import * as Checkbox from "@/components/base-ui-form/checkbox";
 import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
-import * as Field from "@/components/base-ui-form/field";
-import * as Radio from "@/components/base-ui-form/radio";
 import {
 	CheckboxGroupController,
 	InputController,
 	RadioGroupController,
 } from "@/components/form-controllers";
 import { FormGrid } from "@/components/form-grid";
+import { Checkbox } from "@/components/ui/checkbox";
+import { FieldLabel } from "@/components/ui/field";
+import { RadioGroupItem } from "@/components/ui/radio-group";
 
 export const DeliverySection = () => {
 	const { control, watch } = useFormContext<CentralLabApplicationData>();
@@ -37,20 +37,19 @@ export const DeliverySection = () => {
 							return (
 								<>
 									{requiredReportInOptions.map((option) => (
-										<Field.Item key={option.value}>
-											<Field.Label className="cla-field-value flex items-center cursor-pointer">
-												<Checkbox.Root
-													value={option.value}
-													checked={valueSet.has(option.value)}
-													onCheckedChange={(checked) =>
-														onChange(option.value, checked as boolean)
-													}
-												>
-													<Checkbox.Indicator>✓</Checkbox.Indicator>
-												</Checkbox.Root>
-												{option.label}
-											</Field.Label>
-										</Field.Item>
+										<FieldLabel
+											key={option.value}
+											className="cla-field-value flex items-center cursor-pointer font-normal"
+										>
+											<Checkbox
+												value={option.value}
+												checked={valueSet.has(option.value)}
+												onCheckedChange={(checked) =>
+													onChange(option.value, checked as boolean)
+												}
+											/>
+											{option.label}
+										</FieldLabel>
 									))}
 								</>
 							);
@@ -65,14 +64,13 @@ export const DeliverySection = () => {
 						className="sm:flex-row sm:gap-8"
 					>
 						{trInformOptions.map((option) => (
-							<Field.Item key={option.value}>
-								<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
-									<Radio.Root value={option.value}>
-										<Radio.Indicator />
-									</Radio.Root>
-									{option.label}
-								</Field.Label>
-							</Field.Item>
+							<FieldLabel
+								key={option.value}
+								className="cla-field-value flex items-center gap-2 cursor-pointer font-normal"
+							>
+								<RadioGroupItem value={option.value} />
+								{option.label}
+							</FieldLabel>
 						))}
 					</RadioGroupController>
 
@@ -82,12 +80,10 @@ export const DeliverySection = () => {
 						label="Original TR Transfer"
 						required
 					>
-						<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
-							<Radio.Root value={true}>
-								<Radio.Indicator />
-							</Radio.Root>
+						<FieldLabel className="cla-field-value flex items-center gap-2 cursor-pointer font-normal">
+							<RadioGroupItem value={true as any} />
 							By hand
-						</Field.Label>
+						</FieldLabel>
 					</RadioGroupController>
 
 					<RadioGroupController
@@ -97,14 +93,13 @@ export const DeliverySection = () => {
 						required
 					>
 						{byPostOptions.map((option) => (
-							<Field.Item key={option.value}>
-								<Field.Label className="cla-field-value flex items-center gap-2 cursor-pointer">
-									<Radio.Root value={option.value}>
-										<Radio.Indicator />
-									</Radio.Root>
-									{option.label}
-								</Field.Label>
-							</Field.Item>
+							<FieldLabel
+								key={option.value}
+								className="cla-field-value flex items-center gap-2 cursor-pointer font-normal"
+							>
+								<RadioGroupItem value={option.value} />
+								{option.label}
+							</FieldLabel>
 						))}
 					</RadioGroupController>
 				</FormGrid>

@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/base-ui-form/button";
 import Image from "@/components/image";
+import { Button } from "@/components/ui/button";
 
 export const NotFound = async () => {
 	return (
@@ -24,8 +24,8 @@ export const NotFound = async () => {
 						renamed, or never existed.
 					</p>
 					<Link href="/">
-						<Button className="gap-2 text-blue-500 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-base font-bold border border-blue-500">
-							<ArrowLeft size={22} />
+						<Button size="lg" variant="outline" className="px-8">
+							<ArrowLeft />
 							Back
 						</Button>
 					</Link>

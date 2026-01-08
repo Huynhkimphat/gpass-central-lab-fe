@@ -7,8 +7,8 @@ import {
 	type Path,
 	useController,
 } from "react-hook-form";
-import { Textarea } from "@/components/base-ui-form/textarea";
 import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
+import { Textarea } from "@/components/ui/textarea";
 
 interface TextareaControllerProps<T extends FieldValues>
 	extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "name"> {
