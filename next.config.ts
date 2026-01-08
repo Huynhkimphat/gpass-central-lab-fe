@@ -4,6 +4,30 @@ import { getConfig } from "@/lib/config";
 const BASE_PATH = getConfig().basePath;
 const CSP_ALLOWED_DOMAIN = getConfig().cspAllowedDomain;
 
+const CSP_ALLOWED_DOMAINS = [
+	CSP_ALLOWED_DOMAIN,
+	// Add more here if needed
+].join(' ');
+
+const ALLOWED_ORIGIN = 
+	`'self' http://localhost:* ${CSP_ALLOWED_DOMAINS}`;
+
+
+const cspHeader = `
+    default-src 'self';
+    script-src 'self' 'unsafe-eval' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' blob: data:;
+    font-src 'self';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+    frame-ancestors ${ALLOWED_ORIGIN};
+    upgrade-insecure-requests;
+`;
+
+
+
 const nextConfig: NextConfig = {
 	basePath: BASE_PATH,
 	assetPrefix: BASE_PATH,
@@ -42,12 +66,6 @@ const nextConfig: NextConfig = {
 
 	// Headers for better caching and security
 	async headers() {
-			const CSP_ALLOWED_DOMAINS = [
-				CSP_ALLOWED_DOMAIN,
-			].join(' ');
-
-			const allowedOrigins = 
-				`'self' http://localhost:* ${CSP_ALLOWED_DOMAINS}`;
 			return [
 				{
 					source: "/:path*",
@@ -58,7 +76,7 @@ const nextConfig: NextConfig = {
 						},
 						{
 							key: 'Content-Security-Policy',
-							value: `frame-ancestors ${allowedOrigins};`,
+							value: cspHeader.replace(/\n/g, ''),
 						},
 						{
 							key: "X-Content-Type-Options",
