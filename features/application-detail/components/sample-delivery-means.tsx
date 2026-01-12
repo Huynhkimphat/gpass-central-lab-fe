@@ -1,5 +1,5 @@
 import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
-import ApplicationDetail from "@/features/application-detail";
+import ApplicationDetail from "@/features/application-detail/components";
 import { cn } from "@/lib/utils";
 import { DeliveryMeans } from "@/types/central-lab-form";
 
