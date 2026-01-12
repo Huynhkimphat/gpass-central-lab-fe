@@ -1,7 +1,6 @@
 "use client";
 
 import { useFormContext } from "react-hook-form";
-import type { CentralLabApplicationData } from "@/body/central-lab-application-form/schema";
 import {
 	InputController,
 	NumberFieldController,
@@ -10,6 +9,7 @@ import {
 import { FormGrid } from "@/components/form-grid";
 import { FieldLabel } from "@/components/ui/field";
 import { RadioGroupItem } from "@/components/ui/radio-group";
+import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
 
 const sampleConditionOptions = [
 	{ value: "normal", label: "Normal" },

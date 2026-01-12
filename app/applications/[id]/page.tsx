@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import TestApplication from "@/body/test-application";
-import { getApplicationById } from "@/body/test-application/action";
 import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
 import DisplayTextField from "@/components/application-detail/display-text-field";
 import DownloadPdfButton from "@/components/application-detail/download-pdf-button";
+import ApplicationDetail from "@/features/application-detail";
+import { getApplicationById } from "@/features/application-detail/action";
 import { cn } from "@/lib/utils";
 import type { ApplicationContent } from "@/types/application";
 import {
@@ -39,14 +39,16 @@ export default async function ApplicationPage({
 		<main className="min-h-screen min-w-[1312px] bg-gray-100 py-8 px-4">
 			<DownloadPdfButton />
 			<div id="printable-form" className="w-fit mx-auto">
-				<TestApplication>
-					<TestApplication.Header />
-					<TestApplication.Title />
-					<TestApplication.Branches selectedBranch={step1?.centralLabBranch} />
+				<ApplicationDetail>
+					<ApplicationDetail.Header />
+					<ApplicationDetail.Title />
+					<ApplicationDetail.Branches
+						selectedBranch={step1?.centralLabBranch}
+					/>
 
-					<TestApplication.InfoGrid>
+					<ApplicationDetail.InfoGrid>
 						{/* Row 1-6: Report Info & Delivery */}
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="ชื่อบริษัทและที่อยู่ที่ระบุในใบรายงานผล / Company name and address for Test report"
 							colSpan={9}
 							rowSpan={6}
@@ -86,9 +88,9 @@ export default async function ApplicationPage({
 								/>
 								<div className="border-b border-black border-dotted h-4 w-full" />
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="ผลฉบับจริง / Original TR Transfer"
 							colSpan={3}
 							rowSpan={6}
@@ -128,10 +130,10 @@ export default async function ApplicationPage({
 									</div>
 								</div>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
 						{/* Row 7-10: Invoice & Notifications & Price Quote */}
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="ชื่อบริษัทและที่อยู่ที่ระบุในใบกำกับภาษี / Company name and address for Tax invoice"
 							colSpan={9}
 							rowSpan={3}
@@ -155,9 +157,9 @@ export default async function ApplicationPage({
 							<div className="pdf-text-underline min-h-4 mt-2">
 								{step1?.taxCompanyAddress}
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="การแจ้งผลทดสอบ / TR Inform"
 							colSpan={3}
 							rowSpan={2}
@@ -182,9 +184,9 @@ export default async function ApplicationPage({
 									className="col-span-2"
 								/>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="อ้างอิงราคาจาก / Price Quote"
 							colSpan={3}
 							rowSpan={2}
@@ -198,10 +200,10 @@ export default async function ApplicationPage({
 								<span>Quotation no.:</span>
 								<span className="flex-1 border-b border-black border-dotted"></span>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
 						{/* Row 11-20: Contact Person, Objective, Sale, More Info */}
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="ผู้ติดต่อ / Contact person :"
 							colSpan={3}
 							rowSpan={10}
@@ -243,9 +245,9 @@ export default async function ApplicationPage({
 								<div className="border-b border-black border-dotted h-3 mt-1" />
 								<div className="border-b border-black border-dotted h-3 mt-1" />
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="วัตถุประสงค์ / Objective :"
 							colSpan={6}
 							rowSpan={4}
@@ -305,9 +307,9 @@ export default async function ApplicationPage({
 									)}
 								</div>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="เจ้าหน้าที่งานขายที่ติดต่อ / Contact Person (Sale)"
 							colSpan={3}
 							rowSpan={3}
@@ -321,9 +323,9 @@ export default async function ApplicationPage({
 								<span>Name:</span>
 								<span className="flex-1 border-b border-black border-dotted"></span>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="ข้อมูลเพิ่มเติม / More information :"
 							colSpan={9}
 							rowSpan={6}
@@ -362,10 +364,10 @@ export default async function ApplicationPage({
 									label="ค่าความไม่แน่นอนของผลทดสอบ (คิดค่าธรรมเนียม) / The measurement uncertainty (Charge)"
 								/>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
 						{/* Row 21-24: Logistics Details */}
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="การชำระเงิน / Payment :"
 							colSpan={3}
 							rowSpan={4}
@@ -398,9 +400,9 @@ export default async function ApplicationPage({
 									className="col-span-2"
 								/>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="ตัวอย่าง / ภาชนะที่ส่งทดสอบ : Sample / Container after tested"
 							colSpan={5}
 							rowSpan={4}
@@ -433,9 +435,9 @@ export default async function ApplicationPage({
 									label="ไม่รับคืน / No return"
 								/>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="อุณหภูมิขณะรับตัวอย่าง / Temperature at Sample Received :"
 							colSpan={4}
 							rowSpan={4}
@@ -468,19 +470,19 @@ export default async function ApplicationPage({
 									label="แช่แข็ง / Frozen"
 								/>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
 						{/* Row 25-26: Sample Delivery Means */}
-						<TestApplication.SampleDeliveryMeans
+						<ApplicationDetail.SampleDeliveryMeans
 							deliveryMeans={step2?.sampleDeliveryMeans}
 							deliveryMeansOther={step2?.sampleDeliveryMeansOther}
 						/>
 
 						{/* Row 6: Sample Table */}
-						<TestApplication.SampleTable sampleList={step2?.sampleList} />
+						<ApplicationDetail.SampleTable sampleList={step2?.sampleList} />
 
 						{/* Row 7: Method & Remark & Totals */}
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="วิธีการทดสอบ / Test method :"
 							colSpan={9}
 							rowSpan={1}
@@ -501,9 +503,9 @@ export default async function ApplicationPage({
 									label="วิธีของลูกค้า / Customer method (โปรดระบุ)"
 								/>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title=""
 							colSpan={3}
 							rowSpan={3}
@@ -527,9 +529,9 @@ export default async function ApplicationPage({
 									</div>
 								</div>
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
-						<TestApplication.Section
+						<ApplicationDetail.Section
 							title="หมายเหตุ/Remark :"
 							colSpan={9}
 							rowSpan={2}
@@ -540,16 +542,16 @@ export default async function ApplicationPage({
 								<div className="border-b border-black border-dotted w-full py-1" />
 								<div className="border-b border-black border-dotted w-full py-1" />
 							</div>
-						</TestApplication.Section>
+						</ApplicationDetail.Section>
 
 						{/* Row 8: Footer */}
-						<TestApplication.Footer
+						<ApplicationDetail.Footer
 							sendBy={step4?.sendBy}
 							tel={step1?.contactPersonTel}
 						/>
-					</TestApplication.InfoGrid>
-					<TestApplication.DocumentNumber />
-				</TestApplication>
+					</ApplicationDetail.InfoGrid>
+					<ApplicationDetail.DocumentNumber />
+				</ApplicationDetail>
 			</div>
 		</main>
 	);

@@ -184,7 +184,7 @@ export default function DownloadPdfButton() {
 
 			// Download the PDF
 			pdf.save(
-				`test-application-${new Date().toISOString().split("T")[0]}.pdf`,
+				`application-detail-${new Date().toISOString().split("T")[0]}.pdf`,
 			);
 		} catch (error) {
 			console.error("Error generating PDF:", error);

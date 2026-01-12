@@ -1,0 +1,288 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+	startTransition,
+	useEffect,
+	useOptimistic,
+	useRef,
+	useState,
+} from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { CentralLabForm } from "@/components/central-lab-application-form/form";
+import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
+import CentralLabInfo from "@/components/central-lab-info";
+import { submitCentralLabApplication } from "@/features/application-submit-form/action";
+import { FormProvider } from "@/features/application-submit-form/context";
+import { useFormStep } from "@/features/application-submit-form/hooks/use-form-step";
+import { useFormStorage } from "@/features/application-submit-form/hooks/use-form-storage";
+import {
+	type CentralLabApplicationData,
+	centralLabApplicationDefaultValues,
+	centralLabApplicationSchema,
+} from "@/features/application-submit-form/schema";
+import { Step1LabTestInformation } from "@/features/application-submit-form/steps/step1-lab-test-information";
+import { Step2Sample } from "@/features/application-submit-form/steps/step2-sample";
+import { Step3Option } from "@/features/application-submit-form/steps/step3-option";
+import { Step4SummaryAndSubmit } from "@/features/application-submit-form/steps/step4-summary-and-submit";
+import { useConfig } from "@/providers/config-context";
+
+export default function CentralLabApplicationForm() {
+	const { publicDomain } = useConfig();
+
+	const {
+		currentStep,
+		totalSteps,
+		goToStep,
+		nextStep,
+		prevStep,
+		isFirstStep,
+		isLastStep,
+	} = useFormStep();
+
+	const { formData, isLoaded, updateFormData, clearStorage } = useFormStorage();
+
+	// Track submissions with optimistic updates
+	const [submissions, setSubmissions] = useState<CentralLabApplicationData[]>(
+		[],
+	);
+	const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
+		submissions,
+		(currentSubmissions, newSubmission: CentralLabApplicationData) => {
+			return [...currentSubmissions, newSubmission];
+		},
+	);
+
+	// Initialize react-hook-form with Zod resolver
+	const methods = useForm<CentralLabApplicationData>({
+		resolver: zodResolver(centralLabApplicationSchema),
+		mode: "onChange",
+		defaultValues: {
+			...centralLabApplicationDefaultValues,
+			...formData,
+		},
+	});
+
+	const {
+		handleSubmit,
+		trigger,
+		getValues,
+		reset,
+		formState: { isSubmitting },
+	} = methods;
+
+	// Use ref to track if initial data has been loaded
+	const isInitializedRef = useRef(false);
+
+	// Sync form data with localStorage only on mount
+	useEffect(() => {
+		if (
+			isLoaded &&
+			!isInitializedRef.current &&
+			formData &&
+			Object.keys(formData).length > 0
+		) {
+			reset(formData);
+			isInitializedRef.current = true;
+		}
+	}, [isLoaded, formData, reset]);
+
+	// Save form data to localStorage on change (debounced)
+	useEffect(() => {
+		let timeoutId: NodeJS.Timeout;
+		const subscription = methods.watch((value) => {
+			// Only save if form has been initialized
+			if (isInitializedRef.current) {
+				// Debounce the update to avoid infinite loops
+				clearTimeout(timeoutId);
+				timeoutId = setTimeout(() => {
+					updateFormData(value as Partial<CentralLabApplicationData>);
+				}, 300);
+			}
+		});
+		return () => {
+			clearTimeout(timeoutId);
+			subscription.unsubscribe();
+		};
+	}, [methods, updateFormData]);
+
+	/**
+	 * Handle Next button click - validates current step before proceeding
+	 */
+	const handleNext = async () => {
+		// Get the current step's field names to validate
+		const stepFieldMap: Record<number, string[]> = {
+			1: ["step1LabTestInformation"],
+			2: ["step2Sample"],
+			3: ["step3Option"],
+			4: ["step4SummaryAndSubmit"],
+		};
+
+		const fieldsToValidate = stepFieldMap[
+			currentStep
+		] as (keyof CentralLabApplicationData)[];
+
+		// Trigger validation for current step fields
+		const isValid = await trigger(fieldsToValidate);
+
+		if (isValid) {
+			// Save current step data
+			const currentData = getValues();
+			updateFormData(currentData);
+			nextStep();
+		} else {
+			// Scroll to first error field for better UX
+			// Use setTimeout to ensure DOM has updated with error states
+			setTimeout(() => {
+				const firstErrorElement = document.querySelector(
+					'[data-invalid="true"], .text-red-800, [data-error-fallback="true"]',
+				);
+
+				if (firstErrorElement) {
+					firstErrorElement.scrollIntoView({
+						behavior: "smooth",
+						block: "center",
+					});
+				}
+			}, 100);
+		}
+	};
+
+	const handlePrevious = () => {
+		prevStep();
+	};
+
+	/**
+	 * Handle final Submit button click - submits entire form
+	 */
+	const onSubmit = async (data: CentralLabApplicationData) => {
+		startTransition(async () => {
+			addOptimisticSubmission(data);
+
+			const result = await submitCentralLabApplication(data);
+
+			if (result.success && result.data) {
+				// Update actual submissions state
+				setSubmissions((prev) => [
+					...prev,
+					result.data.validatedData as CentralLabApplicationData,
+				]);
+
+				// Clear form storage and reset
+				clearStorage();
+				reset();
+				goToStep(1);
+
+				// TODO: For testing only, remove this later
+				toast.success(result.message, {
+					description: (
+						<div className="flex flex-col gap-1">
+							<p>Follow below url to view your application</p>
+							<a
+								href={`${publicDomain}/applications/${result.id}`}
+								className="text-blue-600 underline"
+								target="_blank"
+								rel="noreferrer"
+							>
+								{`${publicDomain}/applications/${result.id}`}
+							</a>
+						</div>
+					),
+					duration: 0,
+				});
+			} else {
+				// Remove optimistic update on error by resetting submissions
+				// (optimistic state will sync with actual state)
+				toast.error(result.message, {
+					description: JSON.stringify(result.errors, null, 2),
+				});
+			}
+		});
+	};
+
+	const handleStepClick = (step: number) => {
+		if (step < currentStep) {
+			goToStep(step);
+		}
+	};
+
+	if (!isLoaded) {
+		return (
+			<div className="flex items-center justify-center min-h-screen">
+				<div className="text-center">
+					<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto" />
+					<p className="mt-4 text-gray-600">Loading...</p>
+				</div>
+			</div>
+		);
+	}
+
+	return (
+		<FormProvider methods={methods}>
+			<div className="min-h-screen bg-gray-50 py-4 px-4 md:py-8 md:px-6">
+				<div className="mx-auto max-w-4xl">
+					{/* Header */}
+					<div className="bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6">
+						<CentralLabInfo className="mb-8" />
+
+						<h1 className="text-3xl md:text-4xl font-bold text-primary mb-2">
+							Central Lab Application Form
+						</h1>
+						<p className="text-base text-gray-600">
+							Please complete all required fields marked with an asterisk
+							<span className="text-red-500 ml-1">*</span>
+						</p>
+						{optimisticSubmissions.length > 0 && (
+							<p className="text-sm text-green-600 mt-2">
+								{optimisticSubmissions.length} submission
+								{optimisticSubmissions.length > 1 ? "s" : ""} processed
+							</p>
+						)}
+					</div>
+
+					{/* Navigation */}
+					<div className="bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6">
+						<FormNavigation
+							currentStep={currentStep}
+							totalSteps={totalSteps}
+							onStepClick={handleStepClick}
+						/>
+					</div>
+
+					{/* Form */}
+					<CentralLabForm
+						onSubmit={
+							isLastStep
+								? handleSubmit(onSubmit)
+								: (e) => {
+										e.preventDefault();
+										handleNext();
+									}
+						}
+						currentStep={currentStep}
+						totalSteps={totalSteps}
+						isFirstStep={isFirstStep}
+						isLastStep={isLastStep}
+						onStepClick={handleStepClick}
+						onPrevious={handlePrevious}
+						onNext={handleNext}
+						isSubmitting={isSubmitting}
+						className="bg-white rounded-lg shadow-sm p-5 md:p-6"
+					>
+						<CentralLabForm.Content>
+							{currentStep === 1 && <Step1LabTestInformation />}
+							{currentStep === 2 && <Step2Sample />}
+							{currentStep === 3 && <Step3Option />}
+							{currentStep === 4 && (
+								<Step4SummaryAndSubmit onEditStep={goToStep} />
+							)}
+						</CentralLabForm.Content>
+
+						<CentralLabForm.Actions />
+					</CentralLabForm>
+				</div>
+			</div>
+		</FormProvider>
+	);
+}
