@@ -23,8 +23,8 @@ export default function CentralLabApplicationForm() {
 		goToStep,
 		handleFormChange,
 		onSubmit,
+		isSubmitting,
 	} = useApplicationSubmitForm();
-
 	return (
 		<FormProvider methods={methods}>
 			<div className="min-h-screen bg-gray-50 py-4 px-4 md:py-8 md:px-6">
@@ -55,7 +55,7 @@ export default function CentralLabApplicationForm() {
 						isLastStep={isLastStep}
 						onPrevious={prevStep}
 						onNext={handleNext}
-						isSubmitting={methods.formState.isSubmitting}
+						isSubmitting={isSubmitting}
 						className="bg-white rounded-lg shadow-sm p-5 md:p-6"
 					>
 						<CentralLabForm.Content>

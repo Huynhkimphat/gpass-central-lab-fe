@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useFormStatus } from "react-dom";
 import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/central-lab-form";
 import { cn } from "@/lib/utils";
 
@@ -15,8 +16,15 @@ interface FormActionsProps {
  * Includes sticky behavior when not scrolled to the bottom
  */
 export const FormActions = ({ children }: FormActionsProps) => {
-	const { isFirstStep, isLastStep, onPrevious, isSubmitting } =
-		useCentralLabFormContext();
+	const { pending } = useFormStatus();
+	const {
+		isFirstStep,
+		isLastStep,
+		onPrevious,
+		isSubmitting: contextSubmitting,
+	} = useCentralLabFormContext();
+
+	const isSubmitting = contextSubmitting || pending;
 
 	const [isSticky, setIsSticky] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);

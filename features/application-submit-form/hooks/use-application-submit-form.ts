@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { startTransition, useOptimistic, useState } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useConfig } from "@/providers/config-context";
@@ -14,6 +14,7 @@ import { useFormStorage } from "./use-form-storage";
 
 export const useApplicationSubmitForm = () => {
 	const { publicDomain } = useConfig();
+	const [isPending, startTransition] = useTransition();
 	const {
 		currentStep,
 		totalSteps,
@@ -131,6 +132,7 @@ export const useApplicationSubmitForm = () => {
 		optimisticSubmissions,
 		handleNext,
 		handleFormChange,
+		isSubmitting: isPending || methods.formState.isSubmitting,
 		onSubmit: handleSubmit(onSubmit),
 	};
 };
