@@ -1,11 +1,22 @@
-import AppForm from "@/body/app-form";
+"use client";
+
+import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 
-export default async function HomePage() {
+const CentralLabApplicationForm = dynamic(
+	() => import("@/features/application-submit-form"),
+	{
+		ssr: false,
+	},
+);
+
+export default function HomePage() {
 	return (
 		<main className="min-h-screen">
 			<Header />
-			<AppForm />
+
+			{/* TODO: Utilize React Activity comoponent to prevent child component rerender */}
+			<CentralLabApplicationForm />
 		</main>
 	);
 }

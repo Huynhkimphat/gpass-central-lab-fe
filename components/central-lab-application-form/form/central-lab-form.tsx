@@ -31,6 +31,7 @@ export const useCentralLabFormContext = () => {
 interface CentralLabFormProps {
 	children: React.ReactNode;
 	onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+	onChange?: (event: React.FormEvent<HTMLFormElement>) => void;
 	currentStep: number;
 	totalSteps: number;
 	isFirstStep: boolean;
@@ -49,6 +50,7 @@ interface CentralLabFormProps {
 export const CentralLabFormRoot = ({
 	children,
 	onSubmit,
+	onChange,
 	currentStep,
 	totalSteps,
 	isFirstStep,
@@ -72,7 +74,7 @@ export const CentralLabFormRoot = ({
 				isSubmitting,
 			}}
 		>
-			<form onSubmit={onSubmit} className={className}>
+			<form onSubmit={onSubmit} onChange={onChange} className={className}>
 				{children}
 			</form>
 		</CentralLabFormContext.Provider>
