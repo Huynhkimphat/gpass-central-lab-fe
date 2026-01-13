@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
 
 const STORAGE_KEY = "central-lab-application-draft";
@@ -8,26 +8,20 @@ const DEBOUNCE_DELAY = 500;
 
 export const useFormStorage = () => {
 	const [formData, setFormData] = useState<Partial<CentralLabApplicationData>>(
-		{},
-	);
-	const [isLoaded, setIsLoaded] = useState(false);
-
-	// Load data from localStorage on mount
-	useEffect(() => {
-		try {
-			const savedData = localStorage.getItem(STORAGE_KEY);
-			if (savedData) {
-				const parsed = JSON.parse(savedData);
-				setFormData(parsed);
+		() => {
+			if (typeof window === "undefined") return {};
+			try {
+				const savedData = localStorage.getItem(STORAGE_KEY);
+				return savedData ? JSON.parse(savedData) : {};
+			} catch (error) {
+				console.error("Error loading form data from localStorage:", error);
+				return {};
 			}
-		} catch (error) {
-			console.error("Error loading form data from localStorage:", error);
-		} finally {
-			setIsLoaded(true);
-		}
-	}, []);
+		},
+	);
+	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-	// Save data to localStorage with debouncing
+	// Save data to localStorage
 	const saveToStorage = useCallback(
 		(data: Partial<CentralLabApplicationData>) => {
 			try {
@@ -44,8 +38,12 @@ export const useFormStorage = () => {
 		(data: Partial<CentralLabApplicationData>) => {
 			setFormData((prev) => {
 				const updated = { ...prev, ...data };
-				// Debounce the save operation
-				setTimeout(() => saveToStorage(updated), DEBOUNCE_DELAY);
+
+				if (timeoutRef.current) clearTimeout(timeoutRef.current);
+				timeoutRef.current = setTimeout(() => {
+					saveToStorage(updated);
+				}, DEBOUNCE_DELAY);
+
 				return updated;
 			});
 		},
@@ -55,7 +53,9 @@ export const useFormStorage = () => {
 	// Clear storage
 	const clearStorage = useCallback(() => {
 		try {
-			localStorage.removeItem(STORAGE_KEY);
+			if (typeof window !== "undefined") {
+				localStorage.removeItem(STORAGE_KEY);
+			}
 			setFormData({});
 		} catch (error) {
 			console.error("Error clearing form data from localStorage:", error);
@@ -83,7 +83,6 @@ export const useFormStorage = () => {
 
 	return {
 		formData,
-		isLoaded,
 		updateFormData,
 		clearStorage,
 		getStepData,

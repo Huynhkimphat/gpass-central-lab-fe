@@ -13,7 +13,6 @@ import { FormHeader } from "./components/form-header";
 export default function CentralLabApplicationForm() {
 	const {
 		methods,
-		isLoaded,
 		currentStep,
 		totalSteps,
 		isFirstStep,
@@ -22,10 +21,9 @@ export default function CentralLabApplicationForm() {
 		handleNext,
 		prevStep,
 		goToStep,
+		handleFormChange,
 		onSubmit,
 	} = useApplicationSubmitForm();
-
-	if (!isLoaded) return <LoadingSpinner />;
 
 	return (
 		<FormProvider methods={methods}>
@@ -50,6 +48,7 @@ export default function CentralLabApplicationForm() {
 										handleNext();
 									}
 						}
+						onChange={handleFormChange}
 						currentStep={currentStep}
 						totalSteps={totalSteps}
 						isFirstStep={isFirstStep}
@@ -74,12 +73,3 @@ export default function CentralLabApplicationForm() {
 		</FormProvider>
 	);
 }
-
-const LoadingSpinner = () => (
-	<div className="flex items-center justify-center min-h-screen">
-		<div className="text-center">
-			<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto" />
-			<p className="mt-4 text-gray-600">Loading...</p>
-		</div>
-	</div>
-);

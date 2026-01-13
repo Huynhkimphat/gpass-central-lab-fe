@@ -1,11 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-	startTransition,
-	useEffect,
-	useOptimistic,
-	useRef,
-	useState,
-} from "react";
+import { startTransition, useOptimistic, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useConfig } from "@/providers/config-context";
@@ -29,8 +23,7 @@ export const useApplicationSubmitForm = () => {
 		isFirstStep,
 		isLastStep,
 	} = useFormStep();
-	const { formData, isLoaded, updateFormData, clearStorage } = useFormStorage();
-	const isInitializedRef = useRef(false);
+	const { formData, updateFormData, clearStorage } = useFormStorage();
 
 	const [submissions, setSubmissions] = useState<CentralLabApplicationData[]>(
 		[],
@@ -46,38 +39,15 @@ export const useApplicationSubmitForm = () => {
 		defaultValues: { ...centralLabApplicationDefaultValues, ...formData },
 	});
 
-	const { reset, watch, trigger, getValues, handleSubmit } = methods;
+	const { reset, trigger, getValues, handleSubmit } = methods;
 
-	// Sync with localStorage on load
-	useEffect(() => {
-		if (
-			isLoaded &&
-			!isInitializedRef.current &&
-			formData &&
-			Object.keys(formData).length > 0
-		) {
-			reset(formData);
-			isInitializedRef.current = true;
-		}
-	}, [isLoaded, formData, reset]);
-
-	// Save form data to localStorage on change (debounced)
-	useEffect(() => {
-		let timeoutId: NodeJS.Timeout;
-		const subscription = watch((value) => {
-			if (isInitializedRef.current) {
-				clearTimeout(timeoutId);
-				timeoutId = setTimeout(
-					() => updateFormData(value as Partial<CentralLabApplicationData>),
-					300,
-				);
-			}
-		});
-		return () => {
-			clearTimeout(timeoutId);
-			subscription.unsubscribe();
-		};
-	}, [watch, updateFormData]);
+	/**
+	 * Handle form change - saves data to storage on user interaction
+	 */
+	const handleFormChange = () => {
+		const currentData = getValues();
+		updateFormData(currentData);
+	};
 
 	/**
 	 * Handle Next button click - validates current step before proceeding
@@ -96,9 +66,7 @@ export const useApplicationSubmitForm = () => {
 		const isValid = await trigger(fieldsToValidate);
 
 		if (isValid) {
-			// Save current step data
-			const currentData = getValues();
-			updateFormData(currentData);
+			handleFormChange();
 			nextStep();
 		} else {
 			setTimeout(() => {
@@ -160,9 +128,9 @@ export const useApplicationSubmitForm = () => {
 		nextStep,
 		prevStep,
 		methods,
-		isLoaded,
 		optimisticSubmissions,
 		handleNext,
+		handleFormChange,
 		onSubmit: handleSubmit(onSubmit),
 	};
 };
