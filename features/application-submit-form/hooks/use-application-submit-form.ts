@@ -110,6 +110,28 @@ export const useApplicationSubmitForm = () => {
 		}
 	};
 
+	const cleanupAfterSubmission = (applicationId?: string) => {
+		startTransition(() => {
+			clearStorage();
+			reset();
+			goToStep(1);
+			toast.success("Application submitted successfully", {
+				action: {
+					label: "View Application",
+					onClick: () => {
+						if (applicationId) {
+							window.open(
+								`${publicDomain}/applications/${applicationId}`,
+								"_blank",
+							);
+						}
+					},
+				},
+				duration: 10000,
+			});
+		});
+	};
+
 	const onSubmit = async (data: CentralLabApplicationData) => {
 		startTransition(async () => {
 			addOptimisticSubmission(data);
@@ -120,21 +142,7 @@ export const useApplicationSubmitForm = () => {
 					...prev,
 					result.data.validatedData as CentralLabApplicationData,
 				]);
-				clearStorage();
-				reset();
-				goToStep(1);
-				toast.success(result.message, {
-					action: {
-						label: "View Application",
-						onClick: () => {
-							window.open(
-								`${publicDomain}/applications/${result.id}`,
-								"_blank",
-							);
-						},
-					},
-					duration: 10000,
-				});
+				cleanupAfterSubmission(result.id);
 			} else {
 				toast.error(result.message, {
 					description: JSON.stringify(result.errors, null, 2),

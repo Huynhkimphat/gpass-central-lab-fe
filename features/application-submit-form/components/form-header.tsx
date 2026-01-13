@@ -16,7 +16,7 @@ export const FormHeader = ({ submissionCount }: FormHeaderProps) => (
 		</p>
 		{submissionCount > 0 && (
 			<p className="text-sm text-green-600 mt-2">
-				{submissionCount} submission{submissionCount > 1 ? "s" : ""} processed
+				{`${submissionCount} submission${submissionCount > 1 ? "s" : ""} processed`}
 			</p>
 		)}
 	</div>
