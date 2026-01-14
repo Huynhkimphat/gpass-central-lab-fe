@@ -15,7 +15,13 @@ import {
 	TRInformChannel,
 } from "@/types/central-lab-form";
 
-export default function Index({ data }: { data: ApplicationContent }) {
+export default function Index({
+	data,
+	className,
+}: {
+	data: ApplicationContent;
+	className?: string;
+}) {
 	const step1 = data.step1LabTestInformation;
 	const step2 = data.step2Sample;
 	const step3 = data.step3Option;
@@ -23,7 +29,7 @@ export default function Index({ data }: { data: ApplicationContent }) {
 
 	return (
 		<div id="printable-form" className="w-fit mx-auto">
-			<ApplicationDetail>
+			<ApplicationDetail className={className}>
 				<ApplicationDetail.Header />
 				<ApplicationDetail.Title />
 				<ApplicationDetail.Branches selectedBranch={step1?.centralLabBranch} />
