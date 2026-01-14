@@ -1,7 +1,14 @@
 import { useFormContext } from "react-hook-form";
 import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
-import { InputController } from "@/components/form-controllers";
+import {
+	InputController,
+	MaskedInputController,
+} from "@/components/form-controllers";
 import { FormGrid } from "@/components/form-grid";
+import {
+	MaskedFaxNumberInput,
+	MaskedPhoneNumberInput,
+} from "@/components/ui/masked-input";
 import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
 
 export const ContactPersonSection = () => {
@@ -26,25 +33,28 @@ export const ContactPersonSection = () => {
 					placeholder="Enter position (optional)"
 				/>
 
-				<InputController
+				<MaskedInputController
 					name="step1LabTestInformation.contactPersonTel"
 					control={control}
+					component={MaskedPhoneNumberInput}
 					label="Tel"
 					required
 					placeholder="Enter phone number"
 				/>
 
-				<InputController
+				<MaskedInputController
 					name="step1LabTestInformation.contactPersonFax"
 					control={control}
+					component={MaskedFaxNumberInput}
 					label="Fax"
 					required={trInform === "fax"}
 					placeholder="Enter fax number"
 				/>
 
-				<InputController
+				<MaskedInputController
 					name="step1LabTestInformation.contactPersonMobile"
 					control={control}
+					component={MaskedPhoneNumberInput}
 					label="Mobile"
 					placeholder="Enter mobile number (optional)"
 				/>

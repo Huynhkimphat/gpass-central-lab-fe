@@ -1,7 +1,11 @@
 import type { Control } from "react-hook-form";
 import { CollapsibleSection } from "@/components/base-ui-form/collapsible-section";
-import { InputController } from "@/components/form-controllers";
+import {
+	InputController,
+	MaskedInputController,
+} from "@/components/form-controllers";
 import { FormGrid } from "@/components/form-grid";
+import { MaskedTaxIdInput } from "@/components/ui/masked-input";
 import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
 import { cn } from "@/lib/utils";
 
@@ -43,13 +47,13 @@ export const TaxInvoiceSection = ({
 					)}
 				/>
 
-				<InputController
+				<MaskedInputController
 					name="step1LabTestInformation.taxIdentificationNumber"
 					control={control}
+					component={MaskedTaxIdInput}
 					label="Taxpayer Identification Number"
 					required={isTaxInfoRequired}
 					placeholder="Enter 13-digit tax ID"
-					maxLength={13}
 				/>
 
 				<InputController
