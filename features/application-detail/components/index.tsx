@@ -7,14 +7,22 @@ import ApplicationDetailSampleDeliveryMeans from "@/features/application-detail/
 import ApplicationDetailSampleTable from "@/features/application-detail/components/sample-table";
 import ApplicationDetailSection from "@/features/application-detail/components/section";
 import ApplicationDetailTitle from "@/features/application-detail/components/title";
+import { cn } from "@/lib/utils";
 
 export default function ApplicationDetail({
 	children,
+	className,
 }: {
 	children: React.ReactNode;
+	className?: string;
 }) {
 	return (
-		<div className="application-root w-[1280px] mx-auto p-8 bg-white shadow-lg border border-black text-sm font-sans min-h-[1414px]">
+		<div
+			className={cn(
+				"application-root w-[1280px] mx-auto p-8 bg-white shadow-lg border border-black text-sm font-sans min-h-[1414px]",
+				className,
+			)}
+		>
 			{children}
 		</div>
 	);
