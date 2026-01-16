@@ -13,6 +13,7 @@ out
 .env*.local
 .vscode
 .idea
+.turbo
 
 # Git
 .git

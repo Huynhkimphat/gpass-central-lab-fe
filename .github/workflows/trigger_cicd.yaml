@@ -1,7 +1,7 @@
 name: Trigger Common Build Workflow
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
   release:
     types: [published]
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       Environment:
-        description: 'The environment need to be deploy'
+        description: "The environment need to be deploy"
         required: true
         default: staging
         type: choice
@@ -47,7 +47,7 @@ jobs:
         uses: nowsprinting/check-version-format-action@v4
         id: version_check
         with:
-          prefix: 'v'
+          prefix: "v"
 
       - name: Semantic validation result
         if: steps.version_check.conclusion == 'success'
@@ -118,9 +118,10 @@ jobs:
           token: ${{ secrets.GHA_CICD_TOKEN }}
           repository: Vietnam-Silicon/cicd-workflows
           event-type: cicd-backend
-          client-payload: '{"triggered_by": "${{ github.repository }}", "commit_sha": "${{ github.sha }}", "branch": "${{ github.event.release.target_commitish }}",
-                            "project": "${{ vars.PROJECT }}", "service": "${{ vars.SERVICE_NAME }}", "environment": "${{ env.ENVIRONMENT }}",
-                            "full_svc_name": "${{ vars.PROJECT }}-${{ env.ENVIRONMENT }}-${{ vars.SERVICE_NAME }}", "version": "${{ env.VERSION }}"}'
+          client-payload:
+            '{"triggered_by": "${{ github.repository }}", "commit_sha": "${{ github.sha }}", "branch": "${{ github.event.release.target_commitish }}",
+            "project": "${{ vars.PROJECT }}", "service": "${{ vars.SERVICE_NAME }}", "environment": "${{ env.ENVIRONMENT }}",
+            "full_svc_name": "${{ vars.PROJECT }}-${{ env.ENVIRONMENT }}-${{ vars.SERVICE_NAME }}", "version": "${{ env.VERSION }}"}'
 
       - name: Wait for CICD Workflow to start
         if: steps.set_environment.conclusion == 'success'

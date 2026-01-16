@@ -9,7 +9,7 @@ ignoredBuiltDependencies:
   - unrs-resolver
 
 onlyBuiltDependencies:
-  - '@firebase/util'
-  - '@swc/core'
+  - "@firebase/util"
+  - "@swc/core"
   - esbuild
   - sharp

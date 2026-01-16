@@ -1,5 +1,5 @@
 {
-  "name": "dt-fe-monorepo-microfrontends",
+  "name": "central-lab-apps",
   "private": true,
   "scripts": {
     "build": "turbo run build",
