@@ -11,7 +11,7 @@ import {
 import { PortalTable } from "@/features/portal/components/portal-table";
 import { PortalFilters } from "@/features/portal/components/portal-filters";
 import { getCurrentUser } from "@/app/actions/auth";
-import { getApplicationPortal } from "@/features/actions/application";
+import { getApplicationPortal } from "@/features/portal/actions/application";
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

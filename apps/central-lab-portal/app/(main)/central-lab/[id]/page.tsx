@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApplicationDetailContent } from "@/features/portal/components/application-detail-content";
-import { getApplicationById } from "@/features/actions/detail";
+import { getApplicationById } from "@/features/portal/actions/detail";
 
 interface ApplicationDetailPageProps {
   params: Promise<{ id: string }>;

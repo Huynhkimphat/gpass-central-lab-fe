@@ -4,10 +4,7 @@ import { cacheLife, revalidateTag } from "next/cache";
 
 import { fetchApi, getCookieContext } from "@/utils/fetch-api";
 import { type QueryParamsFilter } from "@/utils/fetch-api-helpers";
-import {
-  ApplicationApiRequestParam,
-  ApplicationTableResponse,
-} from "../portal/type";
+import { ApplicationApiRequestParam, ApplicationTableResponse } from "../type";
 import { apiCentralLab } from "@/utils/api";
 
 export async function getApplicationPortal(
