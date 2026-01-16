@@ -1,27 +1,28 @@
-import z from "zod";
-import { REQUIRED_MESSAGE } from "@/features/application-submit-form/utils";
-import { phoneNumberRegex } from "@/lib/constants";
+import z from 'zod';
+
+import { REQUIRED_MESSAGE } from '@/features/application-submit-form/utils';
+import { phoneNumberRegex } from '@/lib/constants';
 import {
   ByPostOption,
   CentralLabBranch,
   ReportLanguage,
   TRInformChannel,
-} from "@/types/central-lab-form";
+} from '@/types/central-lab-form';
 
 export const step1LabTestInformationSchema = z
   .object({
     centralLabBranch: z.enum(CentralLabBranch, {
-      message: "Please select at least one Central Lab",
+      message: 'Please select at least one Central Lab',
     }),
     companyNameEn: z.string().trim().optional(),
     companyNameTh: z.string().trim().min(1, REQUIRED_MESSAGE),
     companyAddressEn: z.string().trim().optional(),
     companyAddressTh: z.string().trim().min(1, REQUIRED_MESSAGE),
 
-    taxCompanyName: z.string().trim().optional().or(z.literal("")),
-    taxCompanyAddress: z.string().trim().optional().or(z.literal("")),
-    taxIdentificationNumber: z.string().trim().optional().or(z.literal("")),
-    branchName: z.string().trim().optional().or(z.literal("")),
+    taxCompanyName: z.string().trim().optional().or(z.literal('')),
+    taxCompanyAddress: z.string().trim().optional().or(z.literal('')),
+    taxIdentificationNumber: z.string().trim().optional().or(z.literal('')),
+    branchName: z.string().trim().optional().or(z.literal('')),
 
     requiredReportIn: z
       .array(z.enum(ReportLanguage), {
@@ -43,19 +44,16 @@ export const step1LabTestInformationSchema = z
       .string()
       .trim()
       .min(1, REQUIRED_MESSAGE)
-      .regex(phoneNumberRegex, "Invalid phone number"),
+      .regex(phoneNumberRegex, 'Invalid phone number'),
     contactPersonFax: z.string().trim().optional(),
     contactPersonMobile: z
       .string()
       .trim()
-      .regex(phoneNumberRegex, "Invalid phone number")
+      .regex(phoneNumberRegex, 'Invalid phone number')
       .optional()
-      .or(z.literal("")),
+      .or(z.literal('')),
     contactPersonLineId: z.string().trim().optional(),
-    contactPersonEmail: z
-      .email("Invalid email address")
-      .optional()
-      .or(z.literal("")),
+    contactPersonEmail: z.email('Invalid email address').optional().or(z.literal('')),
   })
   .refine(
     (data) => {
@@ -66,8 +64,8 @@ export const step1LabTestInformationSchema = z
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ["byPostAddress"],
-    },
+      path: ['byPostAddress'],
+    }
   )
   .refine(
     (data) => {
@@ -78,53 +76,46 @@ export const step1LabTestInformationSchema = z
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ["contactPersonFax"],
-    },
+      path: ['contactPersonFax'],
+    }
   )
   .refine(
     (data) => {
       if (data.trInform === TRInformChannel.LINE) {
-        return (
-          data.contactPersonLineId && data.contactPersonLineId.trim().length > 0
-        );
+        return data.contactPersonLineId && data.contactPersonLineId.trim().length > 0;
       }
       return true;
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ["contactPersonLineId"],
-    },
+      path: ['contactPersonLineId'],
+    }
   )
   .refine(
     (data) => {
       if (data.trInform === TRInformChannel.EMAIL) {
-        return (
-          data.contactPersonEmail && data.contactPersonEmail.trim().length > 0
-        );
+        return data.contactPersonEmail && data.contactPersonEmail.trim().length > 0;
       }
       return true;
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ["contactPersonEmail"],
-    },
+      path: ['contactPersonEmail'],
+    }
   )
   .superRefine((data, ctx) => {
     const taxFields = [
-      { key: "taxCompanyName", value: data.taxCompanyName },
-      { key: "taxCompanyAddress", value: data.taxCompanyAddress },
-      { key: "taxIdentificationNumber", value: data.taxIdentificationNumber },
-      { key: "branchName", value: data.branchName },
+      { key: 'taxCompanyName', value: data.taxCompanyName },
+      { key: 'taxCompanyAddress', value: data.taxCompanyAddress },
+      { key: 'taxIdentificationNumber', value: data.taxIdentificationNumber },
+      { key: 'branchName', value: data.branchName },
     ] as const;
 
     const filledTaxFields = taxFields.filter(
-      (field) => field.value && field.value.trim().length > 0,
+      (field) => field.value && field.value.trim().length > 0
     );
 
-    if (
-      filledTaxFields.length > 0 &&
-      filledTaxFields.length < taxFields.length
-    ) {
+    if (filledTaxFields.length > 0 && filledTaxFields.length < taxFields.length) {
       for (const field of taxFields) {
         if (!field.value || field.value.trim().length === 0) {
           ctx.addIssue({
@@ -136,20 +127,15 @@ export const step1LabTestInformationSchema = z
       }
     }
 
-    if (
-      data.taxIdentificationNumber &&
-      data.taxIdentificationNumber.trim().length > 0
-    ) {
+    if (data.taxIdentificationNumber && data.taxIdentificationNumber.trim().length > 0) {
       if (!/^[0-9]{13}$/.test(data.taxIdentificationNumber.trim())) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Invalid tax identification number",
-          path: ["taxIdentificationNumber"],
+          message: 'Invalid tax identification number',
+          path: ['taxIdentificationNumber'],
         });
       }
     }
   });
 
-export type Step1LabTestInformationData = z.infer<
-  typeof step1LabTestInformationSchema
->;
+export type Step1LabTestInformationData = z.infer<typeof step1LabTestInformationSchema>;

@@ -53,8 +53,8 @@ Packages use the workspace protocol and path-based exports:
 
 ```tsx
 // Import from shared UI packages
-import Button from "@dt/mui-ui/v7/button";
-import { Card } from "@dt/example-ui/card";
+import { Card } from '@dt/example-ui/card';
+import Button from '@dt/mui-ui/v7/button';
 ```
 
 ### Adding New Components

@@ -8,15 +8,13 @@ import {
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
   trInformOptions,
-} from "@/features/application-submit-form/form-options";
-import { EMPTY_VALUE } from "@/lib/constants";
+} from '@/features/application-submit-form/form-options';
+import { EMPTY_VALUE } from '@/lib/constants';
 
 // Generic utility function to get display name from options array
-export const getDisplayNameFromOptions = <
-  T extends { value: string; label: string },
->(
+export const getDisplayNameFromOptions = <T extends { value: string; label: string }>(
   options: readonly T[],
-  value: string,
+  value: string
 ): string => {
   const option = options.find((opt) => opt.value === value);
   return option?.label || value;
@@ -39,7 +37,7 @@ export {
 export const formatRequiredReportIn = (languages: string[]): string => {
   if (!languages || languages.length === 0) return EMPTY_VALUE;
   const formatted = languages
-    .map((lang) => (lang === "th" ? "Thai" : "English"))
-    .join(", ");
+    .map((lang) => (lang === 'th' ? 'Thai' : 'English'))
+    .join(', ');
   return formatted;
 };

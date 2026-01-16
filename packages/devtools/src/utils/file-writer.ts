@@ -1,22 +1,22 @@
-import type { TranslationObject, TranslationFile } from "../types";
+import type { TranslationFile, TranslationObject } from '../types';
 
 /**
  * Convert translation object to formatted JSON string
  */
 export function stringifyTranslations(
   data: TranslationObject,
-  indent: number = 2,
+  indent: number = 2
 ): string {
-  return JSON.stringify(data, null, indent) + "\n";
+  return JSON.stringify(data, null, indent) + '\n';
 }
 
 /**
  * Download file to user's computer
  */
 export function downloadFile(filename: string, content: string): void {
-  const blob = new Blob([content], { type: "application/json" });
+  const blob = new Blob([content], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+  const link = document.createElement('a');
   link.href = url;
   link.download = filename;
   document.body.appendChild(link);
@@ -50,13 +50,13 @@ export async function copyToClipboard(text: string): Promise<void> {
     await navigator.clipboard.writeText(text);
   } catch {
     // Fallback for older browsers
-    const textarea = document.createElement("textarea");
+    const textarea = document.createElement('textarea');
     textarea.value = text;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
     document.body.appendChild(textarea);
     textarea.select();
-    document.execCommand("copy");
+    document.execCommand('copy');
     document.body.removeChild(textarea);
   }
 }
@@ -77,13 +77,13 @@ export function readFileAsText(file: File): Promise<string> {
  * Load translation files from file input
  */
 export async function loadTranslationFilesFromInput(
-  files: FileList,
+  files: FileList
 ): Promise<Array<{ filename: string; content: string }>> {
   const results: Array<{ filename: string; content: string }> = [];
 
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
-    if (file && file.name.endsWith(".json")) {
+    if (file && file.name.endsWith('.json')) {
       const content = await readFileAsText(file);
       results.push({
         filename: file.name,

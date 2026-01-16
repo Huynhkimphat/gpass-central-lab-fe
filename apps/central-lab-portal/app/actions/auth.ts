@@ -1,22 +1,22 @@
-"use server";
+'use server';
 
-import { cache } from "react";
-import { revalidateTag } from "next/cache";
-import { redirect } from "next/navigation";
+import { revalidateTag } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { cache } from 'react';
 
-import { clearAuthCookies, getAuthToken } from "@/lib/auth";
-import { fetchMe, getDummyUser } from "@/utils/server-api";
-import { User } from "@/types/user";
+import { clearAuthCookies, getAuthToken } from '@/lib/auth';
+import { User } from '@/types/user';
+import { fetchMe, getDummyUser } from '@/utils/server-api';
 
 /**
  * Clear auth cookies and redirect to login
  */
 export const logout = async function () {
-  "use server";
+  'use server';
   await clearAuthCookies();
   // Revalidate user cache
-  revalidateTag("user-me", { expire: 0 });
-  redirect("/login");
+  revalidateTag('user-me', { expire: 0 });
+  redirect('/login');
 };
 
 /**
@@ -37,8 +37,8 @@ export const getCurrentUser = cache(async (): Promise<User> => {
 
   let user: User | null;
   if (!token) {
-    console.debug("No auth token, redirecting to login");
-    redirect("/login");
+    console.debug('No auth token, redirecting to login');
+    redirect('/login');
   }
 
   // For development: use dummy user
@@ -69,7 +69,7 @@ export async function getCurrentUserOrNull(): Promise<User | null> {
   }
 
   // For development: use dummy user
-  if (process.env.NODE_ENV === "development") {
+  if (process.env.NODE_ENV === 'development') {
     return getDummyUser();
   }
 

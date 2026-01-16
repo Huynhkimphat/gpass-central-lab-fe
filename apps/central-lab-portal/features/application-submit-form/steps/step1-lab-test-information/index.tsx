@@ -1,12 +1,13 @@
-"use client";
+'use client';
 
-import { StepContainer } from "@/components/central-lab-application-form/step-container";
-import { CentralLabSection } from "./components/CentralLabSection";
-import { ContactPersonSection } from "./components/ContactPersonSection";
-import { DeliverySection } from "./components/DeliverySection";
-import { TaxInvoiceSection } from "./components/TaxInvoiceSection";
-import { TestReportSection } from "./components/TestReportSection";
-import { useTaxInvoiceLogic } from "./hooks/use-tax-invoice-logic";
+import { StepContainer } from '@/components/central-lab-application-form/step-container';
+
+import { CentralLabSection } from './components/CentralLabSection';
+import { ContactPersonSection } from './components/ContactPersonSection';
+import { DeliverySection } from './components/DeliverySection';
+import { TaxInvoiceSection } from './components/TaxInvoiceSection';
+import { TestReportSection } from './components/TestReportSection';
+import { useTaxInvoiceLogic } from './hooks/use-tax-invoice-logic';
 
 export const Step1LabTestInformation = () => {
   const {
@@ -18,8 +19,8 @@ export const Step1LabTestInformation = () => {
 
   return (
     <StepContainer
-      title="Lab Test Information"
-      description="Please provide your laboratory test information"
+      title='Lab Test Information'
+      description='Please provide your laboratory test information'
     >
       <CentralLabSection />
 

@@ -1,12 +1,12 @@
 import {
-  // IconDashboard,
-  IconUsers,
-  IconSettings,
   // IconFileText,
   // IconChartBar,
   IconPackage,
   // IconShoppingCart,
-} from "@tabler/icons-react";
+  IconSettings,
+  // IconDashboard,
+  IconUsers,
+} from '@tabler/icons-react';
 
 export interface NavigationItem {
   title: string;
@@ -23,8 +23,8 @@ export const navigationItems: NavigationItem[] = [
   //   icon: IconDashboard,
   // },
   {
-    title: "Applications",
-    href: "/",
+    title: 'Applications',
+    href: '/',
     icon: IconPackage,
   },
   // {
@@ -74,28 +74,28 @@ export const navigationItems: NavigationItem[] = [
   //   ],
   // },
   {
-    title: "Users",
-    href: "/profile",
+    title: 'Users',
+    href: '/profile',
     icon: IconUsers,
   },
   {
-    title: "Settings",
-    href: "/settings",
+    title: 'Settings',
+    href: '/settings',
     icon: IconSettings,
     children: [
       {
-        title: "General",
-        href: "/settings/general",
+        title: 'General',
+        href: '/settings/general',
         icon: IconSettings,
       },
       {
-        title: "Security",
-        href: "/settings/security",
+        title: 'Security',
+        href: '/settings/security',
         icon: IconSettings,
       },
       {
-        title: "Notifications",
-        href: "/settings/notifications",
+        title: 'Notifications',
+        href: '/settings/notifications',
         icon: IconSettings,
       },
     ],
@@ -104,11 +104,11 @@ export const navigationItems: NavigationItem[] = [
 
 export const userMenuItems = [
   {
-    title: "Profile",
-    href: "/profile",
+    title: 'Profile',
+    href: '/profile',
   },
   {
-    title: "Logout",
-    href: "/logout",
+    title: 'Logout',
+    href: '/logout',
   },
 ];

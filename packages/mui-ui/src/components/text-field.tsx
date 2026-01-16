@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
 import MuiTextField, {
   type TextFieldProps as MuiTextFieldProps,
-} from "@mui/material/TextField";
+} from '@mui/material/TextField';
 
 export type TextFieldProps = MuiTextFieldProps;
 

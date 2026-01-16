@@ -1,18 +1,20 @@
-"use client";
+'use client';
 
-import type React from "react";
+import type React from 'react';
+
 import {
   type Control,
   type FieldValues,
   type Path,
   useController,
-} from "react-hook-form";
-import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
-import { Textarea } from "@/components/ui/textarea";
+} from 'react-hook-form';
+
+import { FieldWrapper } from '@/components/form-controllers/FieldWrapper';
+import { Textarea } from '@/components/ui/textarea';
 
 interface TextareaControllerProps<T extends FieldValues> extends Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-  "name"
+  'name'
 > {
   name: Path<T>;
   control: Control<T>;
@@ -47,12 +49,7 @@ export const TextareaController = <T extends FieldValues>({
       description={description}
       invalid={!!error}
     >
-      <Textarea
-        {...field}
-        {...props}
-        className={className}
-        value={field.value ?? ""}
-      />
+      <Textarea {...field} {...props} className={className} value={field.value ?? ''} />
     </FieldWrapper>
   );
 };

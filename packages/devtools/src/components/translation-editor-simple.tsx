@@ -1,24 +1,25 @@
-"use client";
-"use memo"; // React Compiler opt-in
+'use client';
+'use memo'; // React Compiler opt-in
+import { useState } from 'react';
 
-import { useState } from "react";
-import Container from "@mui/material/Container";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Alert from "@mui/material/Alert";
-import Grid from "@mui/material/Grid";
-import CircularProgress from "@mui/material/CircularProgress";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import { useTranslationFiles } from "../hooks/use-translation-files";
-import { useTranslationSync } from "../hooks/use-translation-sync";
-import { useFilteredTranslations } from "../hooks/use-filtered-translations";
-import { useTranslationFilters } from "../hooks/use-url-search-params";
-import FileUploader from "./file-uploader";
-import TranslationToolbarSimple from "./translation-toolbar-simple";
-import TranslationTable from "./translation-table";
-import LanguageStats from "./language-stats";
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import Container from '@mui/material/Container';
+import Dialog from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+
+import { useFilteredTranslations } from '../hooks/use-filtered-translations';
+import { useTranslationFiles } from '../hooks/use-translation-files';
+import { useTranslationSync } from '../hooks/use-translation-sync';
+import { useTranslationFilters } from '../hooks/use-url-search-params';
+import FileUploader from './file-uploader';
+import LanguageStats from './language-stats';
+import TranslationTable from './translation-table';
+import TranslationToolbarSimple from './translation-toolbar-simple';
 
 interface TranslationEditorProps {
   /**
@@ -27,9 +28,7 @@ interface TranslationEditorProps {
   initialFiles?: Array<{ language: string; filename: string; content: string }>;
 }
 
-export default function TranslationEditor({
-  initialFiles,
-}: TranslationEditorProps) {
+export default function TranslationEditor({ initialFiles }: TranslationEditorProps) {
   const {
     files,
     entries,
@@ -48,14 +47,13 @@ export default function TranslationEditor({
   const [showUploader, setShowUploader] = useState(false);
 
   // Use filtered translations hook
-  const { availableFeatures, filteredEntries, languageStats } =
-    useFilteredTranslations({
-      entries,
-      languages,
-      searchQuery: filters.search,
-      showOnlyMissing: filters.showMissing,
-      selectedFeature: filters.feature,
-    });
+  const { availableFeatures, filteredEntries, languageStats } = useFilteredTranslations({
+    entries,
+    languages,
+    searchQuery: filters.search,
+    showOnlyMissing: filters.showMissing,
+    selectedFeature: filters.feature,
+  });
 
   // Load initial files from server once
   if (
@@ -70,16 +68,14 @@ export default function TranslationEditor({
       try {
         const dataTransfer = new DataTransfer();
         for (const { filename, content } of initialFiles) {
-          const blob = new Blob([content], { type: "application/json" });
-          const file = new File([blob], filename, { type: "application/json" });
+          const blob = new Blob([content], { type: 'application/json' });
+          const file = new File([blob], filename, { type: 'application/json' });
           dataTransfer.items.add(file);
         }
         await loadFiles(dataTransfer.files);
       } catch (err) {
         setLoadError(
-          err instanceof Error
-            ? err.message
-            : "Failed to load translation files",
+          err instanceof Error ? err.message : 'Failed to load translation files'
         );
       } finally {
         setInitialLoading(false);
@@ -89,8 +85,8 @@ export default function TranslationEditor({
 
   const handleDownloadAll = () => {
     console.log(
-      "Downloading files:",
-      files.map((f) => f.filename),
+      'Downloading files:',
+      files.map((f) => f.filename)
     );
     downloadAll(files);
   };
@@ -114,18 +110,18 @@ export default function TranslationEditor({
   // Loading state
   if (initialLoading) {
     return (
-      <Container maxWidth="xl" sx={{ py: 3 }}>
+      <Container maxWidth='xl' sx={{ py: 3 }}>
         <Box
           sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
             gap: 2,
             py: 12,
           }}
         >
           <CircularProgress size={48} />
-          <Typography variant="body1" color="text.secondary">
+          <Typography variant='body1' color='text.secondary'>
             Loading translation files...
           </Typography>
         </Box>
@@ -134,30 +130,30 @@ export default function TranslationEditor({
   }
 
   return (
-    <Container maxWidth="xl" sx={{ py: 3 }}>
+    <Container maxWidth='xl' sx={{ py: 3 }}>
       {/* Header */}
       <Box sx={{ mb: 4 }}>
-        <Typography variant="h4" gutterBottom fontWeight={500}>
+        <Typography variant='h4' gutterBottom fontWeight={500}>
           Translation DevTools
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           Manage and edit translation files for your applications
         </Typography>
       </Box>
 
       {/* Error Messages */}
       {error && (
-        <Alert severity="error" sx={{ mb: 3 }}>
+        <Alert severity='error' sx={{ mb: 3 }}>
           {error}
         </Alert>
       )}
       {loadError && (
-        <Alert severity="warning" sx={{ mb: 3 }}>
+        <Alert severity='warning' sx={{ mb: 3 }}>
           {loadError}
         </Alert>
       )}
       {syncError && (
-        <Alert severity="error" sx={{ mb: 3 }}>
+        <Alert severity='error' sx={{ mb: 3 }}>
           {syncError}
         </Alert>
       )}
@@ -169,7 +165,7 @@ export default function TranslationEditor({
         <>
           {/* Language Statistics */}
           <Box sx={{ mb: 3 }}>
-            <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 500 }}>
+            <Typography variant='subtitle2' sx={{ mb: 2, fontWeight: 500 }}>
               Language Overview
             </Typography>
             <Grid container spacing={2}>
@@ -200,15 +196,12 @@ export default function TranslationEditor({
           <Dialog
             open={showUploader}
             onClose={handleCloseUploader}
-            maxWidth="sm"
+            maxWidth='sm'
             fullWidth
           >
             <DialogTitle>Upload Translation Files</DialogTitle>
             <DialogContent>
-              <FileUploader
-                onFilesSelected={handleFilesSelected}
-                loading={loading}
-              />
+              <FileUploader onFilesSelected={handleFilesSelected} loading={loading} />
             </DialogContent>
           </Dialog>
 

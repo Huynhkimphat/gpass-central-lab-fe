@@ -1,13 +1,11 @@
-import type { Control } from "react-hook-form";
-import { CollapsibleSection } from "@/components/ui/collapsible-section";
-import {
-  InputController,
-  MaskedInputController,
-} from "@/components/form-controllers";
-import { FormGrid } from "@/components/form-grid";
-import { MaskedTaxIdInput } from "@/components/ui/masked-input";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
-import { cn } from "@/lib/utils";
+import type { Control } from 'react-hook-form';
+
+import { InputController, MaskedInputController } from '@/components/form-controllers';
+import { FormGrid } from '@/components/form-grid';
+import { CollapsibleSection } from '@/components/ui/collapsible-section';
+import { MaskedTaxIdInput } from '@/components/ui/masked-input';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
+import { cn } from '@/lib/utils';
 
 interface TaxInvoiceSectionProps {
   control: Control<CentralLabApplicationData>;
@@ -21,47 +19,47 @@ export const TaxInvoiceSection = ({
   isTaxInfoRequired,
 }: TaxInvoiceSectionProps) => {
   return (
-    <CollapsibleSection title="For Tax Invoice" defaultOpen>
+    <CollapsibleSection title='For Tax Invoice' defaultOpen>
       <FormGrid columns={2}>
         <InputController
-          name="step1LabTestInformation.taxCompanyName"
+          name='step1LabTestInformation.taxCompanyName'
           control={control}
-          label="Company Name"
+          label='Company Name'
           required={isTaxInfoRequired}
-          placeholder="Enter company name for tax invoice"
+          placeholder='Enter company name for tax invoice'
           disabled={sameCompanyForTaxReport}
           className={cn(
-            sameCompanyForTaxReport && "bg-gray-200 italic cursor-not-allowed",
+            sameCompanyForTaxReport && 'bg-gray-200 italic cursor-not-allowed'
           )}
         />
 
         <InputController
-          name="step1LabTestInformation.taxCompanyAddress"
+          name='step1LabTestInformation.taxCompanyAddress'
           control={control}
-          label="Company Address"
+          label='Company Address'
           required={isTaxInfoRequired}
-          placeholder="Enter company address for tax invoice"
+          placeholder='Enter company address for tax invoice'
           disabled={sameCompanyForTaxReport}
           className={cn(
-            sameCompanyForTaxReport && "bg-gray-200 italic cursor-not-allowed",
+            sameCompanyForTaxReport && 'bg-gray-200 italic cursor-not-allowed'
           )}
         />
 
         <MaskedInputController
-          name="step1LabTestInformation.taxIdentificationNumber"
+          name='step1LabTestInformation.taxIdentificationNumber'
           control={control}
           component={MaskedTaxIdInput}
-          label="Taxpayer Identification Number"
+          label='Taxpayer Identification Number'
           required={isTaxInfoRequired}
-          placeholder="Enter 13-digit tax ID"
+          placeholder='Enter 13-digit tax ID'
         />
 
         <InputController
-          name="step1LabTestInformation.branchName"
+          name='step1LabTestInformation.branchName'
           control={control}
-          label="Branch"
+          label='Branch'
           required={isTaxInfoRequired}
-          placeholder="Enter branch name"
+          placeholder='Enter branch name'
         />
       </FormGrid>
     </CollapsibleSection>

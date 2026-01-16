@@ -9,9 +9,9 @@ import type {
   ReportLanguage,
   SampleCondition,
   SampleTemperature,
-  TestMethod,
   TRInformChannel,
-} from "./central-lab-form";
+  TestMethod,
+} from './central-lab-form';
 
 export interface Step1LabTestInformation {
   centralLabBranch: CentralLabBranch;

@@ -1,13 +1,10 @@
-"use client";
-"use memo"; // React Compiler opt-in
+'use client';
+'use memo'; // React Compiler opt-in
+import { useMemo } from 'react';
 
-import { useMemo } from "react";
-import type { FlatTranslationEntry } from "../types";
-import {
-  searchTranslations,
-  findMissingTranslations,
-} from "../utils/file-parser";
-import { getLanguageStatistics } from "../utils/diff-checker";
+import type { FlatTranslationEntry } from '../types';
+import { getLanguageStatistics } from '../utils/diff-checker';
+import { findMissingTranslations, searchTranslations } from '../utils/file-parser';
 
 interface UseFilteredTranslationsParams {
   entries: FlatTranslationEntry[];
@@ -41,7 +38,7 @@ export function useFilteredTranslations({
     let result = entries;
 
     // Apply feature filter
-    if (selectedFeature !== "all") {
+    if (selectedFeature !== 'all') {
       result = result.filter((entry) => entry.path[0] === selectedFeature);
     }
 

@@ -1,17 +1,18 @@
-"use client";
+'use client';
 
-import { useFormContext, useWatch } from "react-hook-form";
-import { StepContainer } from "@/components/central-lab-application-form/step-container";
-import { InputController } from "@/components/form-controllers";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
-import type { Step1LabTestInformationData } from "@/features/application-submit-form/steps/step1-lab-test-information/schema";
-import type { Step2SampleData } from "@/features/application-submit-form/steps/step2-sample/schema";
-import type { Step3OptionData } from "@/features/application-submit-form/steps/step3-option/schema";
-import FormPreviewDialog from "@/features/application-submit-form/steps/step4-summary-and-submit/form-preview-dialog";
-import { ImportantNotice } from "@/features/application-submit-form/steps/step4-summary-and-submit/important-notice";
-import { SummaryStep1 } from "@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-1";
-import { SummaryStep2 } from "@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-2";
-import { SummaryStep3 } from "@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-3";
+import { useFormContext, useWatch } from 'react-hook-form';
+
+import { StepContainer } from '@/components/central-lab-application-form/step-container';
+import { InputController } from '@/components/form-controllers';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
+import type { Step1LabTestInformationData } from '@/features/application-submit-form/steps/step1-lab-test-information/schema';
+import type { Step2SampleData } from '@/features/application-submit-form/steps/step2-sample/schema';
+import type { Step3OptionData } from '@/features/application-submit-form/steps/step3-option/schema';
+import FormPreviewDialog from '@/features/application-submit-form/steps/step4-summary-and-submit/form-preview-dialog';
+import { ImportantNotice } from '@/features/application-submit-form/steps/step4-summary-and-submit/important-notice';
+import { SummaryStep1 } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-1';
+import { SummaryStep2 } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-2';
+import { SummaryStep3 } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-3';
 
 interface Step4Props {
   onEditStep?: (step: number) => void;
@@ -33,19 +34,17 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 
   return (
     <StepContainer
-      title="Summary and Submit"
-      description="Please review your information before submitting"
+      title='Summary and Submit'
+      description='Please review your information before submitting'
     >
-      <div className="space-y-7">
+      <div className='space-y-7'>
         <ImportantNotice />
 
         <FormPreviewDialog />
 
         <SummaryStep1
           onHandleEdit={onHandleEdit}
-          step1LabTestInformation={
-            step1LabTestInformation as Step1LabTestInformationData
-          }
+          step1LabTestInformation={step1LabTestInformation as Step1LabTestInformationData}
         />
 
         <SummaryStep2
@@ -60,11 +59,11 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 
         {/* Send By Field */}
         <InputController
-          name="step4SummaryAndSubmit.sendBy"
+          name='step4SummaryAndSubmit.sendBy'
           control={control}
-          label="Send By"
+          label='Send By'
           required
-          placeholder="Enter your name (max 50 characters)"
+          placeholder='Enter your name (max 50 characters)'
           maxLength={50}
         />
       </div>

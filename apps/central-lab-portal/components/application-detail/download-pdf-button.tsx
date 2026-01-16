@@ -1,10 +1,12 @@
-"use client";
-import html2canvas from "html2canvas-pro";
-import { jsPDF } from "jspdf";
-import { Download, Loader2 } from "lucide-react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+'use client';
+import { useState } from 'react';
+
+import html2canvas from 'html2canvas-pro';
+import { jsPDF } from 'jspdf';
+import { Download, Loader2 } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 /**
  * Applies CSS fixes to the cloned document for html2canvas compatibility.
@@ -16,30 +18,29 @@ import { cn } from "@/lib/utils";
  * - CSS Grid alignment
  */
 const applyHtml2CanvasFixes = (clonedDoc: Document) => {
-  const clonedElement = clonedDoc.getElementById("printable-form");
+  const clonedElement = clonedDoc.getElementById('printable-form');
   if (!clonedElement) return;
 
   // Ensure the cloned element has fixed width for capture
-  clonedElement.style.width = "1280px";
-  clonedElement.style.margin = "0";
+  clonedElement.style.width = '1280px';
+  clonedElement.style.margin = '0';
 
   // Remove shadows that shouldn't appear in PDF
-  const shadowElements = clonedElement.querySelectorAll(".shadow-lg");
+  const shadowElements = clonedElement.querySelectorAll('.shadow-lg');
   for (const el of shadowElements) {
-    el.classList.remove("shadow-lg");
+    el.classList.remove('shadow-lg');
   }
 
   // Fix 1: Convert items-baseline to items-start for flex containers
   // html2canvas doesn't properly calculate baseline alignment
-  const baselineFlexElements =
-    clonedElement.querySelectorAll(".items-baseline");
+  const baselineFlexElements = clonedElement.querySelectorAll('.items-baseline');
   for (const el of baselineFlexElements) {
     const htmlEl = el as HTMLElement;
-    htmlEl.style.alignItems = "flex-start";
+    htmlEl.style.alignItems = 'flex-start';
   }
 
   // Fix 2: Inject comprehensive CSS fixes
-  const styleEl = clonedDoc.createElement("style");
+  const styleEl = clonedDoc.createElement('style');
   styleEl.textContent = `
 		/* Force all text to render with consistent metrics */
 		#printable-form * {
@@ -129,7 +130,7 @@ export default function DownloadPdfButton() {
   const [isGenerating, setIsGenerating] = useState(false);
 
   const handleDownloadPdf = async () => {
-    const element = document.getElementById("printable-form");
+    const element = document.getElementById('printable-form');
     if (!element) return;
 
     try {
@@ -143,18 +144,18 @@ export default function DownloadPdfButton() {
         scale: 2, // Increase scale for better resolution
         useCORS: true, // Handle cross-origin images if any
         logging: false,
-        backgroundColor: "#ffffff",
+        backgroundColor: '#ffffff',
         width: 1280, // Force the width to match the form container precisely
         onclone: applyHtml2CanvasFixes,
       });
 
-      const imgData = canvas.toDataURL("image/png");
+      const imgData = canvas.toDataURL('image/png');
 
       // Initialize jsPDF with A4 format
       const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "mm",
-        format: "a4",
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
       });
 
       const pdfWidth = pdf.internal.pageSize.getWidth();
@@ -180,37 +181,35 @@ export default function DownloadPdfButton() {
         yOffset = (pdfHeight - imgHeight) / 2;
       }
 
-      pdf.addImage(imgData, "PNG", xOffset, yOffset, finalWidth, finalHeight);
+      pdf.addImage(imgData, 'PNG', xOffset, yOffset, finalWidth, finalHeight);
 
       // Download the PDF
-      pdf.save(
-        `application-detail-${new Date().toISOString().split("T")[0]}.pdf`,
-      );
+      pdf.save(`application-detail-${new Date().toISOString().split('T')[0]}.pdf`);
     } catch (error) {
-      console.error("Error generating PDF:", error);
+      console.error('Error generating PDF:', error);
     } finally {
       setIsGenerating(false);
     }
   };
 
   return (
-    <div className="fixed top-8 right-8 z-50 no-print">
-      <div className="flex gap-2 bg-white/80 backdrop-blur-sm p-2 rounded-lg border border-border shadow-lg">
+    <div className='fixed top-8 right-8 z-50 no-print'>
+      <div className='flex gap-2 bg-white/80 backdrop-blur-sm p-2 rounded-lg border border-border shadow-lg'>
         <Button
           onClick={handleDownloadPdf}
           disabled={isGenerating}
           className={cn(
-            "flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-all disabled:opacity-50 disabled:cursor-not-allowed",
+            'flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-all disabled:opacity-50 disabled:cursor-not-allowed'
           )}
         >
           {isGenerating ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className='h-4 w-4 animate-spin' />
               <span>Generating PDF...</span>
             </>
           ) : (
             <>
-              <Download className="h-4 w-4" />
+              <Download className='h-4 w-4' />
               <span>Download PDF</span>
             </>
           )}

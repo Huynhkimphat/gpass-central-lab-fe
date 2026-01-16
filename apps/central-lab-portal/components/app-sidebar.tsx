@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { Sidebar } from "@/components/ui/sidebar";
-import { AppSidebarHeader } from "@/components/app-sidebar-header";
-import { AppSidebarMenu } from "@/components/app-sidebar-menu";
-import { AppSidebarFooter } from "@/components/app-sidebar-footer";
-import { User } from "@/types/user";
+import { AppSidebarFooter } from '@/components/app-sidebar-footer';
+import { AppSidebarHeader } from '@/components/app-sidebar-header';
+import { AppSidebarMenu } from '@/components/app-sidebar-menu';
+import { Sidebar } from '@/components/ui/sidebar';
+import { User } from '@/types/user';
 
 interface AppSidebarProps {
   user?: User;
@@ -12,7 +12,7 @@ interface AppSidebarProps {
 
 export function AppSidebar({ user }: AppSidebarProps) {
   return (
-    <Sidebar variant="inset" collapsible="icon">
+    <Sidebar variant='inset' collapsible='icon'>
       <AppSidebarHeader />
       <AppSidebarMenu />
       <AppSidebarFooter user={user} />

@@ -1,13 +1,14 @@
-"use client";
+'use client';
 
-import { useState, useCallback } from "react";
-import type { TranslationFile, FlatTranslationEntry } from "../types";
+import { useCallback, useState } from 'react';
+
+import type { FlatTranslationEntry, TranslationFile } from '../types';
 import {
-  parseTranslationFile,
   mergeTranslationFiles,
+  parseTranslationFile,
   setNestedValue,
-} from "../utils/file-parser";
-import { loadTranslationFilesFromInput } from "../utils/file-writer";
+} from '../utils/file-parser';
+import { loadTranslationFilesFromInput } from '../utils/file-writer';
 
 export interface UseTranslationFilesReturn {
   files: TranslationFile[];
@@ -43,7 +44,7 @@ export function useTranslationFiles(): UseTranslationFilesReturn {
 
       for (const { filename, content } of fileContents) {
         // Extract language from filename (e.g., "en.json" -> "en")
-        const language = filename.replace(".json", "");
+        const language = filename.replace('.json', '');
         const file = parseTranslationFile(content, language, filename);
         parsedFiles.push(file);
       }
@@ -52,7 +53,7 @@ export function useTranslationFiles(): UseTranslationFilesReturn {
       const merged = mergeTranslationFiles(parsedFiles);
       setEntries(merged);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load files");
+      setError(err instanceof Error ? err.message : 'Failed to load files');
     } finally {
       setLoading(false);
     }
@@ -79,7 +80,7 @@ export function useTranslationFiles(): UseTranslationFilesReturn {
         return updatedFiles;
       });
     },
-    [],
+    []
   );
 
   const addLanguage = useCallback((language: string) => {

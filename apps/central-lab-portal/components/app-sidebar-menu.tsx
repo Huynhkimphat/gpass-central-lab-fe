@@ -1,34 +1,31 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { type Route } from 'next';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 
+import { ChevronRight } from 'lucide-react';
+
+import { NavigationSubmenu } from '@/components/navigation-submenu';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuBadge,
-  SidebarMenuAction,
   useSidebar,
-} from "@/components/ui/sidebar";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { navigationItems, NavigationItem } from "@/data/navigation";
-import { NavigationSubmenu } from "@/components/navigation-submenu";
-import { type Route } from "next";
+} from '@/components/ui/sidebar';
+import { NavigationItem, navigationItems } from '@/data/navigation';
 
 export function AppSidebarMenu() {
   const pathname = usePathname();
@@ -38,9 +35,9 @@ export function AppSidebarMenu() {
 
   const getPathname = (url: string) => {
     try {
-      return new URL(url, "http://localhost").pathname;
+      return new URL(url, 'http://localhost').pathname;
     } catch {
-      return url.split("?")[0];
+      return url.split('?')[0];
     }
   };
 
@@ -54,16 +51,13 @@ export function AppSidebarMenu() {
     const currentPath = getPathname(pathname);
     const targetPath = getPathname(href);
     // Check if current path starts with target path (for nested routes like /applications/[id])
-    return (
-      currentPath.startsWith(targetPath + "/") || currentPath === targetPath
-    );
+    return currentPath.startsWith(targetPath + '/') || currentPath === targetPath;
   };
 
   const hasActiveChild = (item: NavigationItem): boolean => {
     if (!item.children) return false;
     return item.children.some(
-      (child) =>
-        isCurrentPage(child.href) || (child.children && hasActiveChild(child)),
+      (child) => isCurrentPage(child.href) || (child.children && hasActiveChild(child))
     );
   };
 
@@ -117,7 +111,7 @@ export function AppSidebarMenu() {
                     onOpenChange={() => toggleItem(item.href)}
                   >
                     <SidebarMenuItem>
-                      {state === "collapsed" ? (
+                      {state === 'collapsed' ? (
                         <Popover
                           open={isPopoverOpen}
                           onOpenChange={(open) => {
@@ -135,26 +129,26 @@ export function AppSidebarMenu() {
                           <PopoverTrigger
                             render={
                               <SidebarMenuButton
-                                size="lg"
+                                size='lg'
                                 isActive={isActive}
                                 onClick={(e) => handleNavigationClick(e, item)}
                                 tooltip={{
                                   children: item.title,
-                                  side: "right",
+                                  side: 'right',
                                 }}
                               />
                             }
                           >
-                            <item.icon className="size-8" />
+                            <item.icon className='size-8' />
                             <span>{item.title}</span>
                           </PopoverTrigger>
                           <PopoverContent
-                            side="right"
-                            align="start"
+                            side='right'
+                            align='start'
                             sideOffset={8}
-                            className="w-56 p-2"
+                            className='w-56 p-2'
                           >
-                            <div className="text-base font-medium mb-2 px-2">
+                            <div className='text-base font-medium mb-2 px-2'>
                               {item.title}
                             </div>
                             <NavigationSubmenu
@@ -173,20 +167,18 @@ export function AppSidebarMenu() {
                       ) : (
                         <>
                           <SidebarMenuButton
-                            size="lg"
+                            size='lg'
                             isActive={isActive}
                             onClick={(e) => handleNavigationClick(e, item)}
                           >
-                            <item.icon className="size-6" />
-                            <span className="text-base">{item.title}</span>
+                            <item.icon className='size-6' />
+                            <span className='text-base'>{item.title}</span>
                           </SidebarMenuButton>
-                          <CollapsibleTrigger
-                            render={<SidebarMenuAction showOnHover />}
-                          >
+                          <CollapsibleTrigger render={<SidebarMenuAction showOnHover />}>
                             <ChevronRight
-                              className={`transition-transform ${isOpen ? "rotate-90" : ""}`}
+                              className={`transition-transform ${isOpen ? 'rotate-90' : ''}`}
                             />
-                            <span className="sr-only">Toggle</span>
+                            <span className='sr-only'>Toggle</span>
                           </CollapsibleTrigger>
                           <CollapsibleContent>
                             <NavigationSubmenu
@@ -204,7 +196,7 @@ export function AppSidebarMenu() {
               return (
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
-                    size="lg"
+                    size='lg'
                     render={<Link href={item.href as Route} />}
                     isActive={isActive}
                     onClick={(e) => {
@@ -213,21 +205,17 @@ export function AppSidebarMenu() {
                       }
                     }}
                     tooltip={
-                      state === "collapsed"
+                      state === 'collapsed'
                         ? {
                             children: item.title,
-                            side: "right",
+                            side: 'right',
                           }
                         : undefined
                     }
                   >
-                    <item.icon
-                      className={state === "collapsed" ? "size-8" : "size-6"}
-                    />
-                    <span className="text-base">{item.title}</span>
-                    {item.badge && (
-                      <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
-                    )}
+                    <item.icon className={state === 'collapsed' ? 'size-8' : 'size-6'} />
+                    <span className='text-base'>{item.title}</span>
+                    {item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               );

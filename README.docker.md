@@ -49,14 +49,14 @@ docker run -p 8080:3000 \
 ## Docker Compose Example
 
 ```yaml
-version: "3.8"
+version: '3.8'
 services:
   central-lab-portal:
     build:
       context: .
       dockerfile: apps/central-lab-portal/Dockerfile
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       - NODE_ENV=production
       - PORT=3000

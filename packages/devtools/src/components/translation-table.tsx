@@ -1,22 +1,24 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import TextField from "@mui/material/TextField";
-import Paper from "@mui/material/Paper";
-import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
-import IconButton from "@mui/material/IconButton";
-import Tooltip from "@mui/material/Tooltip";
-import Typography from "@mui/material/Typography";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import WarningIcon from "@mui/icons-material/Warning";
-import type { FlatTranslationEntry } from "../types";
+import { useState } from 'react';
+
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import WarningIcon from '@mui/icons-material/Warning';
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import IconButton from '@mui/material/IconButton';
+import Paper from '@mui/material/Paper';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import TextField from '@mui/material/TextField';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
+
+import type { FlatTranslationEntry } from '../types';
 
 interface TranslationTableProps {
   entries: FlatTranslationEntry[];
@@ -52,7 +54,7 @@ export default function TranslationTable({
   return (
     <TableContainer
       component={Paper}
-      variant="outlined"
+      variant='outlined'
       sx={{
         maxHeight: 600,
         borderRadius: 2,
@@ -65,7 +67,7 @@ export default function TranslationTable({
               sx={{
                 minWidth: 250,
                 fontWeight: 600,
-                bgcolor: "background.paper",
+                bgcolor: 'background.paper',
                 py: 2,
               }}
             >
@@ -77,8 +79,8 @@ export default function TranslationTable({
                 sx={{
                   minWidth: 300,
                   fontWeight: 600,
-                  textTransform: "uppercase",
-                  bgcolor: "background.paper",
+                  textTransform: 'uppercase',
+                  bgcolor: 'background.paper',
                   py: 2,
                 }}
               >
@@ -90,7 +92,7 @@ export default function TranslationTable({
         <TableBody>
           {filteredEntries.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={languages.length + 1} align="center">
+              <TableCell colSpan={languages.length + 1} align='center'>
                 <Box sx={{ py: 4 }}>No translations found</Box>
               </TableCell>
             </TableRow>
@@ -99,26 +101,26 @@ export default function TranslationTable({
               <TableRow
                 key={entry.key}
                 hover
-                sx={{ "&:last-child td": { borderBottom: 0 } }}
+                sx={{ '&:last-child td': { borderBottom: 0 } }}
               >
                 <TableCell sx={{ py: 1.5 }}>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <Tooltip title="Copy key">
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <Tooltip title='Copy key'>
                       <IconButton
-                        size="small"
+                        size='small'
                         onClick={() => handleCopyKey(entry.key)}
                         sx={{ p: 0.5 }}
                       >
-                        <ContentCopyIcon fontSize="small" />
+                        <ContentCopyIcon fontSize='small' />
                       </IconButton>
                     </Tooltip>
                     <Typography
-                      variant="body2"
-                      component="code"
+                      variant='body2'
+                      component='code'
                       sx={{
-                        fontFamily: "monospace",
-                        fontSize: "0.813rem",
-                        color: "text.secondary",
+                        fontFamily: 'monospace',
+                        fontSize: '0.813rem',
+                        color: 'text.secondary',
                       }}
                     >
                       {entry.key}
@@ -129,8 +131,7 @@ export default function TranslationTable({
                   const value = entry.values[lang];
                   const isMissing = !value;
                   const isEditing =
-                    editingCell?.key === entry.key &&
-                    editingCell?.language === lang;
+                    editingCell?.key === entry.key && editingCell?.language === lang;
 
                   return (
                     <TableCell key={lang} sx={{ py: 1.5 }}>
@@ -139,21 +140,19 @@ export default function TranslationTable({
                           fullWidth
                           multiline
                           autoFocus
-                          defaultValue={value || ""}
-                          onBlur={(e) =>
-                            handleEdit(entry.key, lang, e.target.value)
-                          }
+                          defaultValue={value || ''}
+                          onBlur={(e) => handleEdit(entry.key, lang, e.target.value)}
                           onKeyDown={(e) => {
-                            if (e.key === "Enter" && !e.shiftKey) {
+                            if (e.key === 'Enter' && !e.shiftKey) {
                               e.preventDefault();
                               handleEdit(
                                 entry.key,
                                 lang,
-                                (e.target as HTMLInputElement).value,
+                                (e.target as HTMLInputElement).value
                               );
                             }
                           }}
-                          size="small"
+                          size='small'
                         />
                       ) : (
                         <Box
@@ -161,27 +160,27 @@ export default function TranslationTable({
                             setEditingCell({ key: entry.key, language: lang })
                           }
                           sx={{
-                            cursor: "pointer",
+                            cursor: 'pointer',
                             p: 1,
                             borderRadius: 1,
                             minHeight: 36,
-                            display: "flex",
-                            alignItems: "center",
-                            "&:hover": {
-                              bgcolor: "action.hover",
+                            display: 'flex',
+                            alignItems: 'center',
+                            '&:hover': {
+                              bgcolor: 'action.hover',
                             },
                           }}
                         >
                           {isMissing ? (
                             <Chip
                               icon={<WarningIcon />}
-                              label="Missing"
-                              size="small"
-                              color="warning"
-                              variant="outlined"
+                              label='Missing'
+                              size='small'
+                              color='warning'
+                              variant='outlined'
                             />
                           ) : (
-                            <Typography variant="body2">{value}</Typography>
+                            <Typography variant='body2'>{value}</Typography>
                           )}
                         </Box>
                       )}

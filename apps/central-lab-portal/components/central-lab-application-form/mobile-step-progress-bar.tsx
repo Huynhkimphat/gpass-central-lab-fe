@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import clsx from 'clsx';
 
 export interface ProgressBarProps {
   currentStep: number;
@@ -16,22 +16,22 @@ export const MobileStepProgressBar = ({
   const percentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
 
   return (
-    <div className={clsx("w-full", className)}>
+    <div className={clsx('w-full', className)}>
       {!hideLabels && (
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-gray-700">
+        <div className='flex items-center justify-between mb-2'>
+          <span className='text-sm font-medium text-gray-700'>
             Step {currentStep} of {totalSteps}
           </span>
-          <span className="text-sm font-medium text-primary">
+          <span className='text-sm font-medium text-primary'>
             {Math.round(percentage)}%
           </span>
         </div>
       )}
-      <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden shrink-0">
+      <div className='w-full h-2 bg-gray-200 rounded-full overflow-hidden shrink-0'>
         <div
-          className="h-full bg-primary transition-all duration-300 ease-in-out rounded-full"
+          className='h-full bg-primary transition-all duration-300 ease-in-out rounded-full'
           style={{ width: `${percentage}%` }}
-          role="progressbar"
+          role='progressbar'
           aria-valuenow={percentage}
           aria-valuemin={0}
           aria-valuemax={100}

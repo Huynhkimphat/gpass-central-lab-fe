@@ -1,9 +1,56 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { useState } from "react";
+import * as React from 'react';
+import { useState } from 'react';
 
-import { Example, ExampleWrapper } from "@/components/example";
+import {
+  IconAlertTriangle,
+  IconArchive,
+  IconArrowLeft,
+  IconArrowRight,
+  IconArrowUp,
+  IconBluetooth,
+  IconCalendarPlus,
+  IconCheck,
+  IconChevronDown,
+  IconClock,
+  IconCopy,
+  IconDeviceDesktop,
+  IconDeviceFloppy,
+  IconDots,
+  IconDotsVertical,
+  IconDownload,
+  IconEye,
+  IconFile,
+  IconFileCode,
+  IconFileText,
+  IconFilterPlus,
+  IconFolder,
+  IconFolderOpen,
+  IconFolderSearch,
+  IconHelpCircle,
+  IconInfoCircle,
+  IconLayout,
+  IconLogout,
+  IconMailCheck,
+  IconMinus,
+  IconMoon,
+  IconPalette,
+  IconPlus,
+  IconRobot,
+  IconSearch,
+  IconShare,
+  IconShoppingBag,
+  IconStar,
+  IconSun,
+  IconTag,
+  IconTrash,
+  IconUserX,
+  IconVolume,
+  IconWaveSine,
+} from '@tabler/icons-react';
+
+import { Example, ExampleWrapper } from '@/components/example';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,16 +62,11 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarImage,
-} from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
+} from '@/components/ui/alert-dialog';
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
 import {
   Card,
   CardAction,
@@ -33,8 +75,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
+} from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Combobox,
   ComboboxContent,
@@ -42,7 +84,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox";
+} from '@/components/ui/combobox';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -59,7 +101,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from '@/components/ui/dropdown-menu';
 import {
   Empty,
   EmptyContent,
@@ -67,7 +109,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from '@/components/ui/empty';
 import {
   Field,
   FieldContent,
@@ -78,8 +120,8 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 import {
   InputGroup,
   InputGroupAddon,
@@ -87,7 +129,7 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from "@/components/ui/input-group";
+} from '@/components/ui/input-group';
 import {
   Item,
   ItemActions,
@@ -95,8 +137,8 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/item";
-import { Label } from "@/components/ui/label";
+} from '@/components/ui/item';
+import { Label } from '@/components/ui/label';
 import {
   Popover,
   PopoverContent,
@@ -104,8 +146,8 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+} from '@/components/ui/popover';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {
   Select,
   SelectContent,
@@ -113,8 +155,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
+} from '@/components/ui/select';
+import { Separator } from '@/components/ui/separator';
 import {
   Sheet,
   SheetClose,
@@ -124,62 +166,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
-import { Slider } from "@/components/ui/slider";
-import { Spinner } from "@/components/ui/spinner";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import {
-  IconMinus,
-  IconPlus,
-  IconArrowLeft,
-  IconChevronDown,
-  IconMailCheck,
-  IconArchive,
-  IconClock,
-  IconCalendarPlus,
-  IconFilterPlus,
-  IconTag,
-  IconTrash,
-  IconArrowRight,
-  IconVolume,
-  IconCheck,
-  IconUserX,
-  IconShare,
-  IconCopy,
-  IconAlertTriangle,
-  IconRobot,
-  IconSearch,
-  IconInfoCircle,
-  IconStar,
-  IconWaveSine,
-  IconArrowUp,
-  IconBluetooth,
-  IconDotsVertical,
-  IconFile,
-  IconFolder,
-  IconFolderOpen,
-  IconFileCode,
-  IconDots,
-  IconFolderSearch,
-  IconDeviceFloppy,
-  IconDownload,
-  IconEye,
-  IconLayout,
-  IconPalette,
-  IconSun,
-  IconMoon,
-  IconDeviceDesktop,
-  IconHelpCircle,
-  IconFileText,
-  IconLogout,
-  IconShoppingBag,
-} from "@tabler/icons-react";
+} from '@/components/ui/sheet';
+import { Slider } from '@/components/ui/slider';
+import { Spinner } from '@/components/ui/spinner';
+import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export function CoverExample() {
   return (
@@ -203,9 +195,7 @@ function FieldExamples() {
   const [value, setValue] = useState([200, 800]);
 
   const handleGpuAdjustment = React.useCallback((adjustment: number) => {
-    setGpuCount((prevCount) =>
-      Math.max(1, Math.min(99, prevCount + adjustment)),
-    );
+    setGpuCount((prevCount) => Math.max(1, Math.min(99, prevCount + adjustment)));
   }, []);
 
   const handleGpuInputChange = React.useCallback(
@@ -215,84 +205,76 @@ function FieldExamples() {
         setGpuCount(value);
       }
     },
-    [],
+    []
   );
 
   return (
-    <Example title="Fields">
-      <FieldSet className="w-full max-w-md">
+    <Example title='Fields'>
+      <FieldSet className='w-full max-w-md'>
         <FieldGroup>
           <FieldSet>
             <FieldLegend>Compute Environment</FieldLegend>
             <FieldDescription>
               Select the compute environment for your cluster.
             </FieldDescription>
-            <RadioGroup defaultValue="kubernetes">
-              <FieldLabel htmlFor="kubernetes-r2h">
-                <Field orientation="horizontal">
+            <RadioGroup defaultValue='kubernetes'>
+              <FieldLabel htmlFor='kubernetes-r2h'>
+                <Field orientation='horizontal'>
                   <FieldContent>
                     <FieldTitle>Kubernetes</FieldTitle>
                     <FieldDescription>
-                      Run GPU workloads on a K8s configured cluster. This is the
-                      default.
+                      Run GPU workloads on a K8s configured cluster. This is the default.
                     </FieldDescription>
                   </FieldContent>
                   <RadioGroupItem
-                    value="kubernetes"
-                    id="kubernetes-r2h"
-                    aria-label="Kubernetes"
+                    value='kubernetes'
+                    id='kubernetes-r2h'
+                    aria-label='Kubernetes'
                   />
                 </Field>
               </FieldLabel>
-              <FieldLabel htmlFor="vm-z4k">
-                <Field orientation="horizontal">
+              <FieldLabel htmlFor='vm-z4k'>
+                <Field orientation='horizontal'>
                   <FieldContent>
                     <FieldTitle>Virtual Machine</FieldTitle>
                     <FieldDescription>
-                      Access a VM configured cluster to run workloads. (Coming
-                      soon)
+                      Access a VM configured cluster to run workloads. (Coming soon)
                     </FieldDescription>
                   </FieldContent>
-                  <RadioGroupItem
-                    value="vm"
-                    id="vm-z4k"
-                    aria-label="Virtual Machine"
-                  />
+                  <RadioGroupItem value='vm' id='vm-z4k' aria-label='Virtual Machine' />
                 </Field>
               </FieldLabel>
             </RadioGroup>
           </FieldSet>
           <FieldSeparator />
-          <Field orientation="horizontal">
+          <Field orientation='horizontal'>
             <FieldContent>
-              <FieldLabel htmlFor="number-of-gpus-f6l">
-                Number of GPUs
-              </FieldLabel>
+              <FieldLabel htmlFor='number-of-gpus-f6l'>Number of GPUs</FieldLabel>
               <FieldDescription>You can add more later.</FieldDescription>
             </FieldContent>
             <ButtonGroup>
               <Input
-                id="number-of-gpus-f6l"
+                id='number-of-gpus-f6l'
                 value={gpuCount}
                 onChange={handleGpuInputChange}
                 size={3}
                 maxLength={3}
               />
               <Button
-                variant="outline"
-                size="icon"
-                type="button"
-                aria-label="Decrement"
+                variant='outline'
+                size='icon'
+                type='button'
+                aria-label='Decrement'
                 onClick={() => handleGpuAdjustment(-1)}
                 disabled={gpuCount <= 1}
               >
                 <IconMinus />
               </Button>
               <Button
-                variant="outline"
-                size="icon"
-                type="button"
-                aria-label="Increment"
+                variant='outline'
+                size='icon'
+                type='button'
+                aria-label='Increment'
                 onClick={() => handleGpuAdjustment(1)}
                 disabled={gpuCount >= 99}
               >
@@ -301,20 +283,18 @@ function FieldExamples() {
             </ButtonGroup>
           </Field>
           <FieldSeparator />
-          <Field orientation="horizontal">
+          <Field orientation='horizontal'>
             <FieldContent>
-              <FieldLabel htmlFor="tinting">Wallpaper Tinting</FieldLabel>
-              <FieldDescription>
-                Allow the wallpaper to be tinted.
-              </FieldDescription>
+              <FieldLabel htmlFor='tinting'>Wallpaper Tinting</FieldLabel>
+              <FieldDescription>Allow the wallpaper to be tinted.</FieldDescription>
             </FieldContent>
-            <Switch id="tinting" defaultChecked />
+            <Switch id='tinting' defaultChecked />
           </Field>
           <FieldSeparator />
-          <FieldLabel htmlFor="checkbox-demo">
-            <Field orientation="horizontal">
-              <Checkbox id="checkbox-demo" defaultChecked />
-              <FieldLabel htmlFor="checkbox-demo" className="line-clamp-1">
+          <FieldLabel htmlFor='checkbox-demo'>
+            <Field orientation='horizontal'>
+              <Checkbox id='checkbox-demo' defaultChecked />
+              <FieldLabel htmlFor='checkbox-demo' className='line-clamp-1'>
                 I agree to the terms and conditions
               </FieldLabel>
             </Field>
@@ -323,10 +303,8 @@ function FieldExamples() {
             <FieldTitle>Price Range</FieldTitle>
             <FieldDescription>
               Set your budget range ($
-              <span className="font-medium tabular-nums">
-                {value[0]}
-              </span> -{" "}
-              <span className="font-medium tabular-nums">{value[1]}</span>).
+              <span className='font-medium tabular-nums'>{value[0]}</span> -{' '}
+              <span className='font-medium tabular-nums'>{value[1]}</span>).
             </FieldDescription>
             <Slider
               value={value}
@@ -334,13 +312,13 @@ function FieldExamples() {
               max={1000}
               min={0}
               step={10}
-              className="mt-2 w-full"
-              aria-label="Price Range"
+              className='mt-2 w-full'
+              aria-label='Price Range'
             />
           </Field>
-          <Field orientation="horizontal">
-            <Button type="submit">Submit</Button>
-            <Button variant="outline" type="button">
+          <Field orientation='horizontal'>
+            <Button type='submit'>Submit</Button>
+            <Button variant='outline' type='button'>
               Cancel
             </Button>
           </Field>
@@ -351,42 +329,38 @@ function FieldExamples() {
 }
 
 function ButtonGroupExamples() {
-  const [label, setLabel] = React.useState("personal");
+  const [label, setLabel] = React.useState('personal');
 
   return (
-    <Example title="Button Group" className="items-center justify-center">
-      <div className="flex flex-col gap-6">
+    <Example title='Button Group' className='items-center justify-center'>
+      <div className='flex flex-col gap-6'>
         <ButtonGroup>
-          <ButtonGroup className="hidden sm:flex">
-            <Button variant="outline" size="icon-sm" aria-label="Go Back">
+          <ButtonGroup className='hidden sm:flex'>
+            <Button variant='outline' size='icon-sm' aria-label='Go Back'>
               <IconArrowLeft />
             </Button>
           </ButtonGroup>
           <ButtonGroup>
-            <Button variant="outline" size="sm">
+            <Button variant='outline' size='sm'>
               Archive
             </Button>
-            <Button variant="outline" size="sm">
+            <Button variant='outline' size='sm'>
               Report
             </Button>
           </ButtonGroup>
           <ButtonGroup>
-            <Button variant="outline" size="sm">
+            <Button variant='outline' size='sm'>
               Snooze
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <Button
-                    variant="outline"
-                    size="icon-sm"
-                    aria-label="More Options"
-                  >
+                  <Button variant='outline' size='icon-sm' aria-label='More Options'>
                     <IconChevronDown />
                   </Button>
                 }
               />
-              <DropdownMenuContent align="end" className="w-48">
+              <DropdownMenuContent align='end' className='w-48'>
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
                     <IconMailCheck />
@@ -419,17 +393,14 @@ function ButtonGroupExamples() {
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent>
                         <DropdownMenuGroup>
-                          <DropdownMenuRadioGroup
-                            value={label}
-                            onValueChange={setLabel}
-                          >
-                            <DropdownMenuRadioItem value="personal">
+                          <DropdownMenuRadioGroup value={label} onValueChange={setLabel}>
+                            <DropdownMenuRadioItem value='personal'>
                               Personal
                             </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="work">
+                            <DropdownMenuRadioItem value='work'>
                               Work
                             </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="other">
+                            <DropdownMenuRadioItem value='other'>
                               Other
                             </DropdownMenuRadioItem>
                           </DropdownMenuRadioGroup>
@@ -440,7 +411,7 @@ function ButtonGroupExamples() {
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem variant="destructive">
+                  <DropdownMenuItem variant='destructive'>
                     <IconTrash />
                     Trash
                   </DropdownMenuItem>
@@ -448,35 +419,35 @@ function ButtonGroupExamples() {
               </DropdownMenuContent>
             </DropdownMenu>
           </ButtonGroup>
-          <ButtonGroup className="hidden sm:flex">
-            <Button variant="outline" size="icon-sm" aria-label="Previous">
+          <ButtonGroup className='hidden sm:flex'>
+            <Button variant='outline' size='icon-sm' aria-label='Previous'>
               <IconArrowLeft />
             </Button>
-            <Button variant="outline" size="icon-sm" aria-label="Next">
+            <Button variant='outline' size='icon-sm' aria-label='Next'>
               <IconArrowRight />
             </Button>
           </ButtonGroup>
         </ButtonGroup>
-        <div className="flex gap-4">
-          <ButtonGroup className="hidden sm:flex">
+        <div className='flex gap-4'>
+          <ButtonGroup className='hidden sm:flex'>
             <ButtonGroup>
-              <Button variant="outline">1</Button>
-              <Button variant="outline">2</Button>
-              <Button variant="outline">3</Button>
+              <Button variant='outline'>1</Button>
+              <Button variant='outline'>2</Button>
+              <Button variant='outline'>3</Button>
             </ButtonGroup>
           </ButtonGroup>
           <ButtonGroup>
             <ButtonGroup>
-              <Button variant="outline">Follow</Button>
+              <Button variant='outline'>Follow</Button>
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={
-                    <Button variant="outline" size="icon">
+                    <Button variant='outline' size='icon'>
                       <IconChevronDown />
                     </Button>
                   }
                 />
-                <DropdownMenuContent align="end" className="w-52">
+                <DropdownMenuContent align='end' className='w-52'>
                   <DropdownMenuGroup>
                     <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
                     <DropdownMenuItem>
@@ -510,7 +481,7 @@ function ButtonGroupExamples() {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem variant="destructive">
+                    <DropdownMenuItem variant='destructive'>
                       <IconTrash />
                       Delete Conversation
                     </DropdownMenuItem>
@@ -519,33 +490,29 @@ function ButtonGroupExamples() {
               </DropdownMenu>
             </ButtonGroup>
             <ButtonGroup>
-              <Button variant="outline">
+              <Button variant='outline'>
                 <IconRobot /> Copilot
               </Button>
               <Popover>
                 <PopoverTrigger
                   render={
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      aria-label="Open Popover"
-                    >
+                    <Button variant='outline' size='icon' aria-label='Open Popover'>
                       <IconChevronDown />
                     </Button>
                   }
                 />
-                <PopoverContent align="end" className="w-96">
+                <PopoverContent align='end' className='w-96'>
                   <PopoverHeader>
                     <PopoverTitle>Agent Tasks</PopoverTitle>
                     <PopoverDescription>
-                      Describe your task in natural language. Copilot will work
-                      in the background and open a pull request.
+                      Describe your task in natural language. Copilot will work in the
+                      background and open a pull request.
                     </PopoverDescription>
                   </PopoverHeader>
-                  <div className="text-sm *:[p:not(:last-child)]:mb-2">
+                  <div className='text-sm *:[p:not(:last-child)]:mb-2'>
                     <Textarea
-                      placeholder="Describe your task in natural language."
-                      className="min-h-32 resize-none"
+                      placeholder='Describe your task in natural language.'
+                      className='min-h-32 resize-none'
                     />
                   </div>
                 </PopoverContent>
@@ -563,28 +530,28 @@ function InputGroupExamples() {
   const [voiceEnabled, setVoiceEnabled] = React.useState(false);
 
   return (
-    <Example title="Input Group">
-      <div className="flex flex-col gap-6">
+    <Example title='Input Group'>
+      <div className='flex flex-col gap-6'>
         <InputGroup>
-          <InputGroupInput placeholder="Search..." />
+          <InputGroupInput placeholder='Search...' />
           <InputGroupAddon>
             <IconSearch />
           </InputGroupAddon>
-          <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+          <InputGroupAddon align='inline-end'>12 results</InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupInput placeholder="example.com" className="!pl-1" />
+          <InputGroupInput placeholder='example.com' className='!pl-1' />
           <InputGroupAddon>
             <InputGroupText>https://</InputGroupText>
           </InputGroupAddon>
-          <InputGroupAddon align="inline-end">
+          <InputGroupAddon align='inline-end'>
             <Tooltip>
               <TooltipTrigger
                 render={
                   <InputGroupButton
-                    className="rounded-full"
-                    size="icon-xs"
-                    aria-label="Info"
+                    className='rounded-full'
+                    size='icon-xs'
+                    aria-label='Info'
                   >
                     <IconInfoCircle />
                   </InputGroupButton>
@@ -595,80 +562,76 @@ function InputGroupExamples() {
           </InputGroupAddon>
         </InputGroup>
         <Field>
-          <Label htmlFor="input-secure-19" className="sr-only">
+          <Label htmlFor='input-secure-19' className='sr-only'>
             Input Secure
           </Label>
           <InputGroup>
-            <InputGroupInput id="input-secure-19" className="!pl-0.5" />
+            <InputGroupInput id='input-secure-19' className='!pl-0.5' />
             <InputGroupAddon>
               <Popover>
                 <PopoverTrigger
                   render={
                     <InputGroupButton
-                      variant="secondary"
-                      size="icon-xs"
-                      aria-label="Info"
+                      variant='secondary'
+                      size='icon-xs'
+                      aria-label='Info'
                     >
                       <IconInfoCircle />
                     </InputGroupButton>
                   }
                 />
                 <PopoverContent
-                  align="start"
+                  align='start'
                   alignOffset={10}
-                  className="flex flex-col gap-1 rounded-xl text-sm"
+                  className='flex flex-col gap-1 rounded-xl text-sm'
                 >
-                  <p className="font-medium">Your connection is not secure.</p>
-                  <p>
-                    You should not enter any sensitive information on this site.
-                  </p>
+                  <p className='font-medium'>Your connection is not secure.</p>
+                  <p>You should not enter any sensitive information on this site.</p>
                 </PopoverContent>
               </Popover>
             </InputGroupAddon>
-            <InputGroupAddon className="text-muted-foreground !pl-1">
+            <InputGroupAddon className='text-muted-foreground !pl-1'>
               https://
             </InputGroupAddon>
-            <InputGroupAddon align="inline-end">
+            <InputGroupAddon align='inline-end'>
               <InputGroupButton
                 onClick={() => setIsFavorite(!isFavorite)}
-                size="icon-xs"
-                aria-label="Favorite"
+                size='icon-xs'
+                aria-label='Favorite'
               >
                 <IconStar
                   data-favorite={isFavorite}
-                  className="data-[favorite=true]:fill-primary data-[favorite=true]:stroke-primary"
+                  className='data-[favorite=true]:fill-primary data-[favorite=true]:stroke-primary'
                 />
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
         </Field>
-        <ButtonGroup className="w-full">
+        <ButtonGroup className='w-full'>
           <ButtonGroup>
-            <Button variant="outline" size="icon" aria-label="Add">
+            <Button variant='outline' size='icon' aria-label='Add'>
               <IconPlus />
             </Button>
           </ButtonGroup>
-          <ButtonGroup className="flex-1">
+          <ButtonGroup className='flex-1'>
             <InputGroup>
               <InputGroupInput
                 placeholder={
-                  voiceEnabled
-                    ? "Record and send audio..."
-                    : "Send a message..."
+                  voiceEnabled ? 'Record and send audio...' : 'Send a message...'
                 }
                 disabled={voiceEnabled}
               />
-              <InputGroupAddon align="inline-end">
+              <InputGroupAddon align='inline-end'>
                 <Tooltip>
                   <TooltipTrigger
                     render={
                       <InputGroupButton
                         onClick={() => setVoiceEnabled(!voiceEnabled)}
                         data-active={voiceEnabled}
-                        className="data-[active=true]:bg-primary data-[active=true]:text-primary-foreground"
+                        className='data-[active=true]:bg-primary data-[active=true]:text-primary-foreground'
                         aria-pressed={voiceEnabled}
-                        size="icon-xs"
-                        aria-label="Voice Mode"
+                        size='icon-xs'
+                        aria-label='Voice Mode'
                       >
                         <IconWaveSine />
                       </InputGroupButton>
@@ -681,26 +644,24 @@ function InputGroupExamples() {
           </ButtonGroup>
         </ButtonGroup>
         <InputGroup>
-          <InputGroupTextarea placeholder="Ask, Search or Chat..." />
-          <InputGroupAddon align="block-end">
+          <InputGroupTextarea placeholder='Ask, Search or Chat...' />
+          <InputGroupAddon align='block-end'>
             <InputGroupButton
-              variant="outline"
-              className="style-lyra:rounded-none rounded-full"
-              size="icon-xs"
-              aria-label="Add"
+              variant='outline'
+              className='style-lyra:rounded-none rounded-full'
+              size='icon-xs'
+              aria-label='Add'
             >
               <IconPlus />
             </InputGroupButton>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={
-                  <InputGroupButton variant="ghost">Auto</InputGroupButton>
-                }
+                render={<InputGroupButton variant='ghost'>Auto</InputGroupButton>}
               />
               <DropdownMenuContent
-                side="top"
-                align="start"
-                className="[--radius:0.95rem]"
+                side='top'
+                align='start'
+                className='[--radius:0.95rem]'
               >
                 <DropdownMenuGroup>
                   <DropdownMenuItem>Auto</DropdownMenuItem>
@@ -709,15 +670,15 @@ function InputGroupExamples() {
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
-            <InputGroupText className="ml-auto">52% used</InputGroupText>
-            <Separator orientation="vertical" className="!h-4" />
+            <InputGroupText className='ml-auto'>52% used</InputGroupText>
+            <Separator orientation='vertical' className='!h-4' />
             <InputGroupButton
-              variant="default"
-              className="style-lyra:rounded-none rounded-full"
-              size="icon-xs"
+              variant='default'
+              className='style-lyra:rounded-none rounded-full'
+              size='icon-xs'
             >
               <IconArrowUp />
-              <span className="sr-only">Send</span>
+              <span className='sr-only'>Send</span>
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
@@ -728,30 +689,21 @@ function InputGroupExamples() {
 
 function EmptyAvatarGroup() {
   return (
-    <Example title="Empty">
-      <Empty className="h-full flex-none border">
+    <Example title='Empty'>
+      <Empty className='h-full flex-none border'>
         <EmptyHeader>
           <EmptyMedia>
-            <AvatarGroup className="grayscale">
-              <Avatar size="lg">
-                <AvatarImage
-                  src="https://github.com/shadcn.png"
-                  alt="@shadcn"
-                />
+            <AvatarGroup className='grayscale'>
+              <Avatar size='lg'>
+                <AvatarImage src='https://github.com/shadcn.png' alt='@shadcn' />
                 <AvatarFallback>CN</AvatarFallback>
               </Avatar>
-              <Avatar size="lg">
-                <AvatarImage
-                  src="https://github.com/maxleiter.png"
-                  alt="@maxleiter"
-                />
+              <Avatar size='lg'>
+                <AvatarImage src='https://github.com/maxleiter.png' alt='@maxleiter' />
                 <AvatarFallback>LR</AvatarFallback>
               </Avatar>
-              <Avatar size="lg">
-                <AvatarImage
-                  src="https://github.com/evilrabbit.png"
-                  alt="@evilrabbit"
-                />
+              <Avatar size='lg'>
+                <AvatarImage src='https://github.com/evilrabbit.png' alt='@evilrabbit' />
                 <AvatarFallback>ER</AvatarFallback>
               </Avatar>
             </AvatarGroup>
@@ -762,17 +714,17 @@ function EmptyAvatarGroup() {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <div className="flex gap-2">
+          <div className='flex gap-2'>
             <AlertDialog>
               <AlertDialogTrigger
-                render={<Button variant="outline">Show Dialog</Button>}
+                render={<Button variant='outline'>Show Dialog</Button>}
               />
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    This action cannot be undone. This will permanently delete
-                    your account and remove your data from our servers.
+                    This action cannot be undone. This will permanently delete your
+                    account and remove your data from our servers.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
@@ -783,17 +735,14 @@ function EmptyAvatarGroup() {
             </AlertDialog>
             <AlertDialog>
               <AlertDialogTrigger render={<Button>Connect Mouse</Button>} />
-              <AlertDialogContent size="sm">
+              <AlertDialogContent size='sm'>
                 <AlertDialogHeader>
                   <AlertDialogMedia>
                     <IconBluetooth />
                   </AlertDialogMedia>
-                  <AlertDialogTitle>
-                    Allow accessory to connect?
-                  </AlertDialogTitle>
+                  <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Do you want to allow the USB accessory to connect to this
-                    device?
+                    Do you want to allow the USB accessory to connect to this device?
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
@@ -811,39 +760,37 @@ function EmptyAvatarGroup() {
 
 function FormExample() {
   const monthItems = [
-    { label: "MM", value: null },
-    { label: "01", value: "01" },
-    { label: "02", value: "02" },
-    { label: "03", value: "03" },
-    { label: "04", value: "04" },
-    { label: "05", value: "05" },
-    { label: "06", value: "06" },
-    { label: "07", value: "07" },
-    { label: "08", value: "08" },
-    { label: "09", value: "09" },
-    { label: "10", value: "10" },
-    { label: "11", value: "11" },
-    { label: "12", value: "12" },
+    { label: 'MM', value: null },
+    { label: '01', value: '01' },
+    { label: '02', value: '02' },
+    { label: '03', value: '03' },
+    { label: '04', value: '04' },
+    { label: '05', value: '05' },
+    { label: '06', value: '06' },
+    { label: '07', value: '07' },
+    { label: '08', value: '08' },
+    { label: '09', value: '09' },
+    { label: '10', value: '10' },
+    { label: '11', value: '11' },
+    { label: '12', value: '12' },
   ];
 
   const yearItems = [
-    { label: "YYYY", value: null },
-    { label: "2024", value: "2024" },
-    { label: "2025", value: "2025" },
-    { label: "2026", value: "2026" },
-    { label: "2027", value: "2027" },
-    { label: "2028", value: "2028" },
-    { label: "2029", value: "2029" },
+    { label: 'YYYY', value: null },
+    { label: '2024', value: '2024' },
+    { label: '2025', value: '2025' },
+    { label: '2026', value: '2026' },
+    { label: '2027', value: '2027' },
+    { label: '2028', value: '2028' },
+    { label: '2029', value: '2029' },
   ];
 
   return (
-    <Example title="Complex Form">
-      <Card className="w-full max-w-md">
+    <Example title='Complex Form'>
+      <Card className='w-full max-w-md'>
         <CardHeader>
           <CardTitle>Payment Method</CardTitle>
-          <CardDescription>
-            All transactions are secure and encrypted
-          </CardDescription>
+          <CardDescription>All transactions are secure and encrypted</CardDescription>
         </CardHeader>
         <CardContent>
           <form>
@@ -851,41 +798,37 @@ function FormExample() {
               <FieldSet>
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="checkout-7j9-card-name-43j">
+                    <FieldLabel htmlFor='checkout-7j9-card-name-43j'>
                       Name on Card
                     </FieldLabel>
                     <Input
-                      id="checkout-7j9-card-name-43j"
-                      placeholder="John Doe"
+                      id='checkout-7j9-card-name-43j'
+                      placeholder='John Doe'
                       required
                     />
                   </Field>
-                  <div className="grid grid-cols-3 gap-4">
-                    <Field className="col-span-2">
-                      <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
+                  <div className='grid grid-cols-3 gap-4'>
+                    <Field className='col-span-2'>
+                      <FieldLabel htmlFor='checkout-7j9-card-number-uw1'>
                         Card Number
                       </FieldLabel>
                       <Input
-                        id="checkout-7j9-card-number-uw1"
-                        placeholder="1234 5678 9012 3456"
+                        id='checkout-7j9-card-number-uw1'
+                        placeholder='1234 5678 9012 3456'
                         required
                       />
-                      <FieldDescription>
-                        Enter your 16-digit number.
-                      </FieldDescription>
+                      <FieldDescription>Enter your 16-digit number.</FieldDescription>
                     </Field>
-                    <Field className="col-span-1">
-                      <FieldLabel htmlFor="checkout-7j9-cvv">CVV</FieldLabel>
-                      <Input id="checkout-7j9-cvv" placeholder="123" required />
+                    <Field className='col-span-1'>
+                      <FieldLabel htmlFor='checkout-7j9-cvv'>CVV</FieldLabel>
+                      <Input id='checkout-7j9-cvv' placeholder='123' required />
                     </Field>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className='grid grid-cols-2 gap-4'>
                     <Field>
-                      <FieldLabel htmlFor="checkout-7j9-exp-month-ts6">
-                        Month
-                      </FieldLabel>
+                      <FieldLabel htmlFor='checkout-7j9-exp-month-ts6'>Month</FieldLabel>
                       <Select items={monthItems} defaultValue={null}>
-                        <SelectTrigger id="checkout-7j9-exp-month-ts6">
+                        <SelectTrigger id='checkout-7j9-exp-month-ts6'>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -900,11 +843,9 @@ function FormExample() {
                       </Select>
                     </Field>
                     <Field>
-                      <FieldLabel htmlFor="checkout-7j9-exp-year-f59">
-                        Year
-                      </FieldLabel>
+                      <FieldLabel htmlFor='checkout-7j9-exp-year-f59'>Year</FieldLabel>
                       <Select items={yearItems} defaultValue={null}>
-                        <SelectTrigger id="checkout-7j9-exp-year-f59">
+                        <SelectTrigger id='checkout-7j9-exp-year-f59'>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -928,14 +869,11 @@ function FormExample() {
                   The billing address associated with your payment.
                 </FieldDescription>
                 <FieldGroup>
-                  <Field orientation="horizontal">
-                    <Checkbox
-                      id="checkout-7j9-same-as-shipping-wgm"
-                      defaultChecked
-                    />
+                  <Field orientation='horizontal'>
+                    <Checkbox id='checkout-7j9-same-as-shipping-wgm' defaultChecked />
                     <FieldLabel
-                      htmlFor="checkout-7j9-same-as-shipping-wgm"
-                      className="font-normal"
+                      htmlFor='checkout-7j9-same-as-shipping-wgm'
+                      className='font-normal'
                     >
                       Same as shipping address
                     </FieldLabel>
@@ -946,19 +884,19 @@ function FormExample() {
               <FieldSet>
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="checkout-7j9-optional-comments">
+                    <FieldLabel htmlFor='checkout-7j9-optional-comments'>
                       Comments
                     </FieldLabel>
                     <Textarea
-                      id="checkout-7j9-optional-comments"
-                      placeholder="Add any additional comments"
+                      id='checkout-7j9-optional-comments'
+                      placeholder='Add any additional comments'
                     />
                   </Field>
                 </FieldGroup>
               </FieldSet>
-              <Field orientation="horizontal">
-                <Button type="submit">Submit</Button>
-                <Button variant="outline" type="button">
+              <Field orientation='horizontal'>
+                <Button type='submit'>Submit</Button>
+                <Button variant='outline' type='button'>
                   Cancel
                 </Button>
               </Field>
@@ -970,19 +908,13 @@ function FormExample() {
   );
 }
 
-const frameworks = [
-  "Next.js",
-  "SvelteKit",
-  "Nuxt.js",
-  "Remix",
-  "Astro",
-] as const;
+const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const;
 
 const roleItems = [
-  { label: "Developer", value: "developer" },
-  { label: "Designer", value: "designer" },
-  { label: "Manager", value: "manager" },
-  { label: "Other", value: "other" },
+  { label: 'Developer', value: 'developer' },
+  { label: 'Designer', value: 'designer' },
+  { label: 'Manager', value: 'manager' },
+  { label: 'Other', value: 'other' },
 ];
 
 function SmallFormExample() {
@@ -991,11 +923,11 @@ function SmallFormExample() {
     sms: false,
     push: true,
   });
-  const [theme, setTheme] = React.useState("light");
+  const [theme, setTheme] = React.useState('light');
 
   return (
-    <Example title="Form">
-      <Card className="w-full max-w-md">
+    <Example title='Form'>
+      <Card className='w-full max-w-md'>
         <CardHeader>
           <CardTitle>User Information</CardTitle>
           <CardDescription>Please fill in your details below</CardDescription>
@@ -1003,15 +935,15 @@ function SmallFormExample() {
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <Button variant="ghost" size="icon">
+                  <Button variant='ghost' size='icon'>
                     <IconDotsVertical />
-                    <span className="sr-only">More options</span>
+                    <span className='sr-only'>More options</span>
                   </Button>
                 }
               />
               <DropdownMenuContent
-                align="end"
-                className="style-maia:w-56 style-mira:w-48 style-nova:w-48 style-vega:w-56 style-lyra:w-48"
+                align='end'
+                className='style-maia:w-56 style-mira:w-48 style-nova:w-48 style-vega:w-56 style-lyra:w-48'
               >
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>File</DropdownMenuLabel>
@@ -1119,19 +1051,16 @@ function SmallFormExample() {
                       <DropdownMenuSubContent>
                         <DropdownMenuGroup>
                           <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-                          <DropdownMenuRadioGroup
-                            value={theme}
-                            onValueChange={setTheme}
-                          >
-                            <DropdownMenuRadioItem value="light">
+                          <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+                            <DropdownMenuRadioItem value='light'>
                               <IconSun />
                               Light
                             </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="dark">
+                            <DropdownMenuRadioItem value='dark'>
                               <IconMoon />
                               Dark
                             </DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="system">
+                            <DropdownMenuRadioItem value='system'>
                               <IconDeviceDesktop />
                               System
                             </DropdownMenuRadioItem>
@@ -1154,7 +1083,7 @@ function SmallFormExample() {
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem variant="destructive">
+                  <DropdownMenuItem variant='destructive'>
                     <IconLogout />
                     Sign Out
                     <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
@@ -1167,19 +1096,15 @@ function SmallFormExample() {
         <CardContent>
           <form>
             <FieldGroup>
-              <div className="grid grid-cols-2 gap-4">
+              <div className='grid grid-cols-2 gap-4'>
                 <Field>
-                  <FieldLabel htmlFor="small-form-name">Name</FieldLabel>
-                  <Input
-                    id="small-form-name"
-                    placeholder="Enter your name"
-                    required
-                  />
+                  <FieldLabel htmlFor='small-form-name'>Name</FieldLabel>
+                  <Input id='small-form-name' placeholder='Enter your name' required />
                 </Field>
                 <Field>
-                  <FieldLabel htmlFor="small-form-role">Role</FieldLabel>
+                  <FieldLabel htmlFor='small-form-role'>Role</FieldLabel>
                   <Select items={roleItems} defaultValue={null}>
-                    <SelectTrigger id="small-form-role">
+                    <SelectTrigger id='small-form-role'>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1195,13 +1120,11 @@ function SmallFormExample() {
                 </Field>
               </div>
               <Field>
-                <FieldLabel htmlFor="small-form-framework">
-                  Framework
-                </FieldLabel>
+                <FieldLabel htmlFor='small-form-framework'>Framework</FieldLabel>
                 <Combobox items={frameworks}>
                   <ComboboxInput
-                    id="small-form-framework"
-                    placeholder="Select a framework"
+                    id='small-form-framework'
+                    placeholder='Select a framework'
                     required
                   />
                   <ComboboxContent>
@@ -1217,15 +1140,15 @@ function SmallFormExample() {
                 </Combobox>
               </Field>
               <Field>
-                <FieldLabel htmlFor="small-form-comments">Comments</FieldLabel>
+                <FieldLabel htmlFor='small-form-comments'>Comments</FieldLabel>
                 <Textarea
-                  id="small-form-comments"
-                  placeholder="Add any additional comments"
+                  id='small-form-comments'
+                  placeholder='Add any additional comments'
                 />
               </Field>
-              <Field orientation="horizontal">
-                <Button type="submit">Submit</Button>
-                <Button variant="outline" type="button">
+              <Field orientation='horizontal'>
+                <Button type='submit'>Submit</Button>
+                <Button variant='outline' type='button'>
                   Cancel
                 </Button>
               </Field>
@@ -1239,28 +1162,27 @@ function SmallFormExample() {
 
 function ObservabilityCard() {
   return (
-    <Example title="Card" className="items-center justify-center">
-      <Card className="relative w-full max-w-sm overflow-hidden pt-0">
-        <div className="bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color" />
+    <Example title='Card' className='items-center justify-center'>
+      <Card className='relative w-full max-w-sm overflow-hidden pt-0'>
+        <div className='bg-primary absolute inset-0 z-30 aspect-video opacity-50 mix-blend-color' />
         <img
-          src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="Photo by mymind on Unsplash"
-          title="Photo by mymind on Unsplash"
-          className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
+          src='https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+          alt='Photo by mymind on Unsplash'
+          title='Photo by mymind on Unsplash'
+          className='relative z-20 aspect-video w-full object-cover brightness-60 grayscale'
         />
         <CardHeader>
           <CardTitle>Observability Plus is replacing Monitoring</CardTitle>
           <CardDescription>
-            Switch to the improved way to explore your data, with natural
-            language. Monitoring will no longer be available on the Pro plan in
-            November, 2025
+            Switch to the improved way to explore your data, with natural language.
+            Monitoring will no longer be available on the Pro plan in November, 2025
           </CardDescription>
         </CardHeader>
         <CardFooter>
           <Button>
-            Create Query <IconPlus data-icon="inline-end" />
+            Create Query <IconPlus data-icon='inline-end' />
           </Button>
-          <Badge variant="secondary" className="ml-auto">
+          <Badge variant='secondary' className='ml-auto'>
             Warning
           </Badge>
         </CardFooter>
@@ -1271,27 +1193,27 @@ function ObservabilityCard() {
 
 function ItemExample() {
   return (
-    <Example title="Item">
-      <div className="flex w-full max-w-md flex-col gap-6">
-        <Item variant="outline">
+    <Example title='Item'>
+      <div className='flex w-full max-w-md flex-col gap-6'>
+        <Item variant='outline'>
           <ItemContent>
             <ItemTitle>Two-factor authentication</ItemTitle>
-            <ItemDescription className="text-pretty xl:hidden 2xl:block">
+            <ItemDescription className='text-pretty xl:hidden 2xl:block'>
               Verify via email or phone number.
             </ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button size="sm" variant="secondary">
+            <Button size='sm' variant='secondary'>
               Enable
             </Button>
           </ItemActions>
         </Item>
         <Item
-          variant="outline"
-          size="sm"
+          variant='outline'
+          size='sm'
           render={
-            <a href="#">
-              <ItemMedia variant="icon">
+            <a href='#'>
+              <ItemMedia variant='icon'>
                 <IconShoppingBag />
               </ItemMedia>
               <ItemContent>
@@ -1307,22 +1229,22 @@ function ItemExample() {
 
 function BadgeExamples() {
   return (
-    <Example title="Badge" className="items-center justify-center">
-      <div className="flex items-center justify-center gap-2">
+    <Example title='Badge' className='items-center justify-center'>
+      <div className='flex items-center justify-center gap-2'>
         <Badge>
-          <Spinner data-icon="inline-start" />
+          <Spinner data-icon='inline-start' />
           Syncing
         </Badge>
-        <Badge variant="secondary">
-          <Spinner data-icon="inline-start" />
+        <Badge variant='secondary'>
+          <Spinner data-icon='inline-start' />
           Updating
         </Badge>
-        <Badge variant="outline">
-          <Spinner data-icon="inline-start" />
+        <Badge variant='outline'>
+          <Spinner data-icon='inline-start' />
           Loading
         </Badge>
-        <Badge variant="link" className="hidden sm:flex">
-          <Spinner data-icon="inline-start" />
+        <Badge variant='link' className='hidden sm:flex'>
+          <Spinner data-icon='inline-start' />
           Link
         </Badge>
       </div>
@@ -1332,10 +1254,10 @@ function BadgeExamples() {
 
 function EmptyWithSpinner() {
   return (
-    <Example title="Empty with Spinner">
-      <Empty className="w-full border">
+    <Example title='Empty with Spinner'>
+      <Empty className='w-full border'>
         <EmptyHeader>
-          <EmptyMedia variant="icon">
+          <EmptyMedia variant='icon'>
             <Spinner />
           </EmptyMedia>
           <EmptyTitle>Processing your request</EmptyTitle>
@@ -1344,9 +1266,9 @@ function EmptyWithSpinner() {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <div className="flex gap-2">
-            <Button size="sm">Submit</Button>
-            <Button variant="outline" size="sm">
+          <div className='flex gap-2'>
+            <Button size='sm'>Submit</Button>
+            <Button variant='outline' size='sm'>
               Cancel
             </Button>
           </div>
@@ -1356,54 +1278,50 @@ function EmptyWithSpinner() {
   );
 }
 
-const SHEET_SIDES = ["top", "right", "bottom", "left"] as const;
+const SHEET_SIDES = ['top', 'right', 'bottom', 'left'] as const;
 
 function SheetExample() {
   return (
-    <Example title="Sheet">
-      <div className="flex gap-2">
+    <Example title='Sheet'>
+      <div className='flex gap-2'>
         {SHEET_SIDES.map((side) => (
           <Sheet key={side}>
             <SheetTrigger
               render={
-                <Button variant="secondary" className="flex-1 capitalize">
+                <Button variant='secondary' className='flex-1 capitalize'>
                   {side}
                 </Button>
               }
             />
             <SheetContent
               side={side}
-              className="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
+              className='data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]'
             >
               <SheetHeader>
                 <SheetTitle>Edit profile</SheetTitle>
                 <SheetDescription>
-                  Make changes to your profile here. Click save when you&apos;re
-                  done.
+                  Make changes to your profile here. Click save when you&apos;re done.
                 </SheetDescription>
               </SheetHeader>
-              <div className="overflow-y-auto px-4 text-sm">
+              <div className='overflow-y-auto px-4 text-sm'>
                 {Array.from({ length: 10 }).map((_, index) => (
                   <p
                     key={index}
-                    className="style-lyra:mb-2 style-lyra:leading-relaxed mb-4 leading-normal"
+                    className='style-lyra:mb-2 style-lyra:leading-relaxed mb-4 leading-normal'
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                    do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                    Duis aute irure dolor in reprehenderit in voluptate velit
-                    esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-                    occaecat cupidatat non proident, sunt in culpa qui officia
-                    deserunt mollit anim id est laborum.
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+                    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+                    minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+                    aliquip ex ea commodo consequat. Duis aute irure dolor in
+                    reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                    pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                    culpa qui officia deserunt mollit anim id est laborum.
                   </p>
                 ))}
               </div>
               <SheetFooter>
-                <Button type="submit">Save changes</Button>
-                <SheetClose
-                  render={<Button variant="outline">Cancel</Button>}
-                />
+                <Button type='submit'>Save changes</Button>
+                <SheetClose render={<Button variant='outline'>Cancel</Button>} />
               </SheetFooter>
             </SheetContent>
           </Sheet>

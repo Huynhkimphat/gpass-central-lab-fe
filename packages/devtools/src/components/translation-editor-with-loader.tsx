@@ -1,24 +1,23 @@
-"use client";
+'use client';
 
-import { useState, useMemo, useEffect } from "react";
-import Container from "@mui/material/Container";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Alert from "@mui/material/Alert";
-import Grid from "@mui/material/Grid";
-import CircularProgress from "@mui/material/CircularProgress";
-import { useTranslationFiles } from "../hooks/use-translation-files";
-import { useTranslationSync } from "../hooks/use-translation-sync";
-import {
-  searchTranslations,
-  findMissingTranslations,
-} from "../utils/file-parser";
-import { getLanguageStatistics } from "../utils/diff-checker";
-import FileUploader from "./file-uploader";
-import TranslationTable from "./translation-table";
-import LanguageStats from "./language-stats";
-import TranslationToolbar from "./translation-toolbar-simple";
-import TranslationToolbarSimple from "./translation-toolbar-simple";
+import { useEffect, useMemo, useState } from 'react';
+
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+
+import { useTranslationFiles } from '../hooks/use-translation-files';
+import { useTranslationSync } from '../hooks/use-translation-sync';
+import { getLanguageStatistics } from '../utils/diff-checker';
+import { findMissingTranslations, searchTranslations } from '../utils/file-parser';
+import FileUploader from './file-uploader';
+import LanguageStats from './language-stats';
+import TranslationTable from './translation-table';
+import TranslationToolbar from './translation-toolbar-simple';
+import TranslationToolbarSimple from './translation-toolbar-simple';
 
 interface TranslationEditorWithLoaderProps {
   /**
@@ -50,9 +49,9 @@ export default function TranslationEditorWithLoader({
 
   const { downloadAll, syncError } = useTranslationSync();
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const [showOnlyMissing, setShowOnlyMissing] = useState(false);
-  const [selectedFeature, setSelectedFeature] = useState("all");
+  const [selectedFeature, setSelectedFeature] = useState('all');
   const [initialLoading, setInitialLoading] = useState(autoLoad);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -72,22 +71,20 @@ export default function TranslationEditorWithLoader({
           const dataTransfer = new DataTransfer();
 
           for (const { filename, content } of filesData) {
-            const blob = new Blob([content], { type: "application/json" });
+            const blob = new Blob([content], { type: 'application/json' });
             const file = new File([blob], filename, {
-              type: "application/json",
+              type: 'application/json',
             });
             dataTransfer.items.add(file);
           }
 
           await loadFiles(dataTransfer.files);
         } else {
-          setLoadError("No translation files found in public/translations");
+          setLoadError('No translation files found in public/translations');
         }
       } catch (err) {
         setLoadError(
-          err instanceof Error
-            ? err.message
-            : "Failed to load translation files",
+          err instanceof Error ? err.message : 'Failed to load translation files'
         );
       } finally {
         setInitialLoading(false);
@@ -114,7 +111,7 @@ export default function TranslationEditorWithLoader({
     let result = entries;
 
     // Apply feature filter
-    if (selectedFeature !== "all") {
+    if (selectedFeature !== 'all') {
       result = result.filter((entry) => entry.path[0] === selectedFeature);
     }
 
@@ -142,9 +139,9 @@ export default function TranslationEditorWithLoader({
 
   const handleReset = () => {
     reset();
-    setSearchQuery("");
+    setSearchQuery('');
     setShowOnlyMissing(false);
-    setSelectedFeature("all");
+    setSelectedFeature('all');
   };
 
   const handleManualUpload = async (fileList: FileList) => {
@@ -154,18 +151,18 @@ export default function TranslationEditorWithLoader({
   // Show loading spinner during initial load
   if (initialLoading) {
     return (
-      <Container maxWidth="xl" sx={{ py: 3 }}>
+      <Container maxWidth='xl' sx={{ py: 3 }}>
         <Box
           sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
             gap: 2,
             py: 12,
           }}
         >
           <CircularProgress size={48} />
-          <Typography variant="body1" color="text.secondary">
+          <Typography variant='body1' color='text.secondary'>
             Loading translation files...
           </Typography>
         </Box>
@@ -174,44 +171,41 @@ export default function TranslationEditorWithLoader({
   }
 
   return (
-    <Container maxWidth="xl" sx={{ py: 3 }}>
+    <Container maxWidth='xl' sx={{ py: 3 }}>
       <Box sx={{ mb: 4 }}>
-        <Typography variant="h4" gutterBottom fontWeight={500}>
+        <Typography variant='h4' gutterBottom fontWeight={500}>
           Translation DevTools
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           Manage and edit translation files for your applications
         </Typography>
       </Box>
 
       {error && (
-        <Alert severity="error" sx={{ mb: 3 }}>
+        <Alert severity='error' sx={{ mb: 3 }}>
           {error}
         </Alert>
       )}
 
       {loadError && (
-        <Alert severity="warning" sx={{ mb: 3 }}>
+        <Alert severity='warning' sx={{ mb: 3 }}>
           {loadError}
         </Alert>
       )}
 
       {syncError && (
-        <Alert severity="error" sx={{ mb: 3 }}>
+        <Alert severity='error' sx={{ mb: 3 }}>
           {syncError}
         </Alert>
       )}
 
       {files.length === 0 ? (
-        <FileUploader
-          onFilesSelected={handleManualUpload}
-          loading={filesLoading}
-        />
+        <FileUploader onFilesSelected={handleManualUpload} loading={filesLoading} />
       ) : (
         <>
           {/* Language Statistics */}
           <Box sx={{ mb: 3 }}>
-            <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 500 }}>
+            <Typography variant='subtitle2' sx={{ mb: 2, fontWeight: 500 }}>
               Language Overview
             </Typography>
             <Grid container spacing={2}>

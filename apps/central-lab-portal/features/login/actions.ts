@@ -1,15 +1,15 @@
-"use server";
+'use server';
 
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
-import { z } from "zod";
+import { z } from 'zod';
 
-import { TOKEN_COOKIE_NAME } from "@/lib/constants";
+import { TOKEN_COOKIE_NAME } from '@/lib/constants';
 
 const loginSchema = z.object({
-  email: z.string().trim().email("Invalid email address"),
-  password: z.string().trim().min(1, "Password is required"),
+  email: z.string().trim().email('Invalid email address'),
+  password: z.string().trim().min(1, 'Password is required'),
 });
 
 export type LoginState = {
@@ -23,12 +23,12 @@ export type LoginState = {
 
 export async function loginAction(
   _prevState: LoginState | null,
-  formData: FormData,
+  formData: FormData
 ): Promise<LoginState> {
   try {
     // Extract form data
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
 
     // Validate with Zod
     const validationResult = loginSchema.safeParse({ email, password });
@@ -36,26 +36,25 @@ export async function loginAction(
     if (!validationResult.success) {
       return {
         success: false,
-        error: "Validation failed",
+        error: 'Validation failed',
         fieldErrors: validationResult.error.flatten().fieldErrors,
       };
     }
 
-    const { email: validEmail, password: validPassword } =
-      validationResult.data;
+    const { email: validEmail, password: validPassword } = validationResult.data;
 
     // Dummy login for testing
     const cookieStore = await cookies();
-    if (validEmail === "test@example.com" && validPassword === "password") {
-      cookieStore.set(TOKEN_COOKIE_NAME, "dummy-token", {
+    if (validEmail === 'test@example.com' && validPassword === 'password') {
+      cookieStore.set(TOKEN_COOKIE_NAME, 'dummy-token', {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: process.env.NODE_ENV === 'production',
         maxAge: 60 * 60 * 24 * 7, // 1 week
-        path: "/",
+        path: '/',
       });
 
       // Redirect to central-lab home page
-      redirect("/");
+      redirect('/');
     }
     // END dummy
 
@@ -84,24 +83,24 @@ export async function loginAction(
 
     return {
       success: false,
-      error: "Invalid credentials. Use test@example.com / password",
+      error: 'Invalid credentials. Use test@example.com / password',
     };
   } catch (error) {
     // Re-throw redirect errors - they're intentional, not actual errors
     if (
       error &&
-      typeof error === "object" &&
-      "digest" in error &&
-      typeof error.digest === "string" &&
-      error.digest.startsWith("NEXT_REDIRECT")
+      typeof error === 'object' &&
+      'digest' in error &&
+      typeof error.digest === 'string' &&
+      error.digest.startsWith('NEXT_REDIRECT')
     ) {
       throw error;
     }
 
-    console.error("Login action error:", error);
+    console.error('Login action error:', error);
     return {
       success: false,
-      error: "An unexpected error occurred. Please try again.",
+      error: 'An unexpected error occurred. Please try again.',
     };
   }
 }

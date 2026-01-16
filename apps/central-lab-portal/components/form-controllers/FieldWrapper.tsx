@@ -1,10 +1,6 @@
-import type React from "react";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/components/ui/field";
+import type React from 'react';
+
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
 
 interface FieldWrapperProps {
   children: React.ReactNode;
@@ -33,7 +29,7 @@ export const FieldWrapper = ({
     <Field data-invalid={invalid || !!error} className={className}>
       {label && (
         <FieldLabel>
-          {label} {required && <span className="text-destructive">*</span>}
+          {label} {required && <span className='text-destructive'>*</span>}
         </FieldLabel>
       )}
       {description && <FieldDescription>{description}</FieldDescription>}

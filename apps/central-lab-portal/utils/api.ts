@@ -1,7 +1,7 @@
-import { getConfig } from "@/lib/config";
+import { getConfig } from '@/lib/config';
 
 // API Version Type for Type Safety
-export type ApiVersion = "v1" | "v2";
+export type ApiVersion = 'v1' | 'v2';
 
 /**
  * Create versioned API endpoint URL
@@ -19,16 +19,16 @@ export type ApiVersion = "v1" | "v2";
 const config = getConfig();
 
 export const api = (path: string, version: ApiVersion): string => {
-  const cleanPath = path.replace(/^\//, "");
+  const cleanPath = path.replace(/^\//, '');
   return `${process.env.API_CORE_DOMAIN}/api/${version}/${cleanPath}`;
 };
 
 export const apiCore = (path: string, version: ApiVersion): string => {
-  const cleanPath = path.replace(/^\//, "");
+  const cleanPath = path.replace(/^\//, '');
   return `${process.env.API_CORE_DOMAIN}/${version}/${cleanPath}`;
 };
 
 export const apiCentralLab = (path: string, version: ApiVersion): string => {
-  const cleanPath = path.replace(/^\//, "");
+  const cleanPath = path.replace(/^\//, '');
   return `${config.apiUrl}/${version}/${cleanPath}`;
 };

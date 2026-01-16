@@ -1,5 +1,6 @@
-import { Square, SquareCheckBig } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Square, SquareCheckBig } from 'lucide-react';
+
+import { cn } from '@/lib/utils';
 
 interface DisplayCheckboxFieldProps {
   isSelected: boolean;
@@ -7,7 +8,7 @@ interface DisplayCheckboxFieldProps {
   className?: string;
 }
 
-const checkboxClasses = "w-5 h-5 shrink-0 display-checkbox-field";
+const checkboxClasses = 'w-5 h-5 shrink-0 display-checkbox-field';
 
 export default function DisplayCheckboxField({
   label,
@@ -15,13 +16,13 @@ export default function DisplayCheckboxField({
   className,
 }: DisplayCheckboxFieldProps) {
   return (
-    <div className={cn("flex items-center gap-2", className)}>
+    <div className={cn('flex items-center gap-2', className)}>
       {isSelected ? (
         <SquareCheckBig strokeWidth={3} className={checkboxClasses} />
       ) : (
         <Square className={checkboxClasses} />
       )}
-      {label && <span className="leading-tight">{label}</span>}
+      {label && <span className='leading-tight'>{label}</span>}
     </div>
   );
 }

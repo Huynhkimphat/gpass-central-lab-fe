@@ -1,25 +1,23 @@
-import { Suspense } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Suspense } from 'react';
 
+import { getCurrentUser } from '@/app/actions/auth';
+import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { getApplicationPortal } from '@/features/portal/actions/application';
+import { PortalFilters } from '@/features/portal/components/portal-filters';
+import { PortalTable } from '@/features/portal/components/portal-table';
 import {
   getDefaultFromDate,
   getDefaultToDate,
   parseSearchParams,
   toApiParams,
-} from "@/features/portal/utils";
-import { PortalTable } from "@/features/portal/components/portal-table";
-import { PortalFilters } from "@/features/portal/components/portal-filters";
-import { getCurrentUser } from "@/app/actions/auth";
-import { getApplicationPortal } from "@/features/actions/application";
+} from '@/features/portal/utils';
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-async function ApplicationDataLoader(
-  query: ReturnType<typeof parseSearchParams>,
-) {
+async function ApplicationDataLoader(query: ReturnType<typeof parseSearchParams>) {
   const apiParams = toApiParams(query);
 
   const responseData = await getApplicationPortal(apiParams);
@@ -50,18 +48,16 @@ export default async function CentralLabPage({ searchParams }: PageProps) {
   const applicationData = await ApplicationDataLoader(query);
 
   return (
-    <div className="space-y-6">
+    <div className='space-y-6'>
       <div>
-        <h1 className="text-4xl font-bold tracking-tight">
-          Applications Dashboard
-        </h1>
-        <p className="text-base text-muted-foreground">
+        <h1 className='text-4xl font-bold tracking-tight'>Applications Dashboard</h1>
+        <p className='text-base text-muted-foreground'>
           Manage and track laboratory applications
         </p>
       </div>
 
       <Card>
-        <CardContent className="space-y-4">
+        <CardContent className='space-y-4'>
           <PortalFilters />
 
           <Suspense fallback={<TableSkeleton />}>
@@ -81,10 +77,10 @@ export default async function CentralLabPage({ searchParams }: PageProps) {
 
 function TableSkeleton() {
   return (
-    <div className="space-y-4">
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-64 w-full" />
-      <Skeleton className="h-10 w-full" />
+    <div className='space-y-4'>
+      <Skeleton className='h-10 w-full' />
+      <Skeleton className='h-64 w-full' />
+      <Skeleton className='h-10 w-full' />
     </div>
   );
 }

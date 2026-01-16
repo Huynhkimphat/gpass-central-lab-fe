@@ -3,9 +3,14 @@
     "title": "พอร์ทัลห้องปฏิบัติการกลาง"
   },
   "login": {
+    "title": "พอร์ทัลห้องปฏิบัติการกลาง",
+    "description": "กรอกข้อมูลเพื่อเข้าสู่ระบบ",
+    "email-label": "อีเมล",
+    "password-label": "รหัสผ่าน",
     "username-placeholder": "กรอกอีเมล",
     "password-placeholder": "กรอกรหัสผ่าน",
     "sign-in-button": "เข้าสู่ระบบ",
+    "signing-in": "กำลังเข้าสู่ระบบ...",
     "forgot-password": "ลืมรหัสผ่าน?"
   }
 }

@@ -5,14 +5,13 @@
  * - Server: Use getConfig()
  * - Client: Use useConfig() hook which fetches from /api/config
  */
-
-import type { AppConfig } from "@/types/config";
+import type { AppConfig } from '@/types/config';
 
 /**
  * Parse boolean from string
  */
 function toBool(value: string | undefined): boolean {
-  return value === "true" || value === "1";
+  return value === 'true' || value === '1';
 }
 
 /**
@@ -20,13 +19,14 @@ function toBool(value: string | undefined): boolean {
  */
 export function getConfig(): AppConfig {
   return {
-    basePath: "/central-lab",
-    assetDomain: process.env.GPASS_CENTRAL_LAB_ASSET_DOMAIN || "",
-    publicDomain: process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN || "",
-    cspAllowedDomain: process.env.GPASS_CENTRAL_LAB_CSP_ALLOWED_DOMAIN || "",
+    basePath: '/central-lab',
+    appEnv: process.env.GPASS_CENTRAL_LAB_DEPLOYMENT_ENV || 'development',
+    assetDomain: process.env.GPASS_CENTRAL_LAB_ASSET_DOMAIN || '',
+    publicDomain: process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN || '',
+    cspAllowedDomain: process.env.GPASS_CENTRAL_LAB_CSP_ALLOWED_DOMAIN || '',
     apiUrl:
       `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN}/central-lab` ||
-      "http://localhost:3000/central-lab",
+      'http://localhost:3000/central-lab',
     featureFlags: {
       experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
     },

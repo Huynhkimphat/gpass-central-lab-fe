@@ -1,7 +1,8 @@
-"use client";
+'use client';
 
-import React from "react";
-import type { AppConfig } from "@/types/config";
+import React from 'react';
+
+import type { AppConfig } from '@/types/config';
 
 const ConfigContext = React.createContext<AppConfig | null>(null);
 
@@ -15,9 +16,7 @@ export function ConfigProvider({
   config: AppConfig;
   children: React.ReactNode;
 }) {
-  return (
-    <ConfigContext.Provider value={config}>{children}</ConfigContext.Provider>
-  );
+  return <ConfigContext.Provider value={config}>{children}</ConfigContext.Provider>;
 }
 
 /**
@@ -27,7 +26,7 @@ export function ConfigProvider({
 export function useConfig(): AppConfig {
   const context = React.useContext(ConfigContext);
   if (!context) {
-    throw new Error("useConfig must be used within ConfigProvider");
+    throw new Error('useConfig must be used within ConfigProvider');
   }
   return context;
 }

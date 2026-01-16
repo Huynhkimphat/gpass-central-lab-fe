@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-import { TOKEN_COOKIE_NAME } from "./lib/constants";
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-const basePath = "/central-lab";
+import { TOKEN_COOKIE_NAME } from './lib/constants';
+
+const basePath = '/central-lab';
 
 export async function proxy(request: NextRequest) {
   const token = request.cookies.get(TOKEN_COOKIE_NAME)?.value;
@@ -34,6 +35,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - public files (public folder)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

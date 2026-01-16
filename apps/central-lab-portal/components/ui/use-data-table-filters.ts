@@ -1,11 +1,13 @@
-"use client";
+'use client';
 
-import { useSearchParams } from "next/navigation";
-import { format, parse, subMonths, startOfDay, endOfDay } from "date-fns";
+import { useSearchParams } from 'next/navigation';
 
-import { useNavigation } from "@/hooks/use-navigation";
-import { ApplicationType, ApplicationStatus } from "@/features/portal/type";
-import { DataTableFilterValues } from "./data-table-filters";
+import { endOfDay, format, parse, startOfDay, subMonths } from 'date-fns';
+
+import { ApplicationStatus, ApplicationType } from '@/features/portal/type';
+import { useNavigation } from '@/hooks/use-navigation';
+
+import { DataTableFilterValues } from './data-table-filters';
 
 /**
  * Get default from date (1 month ago)
@@ -27,7 +29,7 @@ function getDefaultToDate(): Date {
 function parseDate(dateString: string | null): Date | undefined {
   if (!dateString) return undefined;
   try {
-    return parse(dateString, "yyyy-MM-dd", new Date());
+    return parse(dateString, 'yyyy-MM-dd', new Date());
   } catch {
     return undefined;
   }
@@ -38,7 +40,7 @@ function parseDate(dateString: string | null): Date | undefined {
  */
 function formatDate(date: Date | undefined): string | null {
   if (!date) return null;
-  return format(date, "yyyy-MM-dd");
+  return format(date, 'yyyy-MM-dd');
 }
 
 export function useDataTableFilters() {
@@ -46,19 +48,19 @@ export function useDataTableFilters() {
   const { navigate } = useNavigation();
 
   // Parse filters from URL - support multiple values for types and statuses
-  const applicationTypesParam = searchParams.get("applicationTypes");
-  const applicationStatusesParam = searchParams.get("applicationStatuses");
-  const labBranch = searchParams.get("labBranch");
-  const fromDateParam = searchParams.get("fromDate");
-  const toDateParam = searchParams.get("toDate");
+  const applicationTypesParam = searchParams.get('applicationTypes');
+  const applicationStatusesParam = searchParams.get('applicationStatuses');
+  const labBranch = searchParams.get('labBranch');
+  const fromDateParam = searchParams.get('fromDate');
+  const toDateParam = searchParams.get('toDate');
 
   // Parse comma-separated values into arrays
   const applicationTypes = applicationTypesParam
-    ? (applicationTypesParam.split(",") as ApplicationType[])
+    ? (applicationTypesParam.split(',') as ApplicationType[])
     : undefined;
 
   const applicationStatuses = applicationStatusesParam
-    ? (applicationStatusesParam.split(",") as ApplicationStatus[])
+    ? (applicationStatusesParam.split(',') as ApplicationStatus[])
     : undefined;
 
   // Check if this is the first load (no filter params in URL)
@@ -90,9 +92,7 @@ export function useDataTableFilters() {
     toDate,
   };
 
-  const updateSearchParams = (
-    updates: Record<string, string | null | undefined>,
-  ) => {
+  const updateSearchParams = (updates: Record<string, string | null | undefined>) => {
     const params = new URLSearchParams(searchParams.toString());
 
     Object.entries(updates).forEach(([key, value]) => {
@@ -108,15 +108,14 @@ export function useDataTableFilters() {
 
   const handleFiltersChange = (updatedFilters: DataTableFilterValues) => {
     const updates: Record<string, string | null | undefined> = {
-      page: "1", // Reset to first page on filter change
+      page: '1', // Reset to first page on filter change
     };
 
     // Application Types - convert array to comma-separated string
     if (updatedFilters.applicationTypes !== undefined) {
       updates.applicationTypes =
-        updatedFilters.applicationTypes &&
-        updatedFilters.applicationTypes.length > 0
-          ? updatedFilters.applicationTypes.join(",")
+        updatedFilters.applicationTypes && updatedFilters.applicationTypes.length > 0
+          ? updatedFilters.applicationTypes.join(',')
           : null;
     }
 
@@ -125,7 +124,7 @@ export function useDataTableFilters() {
       updates.applicationStatuses =
         updatedFilters.applicationStatuses &&
         updatedFilters.applicationStatuses.length > 0
-          ? updatedFilters.applicationStatuses.join(",")
+          ? updatedFilters.applicationStatuses.join(',')
           : null;
     }
 
@@ -160,7 +159,7 @@ export function useDataTableFilters() {
     (filters.applicationStatuses && filters.applicationStatuses.length > 0) ||
     filters.labBranch ||
     filters.fromDate ||
-    filters.toDate,
+    filters.toDate
   );
 
   // Count active filters

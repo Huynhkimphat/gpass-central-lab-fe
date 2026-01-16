@@ -1,17 +1,20 @@
-"use client";
+'use client';
+
+import { useState } from 'react';
 
 import {
   ColumnDef,
+  ColumnFiltersState,
+  SortingState,
+  VisibilityState,
   flexRender,
   getCoreRowModel,
-  useReactTable,
-  getPaginationRowModel,
-  SortingState,
-  getSortedRowModel,
-  ColumnFiltersState,
   getFilteredRowModel,
-  VisibilityState,
-} from "@tanstack/react-table";
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from '@tanstack/react-table';
+
 import {
   Table,
   TableBody,
@@ -19,9 +22,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { useState } from "react";
-import { DataTablePagination } from "./data-table-pagination";
+} from '@/components/ui/table';
+
+import { DataTablePagination } from './data-table-pagination';
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -65,9 +68,7 @@ export function DataTable<TData, TValue>({
       if (serverSide && onSortingChange) {
         // If it's a function, call it with the current state to get the new value
         const newValue =
-          typeof updaterOrValue === "function"
-            ? updaterOrValue(sorting)
-            : updaterOrValue;
+          typeof updaterOrValue === 'function' ? updaterOrValue(sorting) : updaterOrValue;
         onSortingChange(newValue);
       }
     },
@@ -76,7 +77,7 @@ export function DataTable<TData, TValue>({
       if (serverSide && onFilterChange) {
         // If it's a function, call it with the current state to get the new value
         const newValue =
-          typeof updaterOrValue === "function"
+          typeof updaterOrValue === 'function'
             ? updaterOrValue(columnFilters)
             : updaterOrValue;
         onFilterChange(newValue);
@@ -88,7 +89,7 @@ export function DataTable<TData, TValue>({
       ? (updaterOrValue) => {
           if (onPaginationChange) {
             const newValue =
-              typeof updaterOrValue === "function"
+              typeof updaterOrValue === 'function'
                 ? updaterOrValue(table.getState().pagination)
                 : updaterOrValue;
             onPaginationChange(newValue.pageIndex, newValue.pageSize);
@@ -114,8 +115,8 @@ export function DataTable<TData, TValue>({
   });
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-md border">
+    <div className='space-y-4'>
+      <div className='rounded-md border'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -124,10 +125,7 @@ export function DataTable<TData, TValue>({
                   <TableHead key={header.id}>
                     {header.isPlaceholder
                       ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
+                      : flexRender(header.column.columnDef.header, header.getContext())}
                   </TableHead>
                 ))}
               </TableRow>
@@ -136,26 +134,17 @@ export function DataTable<TData, TValue>({
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() && "selected"}
-                >
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-24 text-center"
-                >
+                <TableCell colSpan={columns.length} className='h-24 text-center'>
                   No results.
                 </TableCell>
               </TableRow>

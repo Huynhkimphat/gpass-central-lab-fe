@@ -1,7 +1,7 @@
-import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 
-import ThemeProviderCore from "./theme-provider-core";
-import { defaultTheme } from "./create-theme";
+import { defaultTheme } from './create-theme';
+import ThemeProviderCore from './theme-provider-core';
 
 /**
  * Default Theme Registry (Server Component)
@@ -26,14 +26,10 @@ import { defaultTheme } from "./create-theme";
  * }
  * ```
  */
-export default function ThemeRegistry({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function ThemeRegistry({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <InitColorSchemeScript attribute="class" />
+      <InitColorSchemeScript attribute='class' />
       <ThemeProviderCore theme={defaultTheme}>{children}</ThemeProviderCore>
     </>
   );

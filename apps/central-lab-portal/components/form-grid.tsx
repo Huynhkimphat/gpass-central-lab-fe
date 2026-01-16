@@ -1,5 +1,6 @@
-import clsx from "clsx";
-import type * as React from "react";
+import type * as React from 'react';
+
+import clsx from 'clsx';
 
 interface FormGridProps {
   children: React.ReactNode;
@@ -7,20 +8,16 @@ interface FormGridProps {
   className?: string;
 }
 
-export const FormGrid = ({
-  children,
-  columns = 2,
-  className,
-}: FormGridProps) => {
+export const FormGrid = ({ children, columns = 2, className }: FormGridProps) => {
   return (
     <div
       className={clsx(
-        "grid grid-cols-1 gap-x-8 gap-y-6",
+        'grid grid-cols-1 gap-x-8 gap-y-6',
         {
-          "md:grid-cols-2": columns === 2,
-          "md:grid-cols-3": columns === 3,
+          'md:grid-cols-2': columns === 2,
+          'md:grid-cols-3': columns === 3,
         },
-        className,
+        className
       )}
     >
       {children}

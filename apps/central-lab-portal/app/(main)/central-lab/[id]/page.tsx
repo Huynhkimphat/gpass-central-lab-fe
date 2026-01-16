@@ -1,9 +1,9 @@
-import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 
-import { Skeleton } from "@/components/ui/skeleton";
-import { ApplicationDetailContent } from "@/features/portal/components/application-detail-content";
-import { getApplicationById } from "@/features/actions/detail";
+import { Skeleton } from '@/components/ui/skeleton';
+import { getApplicationById } from '@/features/portal/actions/detail';
+import { ApplicationDetailContent } from '@/features/portal/components/application-detail-content';
 
 interface ApplicationDetailPageProps {
   params: Promise<{ id: string }>;
@@ -14,7 +14,7 @@ async function ApplicationDetailLoader({ id }: { id: string }) {
   try {
     application = await getApplicationById(id);
   } catch (error) {
-    console.error("Failed to fetch application:", error);
+    console.error('Failed to fetch application:', error);
     notFound();
   }
 
@@ -31,7 +31,7 @@ export default async function ApplicationDetailPage({
   const { id } = await params;
 
   return (
-    <div className="w-full p-6">
+    <div className='w-full p-6'>
       <Suspense fallback={<ApplicationDetailSkeleton />}>
         <ApplicationDetailLoader id={id} />
       </Suspense>
@@ -41,15 +41,15 @@ export default async function ApplicationDetailPage({
 
 function ApplicationDetailSkeleton() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
+    <div className='grid grid-cols-1 lg:grid-cols-10 gap-6'>
       {/* Left column skeleton - 70% */}
-      <div className="lg:col-span-7">
-        <Skeleton className="h-[80vh] w-full rounded-lg" />
+      <div className='lg:col-span-7'>
+        <Skeleton className='h-[80vh] w-full rounded-lg' />
       </div>
 
       {/* Right column skeleton - 30% */}
-      <div className="lg:col-span-3">
-        <Skeleton className="h-[400px] w-full rounded-lg" />
+      <div className='lg:col-span-3'>
+        <Skeleton className='h-[400px] w-full rounded-lg' />
       </div>
     </div>
   );
