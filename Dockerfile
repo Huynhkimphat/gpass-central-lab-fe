@@ -1,77 +1,59 @@
-# syntax=docker/dockerfile:1
+# Base image
+FROM node:20.18-alpine AS builder
 
-# Stage 1: Base image with pnpm
-FROM node:20-alpine AS base
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
-RUN apk add --no-cache libc6-compat
-
-# Stage 2: Install dependencies
-FROM base AS deps
+# Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY package.json pnpm-lock.yaml ./
+# Install pnpm using npm
+RUN npm install -g pnpm@10.16.1
 
-# Install dependencies with frozen lockfile
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+# ENV vars
+# ENV example
 
-# Stage 3: Lint and check code quality
-FROM base AS lint
-WORKDIR /app
+# Copy monorepo configuration files
+COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 
-# Copy source files and dependencies
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+# Copy all workspace packages (needed for workspace dependencies)
+COPY packages ./packages
+COPY apps/central-lab-portal/package.json ./apps/central-lab-portal/
 
-# Run type-check and lint (validate script)
-RUN pnpm run type-check && pnpm run lint
+# Install dependencies for the entire monorepo (ignore scripts to skip husky in Docker)
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
-# Stage 4: Build the application
-FROM base AS builder
-WORKDIR /app
+# Copy the app source code
+COPY apps/central-lab-portal ./apps/central-lab-portal
 
-# Copy dependencies and source files
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-
-# Set environment variables for build
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_ENV=production
-
-# Build Next.js application
+# Build the specific app
+WORKDIR /app/apps/central-lab-portal
 RUN pnpm build
 
-# Stage 5: Production runner
-FROM base AS runner
+# ----------------------------
+# Runner image
+FROM node:20.18-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-
-# Create non-root user
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-# Copy necessary files from builder
-COPY --from=builder /app/public ./public
-
-# Set the correct permission for prerender cache
-RUN mkdir .next
-RUN chown nextjs:nodejs .next
-
-# Automatically leverage output traces to reduce image size
-# https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-
-EXPOSE 3000
-
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Run the Next.js standalone server
-CMD ["node", "server.js"]
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+# Install gettext (includes envsubst)
+RUN apk add --no-cache gettext
+
+# Copy standalone output
+COPY --from=builder --chown=nextjs:nodejs /app/apps/central-lab-portal/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/apps/central-lab-portal/.next/static ./apps/central-lab-portal/.next/static
+
+# Copy public and messages folders if they exist
+COPY --from=builder --chown=nextjs:nodejs /app/apps/central-lab-portal/public ./apps/central-lab-portal/public
+COPY --from=builder --chown=nextjs:nodejs /app/apps/central-lab-portal/messages ./apps/central-lab-portal/messages
+
+USER nextjs
+
+# Expose port
+EXPOSE $PORT
+
+# The standalone output includes the server.js at the app level
+CMD ["node", "apps/central-lab-portal/server.js"]
