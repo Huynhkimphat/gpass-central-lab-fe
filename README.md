@@ -1,152 +1,151 @@
-# Form Lab
+# Repos
 
-A Next.js form management application with internationalization support.
-
-## Tech Stack
-
-- **Next.js 16.0.7** with App Router & Standalone output
-- **React 19.2.1** with Server Components
-- **TypeScript 5**
-- **Tailwind CSS v4** with tw-animate-css
-- **shadcn/ui** component library
-- **TanStack Form 1.27.1** for form management
-- **Framer Motion 12.23.25** for animations
-- **Biome 2.3.8** for linting and formatting
-- **Custom i18n** (Thai/English)
+A Turborepo-powered microfrontends monorepo with Next.js and Vite applications sharing common UI packages.
 
 ## Quick Start
 
 ```bash
-# Install dependencies (using pnpm)
+# Install dependencies
 pnpm install
+
+# Start all applications in development mode
+pnpm dev
+
+# Build all applications
+pnpm build
+
+# Lint all applications
+pnpm lint
+
+# Type check all applications
+pnpm check-types
+```
+
+## Architecture
+
+This monorepo contains **3 microfrontend applications** that can be developed and deployed independently:
+
+### Shared Packages
+
+- `@dt/mui-ui` - Material-UI v7 components with Emotion
+- `@dt/example-ui` - Example React components
+- `@dt/eslint-config` - Shared ESLint configurations
+- `@dt/typescript-config` - Shared TypeScript configurations
+
+## Development
+
+### Running Individual Apps
+
+```bash
+# Navigate to app directory
+cd apps/gpass-portal
+# or
 
 # Start development server
 pnpm dev
-
-# Build for production
-pnpm build
-
-# Format and fix all issues
-pnpm fix
-
-# Validate code (type-check + lint)
-pnpm validate
 ```
+
+Ports are automatically assigned via Turborepo's microfrontend configuration.
+
+### Working with Shared Packages
+
+Packages use the workspace protocol and path-based exports:
+
+```tsx
+// Import from shared UI packages
+import Button from "@dt/mui-ui/v7/button";
+import { Card } from "@dt/example-ui/card";
+```
+
+### Adding New Components
+
+```bash
+cd packages/mui-ui
+pnpm generate:component
+```
+
+Each app can:
+
+- Run independently on its own port
+- Be developed in isolation
+- Share common UI components
+- Be deployed separately
+
+## Tech Stack
+
+- **Package Manager**: pnpm (v10.16.1)
+- **Build System**: Turborepo 2.6.1
+- **Frontend Framework**: React 19
+- **Next.js**: v16.1.1 (App Router with RSC)
+- **UI Library**: Material-UI v7
+- **TypeScript**: v5.9.2
+- **Node**: >=18
 
 ## Project Structure
 
 ```
-├── app/                    # Next.js app directory
-│   ├── globals.css        # Global styles with CSS variables
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Home page
-├── components/            # React components
-│   ├── ui/                # shadcn/ui components
-│   │   └── button.tsx     # Button component
-│   ├── Header.tsx         # Header component
-│   └── LanguageSwitcher.tsx # Language switcher
-├── lib/                   # Utility functions
-│   ├── i18n.ts            # i18n utilities and types
-│   ├── server-i18n.ts     # Server-side translations
-│   └── utils.ts           # Helper functions
-├── messages/              # Translation files
-│   ├── en.json            # English translations
-│   └── th.json            # Thai translations
-├── providers/             # React context providers
-│   ├── locale-context.tsx # Locale context
-│   └── locale-wrapper.tsx # Locale wrapper
-├── types/                 # TypeScript type definitions
-└── public/                # Static assets
+dt-fe-monorepo/
+├── apps/
+│   ├── gpass-portal
+├── packages/
+│   ├── mui-ui/       # Material-UI components
+│   ├── example-ui/   # Example components
+│   ├── eslint-config/
+│   └── typescript-config/
+├── turbo.json        # Turborepo configuration
+└── pnpm-workspace.yaml
 ```
 
-## Key Features
+## Key Commands
 
-- **TanStack Form** integration for advanced form handling
-- **Cookie-based i18n** with type-safe translations
-- **Customizable color system** via CSS variables
-- **Image optimization** (AVIF/WebP)
-- **Security headers** configured
-- **Docker support** with multi-stage builds
-- **Biome** for fast linting and formatting
-- **Pre-commit hooks** for code quality
+| Command            | Description                    |
+| ------------------ | ------------------------------ |
+| `pnpm dev`         | Start all apps in development  |
+| `pnpm build`       | Build all apps and packages    |
+| `pnpm lint`        | Lint all code (max 0 warnings) |
+| `pnpm check-types` | TypeScript type checking       |
+| `pnpm format`      | Format with Prettier           |
 
-## Development Commands
+## Development Guidelines
 
-See [SCRIPTS.md](SCRIPTS.md) for detailed command reference.
+### Next.js Apps
 
-### Most Used
-```bash
-pnpm fix          # Format + lint + organize imports (auto-fix)
-pnpm validate     # Type-check + lint (before push)
-pnpm check        # Biome check with safe auto-fixes
-```
+- Use **React Server Components** by default
+- Add `"use client"` only when needed (interactivity, hooks)
+- Leverage React 19 features: Server Actions, `useActionState`, `useOptimistic`
+- Use React's `cache()` for request memoization
+- Implement type-safe query params with `nuqs`
 
-### Development
-```bash
-pnpm dev          # Start dev server
-pnpm build        # Build production
-pnpm start        # Start production server
-pnpm clean        # Clean cache and build artifacts
-```
+### Shared Components
 
-### Code Quality
-```bash
-pnpm format       # Format code
-pnpm type-check   # TypeScript check
-pnpm ci           # CI mode (strict)
-```
+- Export components using path-based exports
+- Keep components framework-agnostic when possible
+- Use composition patterns for flexibility
 
-## Docker Deployment
+## Turborepo Features
+
+- **Parallel Execution**: Runs tasks across packages in parallel
+- **Smart Caching**: Caches build outputs for faster rebuilds
+- **Dependency Graph**: Automatically handles build dependencies
+- **Microfrontend Support**: Built-in port management and routing
+
+## Deployment
+
+Each application can be deployed independently:
 
 ```bash
-# Build production image
-docker build -t form-lab:latest .
+# Build specific app
+cd apps/gpass-portal && pnpm build
 
-# Run with docker-compose
-docker-compose up -d
-
-# Development with hot reload
-docker-compose --profile dev up dev
+# Or build all
+pnpm build
 ```
 
-## Documentation
+Next.js apps output to `.next/` directory, Vite apps output to `dist/`.
 
-- [SCRIPTS.md](SCRIPTS.md) - Development commands and workflows
-- [TRANSLATION_GUIDE.md](TRANSLATION_GUIDE.md) - i18n usage patterns
-- [PAGE_TEMPLATE.md](PAGE_TEMPLATE.md) - Page templates
+## Resources
 
-## Usage Examples
-
-### Client Components
-
-```tsx
-"use client";
-import { useI18n } from "@/providers/locale-context";
-
-export default function Component() {
-  const { t } = useI18n();
-  return <h1>{t("home.form.title")}</h1>;
-}
-```
-
-### Server Components
-
-```tsx
-import { serverTranslation } from "@/lib/server-i18n";
-
-export default async function Page() {
-  const { t } = await getScopedDict();
-  return <h1>{t("home.form.title")}</h1>;
-}
-```
-
-## Configuration
-
-- **Next.js**: Standalone output for Docker deployment
-- **i18n**: Cookie-based locale detection (`NEXT_LOCALE` cookie)
-- **Biome**: Configured for formatting and linting
-- **Pre-commit**: Auto-format and lint staged files
-
-## License
-
-MIT
+- [Turborepo Documentation](https://turbo.build/repo/docs)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Material-UI Documentation](https://mui.com/material-ui/)
+- [CLAUDE.md](./CLAUDE.md) - Detailed implementation patterns for AI assistants
