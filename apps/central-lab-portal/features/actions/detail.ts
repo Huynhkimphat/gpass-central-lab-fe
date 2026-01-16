@@ -24,7 +24,6 @@ async function getApplicationDetailByIdCached(id: string) {
       method: "GET",
       cacheTags: [`application-detail-${id}`],
       logLabel: "ApplicationDetail",
-      accessToken: "abcxyz",
     },
   );
 

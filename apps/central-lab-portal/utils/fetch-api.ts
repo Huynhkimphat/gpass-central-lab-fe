@@ -125,11 +125,11 @@ export async function fetchApi<T>(
     ...fetchOptions
   } = options;
 
-  if (!accessToken) {
-    throw new Error(
-      "accessToken is required. Use getCookieContext() to get it, then pass it in options.",
-    );
-  }
+  // if (!accessToken) {
+  //   throw new Error(
+  //     "accessToken is required. Use getCookieContext() to get it, then pass it in options.",
+  //   );
+  // }
 
   // Build URL with query parameters
   let url = path;

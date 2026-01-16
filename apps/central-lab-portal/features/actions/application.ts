@@ -31,7 +31,6 @@ async function getApplicationListCached(
     params: params as unknown as QueryParamsFilter,
     cacheTags: ["application-list"],
     logLabel: "ApplicationList",
-    accessToken: "abcxyz",
   });
 
   if (!response) {
