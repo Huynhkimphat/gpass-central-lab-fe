@@ -1,49 +1,84 @@
 "use client";
 
-import { createContext, type ReactNode, use, useContext, useMemo } from "react";
-import type { Dictionary, GetNestedType, Locale } from "@/lib/i18n";
-import { scopeT } from "@/lib/i18n";
+import { createContext, type ReactNode, useContext, useMemo } from "react";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { createT } from "@/lib/i18n";
+import { initDateLocale } from "@/utils/date";
 
-// Type-safe translation function with autocomplete
+/**
+ * Translation function type
+ * Supports dot notation and {{variable}} interpolation
+ */
+type TranslateFn = (key: string, values?: Record<string, unknown>) => string;
+
 interface I18nContextType {
   locale: Locale;
-  dict: Dictionary;
-  t: <P extends string>(scope: P) => GetNestedType<Dictionary, P>;
+  t: TranslateFn;
 }
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
-interface LocaleProviderProps {
+interface I18nProviderProps {
   locale: Locale;
-  dictPromise: Promise<Dictionary>;
+  messages: Dictionary;
   children: ReactNode;
 }
 
-export function LocaleProvider({
+/**
+ * I18n Provider for client components
+ *
+ * @example
+ * // In layout
+ * <I18nProvider locale={locale} messages={messages}>
+ *   {children}
+ * </I18nProvider>
+ */
+export function I18nProvider({
   locale,
-  dictPromise,
+  messages,
   children,
-}: LocaleProviderProps) {
-  const dict = use(dictPromise);
-  const value = useMemo(
+}: I18nProviderProps) {
+  // Initialize date locale
+  initDateLocale(locale);
+
+  const value = useMemo<I18nContextType>(
     () => ({
       locale,
-      dict,
-      t: <P extends string>(scope: P) => scopeT(dict, scope),
+      t: createT(messages),
     }),
-    [locale, dict],
+    [locale, messages],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
-export function useI18n() {
+/**
+ * Hook to access translations in client components
+ *
+ * Returns the same API as serverTranslation() for consistency:
+ * - locale: current locale ("en" | "th")
+ * - t: translation function with dot notation and interpolation
+ *
+ * @example
+ * const { locale, t } = useTranslation();
+ *
+ * // Simple translation
+ * t("app.title") // "Central Lab Portal"
+ *
+ * // Nested dot notation
+ * t("login.sign-in-button") // "Sign In"
+ *
+ * // With interpolation
+ * t("greeting.hello", { name: "John" }) // "Hello John!"
+ */
+export function useTranslation() {
   const context = useContext(I18nContext);
   if (context === undefined) {
-    throw new Error("useI18n must be used within a LocaleProvider");
+    throw new Error("useTranslation must be used within an I18nProvider");
   }
   return context;
 }
 
 // Alias for backward compatibility
-export const useLocale = useI18n;
+export const useI18n = useTranslation;
+export const LocaleProvider = I18nProvider;

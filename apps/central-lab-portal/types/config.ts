@@ -6,6 +6,9 @@ export interface AppConfig {
   // Base Path
   basePath: string;
 
+  // App Env
+  appEnv: string;
+
   // Asset Domain
   assetDomain: string;
 

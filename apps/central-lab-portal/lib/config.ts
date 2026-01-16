@@ -21,6 +21,7 @@ function toBool(value: string | undefined): boolean {
 export function getConfig(): AppConfig {
   return {
     basePath: "/central-lab",
+    appEnv: process.env.GPASS_CENTRAL_LAB_DEPLOYMENT_ENV || "development",
     assetDomain: process.env.GPASS_CENTRAL_LAB_ASSET_DOMAIN || "",
     publicDomain: process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN || "",
     cspAllowedDomain: process.env.GPASS_CENTRAL_LAB_CSP_ALLOWED_DOMAIN || "",

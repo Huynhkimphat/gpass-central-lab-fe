@@ -1,80 +1,95 @@
-// i18n configuration and utilities
-export const locales = ["en", "th"] as const;
-export type Locale = (typeof locales)[number];
+import { cache } from "react";
+import { getLocale } from "./cookies";
 
-export const defaultLocale: Locale = "th";
+// ============================================================================
+// Configuration
+// ============================================================================
 
-// Locale configuration
+export const i18n = {
+  defaultLocale: "th",
+  locales: ["en", "th"] as const satisfies string[],
+};
+
+export type Locale = (typeof i18n)["locales"][number];
+
 export const localeConfig = {
-  en: {
-    name: "English",
-    flag: "🇬🇧",
-  },
-  th: {
-    name: "ไทย",
-    flag: "🇹🇭",
-  },
+  en: { name: "English", flag: "🇬🇧" },
+  th: { name: "ไทย", flag: "🇹🇭" },
 } as const;
 
-// Dictionary type (inferred from the actual dictionary structure)
-export type Dictionary = typeof import("@/messages/th.json");
+// ============================================================================
+// Dictionary Loading
+// ============================================================================
 
-// Get dictionary based on locale
-export async function getDictionary(locale: Locale): Promise<Dictionary> {
+export type Dictionary = typeof import("../messages/en.json");
+
+const dictionaries = {
+  en: () => import("../messages/en.json").then((m) => m.default),
+  th: () => import("../messages/th.json").then((m) => m.default),
+};
+
+const getDictionary = cache(async (locale: Locale) => {
   try {
-    const dictionary = await import(`@/messages/${locale}.json`);
-    return dictionary.default;
+    return await dictionaries[locale]();
   } catch {
-    // Fallback to default locale if translation file not found
-    const fallback = await import(`@/messages/${defaultLocale}.json`);
-    return fallback.default;
+    return await dictionaries.th();
   }
-}
+});
 
-// Check if locale is valid
-export function isValidLocale(locale: string): locale is Locale {
-  return locales.includes(locale as Locale);
-}
+/**
+ * Get locale and dictionary with translation function
+ * Used by both LocaleWrapper (client) and serverTranslation (server)
+ */
+export const getDictionaryWithLocale = cache(async () => {
+  const locale = await getLocale();
+  const messages = await getDictionary(locale);
 
-// Get locale from pathname
-export function getLocaleFromPathname(pathname: string): Locale {
-  const segments = pathname.split("/");
-  const potentialLocale = segments[1];
+  return {
+    locale,
+    messages,
+    t: createT(messages),
+  };
+});
 
-  if (potentialLocale && isValidLocale(potentialLocale)) {
-    return potentialLocale;
-  }
+// ============================================================================
+// Translation Function
+// ============================================================================
 
-  return defaultLocale;
-}
-
-// Type helper to get nested object type by dot notation path
-export type GetNestedType<
-  T,
-  P extends string,
-> = P extends `${infer First}.${infer Rest}`
-  ? First extends keyof T
-    ? GetNestedType<T[First], Rest>
-    : unknown
-  : P extends keyof T
-    ? T[P]
-    : unknown;
-
-// Simple helper to get nested value from dot notation
-function getByPath<T, P extends string>(obj: T, path: P): GetNestedType<T, P> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (
-    path
-      .split(".")
-      // biome-ignore lint/suspicious/noExplicitAny: <no reason>
-      .reduce((current: any, key) => current?.[key], obj) as GetNestedType<T, P>
+/**
+ * Interpolate {{variable}} in translation strings
+ */
+function interpolate(text: string, values: Record<string, unknown>): string {
+  return text.replace(/\{\{(\w+)\}\}/g, (_, key) =>
+    values[key] !== undefined ? String(values[key]) : `{{${key}}}`,
   );
 }
 
-// Get scoped translations - simple, flexible, and type-safe
-export function scopeT<P extends string>(
-  dict: Dictionary,
-  scope: P,
-): GetNestedType<Dictionary, P> {
-  return getByPath(dict, scope);
+/**
+ * Get nested value by dot notation path
+ */
+function getByPath(obj: unknown, path: string): unknown {
+  return path.split(".").reduce((curr, key) => {
+    if (curr && typeof curr === "object" && key in curr) {
+      return (curr as Record<string, unknown>)[key];
+    }
+    return undefined;
+  }, obj);
+}
+
+/**
+ * Create translation function with dot notation and interpolation support
+ *
+ * @example
+ * const t = createT(messages);
+ * t("app.title")                        // "Central Lab Portal"
+ * t("greeting.hello", { name: "John" }) // "Hello John!"
+ */
+export function createT(messages: Dictionary) {
+  return function t(key: string, values?: Record<string, unknown>): string {
+    const value = getByPath(messages, key);
+    if (typeof value === "string") {
+      return values ? interpolate(value, values) : value;
+    }
+    return key;
+  };
 }

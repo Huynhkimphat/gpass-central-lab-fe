@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
-import ProviderLayout from "./provider-layout";
 import ConfigWrapper from "@/providers/config-wrapper";
 import LocaleWrapper from "@/providers/locale-wrapper";
 
@@ -45,7 +44,7 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
                 enableSystem
                 disableTransitionOnChange
               >
-                <ProviderLayout>{children}</ProviderLayout>
+                {children}
               </ThemeProvider>
             </LocaleWrapper>
           </ConfigWrapper>

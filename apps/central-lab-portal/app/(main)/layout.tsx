@@ -9,7 +9,6 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { AppSidebar } from "@/components/app-sidebar";
 import { PathBreadcrumbs } from "@/components/path-breadcrumbs";
-import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Notifications } from "@/components/notifications";
 import { redirect } from "next/navigation";
 
@@ -32,7 +31,6 @@ export default async function MainLayout({
             <PathBreadcrumbs />
           </div>
           <div className="flex items-center gap-3 px-4">
-            <ModeToggle />
             <Notifications />
           </div>
         </header>

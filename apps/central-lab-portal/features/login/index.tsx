@@ -14,12 +14,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-import { useTranslations } from "@/providers/translation-provider/client";
+import { useTranslation } from "@/providers/locale-context";
 
 import { type LoginState, loginAction } from "./actions";
 
 const Login = () => {
-  const t = useTranslations("login");
+  const { t } = useTranslation();
 
   const [state, formAction, isPending] = useActionState<
     LoginState | null,
@@ -31,10 +31,10 @@ const Login = () => {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold text-center">
-            Central Lab Portal
+            {t("login.title")}
           </CardTitle>
           <CardDescription className="text-center">
-            Enter your credentials to access the portal
+            {t("login.description")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -47,12 +47,12 @@ const Login = () => {
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t("login.email-label")}</Label>
               <Input
                 id="email"
                 name="email"
                 type="email"
-                placeholder={t("username-placeholder")}
+                placeholder={t("login.username-placeholder")}
                 disabled={isPending}
                 defaultValue="test@example.com"
                 required
@@ -66,12 +66,12 @@ const Login = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t("login.password-label")}</Label>
               <Input
                 id="password"
                 name="password"
                 type="password"
-                placeholder={t("password-placeholder")}
+                placeholder={t("login.password-placeholder")}
                 disabled={isPending}
                 defaultValue="password"
                 required
@@ -85,7 +85,7 @@ const Login = () => {
             </div>
 
             <Button type="submit" className="w-full" disabled={isPending}>
-              {isPending ? "Signing in..." : t("sign-in-button")}
+              {isPending ? t("login.signing-in") : t("login.sign-in-button")}
             </Button>
           </form>
         </CardContent>
