@@ -7,7 +7,7 @@ import { RefreshCw, Search, X } from 'lucide-react';
 import { useDebouncedCallback } from 'use-debounce';
 
 import { Button } from '@/components/ui/button';
-import { DataTableFilters } from '@/components/ui/data-table-filters';
+// import { DataTableFilters } from '@/components/ui/data-table-filters';
 import { Input } from '@/components/ui/input';
 import { useDataTableFilters } from '@/components/ui/use-data-table-filters';
 import { useNavigation } from '@/hooks/use-navigation';
@@ -94,12 +94,6 @@ export function PortalFilters() {
           )}
         </div>
       </div>
-
-      <DataTableFilters
-        filters={filters}
-        onFiltersChange={handleFiltersChange}
-        onClearFilters={handleClearFilters}
-      />
 
       <Button variant='outline' size='icon' onClick={handleRefresh} disabled={isPending}>
         <RefreshCw className={`h-5 w-5 ${isPending ? 'animate-spin' : ''}`} />

@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 import { SortingState } from '@tanstack/react-table';
 
-import { DataTable } from '@/components/ui/data-table';
+import { DataTable } from '@/components/data-table/data-table';
 import { useNavigation } from '@/hooks/use-navigation';
 
 import { useColumns } from '../hooks/use-columns';
