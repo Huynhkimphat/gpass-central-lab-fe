@@ -8,20 +8,7 @@ WORKDIR /app
 RUN npm install -g pnpm@10.16.1
 
 # ENV vars
-
-ENV GPASS_CENTRAL_LAB_DEPLOYMENT_ENV=development
-ENV GPASS_IS_LOCAL_DEV=true
-ENV GPASS_CENTRAL_LAB_ASSET_DOMAIN=https://directus-egap-asset.dt-dev.vnsilicon.cloud
-ENV GPASS_CENTRAL_LAB_API_DOMAIN=https://egap.dt-dev.vnsilicon.cloud/api
-ENV GPASS_CENTRAL_LAB_PUBLIC_DOMAIN=https://egap.dt-dev.vnsilicon.cloud/central-lab
-ENV GPASS_CENTRAL_LAB_LIFF_ID=2008648296-LOPa9Bg5
-
-# ENV DOMAIN=https://dt-dev.vnsilicon.cloud
-# ENV DEPLOYMENT_ENV=staging
-# ENV API_DOMAIN=https://dt-staging.bks.com/api/controller
-# ENV API_CORE_DOMAIN=https://dt-staging.bks.com/api/core
-# ENV API_DOMAIN_DIRECTUS=https://directus.dt-staging.vnsilicon.cloud
-# ENV EGAP_DOMAIN=https://egap.dt-dev.vnsilicon.cloud
+# ENV example
 
 # Copy monorepo configuration files
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
