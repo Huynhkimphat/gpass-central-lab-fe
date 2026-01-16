@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export interface DefaultCatchBoundaryProps {
   error: Error & { digest?: string };
@@ -20,7 +20,7 @@ export function DefaultCatchBoundary({ error, reset }: DefaultCatchBoundaryProps
           Something went wrong!
         </h2>
         <p className='text-gray-600 dark:text-gray-400'>
-          {error.message || "An unexpected error occurred"}
+          {error.message || 'An unexpected error occurred'}
         </p>
         {error.digest && (
           <p className='text-sm text-gray-500'>Error ID: {error.digest}</p>

@@ -1,6 +1,6 @@
-import type * as React from "react";
+import type * as React from 'react';
 
-import clsx from "clsx";
+import clsx from 'clsx';
 
 interface StepContainerProps {
   title: string;
@@ -16,7 +16,7 @@ export const StepContainer = ({
   className,
 }: StepContainerProps) => {
   return (
-    <div className={clsx("w-full", className)}>
+    <div className={clsx('w-full', className)}>
       <div className='mb-6'>
         <h2 className='text-3xl font-bold text-primary mb-2'>{title}</h2>
         {description && <p className='text-base text-gray-600'>{description}</p>}

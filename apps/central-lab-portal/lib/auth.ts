@@ -1,12 +1,12 @@
-"use server";
+'use server';
 
-import { cookies } from "next/headers";
+import { cookies } from 'next/headers';
 
 import {
   HEADER_ACCESS_TOKEN,
   PROFILE_ID_COOKIE_NAME,
   TOKEN_COOKIE_NAME,
-} from "./constants";
+} from './constants';
 
 /**
  * Get authentication token from cookie

@@ -1,8 +1,8 @@
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import CssBaseline from "@mui/material/CssBaseline";
-import { type Theme, ThemeProvider } from "@mui/material/styles";
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
+import CssBaseline from '@mui/material/CssBaseline';
+import { type Theme, ThemeProvider } from '@mui/material/styles';
 
-import { defaultTheme } from "./create-theme";
+import { defaultTheme } from './create-theme';
 
 /**
  * ThemeProviderCore - Client Component Wrapper for MUI Providers

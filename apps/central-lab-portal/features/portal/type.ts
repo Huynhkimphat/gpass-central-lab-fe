@@ -1,17 +1,17 @@
-import { AppImage, PaginationData, SearchParamsAsString, Sort } from "@/types/common";
-import { User } from "@/types/user";
+import { AppImage, PaginationData, SearchParamsAsString, Sort } from '@/types/common';
+import { User } from '@/types/user';
 
 export enum ApplicationType {
-  LAB_TEST = "lab_test",
-  REVIEW_DOC = "review_doc",
+  LAB_TEST = 'lab_test',
+  REVIEW_DOC = 'review_doc',
 }
 
 export enum ApplicationStatus {
-  WAITING = "waiting",
-  PROCESSING = "processing",
-  COMPLETED = "completed",
-  CANCELLED = "cancelled",
-  NEW = "new",
+  WAITING = 'waiting',
+  PROCESSING = 'processing',
+  COMPLETED = 'completed',
+  CANCELLED = 'cancelled',
+  NEW = 'new',
 }
 
 export interface ApplicationSearchParams {
@@ -52,12 +52,12 @@ export interface ApplicationApiRequestParam {
   page_size: number;
   keyword: string;
   status: ApplicationStatus;
-  sort_by: Sort["field"];
-  sort_dir: Sort["direction"];
+  sort_by: Sort['field'];
+  sort_dir: Sort['direction'];
   from_date: number;
   to_date: number;
 }
 
-export interface ApplicationPageProps extends PageProps<"/central-lab"> {
+export interface ApplicationPageProps extends PageProps<'/central-lab'> {
   searchParams: Promise<Partial<SearchParamsAsString<ApplicationSearchParams>>>;
 }

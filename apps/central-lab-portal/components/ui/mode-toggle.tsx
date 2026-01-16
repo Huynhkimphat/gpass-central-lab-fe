@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
+import { Moon, Sun } from 'lucide-react';
+import { useTheme } from 'next-themes';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 
 export function ModeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
 
   const handleThemeToggle = React.useCallback(
     (e?: React.MouseEvent) => {
-      const newMode = resolvedTheme === "dark" ? "light" : "dark";
+      const newMode = resolvedTheme === 'dark' ? 'light' : 'dark';
       const root = document.documentElement;
 
       if (!document.startViewTransition) {
@@ -22,8 +22,8 @@ export function ModeToggle() {
 
       // Set coordinates from the click event
       if (e) {
-        root.style.setProperty("--x", `${e.clientX}px`);
-        root.style.setProperty("--y", `${e.clientY}px`);
+        root.style.setProperty('--x', `${e.clientX}px`);
+        root.style.setProperty('--y', `${e.clientY}px`);
       }
 
       document.startViewTransition(() => {
@@ -40,7 +40,7 @@ export function ModeToggle() {
       className='group/toggle size-8'
       onClick={handleThemeToggle}
     >
-      {resolvedTheme === "dark" ? (
+      {resolvedTheme === 'dark' ? (
         <Moon className='h-5 w-5' />
       ) : (
         <Sun className='h-5 w-5' />

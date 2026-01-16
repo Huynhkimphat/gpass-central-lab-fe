@@ -1,13 +1,13 @@
-import { endOfDay, format, fromUnixTime, parse, startOfDay } from "date-fns";
-import { enUS, th } from "date-fns/locale";
+import { endOfDay, format, fromUnixTime, parse, startOfDay } from 'date-fns';
+import { enUS, th } from 'date-fns/locale';
 
-import { type Locale } from "@/lib/i18n";
+import { type Locale } from '@/lib/i18n';
 
 export type DateTime = string | number | Date;
 
 // Default date formats
-export const GREGORIAN_DATE_FORMAT = "dd/MM/yyyy";
-const GREGORIAN_DATE_TIME_FORMAT = "dd/MM/yyyy HH:mm";
+export const GREGORIAN_DATE_FORMAT = 'dd/MM/yyyy';
+const GREGORIAN_DATE_TIME_FORMAT = 'dd/MM/yyyy HH:mm';
 
 // Locale mapping
 const localeMap = {
@@ -15,7 +15,7 @@ const localeMap = {
   en: enUS,
 };
 
-let currentLocale: Locale = "th";
+let currentLocale: Locale = 'th';
 
 /**
  * Initialize locale for date formatting
@@ -31,7 +31,7 @@ export const toDate = (date: DateTime): Date => {
   if (date instanceof Date) {
     return date;
   }
-  if (typeof date === "number") {
+  if (typeof date === 'number') {
     // Unix timestamp (seconds)
     return fromUnixTime(date);
   }
@@ -132,4 +132,4 @@ export const parseDate = (
 
 // Re-export date-fns functions for convenience
 export { format, parse, startOfDay, endOfDay, fromUnixTime };
-export type { Locale as DateFnsLocale } from "date-fns";
+export type { Locale as DateFnsLocale } from 'date-fns';

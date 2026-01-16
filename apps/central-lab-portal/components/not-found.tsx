@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import Link from "next/link";
+import Link from 'next/link';
 
 export function NotFound({ children }: { children?: React.ReactNode }) {
   return (

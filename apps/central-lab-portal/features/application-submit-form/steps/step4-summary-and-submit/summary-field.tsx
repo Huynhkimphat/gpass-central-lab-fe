@@ -1,4 +1,4 @@
-import { EMPTY_VALUE } from "@/lib/constants";
+import { EMPTY_VALUE } from '@/lib/constants';
 
 interface SummaryFieldProps {
   label: string;
@@ -14,26 +14,26 @@ export const SummaryField = ({
   value,
   isOptional = false,
   formatter,
-  className = "",
+  className = '',
   colSpan = 1,
 }: SummaryFieldProps) => {
   const displayValue = () => {
-    if (value === undefined || value === null || value === "") {
-      return isOptional ? EMPTY_VALUE : "";
+    if (value === undefined || value === null || value === '') {
+      return isOptional ? EMPTY_VALUE : '';
     }
 
     if (formatter) {
       return formatter(value);
     }
 
-    if (typeof value === "boolean") {
-      return value ? "Yes" : "No";
+    if (typeof value === 'boolean') {
+      return value ? 'Yes' : 'No';
     }
 
     return String(value);
   };
 
-  const colSpanClass = colSpan === 2 ? "md:col-span-2" : "";
+  const colSpanClass = colSpan === 2 ? 'md:col-span-2' : '';
 
   return (
     <div className={`${colSpanClass} ${className}`.trim()}>

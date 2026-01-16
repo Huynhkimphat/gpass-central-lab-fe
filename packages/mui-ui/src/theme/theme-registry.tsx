@@ -1,7 +1,7 @@
-import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 
-import { defaultTheme } from "./create-theme";
-import ThemeProviderCore from "./theme-provider-core";
+import { defaultTheme } from './create-theme';
+import ThemeProviderCore from './theme-provider-core';
 
 /**
  * Default Theme Registry (Server Component)

@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
 import {
   ThemeProvider as NextThemesProvider,
   type ThemeProviderProps,
-} from "next-themes";
+} from 'next-themes';
 
-import { Toaster } from "./ui/sonner";
+import { Toaster } from './ui/sonner';
 
 export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return (

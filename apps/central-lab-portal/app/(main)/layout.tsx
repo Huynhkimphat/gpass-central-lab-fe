@@ -1,17 +1,17 @@
-import { redirect } from "next/navigation";
-import React from "react";
+import { redirect } from 'next/navigation';
+import React from 'react';
 
-import { getCurrentUser } from "@/app/actions/auth";
-import { AppSidebar } from "@/components/app-sidebar";
-import { Notifications } from "@/components/notifications";
-import { PathBreadcrumbs } from "@/components/path-breadcrumbs";
-import { Separator } from "@/components/ui/separator";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { getCurrentUser } from '@/app/actions/auth';
+import { AppSidebar } from '@/components/app-sidebar';
+import { Notifications } from '@/components/notifications';
+import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
+import { Separator } from '@/components/ui/separator';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 
 export default async function MainLayout({ children }: React.PropsWithChildren) {
   const user = await getCurrentUser();
   if (!user) {
-    redirect("/login");
+    redirect('/login');
   }
 
   return (

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import type React from "react";
-import { createContext, useContext } from "react";
+import type React from 'react';
+import { createContext, useContext } from 'react';
 
 interface CentralLabFormContextType {
   currentStep: number;
@@ -21,7 +21,7 @@ const CentralLabFormContext = createContext<CentralLabFormContextType | undefine
 export const useCentralLabFormContext = () => {
   const context = useContext(CentralLabFormContext);
   if (!context) {
-    throw new Error("useCentralLabFormContext must be used within CentralLabForm");
+    throw new Error('useCentralLabFormContext must be used within CentralLabForm');
   }
   return context;
 };

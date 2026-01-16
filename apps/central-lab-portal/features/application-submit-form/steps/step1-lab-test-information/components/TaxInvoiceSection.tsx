@@ -1,11 +1,11 @@
-import type { Control } from "react-hook-form";
+import type { Control } from 'react-hook-form';
 
-import { InputController, MaskedInputController } from "@/components/form-controllers";
-import { FormGrid } from "@/components/form-grid";
-import { CollapsibleSection } from "@/components/ui/collapsible-section";
-import { MaskedTaxIdInput } from "@/components/ui/masked-input";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
-import { cn } from "@/lib/utils";
+import { InputController, MaskedInputController } from '@/components/form-controllers';
+import { FormGrid } from '@/components/form-grid';
+import { CollapsibleSection } from '@/components/ui/collapsible-section';
+import { MaskedTaxIdInput } from '@/components/ui/masked-input';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
+import { cn } from '@/lib/utils';
 
 interface TaxInvoiceSectionProps {
   control: Control<CentralLabApplicationData>;
@@ -29,7 +29,7 @@ export const TaxInvoiceSection = ({
           placeholder='Enter company name for tax invoice'
           disabled={sameCompanyForTaxReport}
           className={cn(
-            sameCompanyForTaxReport && "bg-gray-200 italic cursor-not-allowed"
+            sameCompanyForTaxReport && 'bg-gray-200 italic cursor-not-allowed'
           )}
         />
 
@@ -41,7 +41,7 @@ export const TaxInvoiceSection = ({
           placeholder='Enter company address for tax invoice'
           disabled={sameCompanyForTaxReport}
           className={cn(
-            sameCompanyForTaxReport && "bg-gray-200 italic cursor-not-allowed"
+            sameCompanyForTaxReport && 'bg-gray-200 italic cursor-not-allowed'
           )}
         />
 

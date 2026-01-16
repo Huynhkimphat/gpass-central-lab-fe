@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { Route } from "next";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Route } from 'next';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-import { Home } from "lucide-react";
+import { Home } from 'lucide-react';
 
 import {
   Breadcrumb,
@@ -13,7 +13,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+} from '@/components/ui/breadcrumb';
 
 interface BreadcrumbConfig {
   label: string;
@@ -22,11 +22,11 @@ interface BreadcrumbConfig {
 
 // You can customize this mapping based on your routes
 const routeLabels: Record<string, string> = {
-  dashboard: "Dashboard",
-  settings: "Settings",
-  users: "Users",
-  products: "Products",
-  applications: "Applications",
+  dashboard: 'Dashboard',
+  settings: 'Settings',
+  users: 'Users',
+  products: 'Products',
+  applications: 'Applications',
   // Add more route labels as needed
 };
 
@@ -34,7 +34,7 @@ export function PathBreadcrumbs() {
   const pathname = usePathname();
 
   // Split pathname into segments, filter empty strings
-  const segments = pathname.split("/").filter(Boolean);
+  const segments = pathname.split('/').filter(Boolean);
 
   // Don't render breadcrumbs on home page
   if (segments.length === 0) {
@@ -43,7 +43,7 @@ export function PathBreadcrumbs() {
 
   // Build breadcrumb items from pathname segments
   const breadcrumbs: BreadcrumbConfig[] = segments.map((segment, index) => {
-    const href = "/" + segments.slice(0, index + 1).join("/");
+    const href = '/' + segments.slice(0, index + 1).join('/');
     const label =
       routeLabels[segment] || segment.charAt(0).toUpperCase() + segment.slice(1);
 

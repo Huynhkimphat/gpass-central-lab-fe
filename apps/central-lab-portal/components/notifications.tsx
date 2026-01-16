@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
-import { formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow } from 'date-fns';
 import {
   AlertTriangle,
   Bell,
@@ -11,20 +11,20 @@ import {
   Info,
   Package,
   UserPlus,
-} from "lucide-react";
+} from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 
 // Notification types
 export type NotificationType =
-  | "success"
-  | "warning"
-  | "info"
-  | "user"
-  | "document"
-  | "shipment";
+  | 'success'
+  | 'warning'
+  | 'info'
+  | 'user'
+  | 'document'
+  | 'shipment';
 
 export interface Notification {
   id: string;
@@ -39,57 +39,57 @@ export interface Notification {
 // Dummy notification data
 const initialNotifications: Notification[] = [
   {
-    id: "1",
-    type: "success",
-    title: "Sample Analysis Completed",
-    description: "Lab test results are now available for review",
+    id: '1',
+    type: 'success',
+    title: 'Sample Analysis Completed',
+    description: 'Lab test results are now available for review',
     timestamp: new Date(Date.now() - 1000 * 60 * 5), // 5 minutes ago
-    userName: "Dr. Sarah Chen",
+    userName: 'Dr. Sarah Chen',
     isRead: false,
   },
   {
-    id: "2",
-    type: "warning",
-    title: "Quality Control Alert",
-    description: "Temperature deviation detected in storage unit B-12",
+    id: '2',
+    type: 'warning',
+    title: 'Quality Control Alert',
+    description: 'Temperature deviation detected in storage unit B-12',
     timestamp: new Date(Date.now() - 1000 * 60 * 30), // 30 minutes ago
-    userName: "System Alert",
+    userName: 'System Alert',
     isRead: false,
   },
   {
-    id: "3",
-    type: "user",
-    title: "New Team Member Added",
-    description: "John Smith has been added to your research team",
+    id: '3',
+    type: 'user',
+    title: 'New Team Member Added',
+    description: 'John Smith has been added to your research team',
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2), // 2 hours ago
-    userName: "Admin",
+    userName: 'Admin',
     isRead: true,
   },
   {
-    id: "4",
-    type: "document",
-    title: "Report Submitted",
-    description: "Monthly compliance report has been submitted for approval",
+    id: '4',
+    type: 'document',
+    title: 'Report Submitted',
+    description: 'Monthly compliance report has been submitted for approval',
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5), // 5 hours ago
-    userName: "Maria Garcia",
+    userName: 'Maria Garcia',
     isRead: false,
   },
   {
-    id: "5",
-    type: "shipment",
-    title: "Sample Shipment Arrived",
-    description: "Batch #2024-0156 has been received and logged",
+    id: '5',
+    type: 'shipment',
+    title: 'Sample Shipment Arrived',
+    description: 'Batch #2024-0156 has been received and logged',
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24), // 1 day ago
-    userName: "Logistics Team",
+    userName: 'Logistics Team',
     isRead: true,
   },
   {
-    id: "6",
-    type: "info",
-    title: "System Maintenance Scheduled",
-    description: "Planned maintenance window: Saturday 2:00 AM - 6:00 AM",
+    id: '6',
+    type: 'info',
+    title: 'System Maintenance Scheduled',
+    description: 'Planned maintenance window: Saturday 2:00 AM - 6:00 AM',
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2), // 2 days ago
-    userName: "IT Department",
+    userName: 'IT Department',
     isRead: true,
   },
 ];
@@ -106,12 +106,12 @@ const notificationIcons: Record<NotificationType, React.ElementType> = {
 
 // Color mapping for notification types
 const notificationColors: Record<NotificationType, string> = {
-  success: "text-green-600 dark:text-green-400",
-  warning: "text-amber-600 dark:text-amber-400",
-  info: "text-blue-600 dark:text-blue-400",
-  user: "text-purple-600 dark:text-purple-400",
-  document: "text-indigo-600 dark:text-indigo-400",
-  shipment: "text-cyan-600 dark:text-cyan-400",
+  success: 'text-green-600 dark:text-green-400',
+  warning: 'text-amber-600 dark:text-amber-400',
+  info: 'text-blue-600 dark:text-blue-400',
+  user: 'text-purple-600 dark:text-purple-400',
+  document: 'text-indigo-600 dark:text-indigo-400',
+  shipment: 'text-cyan-600 dark:text-cyan-400',
 };
 
 export function Notifications() {
@@ -142,7 +142,7 @@ export function Notifications() {
           <Bell className='h-5 w-5' />
           {unreadCount > 0 && (
             <span className='absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground'>
-              {unreadCount > 9 ? "9+" : unreadCount}
+              {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
           <span className='sr-only'>Notifications</span>
@@ -179,19 +179,19 @@ export function Notifications() {
                     key={notification.id}
                     onClick={() => markAsRead(notification.id)}
                     className={cn(
-                      "w-full px-4 py-3 text-left transition-colors hover:bg-muted/50",
-                      !notification.isRead && "bg-muted/30"
+                      'w-full px-4 py-3 text-left transition-colors hover:bg-muted/50',
+                      !notification.isRead && 'bg-muted/30'
                     )}
                   >
                     <div className='flex gap-3'>
-                      <div className={cn("mt-0.5 flex-shrink-0", iconColor)}>
+                      <div className={cn('mt-0.5 flex-shrink-0', iconColor)}>
                         <Icon className='h-5 w-5' />
                       </div>
                       <div className='flex-1 space-y-1 min-w-0'>
                         <p
                           className={cn(
-                            "text-base leading-tight",
-                            !notification.isRead && "font-semibold"
+                            'text-base leading-tight',
+                            !notification.isRead && 'font-semibold'
                           )}
                         >
                           {notification.title}
@@ -202,7 +202,7 @@ export function Notifications() {
                         <p className='text-sm text-muted-foreground/80 leading-tight'>
                           {formatDistanceToNow(notification.timestamp, {
                             addSuffix: true,
-                          })}{" "}
+                          })}{' '}
                           • {notification.userName}
                         </p>
                       </div>

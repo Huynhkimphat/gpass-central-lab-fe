@@ -1,4 +1,4 @@
-import Image from "@/components/image";
+import Image from '@/components/image';
 
 export default function ApplicationDetailHeader() {
   return (

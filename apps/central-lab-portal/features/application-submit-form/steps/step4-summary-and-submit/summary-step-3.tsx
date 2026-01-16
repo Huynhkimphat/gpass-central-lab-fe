@@ -1,7 +1,7 @@
-import { Edit2 } from "lucide-react";
+import { Edit2 } from 'lucide-react';
 
-import type { Step3OptionData } from "@/features/application-submit-form/steps/step3-option/schema";
-import { SummaryField } from "@/features/application-submit-form/steps/step4-summary-and-submit/summary-field";
+import type { Step3OptionData } from '@/features/application-submit-form/steps/step3-option/schema';
+import { SummaryField } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-field';
 
 interface SummarySectionProps {
   title: string;
@@ -9,7 +9,7 @@ interface SummarySectionProps {
   className?: string;
 }
 
-const SummarySection = ({ title, children, className = "" }: SummarySectionProps) => (
+const SummarySection = ({ title, children, className = '' }: SummarySectionProps) => (
   <div className={className}>
     <h4 className='text-lg font-medium text-gray-900 mb-2'>{title}</h4>
     <div>{children}</div>

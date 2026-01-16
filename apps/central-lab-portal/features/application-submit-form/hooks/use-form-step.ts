@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo } from "react";
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useMemo } from 'react';
 
 const TOTAL_STEPS = 4;
 const DEFAULT_STEP = 1;
@@ -11,7 +11,7 @@ export const useFormStep = () => {
   const searchParams = useSearchParams();
 
   const currentStep = useMemo(() => {
-    const stepParam = searchParams.get("step");
+    const stepParam = searchParams.get('step');
     const step = stepParam ? Number.parseInt(stepParam, 10) : DEFAULT_STEP;
     return step >= 1 && step <= TOTAL_STEPS ? step : DEFAULT_STEP;
   }, [searchParams]);
@@ -20,7 +20,7 @@ export const useFormStep = () => {
     (step: number) => {
       if (step >= 1 && step <= TOTAL_STEPS) {
         const params = new URLSearchParams(searchParams.toString());
-        params.set("step", step.toString());
+        params.set('step', step.toString());
         router.push(`?${params.toString()}`);
       }
     },

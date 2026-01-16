@@ -1,7 +1,7 @@
-import { useFormContext } from "react-hook-form";
+import { useFormContext } from 'react-hook-form';
 
-import ScalableFormContainer from "@/components/application-detail/scalable-form-container";
-import { Button } from "@/components/ui/button";
+import ScalableFormContainer from '@/components/application-detail/scalable-form-container';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -9,11 +9,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import ApplicationDetail from "@/features/application-detail";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
-import type { ApplicationContent } from "@/types/application";
+} from '@/components/ui/dialog';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import ApplicationDetail from '@/features/application-detail';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
+import type { ApplicationContent } from '@/types/application';
 
 const FormPreviewDialog = () => {
   const { getValues } = useFormContext<CentralLabApplicationData>();

@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { useState } from "react";
+import * as React from 'react';
+import { useState } from 'react';
 
 import {
   IconAlertTriangle,
@@ -48,9 +48,9 @@ import {
   IconUserX,
   IconVolume,
   IconWaveSine,
-} from "@tabler/icons-react";
+} from '@tabler/icons-react';
 
-import { Example, ExampleWrapper } from "@/components/example";
+import { Example, ExampleWrapper } from '@/components/example';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -62,11 +62,11 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
+} from '@/components/ui/alert-dialog';
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
 import {
   Card,
   CardAction,
@@ -75,8 +75,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
+} from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Combobox,
   ComboboxContent,
@@ -84,7 +84,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox";
+} from '@/components/ui/combobox';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -101,7 +101,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from '@/components/ui/dropdown-menu';
 import {
   Empty,
   EmptyContent,
@@ -109,7 +109,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from '@/components/ui/empty';
 import {
   Field,
   FieldContent,
@@ -120,8 +120,8 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 import {
   InputGroup,
   InputGroupAddon,
@@ -129,7 +129,7 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from "@/components/ui/input-group";
+} from '@/components/ui/input-group';
 import {
   Item,
   ItemActions,
@@ -137,8 +137,8 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/item";
-import { Label } from "@/components/ui/label";
+} from '@/components/ui/item';
+import { Label } from '@/components/ui/label';
 import {
   Popover,
   PopoverContent,
@@ -146,8 +146,8 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@/components/ui/popover";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+} from '@/components/ui/popover';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import {
   Select,
   SelectContent,
@@ -155,8 +155,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
+} from '@/components/ui/select';
+import { Separator } from '@/components/ui/separator';
 import {
   Sheet,
   SheetClose,
@@ -166,12 +166,12 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
-import { Slider } from "@/components/ui/slider";
-import { Spinner } from "@/components/ui/spinner";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+} from '@/components/ui/sheet';
+import { Slider } from '@/components/ui/slider';
+import { Spinner } from '@/components/ui/spinner';
+import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export function CoverExample() {
   return (
@@ -303,7 +303,7 @@ function FieldExamples() {
             <FieldTitle>Price Range</FieldTitle>
             <FieldDescription>
               Set your budget range ($
-              <span className='font-medium tabular-nums'>{value[0]}</span> -{" "}
+              <span className='font-medium tabular-nums'>{value[0]}</span> -{' '}
               <span className='font-medium tabular-nums'>{value[1]}</span>).
             </FieldDescription>
             <Slider
@@ -329,7 +329,7 @@ function FieldExamples() {
 }
 
 function ButtonGroupExamples() {
-  const [label, setLabel] = React.useState("personal");
+  const [label, setLabel] = React.useState('personal');
 
   return (
     <Example title='Button Group' className='items-center justify-center'>
@@ -617,7 +617,7 @@ function InputGroupExamples() {
             <InputGroup>
               <InputGroupInput
                 placeholder={
-                  voiceEnabled ? "Record and send audio..." : "Send a message..."
+                  voiceEnabled ? 'Record and send audio...' : 'Send a message...'
                 }
                 disabled={voiceEnabled}
               />
@@ -760,29 +760,29 @@ function EmptyAvatarGroup() {
 
 function FormExample() {
   const monthItems = [
-    { label: "MM", value: null },
-    { label: "01", value: "01" },
-    { label: "02", value: "02" },
-    { label: "03", value: "03" },
-    { label: "04", value: "04" },
-    { label: "05", value: "05" },
-    { label: "06", value: "06" },
-    { label: "07", value: "07" },
-    { label: "08", value: "08" },
-    { label: "09", value: "09" },
-    { label: "10", value: "10" },
-    { label: "11", value: "11" },
-    { label: "12", value: "12" },
+    { label: 'MM', value: null },
+    { label: '01', value: '01' },
+    { label: '02', value: '02' },
+    { label: '03', value: '03' },
+    { label: '04', value: '04' },
+    { label: '05', value: '05' },
+    { label: '06', value: '06' },
+    { label: '07', value: '07' },
+    { label: '08', value: '08' },
+    { label: '09', value: '09' },
+    { label: '10', value: '10' },
+    { label: '11', value: '11' },
+    { label: '12', value: '12' },
   ];
 
   const yearItems = [
-    { label: "YYYY", value: null },
-    { label: "2024", value: "2024" },
-    { label: "2025", value: "2025" },
-    { label: "2026", value: "2026" },
-    { label: "2027", value: "2027" },
-    { label: "2028", value: "2028" },
-    { label: "2029", value: "2029" },
+    { label: 'YYYY', value: null },
+    { label: '2024', value: '2024' },
+    { label: '2025', value: '2025' },
+    { label: '2026', value: '2026' },
+    { label: '2027', value: '2027' },
+    { label: '2028', value: '2028' },
+    { label: '2029', value: '2029' },
   ];
 
   return (
@@ -908,13 +908,13 @@ function FormExample() {
   );
 }
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const;
+const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const;
 
 const roleItems = [
-  { label: "Developer", value: "developer" },
-  { label: "Designer", value: "designer" },
-  { label: "Manager", value: "manager" },
-  { label: "Other", value: "other" },
+  { label: 'Developer', value: 'developer' },
+  { label: 'Designer', value: 'designer' },
+  { label: 'Manager', value: 'manager' },
+  { label: 'Other', value: 'other' },
 ];
 
 function SmallFormExample() {
@@ -923,7 +923,7 @@ function SmallFormExample() {
     sms: false,
     push: true,
   });
-  const [theme, setTheme] = React.useState("light");
+  const [theme, setTheme] = React.useState('light');
 
   return (
     <Example title='Form'>
@@ -1278,7 +1278,7 @@ function EmptyWithSpinner() {
   );
 }
 
-const SHEET_SIDES = ["top", "right", "bottom", "left"] as const;
+const SHEET_SIDES = ['top', 'right', 'bottom', 'left'] as const;
 
 function SheetExample() {
   return (

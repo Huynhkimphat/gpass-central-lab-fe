@@ -1,19 +1,19 @@
-import { useOptimistic, useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from 'react';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 
-import { useConfig } from "@/providers/config-context";
+import { useConfig } from '@/providers/config-context';
 
-import { submitCentralLabApplication } from "../action";
+import { submitCentralLabApplication } from '../action';
 import {
   type CentralLabApplicationData,
   centralLabApplicationDefaultValues,
   centralLabApplicationSchema,
-} from "../schema";
-import { useFormStep } from "./use-form-step";
-import { useFormStorage } from "./use-form-storage";
+} from '../schema';
+import { useFormStep } from './use-form-step';
+import { useFormStorage } from './use-form-storage';
 
 export const useApplicationSubmitForm = () => {
   const { publicDomain } = useConfig();
@@ -37,7 +37,7 @@ export const useApplicationSubmitForm = () => {
 
   const methods = useForm<CentralLabApplicationData>({
     resolver: zodResolver(centralLabApplicationSchema),
-    mode: "onChange",
+    mode: 'onChange',
     defaultValues: { ...centralLabApplicationDefaultValues, ...formData },
   });
 
@@ -56,10 +56,10 @@ export const useApplicationSubmitForm = () => {
    */
   const handleNext = async () => {
     const stepFieldMap: Record<number, string[]> = {
-      1: ["step1LabTestInformation"],
-      2: ["step2Sample"],
-      3: ["step3Option"],
-      4: ["step4SummaryAndSubmit"],
+      1: ['step1LabTestInformation'],
+      2: ['step2Sample'],
+      3: ['step3Option'],
+      4: ['step4SummaryAndSubmit'],
     };
 
     const fieldsToValidate = stepFieldMap[
@@ -73,7 +73,7 @@ export const useApplicationSubmitForm = () => {
     } else {
       setTimeout(() => {
         const errorEl = document.querySelector('[data-invalid="true"], .text-red-800');
-        errorEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+        errorEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 100);
     }
   };
@@ -83,12 +83,12 @@ export const useApplicationSubmitForm = () => {
       clearStorage();
       reset();
       goToStep(1);
-      toast.success("Application submitted successfully", {
+      toast.success('Application submitted successfully', {
         action: {
-          label: "View Application",
+          label: 'View Application',
           onClick: () => {
             if (applicationId) {
-              window.open(`${publicDomain}/applications/${applicationId}`, "_blank");
+              window.open(`${publicDomain}/applications/${applicationId}`, '_blank');
             }
           },
         },

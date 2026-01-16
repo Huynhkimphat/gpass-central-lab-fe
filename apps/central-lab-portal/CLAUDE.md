@@ -128,7 +128,7 @@ The Next.js applications (`apps/web` and `apps/docs`) use Next.js 16 with React 
 // app/products/page.tsx
 // This is a Server Component (default)
 async function ProductsPage() {
-  const products = await fetch("https://api.example.com/products", {
+  const products = await fetch('https://api.example.com/products', {
     next: { revalidate: 3600 }, // Revalidate every hour
   }).then((res) => res.json());
 
@@ -175,18 +175,18 @@ export function ClientCounter({ initialCount }: { initialCount: number }) {
 
 ```tsx
 // app/actions/user.ts
-"use server";
+'use server';
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath } from 'next/cache';
 
 export async function updateUser(formData: FormData) {
-  const name = formData.get("name") as string;
+  const name = formData.get('name') as string;
 
   // Update database
   await db.user.update({ name });
 
   // Revalidate the page
-  revalidatePath("/profile");
+  revalidatePath('/profile');
 
   return { success: true };
 }
@@ -196,11 +196,11 @@ export async function updateUser(formData: FormData) {
 
 ```tsx
 // app/profile/edit-form.tsx
-"use client";
+'use client';
 
-import { useActionState } from "react";
+import { useActionState } from 'react';
 
-import { updateUser } from "@/app/actions/user";
+import { updateUser } from '@/app/actions/user';
 
 export function EditForm({ user }) {
   const [state, formAction, isPending] = useActionState(updateUser, null);
@@ -208,7 +208,7 @@ export function EditForm({ user }) {
   return (
     <form action={formAction}>
       <input name='name' defaultValue={user.name} />
-      <button disabled={isPending}>{isPending ? "Saving..." : "Save"}</button>
+      <button disabled={isPending}>{isPending ? 'Saving...' : 'Save'}</button>
       {state?.success && <p>Saved successfully!</p>}
     </form>
   );
@@ -219,23 +219,23 @@ export function EditForm({ user }) {
 
 ```tsx
 // app/components/submit-button.tsx
-"use client";
+'use client';
 
-import { useFormStatus } from "react-dom";
+import { useFormStatus } from 'react-dom';
 
 export function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
     <button type='submit' disabled={pending}>
-      {pending ? "Submitting..." : "Submit"}
+      {pending ? 'Submitting...' : 'Submit'}
     </button>
   );
 }
 
 // Usage in form
 // app/contact/form.tsx
-("use client");
+('use client');
 
 export function ContactForm({ action }) {
   return (
@@ -251,11 +251,11 @@ export function ContactForm({ action }) {
 
 ```tsx
 // app/todos/todo-list.tsx
-"use client";
+'use client';
 
-import { useOptimistic } from "react";
+import { useOptimistic } from 'react';
 
-import { addTodo } from "@/app/actions/todos";
+import { addTodo } from '@/app/actions/todos';
 
 export function TodoList({ todos }) {
   const [optimisticTodos, addOptimisticTodo] = useOptimistic(
@@ -267,7 +267,7 @@ export function TodoList({ todos }) {
   );
 
   async function handleSubmit(formData: FormData) {
-    const todo = formData.get("todo") as string;
+    const todo = formData.get('todo') as string;
     addOptimisticTodo(todo);
     await addTodo(formData);
   }
@@ -294,7 +294,7 @@ export function TodoList({ todos }) {
 
 ```tsx
 // app/user/[id]/page.tsx
-import { use } from "react";
+import { use } from 'react';
 
 async function getUser(id: string) {
   const res = await fetch(`https://api.example.com/users/${id}`);
@@ -316,19 +316,19 @@ export default function UserPage({ params }: { params: Promise<{ id: string }> }
 
 ```tsx
 // Force cache (default)
-fetch("https://api.example.com/data", { cache: "force-cache" });
+fetch('https://api.example.com/data', { cache: 'force-cache' });
 
 // No caching
-fetch("https://api.example.com/data", { cache: "no-store" });
+fetch('https://api.example.com/data', { cache: 'no-store' });
 
 // Revalidate after time
-fetch("https://api.example.com/data", {
+fetch('https://api.example.com/data', {
   next: { revalidate: 60 }, // 60 seconds
 });
 
 // Tag-based revalidation
-fetch("https://api.example.com/products", {
-  next: { tags: ["products"] },
+fetch('https://api.example.com/products', {
+  next: { tags: ['products'] },
 });
 ```
 
@@ -390,14 +390,14 @@ export default async function UserLayout({ params, children }) {
 
 ```tsx
 // lib/api.ts
-import { cache } from "react";
+import { cache } from 'react';
 
 // Combines React cache (request deduplication) with fetch cache (HTTP caching)
 export const getProducts = cache(async () => {
-  const res = await fetch("https://api.example.com/products", {
+  const res = await fetch('https://api.example.com/products', {
     next: {
       revalidate: 3600, // HTTP cache: revalidate every hour
-      tags: ["products"],
+      tags: ['products'],
     },
   });
   return res.json();
@@ -406,7 +406,7 @@ export const getProducts = cache(async () => {
 export const getProduct = cache(async (id: string) => {
   // No-store for dynamic data
   const res = await fetch(`https://api.example.com/products/${id}`, {
-    cache: "no-store",
+    cache: 'no-store',
   });
   return res.json();
 });
@@ -425,9 +425,9 @@ export const getUserWithStats = cache(async (id: string) => {
 
 ```tsx
 // app/actions/products.ts
-"use server";
+'use server';
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from 'next/cache';
 
 export async function createProduct(formData: FormData) {
   // Create product
@@ -438,31 +438,31 @@ export async function createProduct(formData: FormData) {
   });
 
   // Revalidate specific path
-  revalidatePath("/products");
+  revalidatePath('/products');
 
   // Or revalidate by tag
-  revalidateTag("products");
+  revalidateTag('products');
 }
 
 // Revalidate layout and nested pages
-revalidatePath("/products", "layout");
+revalidatePath('/products', 'layout');
 
 // Revalidate specific page only
-revalidatePath("/products", "page");
+revalidatePath('/products', 'page');
 ```
 
 **Route Segment Config:**
 
 ```tsx
 // app/dashboard/page.tsx
-export const dynamic = "force-dynamic"; // SSR on every request
+export const dynamic = 'force-dynamic'; // SSR on every request
 export const revalidate = 3600; // ISR: revalidate every hour
-export const fetchCache = "default-cache";
-export const runtime = "nodejs"; // or 'edge'
+export const fetchCache = 'default-cache';
+export const runtime = 'nodejs'; // or 'edge'
 
 export default async function DashboardPage() {
   // This page will revalidate every hour
-  const data = await fetch("https://api.example.com/data");
+  const data = await fetch('https://api.example.com/data');
   return <div>{/* ... */}</div>;
 }
 ```
@@ -485,9 +485,9 @@ export default async function ProductsPage({
   searchParams: SearchParams;
 }) {
   const params = await searchParams;
-  const category = params.category ?? "all";
-  const sort = params.sort ?? "newest";
-  const page = parseInt(params.page ?? "1", 10);
+  const category = params.category ?? 'all';
+  const sort = params.sort ?? 'newest';
+  const page = parseInt(params.page ?? '1', 10);
 
   // Fetch based on query params
   const products = await getProducts({ category, sort, page });
@@ -506,10 +506,10 @@ export default async function ProductsPage({
 
 ```tsx
 // app/products/filters.tsx
-"use client";
+'use client';
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback } from "react";
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useCallback } from 'react';
 
 export function ProductFilters() {
   const router = useRouter();
@@ -526,17 +526,17 @@ export function ProductFilters() {
   );
 
   const setCategory = (category: string) => {
-    router.push(pathname + "?" + createQueryString("category", category));
+    router.push(pathname + '?' + createQueryString('category', category));
   };
 
   const setSort = (sort: string) => {
-    router.push(pathname + "?" + createQueryString("sort", sort));
+    router.push(pathname + '?' + createQueryString('sort', sort));
   };
 
   return (
     <div>
       <select
-        value={searchParams.get("category") ?? "all"}
+        value={searchParams.get('category') ?? 'all'}
         onChange={(e) => setCategory(e.target.value)}
       >
         <option value='all'>All</option>
@@ -545,7 +545,7 @@ export function ProductFilters() {
       </select>
 
       <select
-        value={searchParams.get("sort") ?? "newest"}
+        value={searchParams.get('sort') ?? 'newest'}
         onChange={(e) => setSort(e.target.value)}
       >
         <option value='newest'>Newest</option>
@@ -603,19 +603,19 @@ export default async function ProductsPage({ searchParams }: PageProps) {
 
 ```tsx
 // app/products/filters-nuqs.tsx
-"use client";
+'use client';
 
-import { parseAsInteger, parseAsString, useQueryState } from "nuqs";
+import { parseAsInteger, parseAsString, useQueryState } from 'nuqs';
 
 export function ProductFiltersNuqs() {
   const [category, setCategory] = useQueryState(
-    "category",
-    parseAsString.withDefault("all")
+    'category',
+    parseAsString.withDefault('all')
   );
 
-  const [sort, setSort] = useQueryState("sort", parseAsString.withDefault("newest"));
+  const [sort, setSort] = useQueryState('sort', parseAsString.withDefault('newest'));
 
-  const [page, setPage] = useQueryState("page", parseAsInteger.withDefault(1));
+  const [page, setPage] = useQueryState('page', parseAsInteger.withDefault(1));
 
   return (
     <div>
@@ -641,13 +641,13 @@ export function ProductFiltersNuqs() {
 
 ```tsx
 // app/products/advanced-filters.tsx
-"use client";
+'use client';
 
-import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from 'nuqs';
 
 export function AdvancedFilters() {
   const [filters, setFilters] = useQueryStates({
-    category: parseAsString.withDefault("all"),
+    category: parseAsString.withDefault('all'),
     brands: parseAsArrayOf(parseAsString).withDefault([]),
     minPrice: parseAsInteger,
     maxPrice: parseAsInteger,
@@ -660,7 +660,7 @@ export function AdvancedFilters() {
 
   const clearFilters = () => {
     setFilters({
-      category: "all",
+      category: 'all',
       brands: [],
       minPrice: null,
       maxPrice: null,
@@ -680,14 +680,14 @@ export function AdvancedFilters() {
 
       <input
         type='number'
-        value={filters.minPrice ?? ""}
+        value={filters.minPrice ?? ''}
         onChange={(e) => updateFilters({ minPrice: parseInt(e.target.value) || null })}
         placeholder='Min Price'
       />
 
       <input
         type='number'
-        value={filters.maxPrice ?? ""}
+        value={filters.maxPrice ?? ''}
         onChange={(e) => updateFilters({ maxPrice: parseInt(e.target.value) || null })}
         placeholder='Max Price'
       />
@@ -703,11 +703,11 @@ export function AdvancedFilters() {
 ```tsx
 // app/products/layout.tsx
 // app/products/page.tsx
-import { Suspense } from "react";
+import { Suspense } from 'react';
 
-import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
-import { ProductFiltersNuqs } from "./filters-nuqs";
+import { ProductFiltersNuqs } from './filters-nuqs';
 
 export default function ProductsLayout({ children }) {
   return <NuqsAdapter>{children}</NuqsAdapter>;
@@ -872,15 +872,15 @@ export function ProductList({ products }) {
 
 ```tsx
 // app/dashboard/page.tsx
-import { Suspense } from "react";
+import { Suspense } from 'react';
 
 async function Revenue() {
-  const data = await fetch("https://api.example.com/revenue");
+  const data = await fetch('https://api.example.com/revenue');
   return <div>Revenue: {data.total}</div>;
 }
 
 async function Orders() {
-  const data = await fetch("https://api.example.com/orders");
+  const data = await fetch('https://api.example.com/orders');
   return <div>Orders: {data.count}</div>;
 }
 
@@ -928,7 +928,7 @@ export default async function UserPage({ params }) {
 
 ```tsx
 // app/products/[id]/page.tsx
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export async function generateMetadata({
   params,
@@ -962,7 +962,7 @@ export default async function ProductPage({ params }) {
 
 ```tsx
 // app/products/error.tsx
-"use client";
+'use client';
 
 export default function ProductsError({
   error,

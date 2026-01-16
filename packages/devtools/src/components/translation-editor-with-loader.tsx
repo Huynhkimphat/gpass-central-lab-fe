@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from 'react';
 
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress";
-import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
 
-import { useTranslationFiles } from "../hooks/use-translation-files";
-import { useTranslationSync } from "../hooks/use-translation-sync";
-import { getLanguageStatistics } from "../utils/diff-checker";
-import { findMissingTranslations, searchTranslations } from "../utils/file-parser";
-import FileUploader from "./file-uploader";
-import LanguageStats from "./language-stats";
-import TranslationTable from "./translation-table";
-import TranslationToolbar from "./translation-toolbar-simple";
-import TranslationToolbarSimple from "./translation-toolbar-simple";
+import { useTranslationFiles } from '../hooks/use-translation-files';
+import { useTranslationSync } from '../hooks/use-translation-sync';
+import { getLanguageStatistics } from '../utils/diff-checker';
+import { findMissingTranslations, searchTranslations } from '../utils/file-parser';
+import FileUploader from './file-uploader';
+import LanguageStats from './language-stats';
+import TranslationTable from './translation-table';
+import TranslationToolbar from './translation-toolbar-simple';
+import TranslationToolbarSimple from './translation-toolbar-simple';
 
 interface TranslationEditorWithLoaderProps {
   /**
@@ -49,9 +49,9 @@ export default function TranslationEditorWithLoader({
 
   const { downloadAll, syncError } = useTranslationSync();
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const [showOnlyMissing, setShowOnlyMissing] = useState(false);
-  const [selectedFeature, setSelectedFeature] = useState("all");
+  const [selectedFeature, setSelectedFeature] = useState('all');
   const [initialLoading, setInitialLoading] = useState(autoLoad);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -71,20 +71,20 @@ export default function TranslationEditorWithLoader({
           const dataTransfer = new DataTransfer();
 
           for (const { filename, content } of filesData) {
-            const blob = new Blob([content], { type: "application/json" });
+            const blob = new Blob([content], { type: 'application/json' });
             const file = new File([blob], filename, {
-              type: "application/json",
+              type: 'application/json',
             });
             dataTransfer.items.add(file);
           }
 
           await loadFiles(dataTransfer.files);
         } else {
-          setLoadError("No translation files found in public/translations");
+          setLoadError('No translation files found in public/translations');
         }
       } catch (err) {
         setLoadError(
-          err instanceof Error ? err.message : "Failed to load translation files"
+          err instanceof Error ? err.message : 'Failed to load translation files'
         );
       } finally {
         setInitialLoading(false);
@@ -111,7 +111,7 @@ export default function TranslationEditorWithLoader({
     let result = entries;
 
     // Apply feature filter
-    if (selectedFeature !== "all") {
+    if (selectedFeature !== 'all') {
       result = result.filter((entry) => entry.path[0] === selectedFeature);
     }
 
@@ -139,9 +139,9 @@ export default function TranslationEditorWithLoader({
 
   const handleReset = () => {
     reset();
-    setSearchQuery("");
+    setSearchQuery('');
     setShowOnlyMissing(false);
-    setSelectedFeature("all");
+    setSelectedFeature('all');
   };
 
   const handleManualUpload = async (fileList: FileList) => {
@@ -154,9 +154,9 @@ export default function TranslationEditorWithLoader({
       <Container maxWidth='xl' sx={{ py: 3 }}>
         <Box
           sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
             gap: 2,
             py: 12,
           }}

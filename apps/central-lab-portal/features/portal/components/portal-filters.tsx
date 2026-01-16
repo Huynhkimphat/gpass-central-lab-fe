@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useState, useTransition } from 'react';
 
-import { RefreshCw, Search, X } from "lucide-react";
-import { useDebouncedCallback } from "use-debounce";
+import { RefreshCw, Search, X } from 'lucide-react';
+import { useDebouncedCallback } from 'use-debounce';
 
-import { Button } from "@/components/ui/button";
-import { DataTableFilters } from "@/components/ui/data-table-filters";
-import { Input } from "@/components/ui/input";
-import { useDataTableFilters } from "@/components/ui/use-data-table-filters";
-import { useNavigation } from "@/hooks/use-navigation";
+import { Button } from '@/components/ui/button';
+import { DataTableFilters } from '@/components/ui/data-table-filters';
+import { Input } from '@/components/ui/input';
+import { useDataTableFilters } from '@/components/ui/use-data-table-filters';
+import { useNavigation } from '@/hooks/use-navigation';
 
 export function PortalFilters() {
   const searchParams = useSearchParams();
   const { navigate, refresh } = useNavigation();
   const [isPending, startTransition] = useTransition();
 
-  const currentSearch = searchParams.get("q") || "";
+  const currentSearch = searchParams.get('q') || '';
   const [searchValue, setSearchValue] = useState(currentSearch);
 
   // Use the data table filters hook
@@ -31,11 +31,11 @@ export function PortalFilters() {
     startTransition(() => {
       const params = new URLSearchParams(searchParams.toString());
       if (value.trim()) {
-        params.set("q", value.trim());
+        params.set('q', value.trim());
       } else {
-        params.delete("q");
+        params.delete('q');
       }
-      params.set("page", "1"); // Reset to first page
+      params.set('page', '1'); // Reset to first page
       navigate(`?${params.toString()}`, { scroll: false });
     });
   }, 300);
@@ -52,7 +52,7 @@ export function PortalFilters() {
   };
 
   const handleClearSearch = () => {
-    setSearchValue("");
+    setSearchValue('');
     // The useEffect will trigger the debounced search with empty value
   };
 
@@ -63,7 +63,7 @@ export function PortalFilters() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === 'Enter') {
       // Immediately execute search on Enter key
       debouncedSearch.flush();
     }
@@ -102,7 +102,7 @@ export function PortalFilters() {
       />
 
       <Button variant='outline' size='icon' onClick={handleRefresh} disabled={isPending}>
-        <RefreshCw className={`h-5 w-5 ${isPending ? "animate-spin" : ""}`} />
+        <RefreshCw className={`h-5 w-5 ${isPending ? 'animate-spin' : ''}`} />
       </Button>
     </div>
   );

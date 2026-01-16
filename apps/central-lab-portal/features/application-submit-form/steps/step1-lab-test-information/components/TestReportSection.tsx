@@ -1,11 +1,11 @@
-import { useFormContext } from "react-hook-form";
+import { useFormContext } from 'react-hook-form';
 
-import { InputController } from "@/components/form-controllers";
-import { FormGrid } from "@/components/form-grid";
-import { Checkbox } from "@/components/ui/checkbox";
-import { CollapsibleSection } from "@/components/ui/collapsible-section";
-import { Field, FieldLabel } from "@/components/ui/field";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
+import { InputController } from '@/components/form-controllers';
+import { FormGrid } from '@/components/form-grid';
+import { Checkbox } from '@/components/ui/checkbox';
+import { CollapsibleSection } from '@/components/ui/collapsible-section';
+import { Field, FieldLabel } from '@/components/ui/field';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
 
 interface TestReportSectionProps {
   sameCompanyForTaxReport: boolean;

@@ -1,14 +1,14 @@
-import { Table } from "@tanstack/react-table";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { Table } from '@tanstack/react-table';
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 
 interface DataTablePaginationProps<TData> {
   table: Table<TData>;
@@ -35,7 +35,7 @@ function getPageNumbers(currentPage: number, totalPages: number): (number | stri
     const rangeEnd = Math.min(totalPages - 1, currentPage + delta);
 
     if (rangeStart > 2) {
-      pages.push("...");
+      pages.push('...');
     }
 
     for (let i = rangeStart; i <= rangeEnd; i++) {
@@ -43,7 +43,7 @@ function getPageNumbers(currentPage: number, totalPages: number): (number | stri
     }
 
     if (rangeEnd < totalPages - 1) {
-      pages.push("...");
+      pages.push('...');
     }
 
     pages.push(totalPages);
@@ -60,7 +60,7 @@ export function DataTablePagination<TData>({ table }: DataTablePaginationProps<T
   return (
     <div className='flex items-center justify-between px-2'>
       <div className='text-muted-foreground flex-1 text-base'>
-        {table.getFilteredSelectedRowModel().rows.length} of{" "}
+        {table.getFilteredSelectedRowModel().rows.length} of{' '}
         {table.getFilteredRowModel().rows.length} row(s) selected.
       </div>
       <div className='flex items-center space-x-6 lg:space-x-8'>
@@ -108,7 +108,7 @@ export function DataTablePagination<TData>({ table }: DataTablePaginationProps<T
 
           <div className='hidden items-center space-x-1 lg:flex'>
             {pageNumbers.map((pageNum, index) => {
-              if (pageNum === "...") {
+              if (pageNum === '...') {
                 return (
                   <span
                     key={`ellipsis-${index}`}
@@ -123,7 +123,7 @@ export function DataTablePagination<TData>({ table }: DataTablePaginationProps<T
               return (
                 <Button
                   key={pageNum}
-                  variant={isCurrentPage ? "default" : "outline"}
+                  variant={isCurrentPage ? 'default' : 'outline'}
                   size='icon'
                   className='size-8'
                   onClick={() => table.setPageIndex(Number(pageNum) - 1)}

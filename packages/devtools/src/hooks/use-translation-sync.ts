@@ -1,14 +1,14 @@
-"use client";
-"use memo"; // React Compiler opt-in
-import { useState } from "react";
+'use client';
+'use memo'; // React Compiler opt-in
+import { useState } from 'react';
 
-import type { TranslationFile } from "../types";
+import type { TranslationFile } from '../types';
 import {
   copyToClipboard,
   downloadAllTranslations,
   downloadTranslationFile,
   stringifyTranslations,
-} from "../utils/file-writer";
+} from '../utils/file-writer';
 
 export interface UseTranslationSyncReturn {
   syncing: boolean;
@@ -32,7 +32,7 @@ export function useTranslationSync(): UseTranslationSyncReturn {
       setSyncError(null);
       downloadTranslationFile(file);
     } catch (err) {
-      setSyncError(err instanceof Error ? err.message : "Download failed");
+      setSyncError(err instanceof Error ? err.message : 'Download failed');
     } finally {
       setSyncing(false);
     }
@@ -44,7 +44,7 @@ export function useTranslationSync(): UseTranslationSyncReturn {
       setSyncError(null);
       downloadAllTranslations(files);
     } catch (err) {
-      setSyncError(err instanceof Error ? err.message : "Download failed");
+      setSyncError(err instanceof Error ? err.message : 'Download failed');
     } finally {
       setSyncing(false);
     }
@@ -57,7 +57,7 @@ export function useTranslationSync(): UseTranslationSyncReturn {
       const content = stringifyTranslations(file.data);
       await copyToClipboard(content);
     } catch (err) {
-      setSyncError(err instanceof Error ? err.message : "Copy failed");
+      setSyncError(err instanceof Error ? err.message : 'Copy failed');
     } finally {
       setSyncing(false);
     }

@@ -1,6 +1,6 @@
-"use server";
+'use server';
 
-import { getDictionaryWithLocale } from "./i18n";
+import { getDictionaryWithLocale } from './i18n';
 
 /**
  * Server-side translation helper

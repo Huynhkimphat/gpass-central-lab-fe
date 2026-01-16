@@ -1,25 +1,25 @@
-"use client";
-"use memo"; // React Compiler opt-in
-import { useState } from "react";
+'use client';
+'use memo'; // React Compiler opt-in
+import { useState } from 'react';
 
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress";
-import Container from "@mui/material/Container";
-import Dialog from "@mui/material/Dialog";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import Container from '@mui/material/Container';
+import Dialog from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
 
-import { useFilteredTranslations } from "../hooks/use-filtered-translations";
-import { useTranslationFiles } from "../hooks/use-translation-files";
-import { useTranslationSync } from "../hooks/use-translation-sync";
-import { useTranslationFilters } from "../hooks/use-url-search-params";
-import FileUploader from "./file-uploader";
-import LanguageStats from "./language-stats";
-import TranslationTable from "./translation-table";
-import TranslationToolbarSimple from "./translation-toolbar-simple";
+import { useFilteredTranslations } from '../hooks/use-filtered-translations';
+import { useTranslationFiles } from '../hooks/use-translation-files';
+import { useTranslationSync } from '../hooks/use-translation-sync';
+import { useTranslationFilters } from '../hooks/use-url-search-params';
+import FileUploader from './file-uploader';
+import LanguageStats from './language-stats';
+import TranslationTable from './translation-table';
+import TranslationToolbarSimple from './translation-toolbar-simple';
 
 interface TranslationEditorProps {
   /**
@@ -68,14 +68,14 @@ export default function TranslationEditor({ initialFiles }: TranslationEditorPro
       try {
         const dataTransfer = new DataTransfer();
         for (const { filename, content } of initialFiles) {
-          const blob = new Blob([content], { type: "application/json" });
-          const file = new File([blob], filename, { type: "application/json" });
+          const blob = new Blob([content], { type: 'application/json' });
+          const file = new File([blob], filename, { type: 'application/json' });
           dataTransfer.items.add(file);
         }
         await loadFiles(dataTransfer.files);
       } catch (err) {
         setLoadError(
-          err instanceof Error ? err.message : "Failed to load translation files"
+          err instanceof Error ? err.message : 'Failed to load translation files'
         );
       } finally {
         setInitialLoading(false);
@@ -85,7 +85,7 @@ export default function TranslationEditor({ initialFiles }: TranslationEditorPro
 
   const handleDownloadAll = () => {
     console.log(
-      "Downloading files:",
+      'Downloading files:',
       files.map((f) => f.filename)
     );
     downloadAll(files);
@@ -113,9 +113,9 @@ export default function TranslationEditor({ initialFiles }: TranslationEditorPro
       <Container maxWidth='xl' sx={{ py: 3 }}>
         <Box
           sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
             gap: 2,
             py: 12,
           }}

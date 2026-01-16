@@ -1,6 +1,6 @@
-import { getDictionaryWithLocale } from "@/lib/i18n";
+import { getDictionaryWithLocale } from '@/lib/i18n';
 
-import { I18nProvider } from "./locale-context";
+import { I18nProvider } from './locale-context';
 
 /**
  * Server Component wrapper that initializes the i18n system

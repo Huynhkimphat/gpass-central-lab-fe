@@ -1,13 +1,13 @@
-import { notFound } from "next/navigation";
+import { notFound } from 'next/navigation';
 
-import DownloadPdfButton from "@/components/application-detail/download-pdf-button";
-import ApplicationDetail from "@/features/application-detail";
-import { getApplicationById } from "@/features/application-detail/action";
-import type { ApplicationContent } from "@/types/application";
+import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
+import ApplicationDetail from '@/features/application-detail';
+import { getApplicationById } from '@/features/application-detail/action';
+import type { ApplicationContent } from '@/types/application';
 
 export default async function ApplicationPage({
   params,
-}: PageProps<"/OLD_applications/[id]">) {
+}: PageProps<'/OLD_applications/[id]'>) {
   const paramItems = await params;
   const { id } = paramItems;
 

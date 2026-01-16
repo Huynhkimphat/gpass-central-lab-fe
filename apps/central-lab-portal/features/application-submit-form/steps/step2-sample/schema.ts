@@ -1,6 +1,6 @@
-import z from "zod";
+import z from 'zod';
 
-import { REQUIRED_MESSAGE } from "@/features/application-submit-form/utils";
+import { REQUIRED_MESSAGE } from '@/features/application-submit-form/utils';
 import {
   ContainerAfterTested,
   DeliveryMeans,
@@ -8,7 +8,7 @@ import {
   Objective,
   SampleCondition,
   SampleTemperature,
-} from "@/types/central-lab-form";
+} from '@/types/central-lab-form';
 
 // Helper to convert Enum to Zod-friendly tuple for z.enum()
 const enumToValues = <T extends Record<string, string>>(e: T) =>
@@ -50,7 +50,7 @@ export const step2SampleSchema = z
           testItem: z.string().trim().min(1, REQUIRED_MESSAGE),
         })
       )
-      .min(1, "At least one sample is required"),
+      .min(1, 'At least one sample is required'),
   })
   .refine(
     (data) => {
@@ -61,7 +61,7 @@ export const step2SampleSchema = z
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ["objectivesOther"],
+      path: ['objectivesOther'],
     }
   )
   .refine(
@@ -73,7 +73,7 @@ export const step2SampleSchema = z
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ["standardLimitation"],
+      path: ['standardLimitation'],
     }
   )
   .refine(
@@ -87,7 +87,7 @@ export const step2SampleSchema = z
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ["sampleDeliveryMeansOther"],
+      path: ['sampleDeliveryMeansOther'],
     }
   );
 

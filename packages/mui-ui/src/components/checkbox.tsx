@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
 import MuiCheckbox, {
   type CheckboxProps as MuiCheckboxProps,
-} from "@mui/material/Checkbox";
-import FormControlLabel from "@mui/material/FormControlLabel";
+} from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
 
 export type CheckboxProps = MuiCheckboxProps & {
   label?: string;

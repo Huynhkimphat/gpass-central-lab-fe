@@ -1,8 +1,8 @@
-import type React from "react";
+import type React from 'react';
 
-import { getConfig } from "@/lib/config";
+import { getConfig } from '@/lib/config';
 
-import { ConfigProvider } from "./config-context";
+import { ConfigProvider } from './config-context';
 
 export default async function ConfigWrapper({ children }: { children: React.ReactNode }) {
   const config = getConfig();

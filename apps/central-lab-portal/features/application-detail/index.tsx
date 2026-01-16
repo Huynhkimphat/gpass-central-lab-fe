@@ -1,8 +1,8 @@
-import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
-import DisplayTextField from "@/components/application-detail/display-text-field";
-import ApplicationDetail from "@/features/application-detail/components";
-import { cn } from "@/lib/utils";
-import type { ApplicationContent } from "@/types/application";
+import DisplayCheckboxField from '@/components/application-detail/display-checkbox-field';
+import DisplayTextField from '@/components/application-detail/display-text-field';
+import ApplicationDetail from '@/features/application-detail/components';
+import { cn } from '@/lib/utils';
+import type { ApplicationContent } from '@/types/application';
 import {
   ByPostOption,
   ContainerAfterTested,
@@ -13,7 +13,7 @@ import {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
-} from "@/types/central-lab-form";
+} from '@/types/central-lab-form';
 
 export default function Index({
   data,
@@ -41,7 +41,7 @@ export default function Index({
             colSpan={9}
             rowSpan={6}
           >
-            <div className={cn("space-y-2", "cla-review-form-section-field-label")}>
+            <div className={cn('space-y-2', 'cla-review-form-section-field-label')}>
               <div className='flex gap-4'>
                 <span>ต้องการในรายงานผลเป็น :</span>
                 <div className='flex gap-4'>
@@ -57,13 +57,13 @@ export default function Index({
               </div>
               <DisplayTextField
                 label='ชื่อ-ที่อยู่ (ภาษาไทย/Thai)'
-                value={`${step1?.companyNameTh || ""} ${step1?.companyAddressTh || ""}`}
+                value={`${step1?.companyNameTh || ''} ${step1?.companyAddressTh || ''}`}
               />
               <div className='border-b border-black border-dotted h-4 w-full' />
 
               <DisplayTextField
                 label='ชื่อ-ที่อยู่ (อังกฤษ/English)'
-                value={`${step1?.companyNameEn || ""} ${step1?.companyAddressEn || ""}`}
+                value={`${step1?.companyNameEn || ''} ${step1?.companyAddressEn || ''}`}
               />
               <div className='border-b border-black border-dotted h-4 w-full' />
             </div>
@@ -74,7 +74,7 @@ export default function Index({
             colSpan={3}
             rowSpan={6}
           >
-            <div className={cn("space-y-1", "cla-review-form-section-field-label")}>
+            <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayCheckboxField
                 isSelected={step1?.originalTRTransfer}
                 label='มารับด้วยตัวเอง / By hand'
@@ -112,8 +112,8 @@ export default function Index({
           >
             <div
               className={cn(
-                "grid grid-cols-[auto,1fr,auto,1fr] gap-x-2 gap-y-1",
-                "cla-review-form-section-field-label"
+                'grid grid-cols-[auto,1fr,auto,1fr] gap-x-2 gap-y-1',
+                'cla-review-form-section-field-label'
               )}
             >
               <span className='whitespace-nowrap'>เลขประจำตัวผู้เสียภาษี :</span>
@@ -134,8 +134,8 @@ export default function Index({
           >
             <div
               className={cn(
-                "grid grid-cols-2 gap-x-2 gap-y-1 mt-1",
-                "cla-review-form-section-field-label"
+                'grid grid-cols-2 gap-x-2 gap-y-1 mt-1',
+                'cla-review-form-section-field-label'
               )}
             >
               <DisplayCheckboxField
@@ -161,8 +161,8 @@ export default function Index({
           >
             <div
               className={cn(
-                "flex items-baseline gap-1",
-                "cla-review-form-section-field-label"
+                'flex items-baseline gap-1',
+                'cla-review-form-section-field-label'
               )}
             >
               <span>Quotation no.:</span>
@@ -176,7 +176,7 @@ export default function Index({
             colSpan={3}
             rowSpan={10}
           >
-            <div className={cn("space-y-1", "cla-review-form-section-field-label")}>
+            <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayTextField
                 label='ชื่อ-สกุล / Name'
                 value={step1?.contactPersonName}
@@ -211,8 +211,8 @@ export default function Index({
           >
             <div
               className={cn(
-                "grid grid-cols-2 gap-x-4 gap-y-1",
-                "cla-review-form-section-field-label"
+                'grid grid-cols-2 gap-x-4 gap-y-1',
+                'cla-review-form-section-field-label'
               )}
             >
               <DisplayCheckboxField
@@ -267,8 +267,8 @@ export default function Index({
           >
             <div
               className={cn(
-                "flex items-baseline gap-1",
-                "cla-review-form-section-field-label"
+                'flex items-baseline gap-1',
+                'cla-review-form-section-field-label'
               )}
             >
               <span>Name:</span>
@@ -281,7 +281,7 @@ export default function Index({
             colSpan={9}
             rowSpan={6}
           >
-            <div className={cn("space-y-1", "cla-review-form-section-field-label")}>
+            <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <div className='flex flex-col gap-1'>
                 <DisplayCheckboxField
                   isSelected={step2?.moreInformation?.includes(
@@ -320,8 +320,8 @@ export default function Index({
           >
             <div
               className={cn(
-                "grid grid-cols-2 gap-1",
-                "cla-review-form-section-field-label"
+                'grid grid-cols-2 gap-1',
+                'cla-review-form-section-field-label'
               )}
             >
               <DisplayCheckboxField
@@ -353,7 +353,7 @@ export default function Index({
             colSpan={5}
             rowSpan={4}
           >
-            <div className={cn("space-y-1", "cla-review-form-section-field-label")}>
+            <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayCheckboxField
                 isSelected={
                   step2?.containerAfterTested === ContainerAfterTested.SAMPLE_RETURN
@@ -380,7 +380,7 @@ export default function Index({
             colSpan={4}
             rowSpan={4}
           >
-            <div className={cn("space-y-1", "cla-review-form-section-field-label")}>
+            <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayCheckboxField
                 isSelected={step2?.temperatureAtSampleReceived === SampleTemperature.ROOM}
                 label='อุณหภูมิห้อง / Room temperature'
@@ -418,8 +418,8 @@ export default function Index({
           >
             <div
               className={cn(
-                "flex gap-4 w-full items-center",
-                "cla-review-form-section-field-label"
+                'flex gap-4 w-full items-center',
+                'cla-review-form-section-field-label'
               )}
             >
               <DisplayCheckboxField
@@ -436,8 +436,8 @@ export default function Index({
           <ApplicationDetail.Section title='' colSpan={3} rowSpan={3} className='p-0'>
             <div
               className={cn(
-                "grid grid-cols-[1fr,auto] h-full",
-                "cla-review-form-section-field-label"
+                'grid grid-cols-[1fr,auto] h-full',
+                'cla-review-form-section-field-label'
               )}
             >
               <div className='flex flex-col'>

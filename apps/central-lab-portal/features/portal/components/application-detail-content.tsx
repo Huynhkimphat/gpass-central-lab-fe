@@ -1,21 +1,21 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
-import { Download, Loader2, Send } from "lucide-react";
+import { Download, Loader2, Send } from 'lucide-react';
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import useFormatDate from "@/hooks/use-format-date";
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import useFormatDate from '@/hooks/use-format-date';
 
-import { ApplicationData, ApplicationStatus } from "../type";
+import { ApplicationData, ApplicationStatus } from '../type';
 
 interface ApplicationDetailContentProps {
   application: ApplicationData;
 }
 
-const DEFAULT_VALUE = "--";
+const DEFAULT_VALUE = '--';
 
 export function ApplicationDetailContent({ application }: ApplicationDetailContentProps) {
   const { formatDate } = useFormatDate();
@@ -40,34 +40,34 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
 
   const handleDownloadPDF = () => {
     // TODO: Implement PDF download logic
-    console.log("Download PDF for application:", application.id);
+    console.log('Download PDF for application:', application.id);
   };
 
   const handleSubmitTestResult = () => {
     // TODO: Implement submit test result logic
-    console.log("Submit test result for application:", application.id);
+    console.log('Submit test result for application:', application.id);
   };
 
   const statusConfig = {
     [ApplicationStatus.WAITING]: {
-      label: "Pending",
-      variant: "outline" as const,
+      label: 'Pending',
+      variant: 'outline' as const,
     },
     [ApplicationStatus.PROCESSING]: {
-      label: "Processing",
-      variant: "secondary" as const,
+      label: 'Processing',
+      variant: 'secondary' as const,
     },
     [ApplicationStatus.COMPLETED]: {
-      label: "Completed",
-      variant: "default" as const,
+      label: 'Completed',
+      variant: 'default' as const,
     },
     [ApplicationStatus.CANCELLED]: {
-      label: "Cancelled",
-      variant: "destructive" as const,
+      label: 'Cancelled',
+      variant: 'destructive' as const,
     },
     [ApplicationStatus.NEW]: {
-      label: "New",
-      variant: "outline" as const,
+      label: 'New',
+      variant: 'outline' as const,
     },
   };
 

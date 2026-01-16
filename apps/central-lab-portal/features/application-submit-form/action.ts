@@ -1,13 +1,13 @@
-"use server";
+'use server';
 
-import type { ZodError } from "zod";
+import type { ZodError } from 'zod';
 
 import {
   type CentralLabApplicationData,
   centralLabApplicationSchema,
-} from "@/features/application-submit-form/schema";
-import { getConfig } from "@/lib/config";
-import { toCamel, toSnake } from "@/utils/transform";
+} from '@/features/application-submit-form/schema';
+import { getConfig } from '@/lib/config';
+import { toCamel, toSnake } from '@/utils/transform';
 
 const { apiUrl } = getConfig();
 
@@ -33,14 +33,14 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
 
     const payload = {
       content: validatedData,
-      contactLineId: validatedData.step1LabTestInformation.contactPersonLineId || "",
-      status: "waiting",
+      contactLineId: validatedData.step1LabTestInformation.contactPersonLineId || '',
+      status: 'waiting',
     };
 
     const response = await fetch(`${apiUrl}/v1/applications`, {
-      method: "POST",
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify(toSnake(payload)),
     });
@@ -57,22 +57,22 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
 
     return {
       success: true,
-      message: result.message || "Central Lab Application submitted successfully!",
+      message: result.message || 'Central Lab Application submitted successfully!',
       data: { validatedData },
       id: formattedResult.data?.id,
     };
   } catch (error) {
-    console.error("❌ Central Lab Application error:", error);
+    console.error('❌ Central Lab Application error:', error);
 
     // Handle Zod validation errors
-    if (error && typeof error === "object" && "issues" in error) {
+    if (error && typeof error === 'object' && 'issues' in error) {
       const zodError = error as ZodError;
-      const { formatZodErrors } = await import("@/lib/zod");
+      const { formatZodErrors } = await import('@/lib/zod');
       const formattedErrors = formatZodErrors(zodError);
 
       return {
         success: false,
-        message: "Validation failed. Please check your inputs.",
+        message: 'Validation failed. Please check your inputs.',
         errors: formattedErrors,
       };
     }
@@ -83,7 +83,7 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
       message:
         error instanceof Error
           ? error.message
-          : "An unexpected error occurred. Please try again.",
+          : 'An unexpected error occurred. Please try again.',
     };
   }
 }

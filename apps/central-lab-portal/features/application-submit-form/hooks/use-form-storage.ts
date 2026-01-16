@@ -1,20 +1,20 @@
-"use client";
+'use client';
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState } from 'react';
 
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
 
-const STORAGE_KEY = "central-lab-application-draft";
+const STORAGE_KEY = 'central-lab-application-draft';
 const DEBOUNCE_DELAY = 500;
 
 export const useFormStorage = () => {
   const [formData, setFormData] = useState<Partial<CentralLabApplicationData>>(() => {
-    if (typeof window === "undefined") return {};
+    if (typeof window === 'undefined') return {};
     try {
       const savedData = localStorage.getItem(STORAGE_KEY);
       return savedData ? JSON.parse(savedData) : {};
     } catch (error) {
-      console.error("Error loading form data from localStorage:", error);
+      console.error('Error loading form data from localStorage:', error);
       return {};
     }
   });
@@ -25,7 +25,7 @@ export const useFormStorage = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (error) {
-      console.error("Error saving form data to localStorage:", error);
+      console.error('Error saving form data to localStorage:', error);
     }
   }, []);
 
@@ -49,12 +49,12 @@ export const useFormStorage = () => {
   // Clear storage
   const clearStorage = useCallback(() => {
     try {
-      if (typeof window !== "undefined") {
+      if (typeof window !== 'undefined') {
         localStorage.removeItem(STORAGE_KEY);
       }
       setFormData({});
     } catch (error) {
-      console.error("Error clearing form data from localStorage:", error);
+      console.error('Error clearing form data from localStorage:', error);
     }
   }, []);
 

@@ -87,9 +87,9 @@ export function useTranslationFilters() {
   const searchParams = useSearchParams();
 
   // Read from URL
-  const search = searchParams.get("q") ?? "";
-  const showMissing = searchParams.get("missing") === "1";
-  const feature = searchParams.get("feature") ?? "all";
+  const search = searchParams.get('q') ?? '';
+  const showMissing = searchParams.get('missing') === '1';
+  const feature = searchParams.get('feature') ?? 'all';
 
   // Update URL (shallow routing)
   const updateFilter = useCallback(
@@ -126,7 +126,7 @@ export function useTranslationFilters() {
 [use-filtered-translations.ts](src/hooks/use-filtered-translations.ts)
 
 ```tsx
-"use memo";
+'use memo';
 
 export function useFilteredTranslations({
   entries,
@@ -179,8 +179,8 @@ const handleSearchChange = (value: string) => {
 ### 2. **React Compiler** (`"use memo"` directive)
 
 ```tsx
-"use client";
-"use memo"; // Enables React Compiler optimizations
+'use client';
+'use memo'; // Enables React Compiler optimizations
 
 export default function Component() {
   // Component automatically optimized
@@ -314,7 +314,7 @@ packages/devtools/
 
 ```tsx
 // Server Component
-import TranslationEditor from "@dt/devtools/translation-editor-simple";
+import TranslationEditor from '@dt/devtools/translation-editor-simple';
 
 export default async function Page() {
   const files = await loadFiles(); // Server-side
@@ -328,8 +328,8 @@ export default async function Page() {
 ### Old (nuqs + external libraries)
 
 ```tsx
-import { useQueryStates } from "nuqs";
-import { useDebouncedCallback } from "use-debounce";
+import { useQueryStates } from 'nuqs';
+import { useDebouncedCallback } from 'use-debounce';
 
 const [filters, setFilters] = useQueryStates(schema);
 const handleSearch = useDebouncedCallback((value) => {
@@ -340,9 +340,9 @@ const handleSearch = useDebouncedCallback((value) => {
 ### New (native APIs)
 
 ```tsx
-import { useTransition } from "react";
+import { useTransition } from 'react';
 
-import { useTranslationFilters } from "@dt/devtools/hooks/use-translation-filters";
+import { useTranslationFilters } from '@dt/devtools/hooks/use-translation-filters';
 
 const filters = useTranslationFilters();
 const [_, startTransition] = useTransition();

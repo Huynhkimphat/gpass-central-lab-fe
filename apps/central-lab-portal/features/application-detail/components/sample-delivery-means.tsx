@@ -1,7 +1,7 @@
-import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
-import ApplicationDetail from "@/features/application-detail/components";
-import { cn } from "@/lib/utils";
-import { DeliveryMeans } from "@/types/central-lab-form";
+import DisplayCheckboxField from '@/components/application-detail/display-checkbox-field';
+import ApplicationDetail from '@/features/application-detail/components';
+import { cn } from '@/lib/utils';
+import { DeliveryMeans } from '@/types/central-lab-form';
 
 export default function ApplicationDetailSampleDeliveryMeans({
   deliveryMeans,
@@ -19,8 +19,8 @@ export default function ApplicationDetailSampleDeliveryMeans({
     >
       <div
         className={cn(
-          "grid grid-cols-[1fr_1fr_1fr] gap-x-8 gap-y-1 w-full items-start ml-2",
-          "cla-review-form-section-field-label"
+          'grid grid-cols-[1fr_1fr_1fr] gap-x-8 gap-y-1 w-full items-start ml-2',
+          'cla-review-form-section-field-label'
         )}
       >
         <div className='space-y-1'>

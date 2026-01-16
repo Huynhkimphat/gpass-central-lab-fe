@@ -1,20 +1,20 @@
-"use client";
+'use client';
 
-import { useFormContext } from "react-hook-form";
+import { useFormContext } from 'react-hook-form';
 
 import {
   InputController,
   NumberFieldController,
   RadioGroupController,
-} from "@/components/form-controllers";
-import { FormGrid } from "@/components/form-grid";
-import { FieldLabel } from "@/components/ui/field";
-import { RadioGroupItem } from "@/components/ui/radio-group";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
+} from '@/components/form-controllers';
+import { FormGrid } from '@/components/form-grid';
+import { FieldLabel } from '@/components/ui/field';
+import { RadioGroupItem } from '@/components/ui/radio-group';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
 
 const sampleConditionOptions = [
-  { value: "normal", label: "Normal" },
-  { value: "special", label: "Special" },
+  { value: 'normal', label: 'Normal' },
+  { value: 'special', label: 'Special' },
 ];
 
 interface SampleListItemProps {

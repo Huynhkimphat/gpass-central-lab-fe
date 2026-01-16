@@ -1,39 +1,39 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
-import { Loader2, Plus } from "lucide-react";
-import { useFieldArray, useFormContext } from "react-hook-form";
+import { Loader2, Plus } from 'lucide-react';
+import { useFieldArray, useFormContext } from 'react-hook-form';
 
-import { SampleListItem } from "@/components/central-lab-application-form/sample-list-item";
-import { StepContainer } from "@/components/central-lab-application-form/step-container";
-import { RadioGroupController, TextareaController } from "@/components/form-controllers";
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field";
-import { RadioGroupItem } from "@/components/ui/radio-group";
+import { SampleListItem } from '@/components/central-lab-application-form/sample-list-item';
+import { StepContainer } from '@/components/central-lab-application-form/step-container';
+import { RadioGroupController, TextareaController } from '@/components/form-controllers';
+import { Button } from '@/components/ui/button';
+import { FieldLabel } from '@/components/ui/field';
+import { RadioGroupItem } from '@/components/ui/radio-group';
 import {
   containerAfterTestedOptions,
   moreInformationOptions,
   objectivesOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
-} from "@/features/application-submit-form/form-options";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
-import { SampleCondition } from "@/types/central-lab-form";
+} from '@/features/application-submit-form/form-options';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
+import { SampleCondition } from '@/types/central-lab-form';
 
 export const Step2Sample = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
   const [isAdding, setIsAdding] = useState(false);
 
   // Watch conditional fields
-  const objectives = watch("step2Sample.objectives");
-  const moreInformation = watch("step2Sample.moreInformation");
-  const sampleDeliveryMeans = watch("step2Sample.sampleDeliveryMeans");
+  const objectives = watch('step2Sample.objectives');
+  const moreInformation = watch('step2Sample.moreInformation');
+  const sampleDeliveryMeans = watch('step2Sample.sampleDeliveryMeans');
 
   // useFieldArray for sample list
   const { fields, append, remove } = useFieldArray({
     control,
-    name: "step2Sample.sampleList",
+    name: 'step2Sample.sampleList',
   });
 
   const handleAddSample = () => {
@@ -42,13 +42,13 @@ export const Step2Sample = () => {
     setIsAdding(true);
 
     append({
-      sampleName: "",
-      customerCode: "",
+      sampleName: '',
+      customerCode: '',
       quantityPerContainer: 1,
-      containerUnit: "",
+      containerUnit: '',
       totalContainer: 1,
       sampleCondition: SampleCondition.NORMAL,
-      testItem: "",
+      testItem: '',
     });
 
     setTimeout(() => {
@@ -83,7 +83,7 @@ export const Step2Sample = () => {
         ))}
       </RadioGroupController>
 
-      {objectives === "other" && (
+      {objectives === 'other' && (
         <TextareaController
           name='step2Sample.objectivesOther'
           control={control}
@@ -111,7 +111,7 @@ export const Step2Sample = () => {
         ))}
       </RadioGroupController>
 
-      {moreInformation === "show-standard-limitation" && (
+      {moreInformation === 'show-standard-limitation' && (
         <TextareaController
           name='step2Sample.standardLimitation'
           control={control}
@@ -177,7 +177,7 @@ export const Step2Sample = () => {
         ))}
       </RadioGroupController>
 
-      {sampleDeliveryMeans === "other" && (
+      {sampleDeliveryMeans === 'other' && (
         <TextareaController
           name='step2Sample.sampleDeliveryMeansOther'
           control={control}

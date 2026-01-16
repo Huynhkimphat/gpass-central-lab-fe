@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import type React from "react";
+import type React from 'react';
 
 import {
   type Control,
   type FieldValues,
   type Path,
   useController,
-} from "react-hook-form";
+} from 'react-hook-form';
 
-import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
-import { FieldGroup } from "@/components/ui/field";
+import { FieldWrapper } from '@/components/form-controllers/FieldWrapper';
+import { FieldGroup } from '@/components/ui/field';
 
 interface CheckboxGroupControllerProps<T extends FieldValues> {
   name: Path<T>;
@@ -67,7 +67,7 @@ export const CheckboxGroupController = <T extends FieldValues>({
       invalid={!!error}
     >
       <FieldGroup className={className}>
-        {typeof children === "function"
+        {typeof children === 'function'
           ? children({
               value: field.value,
               onChange: handleCheckedChange,

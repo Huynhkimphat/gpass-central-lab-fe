@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import { CentralLabForm } from "@/components/central-lab-application-form/form";
-import { FormNavigation } from "@/components/central-lab-application-form/form-navigation";
-import { FormProvider } from "@/features/application-submit-form/context";
-import { useApplicationSubmitForm } from "@/features/application-submit-form/hooks/use-application-submit-form";
-import { Step1LabTestInformation } from "@/features/application-submit-form/steps/step1-lab-test-information";
-import { Step2Sample } from "@/features/application-submit-form/steps/step2-sample";
-import { Step3Option } from "@/features/application-submit-form/steps/step3-option";
-import { Step4SummaryAndSubmit } from "@/features/application-submit-form/steps/step4-summary-and-submit";
+import { CentralLabForm } from '@/components/central-lab-application-form/form';
+import { FormNavigation } from '@/components/central-lab-application-form/form-navigation';
+import { FormProvider } from '@/features/application-submit-form/context';
+import { useApplicationSubmitForm } from '@/features/application-submit-form/hooks/use-application-submit-form';
+import { Step1LabTestInformation } from '@/features/application-submit-form/steps/step1-lab-test-information';
+import { Step2Sample } from '@/features/application-submit-form/steps/step2-sample';
+import { Step3Option } from '@/features/application-submit-form/steps/step3-option';
+import { Step4SummaryAndSubmit } from '@/features/application-submit-form/steps/step4-summary-and-submit';
 
-import { FormHeader } from "./components/form-header";
+import { FormHeader } from './components/form-header';
 
 export default function CentralLabApplicationForm() {
   const {

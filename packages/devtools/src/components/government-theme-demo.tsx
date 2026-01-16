@@ -1,36 +1,36 @@
-"use client";
+'use client';
 
-import AccessibilityNewIcon from "@mui/icons-material/AccessibilityNew";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import DownloadIcon from "@mui/icons-material/Download";
-import ErrorIcon from "@mui/icons-material/Error";
-import InfoIcon from "@mui/icons-material/Info";
-import WarningIcon from "@mui/icons-material/Warning";
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
-import Divider from "@mui/material/Divider";
-import FormControl from "@mui/material/FormControl";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
-import InputLabel from "@mui/material/InputLabel";
-import Link from "@mui/material/Link";
-import MenuItem from "@mui/material/MenuItem";
-import Paper from "@mui/material/Paper";
-import Select from "@mui/material/Select";
-import Switch from "@mui/material/Switch";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
+import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import DownloadIcon from '@mui/icons-material/Download';
+import ErrorIcon from '@mui/icons-material/Error';
+import InfoIcon from '@mui/icons-material/Info';
+import WarningIcon from '@mui/icons-material/Warning';
+import Alert from '@mui/material/Alert';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Chip from '@mui/material/Chip';
+import Divider from '@mui/material/Divider';
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Grid from '@mui/material/Grid';
+import IconButton from '@mui/material/IconButton';
+import InputLabel from '@mui/material/InputLabel';
+import Link from '@mui/material/Link';
+import MenuItem from '@mui/material/MenuItem';
+import Paper from '@mui/material/Paper';
+import Select from '@mui/material/Select';
+import Switch from '@mui/material/Switch';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
 
 /**
  * Government Theme Demo Component
@@ -45,11 +45,11 @@ import Typography from "@mui/material/Typography";
  */
 export default function GovernmentThemeDemo() {
   return (
-    <Box sx={{ p: 4, maxWidth: 1400, mx: "auto" }}>
+    <Box sx={{ p: 4, maxWidth: 1400, mx: 'auto' }}>
       {/* Header */}
       <Box sx={{ mb: 6 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 2 }}>
-          <AccessibilityNewIcon sx={{ fontSize: 40, color: "primary.main" }} />
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
+          <AccessibilityNewIcon sx={{ fontSize: 40, color: 'primary.main' }} />
           <Typography variant='h3' fontWeight={500}>
             Government UI Theme Demo
           </Typography>
@@ -57,7 +57,7 @@ export default function GovernmentThemeDemo() {
         <Typography variant='body1' color='text.secondary' sx={{ mb: 2 }}>
           A WCAG 2.2 AA compliant theme for government applications
         </Typography>
-        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
           <Chip label='WCAG 2.2 AA' color='primary' size='small' />
           <Chip label='USWDS Aligned' color='secondary' size='small' />
           <Chip label='EAA Compliant' color='info' size='small' />
@@ -87,35 +87,35 @@ export default function GovernmentThemeDemo() {
                 All colors exceed WCAG 2.2 AA standards. Primary color has 7.47:1 contrast
                 ratio on white backgrounds (exceeds 4.5:1 requirement).
               </Typography>
-              <Box sx={{ display: "flex", gap: 1 }}>
+              <Box sx={{ display: 'flex', gap: 1 }}>
                 <Box
                   sx={{
                     width: 60,
                     height: 60,
-                    bgcolor: "primary.main",
+                    bgcolor: 'primary.main',
                     borderRadius: 1,
-                    border: "2px solid",
-                    borderColor: "divider",
+                    border: '2px solid',
+                    borderColor: 'divider',
                   }}
                 />
                 <Box
                   sx={{
                     width: 60,
                     height: 60,
-                    bgcolor: "error.main",
+                    bgcolor: 'error.main',
                     borderRadius: 1,
-                    border: "2px solid",
-                    borderColor: "divider",
+                    border: '2px solid',
+                    borderColor: 'divider',
                   }}
                 />
                 <Box
                   sx={{
                     width: 60,
                     height: 60,
-                    bgcolor: "success.main",
+                    bgcolor: 'success.main',
                     borderRadius: 1,
-                    border: "2px solid",
-                    borderColor: "divider",
+                    border: '2px solid',
+                    borderColor: 'divider',
                   }}
                 />
               </Box>
@@ -136,7 +136,7 @@ export default function GovernmentThemeDemo() {
                 All interactive elements have 3px solid outline with 2px offset. Try
                 tabbing through the buttons below.
               </Typography>
-              <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                 <Button variant='contained' size='small'>
                   Tab Here
                 </Button>
@@ -164,7 +164,7 @@ export default function GovernmentThemeDemo() {
                 All interactive elements meet 24x24px minimum. Buttons are 44px+ height
                 (exceeds requirement).
               </Typography>
-              <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+              <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
                 <Button variant='contained'>44px Height</Button>
                 <IconButton color='primary'>
                   <InfoIcon />
@@ -203,7 +203,7 @@ export default function GovernmentThemeDemo() {
         </Typography>
         <Divider sx={{ my: 3 }} />
 
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Alert severity='error' icon={<ErrorIcon />}>
             <Typography variant='body2' fontWeight={500}>
               Critical Error: System maintenance required. Please contact IT support
@@ -304,7 +304,7 @@ export default function GovernmentThemeDemo() {
           </Grid>
 
           <Grid size={{ xs: 12 }}>
-            <Box sx={{ display: "flex", gap: 2 }}>
+            <Box sx={{ display: 'flex', gap: 2 }}>
               <Button variant='contained' size='large' startIcon={<DownloadIcon />}>
                 Submit Application
               </Button>
@@ -391,22 +391,22 @@ export default function GovernmentThemeDemo() {
 
         <Typography variant='body1' paragraph>
           Links are always underlined for accessibility and have enhanced focus
-          indicators. See{" "}
+          indicators. See{' '}
           <Link href='#' underline='always'>
             WCAG 2.2 Guidelines
-          </Link>{" "}
-          for more information about{" "}
+          </Link>{' '}
+          for more information about{' '}
           <Link href='#' underline='always'>
             link accessibility requirements
           </Link>
-          . You can also visit our{" "}
+          . You can also visit our{' '}
           <Link href='#' underline='always'>
             accessibility statement
-          </Link>{" "}
-          or{" "}
+          </Link>{' '}
+          or{' '}
           <Link href='#' underline='always'>
             contact us
-          </Link>{" "}
+          </Link>{' '}
           for assistance.
         </Typography>
       </Paper>
@@ -486,7 +486,7 @@ export default function GovernmentThemeDemo() {
       </Paper>
 
       {/* Color Contrast Reference */}
-      <Paper variant='outlined' sx={{ p: 4, bgcolor: "grey.50" }}>
+      <Paper variant='outlined' sx={{ p: 4, bgcolor: 'grey.50' }}>
         <Typography variant='h5' gutterBottom fontWeight={500}>
           Color Contrast Ratios
         </Typography>
@@ -501,8 +501,8 @@ export default function GovernmentThemeDemo() {
               <Box
                 sx={{
                   p: 3,
-                  bgcolor: "primary.main",
-                  color: "primary.contrastText",
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
                   borderRadius: 2,
                 }}
               >
@@ -522,8 +522,8 @@ export default function GovernmentThemeDemo() {
               <Box
                 sx={{
                   p: 3,
-                  bgcolor: "error.main",
-                  color: "error.contrastText",
+                  bgcolor: 'error.main',
+                  color: 'error.contrastText',
                   borderRadius: 2,
                 }}
               >
@@ -543,8 +543,8 @@ export default function GovernmentThemeDemo() {
               <Box
                 sx={{
                   p: 3,
-                  bgcolor: "secondary.main",
-                  color: "secondary.contrastText",
+                  bgcolor: 'secondary.main',
+                  color: 'secondary.contrastText',
                   borderRadius: 2,
                 }}
               >
@@ -564,8 +564,8 @@ export default function GovernmentThemeDemo() {
               <Box
                 sx={{
                   p: 3,
-                  bgcolor: "success.main",
-                  color: "success.contrastText",
+                  bgcolor: 'success.main',
+                  color: 'success.contrastText',
                   borderRadius: 2,
                 }}
               >

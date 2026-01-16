@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
-import { createPortal } from "react-dom";
+import { createPortal } from 'react-dom';
 
 export const IFrame: React.FC<
   React.IframeHTMLAttributes<unknown> & {
     setInnerRef?: (ref: HTMLIFrameElement | undefined) => void;
     appendStyles?: boolean;
-    theme?: "light" | "dark";
+    theme?: 'light' | 'dark';
     transparent?: boolean;
   }
 > = ({ children, setInnerRef, appendStyles = true, theme, ...props }) => {

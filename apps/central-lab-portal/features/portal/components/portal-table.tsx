@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 
-import { SortingState } from "@tanstack/react-table";
+import { SortingState } from '@tanstack/react-table';
 
-import { DataTable } from "@/components/ui/data-table";
-import { useNavigation } from "@/hooks/use-navigation";
+import { DataTable } from '@/components/ui/data-table';
+import { useNavigation } from '@/hooks/use-navigation';
 
-import { useColumns } from "../hooks/use-columns";
-import { ApplicationData, ApplicationSearchParams } from "../type";
-import { queryToUrlString } from "../utils";
+import { useColumns } from '../hooks/use-columns';
+import { ApplicationData, ApplicationSearchParams } from '../type';
+import { queryToUrlString } from '../utils';
 
 interface PortalTableProps {
   data: ApplicationData[];
@@ -31,8 +31,8 @@ export function PortalTable({ data, total, page, pageSize, query }: PortalTableP
 
   const handlePaginationChange = (newPageIndex: number, newPageSize: number) => {
     const params = new URLSearchParams(searchParams.toString());
-    params.set("page", String(newPageIndex + 1)); // Convert back to 1-based
-    params.set("size", String(newPageSize));
+    params.set('page', String(newPageIndex + 1)); // Convert back to 1-based
+    params.set('size', String(newPageSize));
     navigate(`?${params.toString()}`, { scroll: false });
   };
 
@@ -41,12 +41,12 @@ export function PortalTable({ data, total, page, pageSize, query }: PortalTableP
 
     if (sorting.length > 0) {
       const sort = sorting[0];
-      params.set("sort", `${sort.id}:${sort.desc ? "desc" : "asc"}`);
+      params.set('sort', `${sort.id}:${sort.desc ? 'desc' : 'asc'}`);
     } else {
-      params.delete("sort");
+      params.delete('sort');
     }
 
-    params.set("page", "1"); // Reset to first page on sort
+    params.set('page', '1'); // Reset to first page on sort
     navigate(`?${params.toString()}`, { scroll: false });
   };
 

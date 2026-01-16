@@ -1,19 +1,19 @@
-"use client";
+'use client';
 
-import { type Route } from "next";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { type Route } from 'next';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from 'lucide-react';
 
-import { NavigationSubmenu } from "@/components/navigation-submenu";
+import { NavigationSubmenu } from '@/components/navigation-submenu';
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+} from '@/components/ui/collapsible';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   SidebarContent,
   SidebarGroup,
@@ -24,8 +24,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { NavigationItem, navigationItems } from "@/data/navigation";
+} from '@/components/ui/sidebar';
+import { NavigationItem, navigationItems } from '@/data/navigation';
 
 export function AppSidebarMenu() {
   const pathname = usePathname();
@@ -35,9 +35,9 @@ export function AppSidebarMenu() {
 
   const getPathname = (url: string) => {
     try {
-      return new URL(url, "http://localhost").pathname;
+      return new URL(url, 'http://localhost').pathname;
     } catch {
-      return url.split("?")[0];
+      return url.split('?')[0];
     }
   };
 
@@ -51,7 +51,7 @@ export function AppSidebarMenu() {
     const currentPath = getPathname(pathname);
     const targetPath = getPathname(href);
     // Check if current path starts with target path (for nested routes like /applications/[id])
-    return currentPath.startsWith(targetPath + "/") || currentPath === targetPath;
+    return currentPath.startsWith(targetPath + '/') || currentPath === targetPath;
   };
 
   const hasActiveChild = (item: NavigationItem): boolean => {
@@ -111,7 +111,7 @@ export function AppSidebarMenu() {
                     onOpenChange={() => toggleItem(item.href)}
                   >
                     <SidebarMenuItem>
-                      {state === "collapsed" ? (
+                      {state === 'collapsed' ? (
                         <Popover
                           open={isPopoverOpen}
                           onOpenChange={(open) => {
@@ -134,7 +134,7 @@ export function AppSidebarMenu() {
                                 onClick={(e) => handleNavigationClick(e, item)}
                                 tooltip={{
                                   children: item.title,
-                                  side: "right",
+                                  side: 'right',
                                 }}
                               />
                             }
@@ -176,7 +176,7 @@ export function AppSidebarMenu() {
                           </SidebarMenuButton>
                           <CollapsibleTrigger render={<SidebarMenuAction showOnHover />}>
                             <ChevronRight
-                              className={`transition-transform ${isOpen ? "rotate-90" : ""}`}
+                              className={`transition-transform ${isOpen ? 'rotate-90' : ''}`}
                             />
                             <span className='sr-only'>Toggle</span>
                           </CollapsibleTrigger>
@@ -205,15 +205,15 @@ export function AppSidebarMenu() {
                       }
                     }}
                     tooltip={
-                      state === "collapsed"
+                      state === 'collapsed'
                         ? {
                             children: item.title,
-                            side: "right",
+                            side: 'right',
                           }
                         : undefined
                     }
                   >
-                    <item.icon className={state === "collapsed" ? "size-8" : "size-6"} />
+                    <item.icon className={state === 'collapsed' ? 'size-8' : 'size-6'} />
                     <span className='text-base'>{item.title}</span>
                     {item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
                   </SidebarMenuButton>

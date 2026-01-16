@@ -1,7 +1,7 @@
-import { Edit2 } from "lucide-react";
+import { Edit2 } from 'lucide-react';
 
-import type { Step2SampleData } from "@/features/application-submit-form/steps/step2-sample/schema";
-import { SummaryField } from "@/features/application-submit-form/steps/step4-summary-and-submit/summary-field";
+import type { Step2SampleData } from '@/features/application-submit-form/steps/step2-sample/schema';
+import { SummaryField } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-field';
 import {
   containerAfterTestedOptions,
   getDisplayNameFromOptions,
@@ -10,7 +10,7 @@ import {
   sampleConditionOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
-} from "@/features/application-submit-form/steps/step4-summary-and-submit/utils";
+} from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
 
 interface SummarySectionProps {
   title: string;
@@ -18,7 +18,7 @@ interface SummarySectionProps {
   className?: string;
 }
 
-const SummarySection = ({ title, children, className = "" }: SummarySectionProps) => (
+const SummarySection = ({ title, children, className = '' }: SummarySectionProps) => (
   <div className={className}>
     <h4 className='text-lg font-medium text-gray-900 mb-2'>{title}</h4>
     <div>{children}</div>
@@ -54,7 +54,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                 value={step2Sample.objectives}
                 formatter={(value) => getDisplayNameFromOptions(objectivesOptions, value)}
               />
-              {step2Sample.objectives === "other" && (
+              {step2Sample.objectives === 'other' && (
                 <SummaryField
                   label='Other Objective'
                   value={step2Sample.objectivesOther}
@@ -74,7 +74,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                     getDisplayNameFromOptions(moreInformationOptions, value)
                   }
                 />
-                {step2Sample.moreInformation === "show-standard-limitation" && (
+                {step2Sample.moreInformation === 'show-standard-limitation' && (
                   <SummaryField
                     label='Standard Limitation'
                     value={step2Sample.standardLimitation}
@@ -116,7 +116,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                   getDisplayNameFromOptions(sampleDeliveryMeansOptions, value)
                 }
               />
-              {step2Sample.sampleDeliveryMeans === "other" && (
+              {step2Sample.sampleDeliveryMeans === 'other' && (
                 <SummaryField
                   label='Other Method'
                   value={step2Sample.sampleDeliveryMeansOther}
@@ -129,7 +129,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
             {/* Sample List */}
             <SummarySection
               title={`Sample List (${step2Sample.sampleList?.length || 0} sample${
-                (step2Sample.sampleList?.length || 0) !== 1 ? "s" : ""
+                (step2Sample.sampleList?.length || 0) !== 1 ? 's' : ''
               })`}
               className='space-y-4'
             >

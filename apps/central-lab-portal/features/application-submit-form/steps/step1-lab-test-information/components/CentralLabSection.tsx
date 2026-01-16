@@ -1,11 +1,11 @@
-import { useFormContext } from "react-hook-form";
+import { useFormContext } from 'react-hook-form';
 
-import { RadioGroupController } from "@/components/form-controllers";
-import { CollapsibleSection } from "@/components/ui/collapsible-section";
-import { FieldLabel } from "@/components/ui/field";
-import { RadioGroupItem } from "@/components/ui/radio-group";
-import { centralLabBranchOptions } from "@/features/application-submit-form/form-options";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
+import { RadioGroupController } from '@/components/form-controllers';
+import { CollapsibleSection } from '@/components/ui/collapsible-section';
+import { FieldLabel } from '@/components/ui/field';
+import { RadioGroupItem } from '@/components/ui/radio-group';
+import { centralLabBranchOptions } from '@/features/application-submit-form/form-options';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
 
 export const CentralLabSection = () => {
   const { control } = useFormContext<CentralLabApplicationData>();

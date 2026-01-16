@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { useCallback, useState } from "react";
+import { useCallback, useState } from 'react';
 
-import type { FlatTranslationEntry, TranslationFile } from "../types";
+import type { FlatTranslationEntry, TranslationFile } from '../types';
 import {
   mergeTranslationFiles,
   parseTranslationFile,
   setNestedValue,
-} from "../utils/file-parser";
-import { loadTranslationFilesFromInput } from "../utils/file-writer";
+} from '../utils/file-parser';
+import { loadTranslationFilesFromInput } from '../utils/file-writer';
 
 export interface UseTranslationFilesReturn {
   files: TranslationFile[];
@@ -44,7 +44,7 @@ export function useTranslationFiles(): UseTranslationFilesReturn {
 
       for (const { filename, content } of fileContents) {
         // Extract language from filename (e.g., "en.json" -> "en")
-        const language = filename.replace(".json", "");
+        const language = filename.replace('.json', '');
         const file = parseTranslationFile(content, language, filename);
         parsedFiles.push(file);
       }
@@ -53,7 +53,7 @@ export function useTranslationFiles(): UseTranslationFilesReturn {
       const merged = mergeTranslationFiles(parsedFiles);
       setEntries(merged);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load files");
+      setError(err instanceof Error ? err.message : 'Failed to load files');
     } finally {
       setLoading(false);
     }

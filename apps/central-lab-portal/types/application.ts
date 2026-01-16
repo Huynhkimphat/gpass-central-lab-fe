@@ -11,7 +11,7 @@ import type {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
-} from "./central-lab-form";
+} from './central-lab-form';
 
 export interface Step1LabTestInformation {
   centralLabBranch: CentralLabBranch;

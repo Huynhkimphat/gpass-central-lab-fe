@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import dynamic from "next/dynamic";
+import dynamic from 'next/dynamic';
 
 const CentralLabApplicationForm = dynamic(
-  () => import("@/features/application-submit-form"),
+  () => import('@/features/application-submit-form'),
   {
     ssr: false,
   }

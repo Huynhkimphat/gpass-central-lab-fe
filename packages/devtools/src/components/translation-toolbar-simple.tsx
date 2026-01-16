@@ -1,25 +1,25 @@
-"use client";
-"use memo"; // React Compiler opt-in
-import { useTransition } from "react";
+'use client';
+'use memo'; // React Compiler opt-in
+import { useTransition } from 'react';
 
-import DownloadIcon from "@mui/icons-material/Download";
-import FilterListIcon from "@mui/icons-material/FilterList";
-import RefreshIcon from "@mui/icons-material/Refresh";
-import UploadFileIcon from "@mui/icons-material/UploadFile";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
-import FormControl from "@mui/material/FormControl";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import Switch from "@mui/material/Switch";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import { useDebouncedCallback } from "use-debounce";
+import DownloadIcon from '@mui/icons-material/Download';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import UploadFileIcon from '@mui/icons-material/UploadFile';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import Switch from '@mui/material/Switch';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import { useDebouncedCallback } from 'use-debounce';
 
-import { useTranslationFilters } from "../hooks/use-url-search-params";
+import { useTranslationFilters } from '../hooks/use-url-search-params';
 
 interface TranslationToolbarProps {
   availableFeatures: string[];
@@ -64,8 +64,8 @@ export default function TranslationToolbar({
       {/* Search and Filter Row */}
       <Box
         sx={{
-          display: "flex",
-          flexDirection: { xs: "column", sm: "row" },
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
           gap: 2,
           mb: 2,
         }}
@@ -78,12 +78,12 @@ export default function TranslationToolbar({
           sx={{ flexGrow: 1, opacity: isPending ? 0.5 : 1 }}
           slotProps={{
             input: {
-              startAdornment: <FilterListIcon sx={{ mr: 1, color: "text.secondary" }} />,
+              startAdornment: <FilterListIcon sx={{ mr: 1, color: 'text.secondary' }} />,
             },
           }}
         />
 
-        <FormControl size='small' sx={{ minWidth: { xs: "100%", sm: 180 } }}>
+        <FormControl size='small' sx={{ minWidth: { xs: '100%', sm: 180 } }}>
           <InputLabel>Feature</InputLabel>
           <Select
             value={filters.feature}
@@ -103,19 +103,19 @@ export default function TranslationToolbar({
       {/* Actions Row */}
       <Box
         sx={{
-          display: "flex",
-          flexDirection: { xs: "column", sm: "row" },
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
           gap: 2,
-          alignItems: { xs: "stretch", sm: "center" },
-          justifyContent: "space-between",
+          alignItems: { xs: 'stretch', sm: 'center' },
+          justifyContent: 'space-between',
         }}
       >
         <Box
           sx={{
-            display: "flex",
+            display: 'flex',
             gap: 2,
-            alignItems: "center",
-            flexWrap: "wrap",
+            alignItems: 'center',
+            flexWrap: 'wrap',
           }}
         >
           <FormControlLabel
@@ -129,7 +129,7 @@ export default function TranslationToolbar({
             label={<Typography variant='body2'>Show only missing</Typography>}
           />
 
-          <Box sx={{ display: "flex", gap: 1 }}>
+          <Box sx={{ display: 'flex', gap: 1 }}>
             <Chip
               label={`${filteredEntries} / ${totalEntries}`}
               size='small'
@@ -139,7 +139,7 @@ export default function TranslationToolbar({
           </Box>
         </Box>
 
-        <Box sx={{ display: "flex", gap: 1 }}>
+        <Box sx={{ display: 'flex', gap: 1 }}>
           {onUpload && (
             <Button
               variant='outlined'

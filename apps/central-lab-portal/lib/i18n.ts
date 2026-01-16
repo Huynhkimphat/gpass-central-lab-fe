@@ -1,32 +1,32 @@
-import { cache } from "react";
+import { cache } from 'react';
 
-import { getLocale } from "./cookies";
+import { getLocale } from './cookies';
 
 // ============================================================================
 // Configuration
 // ============================================================================
 
 export const i18n = {
-  defaultLocale: "th",
-  locales: ["en", "th"] as const satisfies string[],
+  defaultLocale: 'th',
+  locales: ['en', 'th'] as const satisfies string[],
 };
 
-export type Locale = (typeof i18n)["locales"][number];
+export type Locale = (typeof i18n)['locales'][number];
 
 export const localeConfig = {
-  en: { name: "English", flag: "🇬🇧" },
-  th: { name: "ไทย", flag: "🇹🇭" },
+  en: { name: 'English', flag: '🇬🇧' },
+  th: { name: 'ไทย', flag: '🇹🇭' },
 } as const;
 
 // ============================================================================
 // Dictionary Loading
 // ============================================================================
 
-export type Dictionary = typeof import("../messages/en.json");
+export type Dictionary = typeof import('../messages/en.json');
 
 const dictionaries = {
-  en: () => import("../messages/en.json").then((m) => m.default),
-  th: () => import("../messages/th.json").then((m) => m.default),
+  en: () => import('../messages/en.json').then((m) => m.default),
+  th: () => import('../messages/th.json').then((m) => m.default),
 };
 
 const getDictionary = cache(async (locale: Locale) => {
@@ -69,8 +69,8 @@ function interpolate(text: string, values: Record<string, unknown>): string {
  * Get nested value by dot notation path
  */
 function getByPath(obj: unknown, path: string): unknown {
-  return path.split(".").reduce((curr, key) => {
-    if (curr && typeof curr === "object" && key in curr) {
+  return path.split('.').reduce((curr, key) => {
+    if (curr && typeof curr === 'object' && key in curr) {
       return (curr as Record<string, unknown>)[key];
     }
     return undefined;
@@ -88,7 +88,7 @@ function getByPath(obj: unknown, path: string): unknown {
 export function createT(messages: Dictionary) {
   return function t(key: string, values?: Record<string, unknown>): string {
     const value = getByPath(messages, key);
-    if (typeof value === "string") {
+    if (typeof value === 'string') {
       return values ? interpolate(value, values) : value;
     }
     return key;

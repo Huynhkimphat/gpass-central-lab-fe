@@ -1,14 +1,14 @@
-import { Edit2 } from "lucide-react";
+import { Edit2 } from 'lucide-react';
 
-import type { Step1LabTestInformationData } from "@/features/application-submit-form/steps/step1-lab-test-information/schema";
-import { SummaryField } from "@/features/application-submit-form/steps/step4-summary-and-submit/summary-field";
+import type { Step1LabTestInformationData } from '@/features/application-submit-form/steps/step1-lab-test-information/schema';
+import { SummaryField } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-field';
 import {
   byPostOptions,
   centralLabBranchOptions,
   formatRequiredReportIn,
   getDisplayNameFromOptions,
   trInformOptions,
-} from "@/features/application-submit-form/steps/step4-summary-and-submit/utils";
+} from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
 
 interface SummarySectionProps {
   title: string;
@@ -16,7 +16,7 @@ interface SummarySectionProps {
   className?: string;
 }
 
-const SummarySection = ({ title, children, className = "" }: SummarySectionProps) => (
+const SummarySection = ({ title, children, className = '' }: SummarySectionProps) => (
   <div className={className}>
     <h4 className='text-lg font-medium text-gray-900 mb-2'>{title}</h4>
     <div>{children}</div>
@@ -120,14 +120,14 @@ export const SummaryStep1 = ({
                 />
                 <SummaryField
                   label='Original TR Transfer'
-                  value={step1LabTestInformation.originalTRTransfer ? "By hand" : "Other"}
+                  value={step1LabTestInformation.originalTRTransfer ? 'By hand' : 'Other'}
                 />
                 <SummaryField
                   label='By Post'
                   value={step1LabTestInformation.byPost}
                   formatter={(value) => getDisplayNameFromOptions(byPostOptions, value)}
                 />
-                {step1LabTestInformation.byPost === "other" && (
+                {step1LabTestInformation.byPost === 'other' && (
                   <SummaryField
                     label='Other Address'
                     value={step1LabTestInformation.byPostAddress}

@@ -1,17 +1,17 @@
-import { Suspense } from "react";
+import { Suspense } from 'react';
 
-import { getCurrentUser } from "@/app/actions/auth";
-import { Card, CardContent } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { getApplicationPortal } from "@/features/portal/actions/application";
-import { PortalFilters } from "@/features/portal/components/portal-filters";
-import { PortalTable } from "@/features/portal/components/portal-table";
+import { getCurrentUser } from '@/app/actions/auth';
+import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { getApplicationPortal } from '@/features/portal/actions/application';
+import { PortalFilters } from '@/features/portal/components/portal-filters';
+import { PortalTable } from '@/features/portal/components/portal-table';
 import {
   getDefaultFromDate,
   getDefaultToDate,
   parseSearchParams,
   toApiParams,
-} from "@/features/portal/utils";
+} from '@/features/portal/utils';
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

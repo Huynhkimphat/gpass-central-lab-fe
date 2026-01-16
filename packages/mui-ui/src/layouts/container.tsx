@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
 import MuiContainer, {
   type ContainerProps as MuiContainerProps,
-} from "@mui/material/Container";
+} from '@mui/material/Container';
 
 export type ContainerProps = MuiContainerProps;
 

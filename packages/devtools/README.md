@@ -43,9 +43,9 @@ pnpm add @dt/devtools
 
 ```tsx
 // app/devtools/page.tsx (Server Component)
-import { Suspense } from "react";
+import { Suspense } from 'react';
 
-import TranslationEditor from "@dt/devtools/translation-editor-simple";
+import TranslationEditor from '@dt/devtools/translation-editor-simple';
 
 export default async function DevToolsPage() {
   // Load translation files server-side
@@ -63,21 +63,21 @@ export default async function DevToolsPage() {
 
 ```tsx
 // app/devtools/actions.ts
-"use server";
+'use server';
 
-import fs from "fs/promises";
-import path from "path";
+import fs from 'fs/promises';
+import path from 'path';
 
 export async function loadTranslationFiles() {
-  const translationsDir = path.join(process.cwd(), "public/translations");
+  const translationsDir = path.join(process.cwd(), 'public/translations');
   const files = await fs.readdir(translationsDir);
 
   const translations = await Promise.all(
     files
-      .filter((file) => file.endsWith(".json"))
+      .filter((file) => file.endsWith('.json'))
       .map(async (filename) => {
-        const content = await fs.readFile(path.join(translationsDir, filename), "utf-8");
-        const language = filename.replace(".json", "");
+        const content = await fs.readFile(path.join(translationsDir, filename), 'utf-8');
+        const language = filename.replace('.json', '');
         return { language, filename, content };
       })
   );
@@ -102,7 +102,7 @@ TranslationEditor (Main)
 #### `useTranslationFilters()` - URL State Management
 
 ```tsx
-import { useTranslationFilters } from "@dt/devtools/hooks/use-translation-filters";
+import { useTranslationFilters } from '@dt/devtools/hooks/use-translation-filters';
 
 function MyComponent() {
   const filters = useTranslationFilters();
@@ -113,9 +113,9 @@ function MyComponent() {
   console.log(filters.feature); // "all" or feature name
 
   // Update values (updates URL automatically)
-  filters.setSearch("hello");
+  filters.setSearch('hello');
   filters.setShowMissing(true);
-  filters.setFeature("auth");
+  filters.setFeature('auth');
   filters.reset(); // Clear all filters
 }
 ```
@@ -135,7 +135,7 @@ function MyComponent() {
 #### `useFilteredTranslations()` - Filtering Logic
 
 ```tsx
-import { useFilteredTranslations } from "@dt/devtools/hooks/use-filtered-translations";
+import { useFilteredTranslations } from '@dt/devtools/hooks/use-filtered-translations';
 
 function MyComponent() {
   const filters = useTranslationFilters();
@@ -160,7 +160,7 @@ function MyComponent() {
 ### 1. useTransition (Non-blocking Updates)
 
 ```tsx
-import { useTransition } from "react";
+import { useTransition } from 'react';
 
 function SearchInput() {
   const filters = useTranslationFilters();
@@ -187,8 +187,8 @@ function SearchInput() {
 All components are optimized with React Compiler:
 
 ```tsx
-"use client";
-"use memo"; // Enables automatic optimization
+'use client';
+'use memo'; // Enables automatic optimization
 
 export default function TranslationEditor() {
   // Component is automatically memoized
@@ -229,8 +229,8 @@ interface TranslationEditorProps {
 ```tsx
 <TranslationEditor
   initialFiles={[
-    { language: "en", filename: "en.json", content: '{"hello":"Hello"}' },
-    { language: "th", filename: "th.json", content: '{"hello":"สวัสดี"}' },
+    { language: 'en', filename: 'en.json', content: '{"hello":"Hello"}' },
+    { language: 'th', filename: 'th.json', content: '{"hello":"สวัสดี"}' },
   ]}
 />
 ```
@@ -293,22 +293,22 @@ Manage translation file state.
 ### Custom File Loading
 
 ```tsx
-"use client";
+'use client';
 
-import { useTranslationFiles } from "@dt/devtools/hooks/use-translation-files";
+import { useTranslationFiles } from '@dt/devtools/hooks/use-translation-files';
 
 export function CustomLoader() {
   const { loadFiles } = useTranslationFiles();
 
   const loadFromAPI = async () => {
-    const response = await fetch("/api/translations");
+    const response = await fetch('/api/translations');
     const data = await response.json();
 
     // Convert API data to FileList
     const dataTransfer = new DataTransfer();
     for (const { filename, content } of data) {
-      const blob = new Blob([content], { type: "application/json" });
-      const file = new File([blob], filename, { type: "application/json" });
+      const blob = new Blob([content], { type: 'application/json' });
+      const file = new File([blob], filename, { type: 'application/json' });
       dataTransfer.items.add(file);
     }
 
@@ -322,9 +322,9 @@ export function CustomLoader() {
 ### Building Custom Filters
 
 ```tsx
-"use client";
+'use client';
 
-import { useTranslationFilters } from "@dt/devtools/hooks/use-translation-filters";
+import { useTranslationFilters } from '@dt/devtools/hooks/use-translation-filters';
 
 export function CustomFilters() {
   const filters = useTranslationFilters();

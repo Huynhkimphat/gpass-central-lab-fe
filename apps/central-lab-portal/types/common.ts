@@ -1,4 +1,4 @@
-export type AcceptFileTypes = "application/pdf" | "image/png" | "image/jpeg";
+export type AcceptFileTypes = 'application/pdf' | 'image/png' | 'image/jpeg';
 
 export type SearchParamsAsString<T> = {
   [K in keyof T]: string;
@@ -6,7 +6,7 @@ export type SearchParamsAsString<T> = {
 
 export interface Sort {
   field: string;
-  direction: "asc" | "desc" | null;
+  direction: 'asc' | 'desc' | null;
 }
 
 export interface AppImage {

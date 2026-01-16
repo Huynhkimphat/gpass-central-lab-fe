@@ -1,10 +1,10 @@
-"use client";
-import Box from "@mui/material/Box";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import { useColorScheme } from "@mui/material/styles";
+'use client';
+import Box from '@mui/material/Box';
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import { useColorScheme } from '@mui/material/styles';
 
 export default function ModeSwitch() {
   const { mode, setMode } = useColorScheme();
@@ -14,8 +14,8 @@ export default function ModeSwitch() {
   return (
     <Box
       sx={{
-        display: "flex",
-        justifyContent: "flex-end",
+        display: 'flex',
+        justifyContent: 'flex-end',
         mt: 1,
         p: 1,
       }}

@@ -174,22 +174,22 @@ The codebase uses **compound component patterns** for complex layouts:
 
 ```tsx
 // components/layouts/table-view/index.tsx
-"use client";
+'use client';
 
-import { createContext, useContext } from "react";
+import { createContext, useContext } from 'react';
 
 type TableViewContextValue = {
-  variant: "default" | "compact";
+  variant: 'default' | 'compact';
 };
 
 const TableViewContext = createContext<TableViewContextValue | null>(null);
 
 export function TableView({
   children,
-  variant = "default",
+  variant = 'default',
 }: {
   children: React.ReactNode;
-  variant?: "default" | "compact";
+  variant?: 'default' | 'compact';
 }) {
   return (
     <TableViewContext.Provider value={{ variant }}>
@@ -235,9 +235,9 @@ TableView.Table = TableViewTable;
 
 ```tsx
 // features/portal/index.tsx
-import { Button } from "@mui/material";
+import { Button } from '@mui/material';
 
-import { TableView } from "@/components/layouts/table-view";
+import { TableView } from '@/components/layouts/table-view';
 
 export default function PortalPage() {
   return (
@@ -309,11 +309,11 @@ export function AppLayoutClient({ children }) {
 Use the `'use memo'` directive for components that benefit from automatic memoization:
 
 ```tsx
-"use client";
-"use memo"; // React Compiler opt-in
+'use client';
+'use memo'; // React Compiler opt-in
 
 export const AppBreadcrumb = () => {
-  const t = useTranslations("app-layout");
+  const t = useTranslations('app-layout');
   const pathname = usePathname();
 
   const breadcrumbs = getBreadcrumbs(pathname);
@@ -345,7 +345,7 @@ export const AppBreadcrumb = () => {
 // next.config.ts
 const nextConfig: NextConfig = {
   reactCompiler: {
-    compilationMode: "annotation", // Only compile components with 'use memo'
+    compilationMode: 'annotation', // Only compile components with 'use memo'
   },
 };
 ```
@@ -362,41 +362,41 @@ Server actions use Next.js 16's `'use cache'` directive for server-side caching.
 
 ```typescript
 // features/portal/actions/fetch-applications.ts
-"use server";
+'use server';
 
-import { cacheLife, revalidateTag } from "next/cache";
+import { cacheLife, revalidateTag } from 'next/cache';
 
-import { apiCore } from "@/services/common";
-import { fetchApi } from "@/utils/fetch-api";
-import { type QueryParamsFilter } from "@/utils/fetch-api-helpers";
+import { apiCore } from '@/services/common';
+import { fetchApi } from '@/utils/fetch-api';
+import { type QueryParamsFilter } from '@/utils/fetch-api-helpers';
 
 export async function fetchApplicationServer(params?: ApplicationParams) {
   return getApplicationListCached(params);
 }
 
 async function getApplicationListCached(params?: ApplicationParams) {
-  "use cache";
-  cacheLife("minutes"); // Cache for 1 minute
+  'use cache';
+  cacheLife('minutes'); // Cache for 1 minute
 
-  const url = apiCore("/doa/harvest/dashboard", "v1");
+  const url = apiCore('/doa/harvest/dashboard', 'v1');
   const response = await fetchApi<ApplicationTableResponse>(url, {
-    method: "GET",
+    method: 'GET',
     params: params as unknown as QueryParamsFilter,
-    cacheTags: ["application-list"],
-    logLabel: "ApplicationList",
-    accessToken: "your-token-here", // Direct token passing
+    cacheTags: ['application-list'],
+    logLabel: 'ApplicationList',
+    accessToken: 'your-token-here', // Direct token passing
   });
 
   if (!response) {
-    throw new Error("Failed to fetch harvest record list");
+    throw new Error('Failed to fetch harvest record list');
   }
 
   return response;
 }
 
 export const revalidateApplicationList = async () => {
-  "use server";
-  revalidateTag("application-list", { expire: 10 }); // Expire in 10 seconds
+  'use server';
+  revalidateTag('application-list', { expire: 10 }); // Expire in 10 seconds
 };
 ```
 
@@ -404,15 +404,15 @@ export const revalidateApplicationList = async () => {
 
 ```typescript
 // features/container/actions.ts
-"use server";
+'use server';
 
-import { cacheLife, revalidateTag } from "next/cache";
+import { cacheLife, revalidateTag } from 'next/cache';
 
-import { apiCore } from "@/services/common";
-import { type CookieContext, fetchApi, getCookieContext } from "@/utils/fetch-api";
-import { type QueryParamsFilter } from "@/utils/fetch-api-helpers";
+import { apiCore } from '@/services/common';
+import { type CookieContext, fetchApi, getCookieContext } from '@/utils/fetch-api';
+import { type QueryParamsFilter } from '@/utils/fetch-api-helpers';
 
-import { CONTAINER_CACHE_TAG } from "./config";
+import { CONTAINER_CACHE_TAG } from './config';
 
 /**
  * Public function - gets cookie context
@@ -427,21 +427,21 @@ export async function getContainerServerSide(params?: ContainerTableParams) {
  * IMPORTANT: Cookie context must be passed as parameter, not accessed inside
  */
 async function getContainerCached(ctx: CookieContext, params?: ContainerTableParams) {
-  "use cache";
-  cacheLife("seconds"); // Cache lifetime
+  'use cache';
+  cacheLife('seconds'); // Cache lifetime
 
-  const url = apiCore("/doa/container", "v1");
+  const url = apiCore('/doa/container', 'v1');
 
   const response = await fetchApi<ContainerTableResponse>(url, {
     ...ctx, // Spread cookie context (accessToken, locale)
-    method: "GET",
+    method: 'GET',
     params: params as QueryParamsFilter,
     cacheTags: [CONTAINER_CACHE_TAG],
-    logLabel: "ContainerList",
+    logLabel: 'ContainerList',
   });
 
   if (!response) {
-    throw new Error("Failed to fetch container list");
+    throw new Error('Failed to fetch container list');
   }
 
   // Transform data before returning
@@ -463,7 +463,7 @@ function transformContainer(container: Container): ContainerItem[] {
 }
 
 export async function revalidateContainerList() {
-  "use server";
+  'use server';
   revalidateTag(CONTAINER_CACHE_TAG, { expire: 0 });
 }
 ```
@@ -472,19 +472,19 @@ export async function revalidateContainerList() {
 
 ```typescript
 // features/container/config.ts
-export const CONTAINER_CACHE_TAG = "container-list";
+export const CONTAINER_CACHE_TAG = 'container-list';
 ```
 
 ### Cache Lifetime Options
 
 ```typescript
 // Available cacheLife options
-cacheLife("seconds"); // 1 second
-cacheLife("minutes"); // 1 minute
-cacheLife("hours"); // 1 hour
-cacheLife("days"); // 1 day
-cacheLife("weeks"); // 1 week
-cacheLife("max"); // Maximum (indefinite)
+cacheLife('seconds'); // 1 second
+cacheLife('minutes'); // 1 minute
+cacheLife('hours'); // 1 hour
+cacheLife('days'); // 1 day
+cacheLife('weeks'); // 1 week
+cacheLife('max'); // Maximum (indefinite)
 
 // Custom duration
 cacheLife({ seconds: 30 });
@@ -496,17 +496,17 @@ cacheLife({ hours: 24 });
 
 ```typescript
 // Immediate revalidation
-revalidateTag("products", { expire: 0 });
+revalidateTag('products', { expire: 0 });
 
 // Delayed revalidation (10 seconds)
-revalidateTag("products", { expire: 10 });
+revalidateTag('products', { expire: 10 });
 
 // Revalidate multiple tags
 export async function revalidateProductData() {
-  "use server";
-  revalidateTag("products", { expire: 0 });
-  revalidateTag("product-categories", { expire: 0 });
-  revalidateTag("product-stats", { expire: 0 });
+  'use server';
+  revalidateTag('products', { expire: 0 });
+  revalidateTag('product-categories', { expire: 0 });
+  revalidateTag('product-stats', { expire: 0 });
 }
 ```
 
@@ -541,7 +541,7 @@ export async function revalidateProductData() {
 
 ```typescript
 // store/use-sidebar-store.ts
-import { create } from "zustand";
+import { create } from 'zustand';
 
 interface SidebarStore {
   isOpen: boolean;
@@ -552,23 +552,23 @@ interface SidebarStore {
 const useSidebarStore = create<SidebarStore>((set) => {
   // SSR-safe initialization from sessionStorage
   const stored =
-    typeof sessionStorage !== "undefined" ? sessionStorage.getItem("sidebarOpen") : null;
-  const initialIsOpen = stored !== null ? stored === "true" : true;
+    typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('sidebarOpen') : null;
+  const initialIsOpen = stored !== null ? stored === 'true' : true;
 
   return {
     isOpen: initialIsOpen,
     setIsOpen: (isOpen) => {
       set({ isOpen });
       // SSR-safe storage update
-      if (typeof sessionStorage !== "undefined") {
-        sessionStorage.setItem("sidebarOpen", String(isOpen));
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.setItem('sidebarOpen', String(isOpen));
       }
     },
     toggle: () => {
       set((state) => {
         const newIsOpen = !state.isOpen;
-        if (typeof sessionStorage !== "undefined") {
-          sessionStorage.setItem("sidebarOpen", String(newIsOpen));
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.setItem('sidebarOpen', String(newIsOpen));
         }
         return { isOpen: newIsOpen };
       });
@@ -647,16 +647,16 @@ The centralized `fetchApi` utility handles all API requests with automatic trans
 
 ```typescript
 // utils/fetch-api.ts
-"use server";
+'use server';
 
-import { cookies } from "next/headers";
+import { cookies } from 'next/headers';
 
-import { logHttpRequest } from "utils/logger";
-import { toCamel, toSnake } from "utils/transform";
+import { logHttpRequest } from 'utils/logger';
+import { toCamel, toSnake } from 'utils/transform';
 
-import { getHeaderAccessToken } from "@/lib/auth";
+import { getHeaderAccessToken } from '@/lib/auth';
 
-export interface FetchApiOptions extends Omit<RequestInit, "body"> {
+export interface FetchApiOptions extends Omit<RequestInit, 'body'> {
   /** Query parameters to append to URL */
   params?: QueryParamsFilter;
   /** Request body (will be automatically converted to snake_case) */
@@ -690,10 +690,10 @@ export interface CookieContext {
 export async function getCookieContext(): Promise<CookieContext> {
   const accessToken = await getHeaderAccessToken();
   const cookieStore = await cookies();
-  const locale = cookieStore.get(NEXT_LOCALE)?.value || "en";
+  const locale = cookieStore.get(NEXT_LOCALE)?.value || 'en';
 
   if (!accessToken) {
-    throw new Error("Failed to get accessToken");
+    throw new Error('Failed to get accessToken');
   }
 
   return { accessToken, locale };
@@ -716,7 +716,7 @@ export async function fetchApi<T = unknown>(
     locale,
     includeCredentials = true,
     logRequest = true,
-    logLabel = "API Request",
+    logLabel = 'API Request',
     ...fetchOptions
   } = options;
 
@@ -725,9 +725,9 @@ export async function fetchApi<T = unknown>(
 
   // Prepare headers
   const headers: HeadersInit = {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
     ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
-    ...(locale && { "Accept-Language": locale }),
+    ...(locale && { 'Accept-Language': locale }),
     ...fetchOptions.headers,
   };
 
@@ -739,7 +739,7 @@ export async function fetchApi<T = unknown>(
     ...fetchOptions,
     headers,
     body: transformedBody ? JSON.stringify(transformedBody) : undefined,
-    credentials: includeCredentials ? "include" : "omit",
+    credentials: includeCredentials ? 'include' : 'omit',
     next: {
       tags: cacheTags,
       ...fetchOptions.next,
@@ -751,7 +751,7 @@ export async function fetchApi<T = unknown>(
     logHttpRequest({
       label: logLabel,
       url: finalUrl,
-      method: fetchOptions.method || "GET",
+      method: fetchOptions.method || 'GET',
       status: response.status,
     });
   }
@@ -812,7 +812,7 @@ The project uses **Tailwind CSS v4** (beta) with Material-UI integration.
 
 ```css
 /* app/globals.css */
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @layer theme, base, mui, components, utilities;
 
@@ -868,21 +868,21 @@ The project uses CSS layers for specificity control:
 
 ```typescript
 // packages/mui-ui/src/theme/create-theme.ts
-"use client";
+'use client';
 
-import { ThemeOptions, createTheme } from "@mui/material/styles";
+import { ThemeOptions, createTheme } from '@mui/material/styles';
 
 export function createAppTheme(options?: ThemeOptions) {
   return createTheme({
     colorSchemes: { light: true, dark: true },
     cssVariables: {
-      colorSchemeSelector: "class",
+      colorSchemeSelector: 'class',
     },
     spacing: 8,
     components: {
       MuiCssBaseline: {
         styleOverrides: {
-          "@layer mui, app": {
+          '@layer mui, app': {
             // CSS layers for better specificity control
           },
         },
@@ -917,8 +917,8 @@ export const defaultTheme = createAppTheme();
 **Example:**
 
 ```tsx
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 
 export function ProductCard({ product }) {
   return (
@@ -926,7 +926,7 @@ export function ProductCard({ product }) {
       className='flex flex-col gap-4 p-4' // Tailwind for layout
       sx={{
         // MUI sx for theme-aware styling
-        bgcolor: "background.paper",
+        bgcolor: 'background.paper',
         borderRadius: 2,
         boxShadow: (theme) => theme.shadows[2],
       }}
@@ -955,11 +955,11 @@ The project uses a custom translation provider with Mustache interpolation.
 
 ```tsx
 // providers/translation-provider/index.tsx
-import React from "react";
+import React from 'react';
 
-import { Locale } from "@/lib/i18n-config";
+import { Locale } from '@/lib/i18n-config';
 
-import { TranslateMessages, TranslationContext } from "./client";
+import { TranslateMessages, TranslationContext } from './client';
 
 interface TranslationProviderProps {
   locale: Locale;
@@ -980,15 +980,15 @@ export function TranslationProvider({
 
 ```tsx
 // providers/translation-provider/client.tsx
-"use client";
+'use client';
 
-import React, { createContext } from "react";
+import React, { createContext } from 'react';
 
-import { get } from "es-toolkit/compat";
-import Mustache from "mustache";
+import { get } from 'es-toolkit/compat';
+import Mustache from 'mustache';
 
-import { Locale } from "@/lib/i18n-config";
-import { initDayjsLocale } from "@/utils/date";
+import { Locale } from '@/lib/i18n-config';
+import { initDayjsLocale } from '@/utils/date';
 
 export type TranslateMessages = Record<string, unknown>;
 
@@ -1010,7 +1010,7 @@ export function useTranslationsContext(): {
   const context = React.useContext(Context);
 
   if (!context) {
-    throw new Error("useTranslation must be used within TranslationProvider");
+    throw new Error('useTranslation must be used within TranslationProvider');
   }
 
   initDayjsLocale(context.locale);
@@ -1025,7 +1025,7 @@ export const interpolate = (
   try {
     return Mustache.render(text, values);
   } catch (error) {
-    console.error("Translation interpolation error:", error);
+    console.error('Translation interpolation error:', error);
     return text;
   }
 };
@@ -1048,7 +1048,7 @@ export function useTranslations(key: string) {
 
   return (curKey: string, values?: Record<string, unknown>): string => {
     const text = get(res, curKey, curKey);
-    return typeof text === "string" ? interpolate(text, values) : String(text);
+    return typeof text === 'string' ? interpolate(text, values) : String(text);
   };
 }
 ```
@@ -1058,17 +1058,17 @@ export function useTranslations(key: string) {
 #### Pattern 1: useTranslations (Function-based)
 
 ```tsx
-"use client";
+'use client';
 
-import { useTranslations } from "@/providers/translation-provider/client";
+import { useTranslations } from '@/providers/translation-provider/client';
 
 export function WelcomeMessage() {
-  const t = useTranslations("app-layout");
+  const t = useTranslations('app-layout');
 
   return (
     <div>
-      <h1>{t("welcome")}</h1>
-      <p>{t("greeting", { userName: "John" })}</p>
+      <h1>{t('welcome')}</h1>
+      <p>{t('greeting', { userName: 'John' })}</p>
     </div>
   );
 }
@@ -1077,17 +1077,17 @@ export function WelcomeMessage() {
 #### Pattern 2: useTranslation (Object-based - Recommended)
 
 ```tsx
-"use client";
+'use client';
 
-import { interpolate, useTranslation } from "@/providers/translation-provider/client";
+import { interpolate, useTranslation } from '@/providers/translation-provider/client';
 
 export function WelcomeMessage({ userName }) {
-  const t = useTranslation("app-layout");
+  const t = useTranslation('app-layout');
 
   return (
     <div>
-      <h1>{t["welcome"]}</h1>
-      <p>{interpolate(t["greeting"], { userName })}</p>
+      <h1>{t['welcome']}</h1>
+      <p>{interpolate(t['greeting'], { userName })}</p>
     </div>
   );
 }
@@ -1096,9 +1096,9 @@ export function WelcomeMessage({ userName }) {
 #### Pattern 3: Locale Context
 
 ```tsx
-"use client";
+'use client';
 
-import { useTranslationsContext } from "@/providers/translation-provider/client";
+import { useTranslationsContext } from '@/providers/translation-provider/client';
 
 export function LocaleDisplay() {
   const { locale } = useTranslationsContext();
@@ -1149,11 +1149,11 @@ export function LocaleDisplay() {
 
 ```tsx
 // hooks/use-navigation.ts
-"use client";
-"use memo";
+'use client';
+'use memo';
 
-import type { Route } from "next";
-import { usePathname, useRouter } from "next/navigation";
+import type { Route } from 'next';
+import { usePathname, useRouter } from 'next/navigation';
 
 export function useNavigation() {
   const router = useRouter();
@@ -1166,8 +1166,8 @@ export function useNavigation() {
   ) => {
     // If URL starts with '?', preserve the current pathname
     let finalUrl = url;
-    if (url.startsWith("?")) {
-      finalUrl = url === "?" ? pathname : `${pathname}${url}`;
+    if (url.startsWith('?')) {
+      finalUrl = url === '?' ? pathname : `${pathname}${url}`;
     }
 
     if (isPush) {
@@ -1192,10 +1192,10 @@ export function useNavigation() {
 
 ```tsx
 // hooks/use-pagination.ts
-"use client";
-"use memo";
+'use client';
+'use memo';
 
-import { useState } from "react";
+import { useState } from 'react';
 
 interface UsePaginationProps {
   initialPage?: number;
@@ -1240,22 +1240,22 @@ export function usePagination({
 
 ```tsx
 // hooks/use-format-date.ts
-"use client";
-"use memo";
+'use client';
+'use memo';
 
-import dayjs from "dayjs";
+import dayjs from 'dayjs';
 
-import { useTranslationsContext } from "@/providers/translation-provider/client";
+import { useTranslationsContext } from '@/providers/translation-provider/client';
 
 export function useFormatDate() {
   const { locale } = useTranslationsContext();
 
-  const formatDate = (date: string | Date, format: string = "DD/MM/YYYY") => {
+  const formatDate = (date: string | Date, format: string = 'DD/MM/YYYY') => {
     return dayjs(date).locale(locale).format(format);
   };
 
   const formatDateTime = (date: string | Date) => {
-    return dayjs(date).locale(locale).format("DD/MM/YYYY HH:mm");
+    return dayjs(date).locale(locale).format('DD/MM/YYYY HH:mm');
   };
 
   const formatRelative = (date: string | Date) => {
@@ -1274,11 +1274,11 @@ export function useFormatDate() {
 
 ```tsx
 // hooks/use-fullscreen-container.ts
-"use client";
+'use client';
 
-import { useContext } from "react";
+import { useContext } from 'react';
 
-import { FullscreenContext } from "@/providers/fullscreen-provider";
+import { FullscreenContext } from '@/providers/fullscreen-provider';
 
 export function useFullscreenContainer() {
   const context = useContext(FullscreenContext);
@@ -1296,29 +1296,29 @@ The codebase uses **native URLSearchParams** for query parameter management (not
 
 ```tsx
 // features/portal/_hooks/use-portal-filter.tsx
-"use client";
-"use memo";
+'use client';
+'use memo';
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParams } from 'next/navigation';
 
-import { useNavigation } from "@/hooks/use-navigation";
+import { useNavigation } from '@/hooks/use-navigation';
 
 export function usePortalFilter() {
   const searchParams = useSearchParams();
   const { navigate } = useNavigation();
 
   // Get current filter values
-  const search = searchParams.get("search") || "";
-  const category = searchParams.get("category") || "all";
-  const status = searchParams.get("status") || "all";
-  const page = parseInt(searchParams.get("page") || "1", 10);
+  const search = searchParams.get('search') || '';
+  const category = searchParams.get('category') || 'all';
+  const status = searchParams.get('status') || 'all';
+  const page = parseInt(searchParams.get('page') || '1', 10);
 
   // Update search params helper
   const updateSearchParams = (updates: Record<string, string | null>) => {
     const params = new URLSearchParams(searchParams.toString());
 
     Object.entries(updates).forEach(([key, value]) => {
-      if (value === null || value === "") {
+      if (value === null || value === '') {
         params.delete(key);
       } else {
         params.set(key, value);
@@ -1330,15 +1330,15 @@ export function usePortalFilter() {
 
   // Individual setters
   const setSearch = (value: string) => {
-    updateSearchParams({ search: value, page: "1" }); // Reset to page 1
+    updateSearchParams({ search: value, page: '1' }); // Reset to page 1
   };
 
   const setCategory = (value: string) => {
-    updateSearchParams({ category: value, page: "1" });
+    updateSearchParams({ category: value, page: '1' });
   };
 
   const setStatus = (value: string) => {
-    updateSearchParams({ status: value, page: "1" });
+    updateSearchParams({ status: value, page: '1' });
   };
 
   const setPage = (value: number) => {
@@ -1346,7 +1346,7 @@ export function usePortalFilter() {
   };
 
   const clearFilters = () => {
-    navigate("?", { scroll: false }); // Clear all params
+    navigate('?', { scroll: false }); // Clear all params
   };
 
   return {
@@ -1371,9 +1371,9 @@ export function usePortalFilter() {
 
 ```tsx
 // features/portal/index.tsx
-"use client";
+'use client';
 
-import { usePortalFilter } from "./_hooks/use-portal-filter";
+import { usePortalFilter } from './_hooks/use-portal-filter';
 
 export default function PortalPage() {
   const filters = usePortalFilter();
@@ -1417,18 +1417,18 @@ The project uses MUI X DataGrid with custom pagination and locale support.
 
 ```tsx
 // components/table/index.tsx
-"use client";
+'use client';
 
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { DataGrid, GridColDef } from '@mui/x-data-grid';
 
-import { useFullscreenContainer } from "@/hooks/use-fullscreen-container";
+import { useFullscreenContainer } from '@/hooks/use-fullscreen-container';
 import {
   useTranslations,
   useTranslationsContext,
-} from "@/providers/translation-provider/client";
+} from '@/providers/translation-provider/client';
 
-import { CustomSortIcon } from "./custom-sort-icon";
-import { thaiLocaleText } from "./utils";
+import { CustomSortIcon } from './custom-sort-icon';
+import { thaiLocaleText } from './utils';
 
 interface TableProps {
   columns: GridColDef[];
@@ -1451,7 +1451,7 @@ export function Table({
   onPageSizeChange,
   loading = false,
 }: TableProps) {
-  const tableT = useTranslations("table");
+  const tableT = useTranslations('table');
   const { locale } = useTranslationsContext();
   const container = useFullscreenContainer();
 
@@ -1470,7 +1470,7 @@ export function Table({
       rowCount={total}
       pageSizeOptions={[10, 25, 50, 100]}
       disableRowSelectionOnClick
-      localeText={locale === "th" ? thaiLocaleText : undefined}
+      localeText={locale === 'th' ? thaiLocaleText : undefined}
       slots={{
         columnSortedAscendingIcon: CustomSortIcon,
         columnSortedDescendingIcon: CustomSortIcon,
@@ -1481,11 +1481,11 @@ export function Table({
         },
       }}
       sx={{
-        "& .MuiDataGrid-cell:focus": {
-          outline: "none",
+        '& .MuiDataGrid-cell:focus': {
+          outline: 'none',
         },
-        "& .MuiDataGrid-columnHeader:focus": {
-          outline: "none",
+        '& .MuiDataGrid-columnHeader:focus': {
+          outline: 'none',
         },
       }}
     />
@@ -1497,14 +1497,14 @@ export function Table({
 
 ```tsx
 // components/table/custom-pagination.tsx
-import Box from "@mui/material/Box";
-import MenuItem from "@mui/material/MenuItem";
-import Pagination from "@mui/material/Pagination";
-import Select from "@mui/material/Select";
-import Typography from "@mui/material/Typography";
+import Box from '@mui/material/Box';
+import MenuItem from '@mui/material/MenuItem';
+import Pagination from '@mui/material/Pagination';
+import Select from '@mui/material/Select';
+import Typography from '@mui/material/Typography';
 
-import { useFullscreenContainer } from "@/hooks/use-fullscreen-container";
-import { useTranslations } from "@/providers/translation-provider/client";
+import { useFullscreenContainer } from '@/hooks/use-fullscreen-container';
+import { useTranslations } from '@/providers/translation-provider/client';
 
 interface CustomPaginationProps {
   page: number;
@@ -1521,7 +1521,7 @@ export function CustomPagination({
   onPageChange,
   onPageSizeChange,
 }: CustomPaginationProps) {
-  const tableT = useTranslations("table");
+  const tableT = useTranslations('table');
   const container = useFullscreenContainer();
 
   const pageCount = Math.ceil(total / pageSize);
@@ -1530,8 +1530,8 @@ export function CustomPagination({
 
   const displayText =
     total === 0
-      ? tableT("pagination-empty")
-      : tableT("pagination", { start, end, total });
+      ? tableT('pagination-empty')
+      : tableT('pagination', { start, end, total });
 
   return (
     <Box
@@ -1580,11 +1580,11 @@ export function CustomPagination({
 
 ```typescript
 // src/proxy.ts
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-import { AppConfig } from "./app-config";
-import { TOKEN_COOKIE_NAME } from "./constant/common";
+import { AppConfig } from './app-config';
+import { TOKEN_COOKIE_NAME } from './constant/common';
 
 const basePath = AppConfig.BASE_PATH;
 
@@ -1597,7 +1597,7 @@ export async function proxy(request: NextRequest) {
   // Redirect to login if no token
   if (!token && isBasePathRoute) {
     const loginUrl = new URL(`${basePath}/login`, request.url);
-    loginUrl.searchParams.set("redirect", pathname);
+    loginUrl.searchParams.set('redirect', pathname);
     return NextResponse.redirect(loginUrl);
   }
 
@@ -1619,7 +1619,7 @@ export const config = {
      * - favicon.ico (favicon file)
      * - public files (public folder)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };
 ```
@@ -1628,12 +1628,12 @@ export const config = {
 
 ```tsx
 // app/(main)/layout.tsx
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
-import { AppConfig } from "app-config";
+import { AppConfig } from 'app-config';
 
-import { TOKEN_COOKIE_NAME } from "@/constant/common";
+import { TOKEN_COOKIE_NAME } from '@/constant/common';
 
 export default async function MainLayout({ children }) {
   const cookieStore = await cookies();
@@ -1659,7 +1659,7 @@ export default async function MainLayout({ children }) {
 // next.config.ts
 const nextConfig: NextConfig = {
   reactCompiler: {
-    compilationMode: "annotation", // Only compile components with 'use memo'
+    compilationMode: 'annotation', // Only compile components with 'use memo'
   },
 };
 ```
@@ -1684,8 +1684,8 @@ const nextConfig: NextConfig = {
 **Example:**
 
 ```tsx
-"use client";
-"use memo"; // React Compiler opt-in
+'use client';
+'use memo'; // React Compiler opt-in
 
 export function ExpensiveDataTable({ data }) {
   // Automatically memoized by React Compiler
@@ -1701,10 +1701,10 @@ export function ExpensiveDataTable({ data }) {
 ### Code Splitting
 
 ```tsx
-import dynamic from "next/dynamic";
+import dynamic from 'next/dynamic';
 
 // Dynamic import with loading state
-const HeavyChart = dynamic(() => import("@/components/heavy-chart"), {
+const HeavyChart = dynamic(() => import('@/components/heavy-chart'), {
   loading: () => <p>Loading chart...</p>,
   ssr: false, // Disable SSR for client-only components
 });
@@ -1722,7 +1722,7 @@ export default function Dashboard() {
 ### Image Optimization
 
 ```tsx
-import Image from "next/image";
+import Image from 'next/image';
 
 export function ProductImage({ src, alt }) {
   return (
@@ -1747,20 +1747,20 @@ export function ProductImage({ src, alt }) {
 
 ```typescript
 // vitest.config.ts
-import react from "@vitejs/plugin-react";
-import path from "path";
-import { defineConfig } from "vitest/config";
+import react from '@vitejs/plugin-react';
+import path from 'path';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
-    setupFiles: ["./test/setup.ts"],
+    environment: 'jsdom',
+    setupFiles: ['./test/setup.ts'],
     globals: true,
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      '@': path.resolve(__dirname, './src'),
     },
   },
 });
@@ -1770,9 +1770,9 @@ export default defineConfig({
 
 ```typescript
 // test/setup.ts
-import "@testing-library/jest-dom";
-import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import '@testing-library/jest-dom';
+import { cleanup } from '@testing-library/react';
+import { afterEach } from 'vitest';
 
 afterEach(() => {
   cleanup();
@@ -1783,28 +1783,28 @@ afterEach(() => {
 
 ```tsx
 // components/button.test.tsx
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
-import { Button } from "./button";
+import { Button } from './button';
 
-describe("Button", () => {
-  it("renders with text", () => {
+describe('Button', () => {
+  it('renders with text', () => {
     render(<Button>Click me</Button>);
-    expect(screen.getByText("Click me")).toBeInTheDocument();
+    expect(screen.getByText('Click me')).toBeInTheDocument();
   });
 
-  it("calls onClick when clicked", () => {
+  it('calls onClick when clicked', () => {
     const handleClick = vi.fn();
     render(<Button onClick={handleClick}>Click me</Button>);
 
-    fireEvent.click(screen.getByText("Click me"));
+    fireEvent.click(screen.getByText('Click me'));
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  it("is disabled when disabled prop is true", () => {
+  it('is disabled when disabled prop is true', () => {
     render(<Button disabled>Click me</Button>);
-    expect(screen.getByText("Click me")).toBeDisabled();
+    expect(screen.getByText('Click me')).toBeDisabled();
   });
 });
 ```

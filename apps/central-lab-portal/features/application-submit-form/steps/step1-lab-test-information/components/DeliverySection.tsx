@@ -1,25 +1,25 @@
-import { useFormContext } from "react-hook-form";
+import { useFormContext } from 'react-hook-form';
 
 import {
   CheckboxGroupController,
   InputController,
   RadioGroupController,
-} from "@/components/form-controllers";
-import { FormGrid } from "@/components/form-grid";
-import { Checkbox } from "@/components/ui/checkbox";
-import { CollapsibleSection } from "@/components/ui/collapsible-section";
-import { FieldLabel } from "@/components/ui/field";
-import { RadioGroupItem } from "@/components/ui/radio-group";
+} from '@/components/form-controllers';
+import { FormGrid } from '@/components/form-grid';
+import { Checkbox } from '@/components/ui/checkbox';
+import { CollapsibleSection } from '@/components/ui/collapsible-section';
+import { FieldLabel } from '@/components/ui/field';
+import { RadioGroupItem } from '@/components/ui/radio-group';
 import {
   byPostOptions,
   requiredReportInOptions,
   trInformOptions,
-} from "@/features/application-submit-form/form-options";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
+} from '@/features/application-submit-form/form-options';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
 
 export const DeliverySection = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const byPost = watch("step1LabTestInformation.byPost");
+  const byPost = watch('step1LabTestInformation.byPost');
 
   return (
     <CollapsibleSection title='Test Report' defaultOpen>
@@ -105,7 +105,7 @@ export const DeliverySection = () => {
           </RadioGroupController>
         </FormGrid>
 
-        {byPost === "other" && (
+        {byPost === 'other' && (
           <InputController
             name='step1LabTestInformation.byPostAddress'
             control={control}

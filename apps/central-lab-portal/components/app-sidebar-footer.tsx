@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { type Route } from "next";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { type Route } from 'next';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useTransition } from 'react';
 
 import {
   Check,
@@ -15,11 +15,11 @@ import {
   Settings as SettingsIcon,
   Sun,
   User as UserIcon,
-} from "lucide-react";
-import { useTheme } from "next-themes";
+} from 'lucide-react';
+import { useTheme } from 'next-themes';
 
-import { logout } from "@/app/actions/auth";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { logout } from '@/app/actions/auth';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,19 +29,19 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from '@/components/ui/dropdown-menu';
 import {
   SidebarFooter,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { userMenuItems } from "@/data/navigation";
-import { setLocale } from "@/lib/cookies";
-import { type Locale, i18n, localeConfig } from "@/lib/i18n";
-import { useTranslation } from "@/providers/locale-context";
-import { User } from "@/types/user";
+} from '@/components/ui/sidebar';
+import { userMenuItems } from '@/data/navigation';
+import { setLocale } from '@/lib/cookies';
+import { type Locale, i18n, localeConfig } from '@/lib/i18n';
+import { useTranslation } from '@/providers/locale-context';
+import { User } from '@/types/user';
 
 interface AppSidebarFooterProps {
   user?: User;
@@ -58,7 +58,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   };
 
   const handleThemeToggle = () => {
-    const newMode = resolvedTheme === "dark" ? "light" : "dark";
+    const newMode = resolvedTheme === 'dark' ? 'light' : 'dark';
     setTheme(newMode);
   };
 
@@ -70,9 +70,9 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   };
 
   const defaultUser = {
-    name: user?.name || "Demo User",
-    email: user?.email || "demo@example.com",
-    avatar: user?.avatar || "",
+    name: user?.name || 'Demo User',
+    email: user?.email || 'demo@example.com',
+    avatar: user?.avatar || '',
   };
 
   return (
@@ -90,7 +90,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
             >
               <Avatar
                 className={
-                  state === "collapsed" ? "h-10 w-10 rounded-lg" : "h-8 w-8 rounded-lg"
+                  state === 'collapsed' ? 'h-10 w-10 rounded-lg' : 'h-8 w-8 rounded-lg'
                 }
               >
                 <AvatarImage src={defaultUser.avatar} alt={defaultUser.name} />
@@ -98,7 +98,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                   <UserIcon />
                 </AvatarFallback>
               </Avatar>
-              {state !== "collapsed" && (
+              {state !== 'collapsed' && (
                 <>
                   <div className='flex flex-col flex-1 text-left text-base leading-tight justify-center'>
                     <span className='truncate font-semibold'>{defaultUser.name}</span>
@@ -115,7 +115,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               sideOffset={4}
             >
               {userMenuItems.map((item) =>
-                item.title === "Logout" ? (
+                item.title === 'Logout' ? (
                   <DropdownMenuItem
                     key={item.href}
                     onClick={handleLogout}
@@ -129,8 +129,8 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                     key={item.href}
                     render={<Link href={item.href as Route} />}
                   >
-                    {item.title === "Profile" && <UserIcon className='size-4' />}
-                    {item.title === "Account Settings" && (
+                    {item.title === 'Profile' && <UserIcon className='size-4' />}
+                    {item.title === 'Account Settings' && (
                       <SettingsIcon className='size-4' />
                     )}
                     {item.title}
@@ -142,12 +142,12 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
 
               {/* Theme Toggle */}
               <DropdownMenuItem onClick={handleThemeToggle} className='cursor-pointer'>
-                {resolvedTheme === "dark" ? (
+                {resolvedTheme === 'dark' ? (
                   <Moon className='size-4' />
                 ) : (
                   <Sun className='size-4' />
                 )}
-                {resolvedTheme === "dark" ? "Dark Mode" : "Light Mode"}
+                {resolvedTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}
               </DropdownMenuItem>
 
               {/* Language Switcher */}
@@ -176,7 +176,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
 
               {/* Help & Support */}
               <DropdownMenuItem
-                render={<Link href={"/help" as Route} />}
+                render={<Link href={'/help' as Route} />}
                 className='cursor-pointer'
               >
                 <HelpCircle className='size-4' />

@@ -1,9 +1,9 @@
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 
-import { Skeleton } from "@/components/ui/skeleton";
-import { getApplicationById } from "@/features/portal/actions/detail";
-import { ApplicationDetailContent } from "@/features/portal/components/application-detail-content";
+import { Skeleton } from '@/components/ui/skeleton';
+import { getApplicationById } from '@/features/portal/actions/detail';
+import { ApplicationDetailContent } from '@/features/portal/components/application-detail-content';
 
 interface ApplicationDetailPageProps {
   params: Promise<{ id: string }>;
@@ -14,7 +14,7 @@ async function ApplicationDetailLoader({ id }: { id: string }) {
   try {
     application = await getApplicationById(id);
   } catch (error) {
-    console.error("Failed to fetch application:", error);
+    console.error('Failed to fetch application:', error);
     notFound();
   }
 

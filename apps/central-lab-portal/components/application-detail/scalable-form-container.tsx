@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
 interface ScalableFormContainerProps {
   children: React.ReactNode;
@@ -61,10 +61,10 @@ export const ScalableFormContainer = ({
   return (
     <div
       ref={containerRef}
-      className={cn("w-full overflow-hidden flex justify-center", className)}
+      className={cn('w-full overflow-hidden flex justify-center', className)}
       style={{
-        height: containerHeight !== undefined ? `${containerHeight}px` : "auto",
-        transition: "height 0.1s ease-out",
+        height: containerHeight !== undefined ? `${containerHeight}px` : 'auto',
+        transition: 'height 0.1s ease-out',
       }}
     >
       <div
@@ -73,8 +73,8 @@ export const ScalableFormContainer = ({
           width: `${baseWidth}px`,
           minWidth: `${baseWidth}px`,
           transform: `scale(${scale})`,
-          transformOrigin: "top center",
-          transition: "transform 0.1s ease-out",
+          transformOrigin: 'top center',
+          transition: 'transform 0.1s ease-out',
         }}
       >
         {children}

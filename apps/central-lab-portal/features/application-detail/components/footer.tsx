@@ -1,5 +1,5 @@
-import DisplayCheckboxField from "@/components/application-detail/display-checkbox-field";
-import { cn } from "@/lib/utils";
+import DisplayCheckboxField from '@/components/application-detail/display-checkbox-field';
+import { cn } from '@/lib/utils';
 
 const BlackEmptyLine = () => {
   return <div className='border-b border-black w-10 h-4' />;
@@ -20,7 +20,7 @@ export default function ApplicationDetailFooter({
         หลังจากได้รับใบรายงานผลทดสอบ
       </div>
 
-      <div className={cn("cla-review-form-section-field-label", "flex")}>
+      <div className={cn('cla-review-form-section-field-label', 'flex')}>
         {/* Column 1: Sent by - 30% width */}
         <div className='w-[30%] px-2 py-2 flex flex-col justify-between border-r border-black'>
           <div className='space-y-1 mt-6'>
@@ -35,7 +35,7 @@ export default function ApplicationDetailFooter({
               </div>
             </div>
             <div
-              className={cn("text-center italic", "cla-review-form-section-field-label")}
+              className={cn('text-center italic', 'cla-review-form-section-field-label')}
             >
               (ชื่อ-นามสกุล ตัวบรรจง)
             </div>
@@ -60,8 +60,8 @@ export default function ApplicationDetailFooter({
         <div className='w-[30%] px-2 py-2 flex flex-col'>
           <div
             className={cn(
-              "cla-review-form-section-field-label",
-              "text-center font-bold mb-2 underline"
+              'cla-review-form-section-field-label',
+              'text-center font-bold mb-2 underline'
             )}
           >
             Staff only
@@ -89,15 +89,15 @@ export default function ApplicationDetailFooter({
         <div className='w-[40%] px-2 py-2 flex flex-col'>
           <div
             className={cn(
-              "cla-review-form-section-field-label",
-              "text-center font-bold underline mb-2"
+              'cla-review-form-section-field-label',
+              'text-center font-bold underline mb-2'
             )}
           >
             ทบทวนคำขอรับบริการ
           </div>
           <div
             className='grid gap-x-2 gap-y-1 mb-2'
-            style={{ gridTemplateColumns: "1.4fr 0.6fr" }}
+            style={{ gridTemplateColumns: '1.4fr 0.6fr' }}
           >
             <DisplayCheckboxField label='สามารถให้บริการได้ทั้งหมด' isSelected={false} />
             <DisplayCheckboxField label='ไม่สามารถให้บริการได้' isSelected={false} />

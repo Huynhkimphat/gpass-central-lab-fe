@@ -1,9 +1,9 @@
-import Image from "@/components/image";
-import { cn } from "@/lib/utils";
+import Image from '@/components/image';
+import { cn } from '@/lib/utils';
 
 export default function CentralLabInfo({ className }: { className?: string }) {
   return (
-    <div className={cn("flex flex-col md:flex-row items-start gap-5", className)}>
+    <div className={cn('flex flex-col md:flex-row items-start gap-5', className)}>
       <Image
         internalAsset
         src={`/assets/central-lab-logo.png`}

@@ -1,17 +1,17 @@
-import { useFormContext } from "react-hook-form";
+import { useFormContext } from 'react-hook-form';
 
-import { InputController, MaskedInputController } from "@/components/form-controllers";
-import { FormGrid } from "@/components/form-grid";
-import { CollapsibleSection } from "@/components/ui/collapsible-section";
+import { InputController, MaskedInputController } from '@/components/form-controllers';
+import { FormGrid } from '@/components/form-grid';
+import { CollapsibleSection } from '@/components/ui/collapsible-section';
 import {
   MaskedFaxNumberInput,
   MaskedPhoneNumberInput,
-} from "@/components/ui/masked-input";
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
+} from '@/components/ui/masked-input';
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
 
 export const ContactPersonSection = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const trInform = watch("step1LabTestInformation.trInform");
+  const trInform = watch('step1LabTestInformation.trInform');
 
   return (
     <CollapsibleSection title='Contact Person' defaultOpen>
@@ -45,7 +45,7 @@ export const ContactPersonSection = () => {
           control={control}
           component={MaskedFaxNumberInput}
           label='Fax'
-          required={trInform === "fax"}
+          required={trInform === 'fax'}
           placeholder='Enter fax number'
         />
 
@@ -61,7 +61,7 @@ export const ContactPersonSection = () => {
           name='step1LabTestInformation.contactPersonLineId'
           control={control}
           label='LINE ID'
-          required={trInform === "line"}
+          required={trInform === 'line'}
           placeholder='Enter LINE ID'
         />
 
@@ -69,7 +69,7 @@ export const ContactPersonSection = () => {
           name='step1LabTestInformation.contactPersonEmail'
           control={control}
           label='E-mail'
-          required={trInform === "email"}
+          required={trInform === 'email'}
           type='email'
           placeholder='Enter email address'
         />

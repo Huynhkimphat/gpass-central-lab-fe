@@ -1,11 +1,11 @@
-"use server";
+'use server';
 
-import { cacheLife, revalidateTag } from "next/cache";
+import { cacheLife, revalidateTag } from 'next/cache';
 
-import { apiCentralLab } from "@/utils/api";
-import { fetchApi, getCookieContext } from "@/utils/fetch-api";
+import { apiCentralLab } from '@/utils/api';
+import { fetchApi, getCookieContext } from '@/utils/fetch-api';
 
-import { ApplicationData } from "../type";
+import { ApplicationData } from '../type';
 
 /**
  * Get single application details by ID
@@ -15,24 +15,24 @@ export async function getApplicationById(id: string) {
 }
 
 async function getApplicationDetailByIdCached(id: string) {
-  "use cache";
-  cacheLife("seconds");
+  'use cache';
+  cacheLife('seconds');
 
-  const url = apiCentralLab(`/applications/${id}`, "v1");
+  const url = apiCentralLab(`/applications/${id}`, 'v1');
   const response = await fetchApi<{ message: string; data: ApplicationData }>(url, {
-    method: "GET",
+    method: 'GET',
     cacheTags: [`application-detail-${id}`],
-    logLabel: "ApplicationDetail",
+    logLabel: 'ApplicationDetail',
   });
 
   if (!response) {
-    throw new Error("Failed to fetch application details");
+    throw new Error('Failed to fetch application details');
   }
 
   return response.data;
 }
 
 export const revalidateApplicationDetailById = async (id: string) => {
-  "use server";
+  'use server';
   revalidateTag(`application-detail-${id}`, { expire: 0 });
 };

@@ -1,24 +1,24 @@
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import { Suspense } from "react";
+import type { Metadata } from 'next';
+import { Poppins } from 'next/font/google';
+import { Suspense } from 'react';
 
-import { ThemeProvider } from "@/components/theme-provider";
-import ConfigWrapper from "@/providers/config-wrapper";
-import LocaleWrapper from "@/providers/locale-wrapper";
+import { ThemeProvider } from '@/components/theme-provider';
+import ConfigWrapper from '@/providers/config-wrapper';
+import LocaleWrapper from '@/providers/locale-wrapper';
 
-import "./globals.css";
+import './globals.css';
 
 const poppins = Poppins({
-  weight: ["300", "400", "500", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-poppins",
+  weight: ['300', '400', '500', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-poppins',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
-  title: "Central Lab Portal",
-  description: "Central Laboratory Portal for Quality Control",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
+  title: 'Central Lab Portal',
+  description: 'Central Laboratory Portal for Quality Control',
 };
 
 interface LayoutProps {

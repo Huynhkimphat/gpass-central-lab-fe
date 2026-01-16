@@ -1,6 +1,6 @@
-import { type ThemeOptions, createTheme } from "@mui/material/styles";
+import { type ThemeOptions, createTheme } from '@mui/material/styles';
 
-import { breakpoints, spacing, typography } from "./theme-tokens";
+import { breakpoints, spacing, typography } from './theme-tokens';
 
 /**
  * Government UI Theme Configuration
@@ -31,71 +31,71 @@ import { breakpoints, spacing, typography } from "./theme-tokens";
 const governmentColors = {
   // Primary: Professional blue (accessible on white)
   primary: {
-    main: "hsl(214 84% 35%)", // #1565C0 - Contrast ratio: 7.47:1
-    light: "hsl(214 80% 45%)", // #1976D2 - Contrast ratio: 5.23:1
-    dark: "hsl(214 85% 25%)", // #0D47A1 - Contrast ratio: 11.58:1
-    contrastText: "#ffffff",
+    main: 'hsl(214 84% 35%)', // #1565C0 - Contrast ratio: 7.47:1
+    light: 'hsl(214 80% 45%)', // #1976D2 - Contrast ratio: 5.23:1
+    dark: 'hsl(214 85% 25%)', // #0D47A1 - Contrast ratio: 11.58:1
+    contrastText: '#ffffff',
   },
   // Secondary: Teal for actions (trustworthy, professional)
   secondary: {
-    main: "hsl(183 80% 29%)", // #0E7C7B - Contrast ratio: 6.12:1
-    light: "hsl(183 80% 39%)", // #1BA1A0 - Contrast ratio: 4.14:1
-    dark: "hsl(183 85% 20%)", // #095756 - Contrast ratio: 9.87:1
-    contrastText: "#ffffff",
+    main: 'hsl(183 80% 29%)', // #0E7C7B - Contrast ratio: 6.12:1
+    light: 'hsl(183 80% 39%)', // #1BA1A0 - Contrast ratio: 4.14:1
+    dark: 'hsl(183 85% 20%)', // #095756 - Contrast ratio: 9.87:1
+    contrastText: '#ffffff',
   },
   // Error: High-visibility red for critical alerts
   error: {
-    main: "hsl(4 90% 40%)", // #C62828 - Contrast ratio: 7.26:1
-    light: "hsl(4 85% 50%)", // #E53935 - Contrast ratio: 5.04:1
-    dark: "hsl(4 95% 30%)", // #9A1B1B - Contrast ratio: 10.82:1
-    contrastText: "#ffffff",
+    main: 'hsl(4 90% 40%)', // #C62828 - Contrast ratio: 7.26:1
+    light: 'hsl(4 85% 50%)', // #E53935 - Contrast ratio: 5.04:1
+    dark: 'hsl(4 95% 30%)', // #9A1B1B - Contrast ratio: 10.82:1
+    contrastText: '#ffffff',
   },
   // Warning: Amber for important notices
   warning: {
-    main: "hsl(36 95% 45%)", // #E68A00 - Contrast ratio: 4.87:1
-    light: "hsl(36 100% 50%)", // #FF9800 - Contrast ratio: 3.94:1
-    dark: "hsl(36 100% 35%)", // #B37000 - Contrast ratio: 6.71:1
-    contrastText: "#000000",
+    main: 'hsl(36 95% 45%)', // #E68A00 - Contrast ratio: 4.87:1
+    light: 'hsl(36 100% 50%)', // #FF9800 - Contrast ratio: 3.94:1
+    dark: 'hsl(36 100% 35%)', // #B37000 - Contrast ratio: 6.71:1
+    contrastText: '#000000',
   },
   // Info: Blue for informational messages
   info: {
-    main: "hsl(199 92% 38%)", // #0277BD - Contrast ratio: 6.28:1
-    light: "hsl(199 92% 48%)", // #03A9F4 - Contrast ratio: 4.21:1
-    dark: "hsl(199 95% 28%)", // #01558A - Contrast ratio: 9.45:1
-    contrastText: "#ffffff",
+    main: 'hsl(199 92% 38%)', // #0277BD - Contrast ratio: 6.28:1
+    light: 'hsl(199 92% 48%)', // #03A9F4 - Contrast ratio: 4.21:1
+    dark: 'hsl(199 95% 28%)', // #01558A - Contrast ratio: 9.45:1
+    contrastText: '#ffffff',
   },
   // Success: Green for positive states
   success: {
-    main: "hsl(122 41% 38%)", // #2E7D32 - Contrast ratio: 5.93:1
-    light: "hsl(122 39% 48%)", // #43A047 - Contrast ratio: 4.18:1
-    dark: "hsl(122 45% 28%)", // #1B5E20 - Contrast ratio: 8.91:1
-    contrastText: "#ffffff",
+    main: 'hsl(122 41% 38%)', // #2E7D32 - Contrast ratio: 5.93:1
+    light: 'hsl(122 39% 48%)', // #43A047 - Contrast ratio: 4.18:1
+    dark: 'hsl(122 45% 28%)', // #1B5E20 - Contrast ratio: 8.91:1
+    contrastText: '#ffffff',
   },
   // Brand: Professional blue shades (same as primary for government)
   brand: {
-    50: "hsl(214, 100%, 97%)",
-    100: "hsl(214, 95%, 92%)",
-    200: "hsl(214, 90%, 85%)",
-    300: "hsl(214, 87%, 72%)",
-    400: "hsl(214, 80%, 45%)",
-    500: "hsl(214, 84%, 35%)",
-    600: "hsl(214, 85%, 25%)",
-    700: "hsl(214, 87%, 20%)",
-    800: "hsl(214, 90%, 15%)",
-    900: "hsl(214, 95%, 10%)",
+    50: 'hsl(214, 100%, 97%)',
+    100: 'hsl(214, 95%, 92%)',
+    200: 'hsl(214, 90%, 85%)',
+    300: 'hsl(214, 87%, 72%)',
+    400: 'hsl(214, 80%, 45%)',
+    500: 'hsl(214, 84%, 35%)',
+    600: 'hsl(214, 85%, 25%)',
+    700: 'hsl(214, 87%, 20%)',
+    800: 'hsl(214, 90%, 15%)',
+    900: 'hsl(214, 95%, 10%)',
   },
   // Neutral: Government-appropriate grayscale
   neutral: {
-    50: "hsl(210, 20%, 98%)",
-    100: "hsl(210, 20%, 96%)",
-    200: "hsl(210, 20%, 92%)",
-    300: "hsl(210, 14%, 84%)",
-    400: "hsl(220, 10%, 66%)",
-    500: "hsl(220, 10%, 46%)",
-    600: "hsl(220, 13%, 34%)",
-    700: "hsl(220, 15%, 27%)",
-    800: "hsl(220, 26%, 17%)",
-    900: "hsl(220, 36%, 12%)",
+    50: 'hsl(210, 20%, 98%)',
+    100: 'hsl(210, 20%, 96%)',
+    200: 'hsl(210, 20%, 92%)',
+    300: 'hsl(210, 14%, 84%)',
+    400: 'hsl(220, 10%, 66%)',
+    500: 'hsl(220, 10%, 46%)',
+    600: 'hsl(220, 13%, 34%)',
+    700: 'hsl(220, 15%, 27%)',
+    800: 'hsl(220, 26%, 17%)',
+    900: 'hsl(220, 36%, 12%)',
   },
 };
 
@@ -112,16 +112,16 @@ const governmentTypography = {
   fontSize: 16,
   // Enhanced body styles for government content
   body1: {
-    fontSize: "1rem", // 16px
+    fontSize: '1rem', // 16px
     fontWeight: 400,
     lineHeight: 1.6, // Increased for better readability
-    letterSpacing: "0.5px",
+    letterSpacing: '0.5px',
   },
   body2: {
-    fontSize: "0.875rem", // 14px
+    fontSize: '0.875rem', // 14px
     fontWeight: 400,
     lineHeight: 1.5,
-    letterSpacing: "0.25px",
+    letterSpacing: '0.25px',
   },
 };
 
@@ -139,27 +139,27 @@ export function createGovernmentTheme(
   return createTheme({
     colorSchemes: { light: true, dark: true },
     cssVariables: {
-      cssVarPrefix: "gov",
-      colorSchemeSelector: "class",
+      cssVarPrefix: 'gov',
+      colorSchemeSelector: 'class',
     },
     palette: {
-      mode: "light",
+      mode: 'light',
       ...governmentColors,
       // High contrast mode adjustments
       ...(highContrast && {
         primary: {
-          main: "hsl(214 85% 25%)", // Darker for higher contrast
-          light: "hsl(214 84% 35%)",
-          dark: "hsl(214 90% 15%)",
-          contrastText: "#ffffff",
+          main: 'hsl(214 85% 25%)', // Darker for higher contrast
+          light: 'hsl(214 84% 35%)',
+          dark: 'hsl(214 90% 15%)',
+          contrastText: '#ffffff',
         },
         background: {
-          default: "#ffffff",
-          paper: "#ffffff",
+          default: '#ffffff',
+          paper: '#ffffff',
         },
         text: {
-          primary: "#000000",
-          secondary: "rgba(0, 0, 0, 0.75)",
+          primary: '#000000',
+          secondary: 'rgba(0, 0, 0, 0.75)',
         },
       }),
       ...options?.palette,
@@ -186,24 +186,24 @@ export function createGovernmentTheme(
         },
         styleOverrides: {
           root: {
-            textTransform: "none",
+            textTransform: 'none',
             fontWeight: 600, // Stronger weight for better readability
             borderRadius: 8,
             paddingLeft: 24,
             paddingRight: 24,
             minHeight: 44, // WCAG 2.2 minimum touch target
             // Enhanced focus indicator (WCAG 2.2)
-            "&:focus-visible": {
-              outline: "3px solid",
-              outlineColor: "currentColor",
-              outlineOffset: "2px",
+            '&:focus-visible': {
+              outline: '3px solid',
+              outlineColor: 'currentColor',
+              outlineOffset: '2px',
             },
           },
           sizeLarge: {
             minHeight: 48,
             paddingTop: 12,
             paddingBottom: 12,
-            fontSize: "1rem",
+            fontSize: '1rem',
           },
           sizeMedium: {
             minHeight: 44,
@@ -214,7 +214,7 @@ export function createGovernmentTheme(
             minHeight: 36,
             paddingTop: 8,
             paddingBottom: 8,
-            fontSize: "0.875rem",
+            fontSize: '0.875rem',
             paddingLeft: 16,
             paddingRight: 16,
           },
@@ -226,10 +226,10 @@ export function createGovernmentTheme(
           root: {
             borderRadius: 8,
             padding: 12, // 24x24 minimum target with icon
-            "&:focus-visible": {
-              outline: "3px solid",
-              outlineColor: "currentColor",
-              outlineOffset: "2px",
+            '&:focus-visible': {
+              outline: '3px solid',
+              outlineColor: 'currentColor',
+              outlineOffset: '2px',
             },
           },
         },
@@ -238,16 +238,16 @@ export function createGovernmentTheme(
       MuiCard: {
         defaultProps: {
           elevation: 0,
-          variant: "outlined",
+          variant: 'outlined',
         },
         styleOverrides: {
           root: {
             borderRadius: 8,
             borderWidth: 2, // Stronger border for better definition
-            "&:focus-visible": {
-              outline: "3px solid",
-              outlineColor: "primary.main",
-              outlineOffset: "2px",
+            '&:focus-visible': {
+              outline: '3px solid',
+              outlineColor: 'primary.main',
+              outlineOffset: '2px',
             },
           },
         },
@@ -276,30 +276,30 @@ export function createGovernmentTheme(
       // Text Fields - Government forms
       MuiTextField: {
         defaultProps: {
-          variant: "outlined",
-          size: "medium", // Medium for better touch targets
+          variant: 'outlined',
+          size: 'medium', // Medium for better touch targets
         },
       },
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
             borderRadius: 8,
-            "& .MuiOutlinedInput-notchedOutline": {
+            '& .MuiOutlinedInput-notchedOutline': {
               borderWidth: 2,
             },
-            "&:hover .MuiOutlinedInput-notchedOutline": {
+            '&:hover .MuiOutlinedInput-notchedOutline': {
               borderWidth: 2,
             },
-            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
               borderWidth: 3,
             },
-            "&.Mui-error .MuiOutlinedInput-notchedOutline": {
+            '&.Mui-error .MuiOutlinedInput-notchedOutline': {
               borderWidth: 2,
             },
           },
           input: {
             minHeight: 24, // Adequate input area
-            padding: "12px 14px", // Better spacing
+            padding: '12px 14px', // Better spacing
           },
         },
       },
@@ -313,8 +313,8 @@ export function createGovernmentTheme(
       // Select
       MuiSelect: {
         defaultProps: {
-          variant: "outlined",
-          size: "medium",
+          variant: 'outlined',
+          size: 'medium',
         },
       },
       // Dialogs
@@ -329,11 +329,11 @@ export function createGovernmentTheme(
       MuiLink: {
         styleOverrides: {
           root: {
-            textDecoration: "underline", // Always underline for accessibility
-            "&:focus-visible": {
-              outline: "3px solid",
-              outlineColor: "currentColor",
-              outlineOffset: "2px",
+            textDecoration: 'underline', // Always underline for accessibility
+            '&:focus-visible': {
+              outline: '3px solid',
+              outlineColor: 'currentColor',
+              outlineOffset: '2px',
               borderRadius: 2,
             },
           },
@@ -343,12 +343,12 @@ export function createGovernmentTheme(
       MuiTableCell: {
         styleOverrides: {
           root: {
-            borderBottom: "2px solid",
-            padding: "12px 16px",
+            borderBottom: '2px solid',
+            padding: '12px 16px',
           },
           head: {
             fontWeight: 700,
-            backgroundColor: "rgba(0, 0, 0, 0.04)",
+            backgroundColor: 'rgba(0, 0, 0, 0.04)',
           },
         },
       },
@@ -377,23 +377,23 @@ export function createGovernmentTheme(
       // CSS Baseline with government defaults
       MuiCssBaseline: {
         styleOverrides: {
-          "@layer mui, app": {},
+          '@layer mui, app': {},
           // Enhanced focus for all focusable elements
-          "*:focus-visible": {
-            outline: "3px solid",
-            outlineOffset: "2px",
+          '*:focus-visible': {
+            outline: '3px solid',
+            outlineOffset: '2px',
           },
           // Skip link for keyboard navigation
-          ".skip-link": {
-            position: "absolute",
-            top: "-40px",
+          '.skip-link': {
+            position: 'absolute',
+            top: '-40px',
             left: 0,
-            background: "#000000",
-            color: "#ffffff",
-            padding: "8px",
-            textDecoration: "none",
+            background: '#000000',
+            color: '#ffffff',
+            padding: '8px',
+            textDecoration: 'none',
             zIndex: 100,
-            "&:focus": {
+            '&:focus': {
               top: 0,
             },
           },

@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
 import {
   ColumnDef,
@@ -13,7 +13,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
-} from "@tanstack/react-table";
+} from '@tanstack/react-table';
 
 import {
   Table,
@@ -22,9 +22,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from '@/components/ui/table';
 
-import { DataTablePagination } from "./data-table-pagination";
+import { DataTablePagination } from './data-table-pagination';
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -68,7 +68,7 @@ export function DataTable<TData, TValue>({
       if (serverSide && onSortingChange) {
         // If it's a function, call it with the current state to get the new value
         const newValue =
-          typeof updaterOrValue === "function" ? updaterOrValue(sorting) : updaterOrValue;
+          typeof updaterOrValue === 'function' ? updaterOrValue(sorting) : updaterOrValue;
         onSortingChange(newValue);
       }
     },
@@ -77,7 +77,7 @@ export function DataTable<TData, TValue>({
       if (serverSide && onFilterChange) {
         // If it's a function, call it with the current state to get the new value
         const newValue =
-          typeof updaterOrValue === "function"
+          typeof updaterOrValue === 'function'
             ? updaterOrValue(columnFilters)
             : updaterOrValue;
         onFilterChange(newValue);
@@ -89,7 +89,7 @@ export function DataTable<TData, TValue>({
       ? (updaterOrValue) => {
           if (onPaginationChange) {
             const newValue =
-              typeof updaterOrValue === "function"
+              typeof updaterOrValue === 'function'
                 ? updaterOrValue(table.getState().pagination)
                 : updaterOrValue;
             onPaginationChange(newValue.pageIndex, newValue.pageSize);
@@ -134,7 +134,7 @@ export function DataTable<TData, TValue>({
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

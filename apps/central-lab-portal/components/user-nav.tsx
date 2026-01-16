@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { type Route } from "next";
-import Link from "next/link";
+import { type Route } from 'next';
+import Link from 'next/link';
 
-import { LogOut, Settings, User as UserIcon } from "lucide-react";
+import { LogOut, Settings, User as UserIcon } from 'lucide-react';
 
-import { logout } from "@/app/actions/auth";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { logout } from '@/app/actions/auth';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,8 +16,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { User } from "@/types/user";
+} from '@/components/ui/dropdown-menu';
+import { User } from '@/types/user';
 
 interface UserNavProps {
   user?: User;
@@ -25,18 +25,18 @@ interface UserNavProps {
 
 export function UserNav({ user }: UserNavProps) {
   const displayUser = user || {
-    name: "Demo User",
-    email: "demo@example.com",
-    avatar: "",
-    image: "",
+    name: 'Demo User',
+    email: 'demo@example.com',
+    avatar: '',
+    image: '',
   };
 
   const getInitials = (name?: string) => {
-    if (!name) return "U";
+    if (!name) return 'U';
     return name
-      .split(" ")
+      .split(' ')
       .map((n) => n[0])
-      .join("")
+      .join('')
       .toUpperCase()
       .slice(0, 2);
   };
@@ -51,7 +51,7 @@ export function UserNav({ user }: UserNavProps) {
         <Button variant='ghost' className='relative h-8 w-8 rounded-full'>
           <Avatar className='h-8 w-8'>
             <AvatarImage
-              src={displayUser.avatar || displayUser.image || ""}
+              src={displayUser.avatar || displayUser.image || ''}
               alt={displayUser.name || displayUser.email}
               referrerPolicy='no-referrer'
             />
@@ -63,7 +63,7 @@ export function UserNav({ user }: UserNavProps) {
         <DropdownMenuLabel className='font-normal'>
           <div className='flex flex-col space-y-1'>
             <p className='text-base font-medium leading-none'>
-              {displayUser.name || "User"}
+              {displayUser.name || 'User'}
             </p>
             <p className='text-sm leading-none text-muted-foreground'>
               {displayUser.email}
@@ -80,7 +80,7 @@ export function UserNav({ user }: UserNavProps) {
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link
-              href={"/settings" as Route}
+              href={'/settings' as Route}
               className='flex items-center cursor-pointer'
             >
               <Settings className='mr-2 h-4 w-4' />

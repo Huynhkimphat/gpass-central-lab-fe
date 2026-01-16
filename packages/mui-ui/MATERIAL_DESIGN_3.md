@@ -49,7 +49,7 @@ Following the [M3 Shape Scale](https://m3.material.io/styles/shape/shape-scale-t
 | `full`       | 9999px | Fully rounded - pills, FABs, toggle buttons                                   |
 
 ```typescript
-import { shapeTokens } from "@dt/mui-ui";
+import { shapeTokens } from '@dt/mui-ui';
 
 shapeTokens.none; // 0px   - Square corners
 shapeTokens.extraSmall; // 4px   - Chips, badges
@@ -77,7 +77,7 @@ shapeTokens.full; // 9999px - Pills, FABs, fully rounded
 Following M3's subtle elevation system:
 
 ```typescript
-import { elevationTokens } from "@dt/mui-ui/theme";
+import { elevationTokens } from '@dt/mui-ui/theme';
 
 elevationTokens.level0; // No shadow
 elevationTokens.level1; // Subtle elevation
@@ -94,7 +94,7 @@ elevationTokens.level5; // Highest elevation
 Colors use HSL format for better CSS variable manipulation:
 
 ```typescript
-import { colors, hslColors } from "@dt/mui-ui/theme";
+import { colors, hslColors } from '@dt/mui-ui/theme';
 
 // Raw HSL values (for CSS variables)
 hslColors.primary.DEFAULT; // "207 90% 54%"
@@ -117,7 +117,7 @@ Available color roles:
 8dp grid system (MUI default):
 
 ```typescript
-import { spacing } from "@dt/mui-ui/theme";
+import { spacing } from '@dt/mui-ui/theme';
 
 spacing; // 8 (base unit in pixels)
 ```
@@ -142,7 +142,7 @@ import Button from '@dt/mui-ui/components/button';
 ### Cards
 
 ```tsx
-import Card from "@mui/material/Card";
+import Card from '@mui/material/Card';
 
 // Default: elevation={0}, variant="outlined", borderRadius: 12px
 <Card>
@@ -155,7 +155,7 @@ import Card from "@mui/material/Card";
 ### Text Fields
 
 ```tsx
-import TextField from "@dt/mui-ui/components/text-field";
+import TextField from '@dt/mui-ui/components/text-field';
 
 // Default: variant="outlined", size="small", borderRadius: 12px
 <TextField label='Label' />;
@@ -164,7 +164,7 @@ import TextField from "@dt/mui-ui/components/text-field";
 ### Chips
 
 ```tsx
-import Chip from "@mui/material/Chip";
+import Chip from '@mui/material/Chip';
 
 // Default: borderRadius: 8px, fontWeight: 500
 <Chip label='Tag' />;
@@ -175,7 +175,7 @@ import Chip from "@mui/material/Chip";
 ### Basic Theme Usage
 
 ```tsx
-import ThemeProvider from "@dt/mui-ui/theme";
+import ThemeProvider from '@dt/mui-ui/theme';
 
 export default function App({ children }) {
   return <ThemeProvider>{children}</ThemeProvider>;
@@ -185,8 +185,8 @@ export default function App({ children }) {
 ### Using Design Tokens
 
 ```tsx
-import { elevationTokens, shapeTokens } from "@dt/mui-ui/theme";
-import Box from "@mui/material/Box";
+import { elevationTokens, shapeTokens } from '@dt/mui-ui/theme';
+import Box from '@mui/material/Box';
 
 function CustomCard() {
   return (
@@ -206,12 +206,12 @@ function CustomCard() {
 ### Custom Theme Extension
 
 ```tsx
-import { createAppTheme } from "@dt/mui-ui/theme";
+import { createAppTheme } from '@dt/mui-ui/theme';
 
 const customTheme = createAppTheme({
   palette: {
     primary: {
-      main: "#6750A4", // Custom primary color
+      main: '#6750A4', // Custom primary color
     },
   },
   components: {
@@ -310,7 +310,7 @@ Use the appropriate variant for each use case:
 Use design tokens for consistency:
 
 ```tsx
-import { shapeTokens } from "@dt/mui-ui/theme";
+import { shapeTokens } from '@dt/mui-ui/theme';
 
 <Box sx={{ borderRadius: `${shapeTokens.medium}px` }}>Consistent with theme</Box>;
 ```

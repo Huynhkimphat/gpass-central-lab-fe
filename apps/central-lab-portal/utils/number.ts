@@ -7,7 +7,7 @@ export const formatCurrency = (
 };
 
 export const formatNumber = (number: number = 0, decimalPlaces = 0) => {
-  return new Intl.NumberFormat("th-TH", {
+  return new Intl.NumberFormat('th-TH', {
     minimumFractionDigits: decimalPlaces,
     maximumFractionDigits: decimalPlaces,
   }).format(number);
@@ -24,10 +24,10 @@ export const getRandomInRange = ([min, max]: [number, number], step: number = 1)
 };
 
 export const formatFileSize = (bytes: number): string => {
-  if (bytes === 0) return "0 Bytes";
+  if (bytes === 0) return '0 Bytes';
 
   const k = 1024;
-  const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
+  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
 
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;

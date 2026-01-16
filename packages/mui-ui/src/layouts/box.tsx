@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import MuiBox, { type BoxProps as MuiBoxProps } from "@mui/material/Box";
+import MuiBox, { type BoxProps as MuiBoxProps } from '@mui/material/Box';
 
 export type BoxProps = MuiBoxProps;
 

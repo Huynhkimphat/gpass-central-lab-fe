@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
-import { useFormContext } from "react-hook-form";
+import { useFormContext } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
+import type { CentralLabApplicationData } from '@/features/application-submit-form/schema';
 
 export const TAX_FIELD_NAMES = [
-  "step1LabTestInformation.taxCompanyName",
-  "step1LabTestInformation.taxCompanyAddress",
-  "step1LabTestInformation.taxIdentificationNumber",
-  "step1LabTestInformation.branchName",
+  'step1LabTestInformation.taxCompanyName',
+  'step1LabTestInformation.taxCompanyAddress',
+  'step1LabTestInformation.taxIdentificationNumber',
+  'step1LabTestInformation.branchName',
 ] as const;
 
 export const useTaxInvoiceLogic = () => {
@@ -17,16 +17,16 @@ export const useTaxInvoiceLogic = () => {
   const [sameCompanyForTaxReport, setSameCompanyForTaxReport] = useState<boolean>(false);
 
   // Watch source fields for sync
-  const companyNameTh = watch("step1LabTestInformation.companyNameTh");
-  const companyAddressTh = watch("step1LabTestInformation.companyAddressTh");
+  const companyNameTh = watch('step1LabTestInformation.companyNameTh');
+  const companyAddressTh = watch('step1LabTestInformation.companyAddressTh');
 
   // Watch tax fields for "required" calculation
-  const taxCompanyName = watch("step1LabTestInformation.taxCompanyName");
-  const taxCompanyAddress = watch("step1LabTestInformation.taxCompanyAddress");
+  const taxCompanyName = watch('step1LabTestInformation.taxCompanyName');
+  const taxCompanyAddress = watch('step1LabTestInformation.taxCompanyAddress');
   const taxIdentificationNumber = watch(
-    "step1LabTestInformation.taxIdentificationNumber"
+    'step1LabTestInformation.taxIdentificationNumber'
   );
-  const branchName = watch("step1LabTestInformation.branchName");
+  const branchName = watch('step1LabTestInformation.branchName');
 
   const isTaxInfoRequired = Boolean(
     taxCompanyName?.trim() ||
@@ -38,10 +38,10 @@ export const useTaxInvoiceLogic = () => {
   // Sync logic
   useEffect(() => {
     if (sameCompanyForTaxReport) {
-      setValue("step1LabTestInformation.taxCompanyName", companyNameTh, {
+      setValue('step1LabTestInformation.taxCompanyName', companyNameTh, {
         shouldValidate: true,
       });
-      setValue("step1LabTestInformation.taxCompanyAddress", companyAddressTh, {
+      setValue('step1LabTestInformation.taxCompanyAddress', companyAddressTh, {
         shouldValidate: true,
       });
     }

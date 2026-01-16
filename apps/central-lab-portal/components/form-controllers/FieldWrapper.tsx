@@ -1,6 +1,6 @@
-import type React from "react";
+import type React from 'react';
 
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
 
 interface FieldWrapperProps {
   children: React.ReactNode;

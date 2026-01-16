@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { type ReactNode, createContext, useContext, useMemo } from "react";
+import { type ReactNode, createContext, useContext, useMemo } from 'react';
 
-import type { Dictionary, Locale } from "@/lib/i18n";
-import { createT } from "@/lib/i18n";
-import { initDateLocale } from "@/utils/date";
+import type { Dictionary, Locale } from '@/lib/i18n';
+import { createT } from '@/lib/i18n';
+import { initDateLocale } from '@/utils/date';
 
 /**
  * Translation function type
@@ -71,7 +71,7 @@ export function I18nProvider({ locale, messages, children }: I18nProviderProps) 
 export function useTranslation() {
   const context = useContext(I18nContext);
   if (context === undefined) {
-    throw new Error("useTranslation must be used within an I18nProvider");
+    throw new Error('useTranslation must be used within an I18nProvider');
   }
   return context;
 }

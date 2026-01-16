@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
-import { endOfDay, isBefore, startOfDay } from "date-fns";
-import { Check, Filter } from "lucide-react";
+import { endOfDay, isBefore, startOfDay } from 'date-fns';
+import { Check, Filter } from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
-import { DatePicker } from "@/components/ui/date-picker";
-import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from '@/components/ui/button';
+import { DatePicker } from '@/components/ui/date-picker';
+import { Label } from '@/components/ui/label';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   Select,
   SelectContent,
@@ -16,9 +16,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { ApplicationStatus, ApplicationType } from "@/features/portal/type";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/select';
+import { ApplicationStatus, ApplicationType } from '@/features/portal/type';
+import { cn } from '@/lib/utils';
 
 export interface DataTableFilterValues {
   applicationTypes?: ApplicationType[];
@@ -36,24 +36,24 @@ interface DataTableFiltersProps {
 
 // Dummy lab branches data
 const LAB_BRANCHES = [
-  { value: "bangkok", label: "Bangkok Lab" },
-  { value: "chiangmai", label: "Chiang Mai Lab" },
-  { value: "phuket", label: "Phuket Lab" },
+  { value: 'bangkok', label: 'Bangkok Lab' },
+  { value: 'chiangmai', label: 'Chiang Mai Lab' },
+  { value: 'phuket', label: 'Phuket Lab' },
 ];
 
 // Application type labels
 const APPLICATION_TYPE_LABELS: Record<ApplicationType, string> = {
-  [ApplicationType.LAB_TEST]: "Lab Test",
-  [ApplicationType.REVIEW_DOC]: "Review Document",
+  [ApplicationType.LAB_TEST]: 'Lab Test',
+  [ApplicationType.REVIEW_DOC]: 'Review Document',
 };
 
 // Application status labels
 const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
-  [ApplicationStatus.NEW]: "New",
-  [ApplicationStatus.WAITING]: "Waiting",
-  [ApplicationStatus.PROCESSING]: "Processing",
-  [ApplicationStatus.COMPLETED]: "Completed",
-  [ApplicationStatus.CANCELLED]: "Cancelled",
+  [ApplicationStatus.NEW]: 'New',
+  [ApplicationStatus.WAITING]: 'Waiting',
+  [ApplicationStatus.PROCESSING]: 'Processing',
+  [ApplicationStatus.COMPLETED]: 'Completed',
+  [ApplicationStatus.CANCELLED]: 'Cancelled',
 };
 
 export function DataTableFilters({
@@ -96,7 +96,7 @@ export function DataTableFilters({
 
   // Toggle checkbox selection for multi-select filters
   const toggleArrayFilter = <T,>(
-    key: "applicationTypes" | "applicationStatuses",
+    key: 'applicationTypes' | 'applicationStatuses',
     value: T
   ) => {
     setLocalFilters((prev) => {
@@ -129,7 +129,7 @@ export function DataTableFilters({
   React.useEffect(() => {
     if (localFilters.fromDate && localFilters.toDate) {
       if (isBefore(localFilters.toDate, localFilters.fromDate)) {
-        setDateError("To Date must be after From Date");
+        setDateError('To Date must be after From Date');
       } else {
         setDateError(null);
       }
@@ -169,12 +169,12 @@ export function DataTableFilters({
                     <button
                       key={type}
                       type='button'
-                      onClick={() => toggleArrayFilter("applicationTypes", type)}
+                      onClick={() => toggleArrayFilter('applicationTypes', type)}
                       className={cn(
-                        "relative flex items-center justify-between rounded-md border p-3 text-left transition-colors hover:bg-accent",
+                        'relative flex items-center justify-between rounded-md border p-3 text-left transition-colors hover:bg-accent',
                         isSelected
-                          ? "border-primary bg-primary/5"
-                          : "border-input bg-background"
+                          ? 'border-primary bg-primary/5'
+                          : 'border-input bg-background'
                       )}
                     >
                       <span className='text-base font-medium'>
@@ -202,12 +202,12 @@ export function DataTableFilters({
                     <button
                       key={status}
                       type='button'
-                      onClick={() => toggleArrayFilter("applicationStatuses", status)}
+                      onClick={() => toggleArrayFilter('applicationStatuses', status)}
                       className={cn(
-                        "relative flex items-center justify-between rounded-md border p-3 text-left transition-colors hover:bg-accent",
+                        'relative flex items-center justify-between rounded-md border p-3 text-left transition-colors hover:bg-accent',
                         isSelected
-                          ? "border-primary bg-primary/5"
-                          : "border-input bg-background"
+                          ? 'border-primary bg-primary/5'
+                          : 'border-input bg-background'
                       )}
                     >
                       <span className='text-base font-medium'>
@@ -231,8 +231,8 @@ export function DataTableFilters({
               </Label>
               <Select
                 value={localFilters.labBranch ?? null}
-                onValueChange={(value) => updateFilter("labBranch", value ?? undefined)}
-                items={[{ value: null, label: "Choose Branch" }, ...LAB_BRANCHES]}
+                onValueChange={(value) => updateFilter('labBranch', value ?? undefined)}
+                items={[{ value: null, label: 'Choose Branch' }, ...LAB_BRANCHES]}
               >
                 <SelectTrigger id='labBranch' className='w-full'>
                   <SelectValue />
@@ -257,7 +257,7 @@ export function DataTableFilters({
               </Label>
               <DatePicker
                 date={localFilters.fromDate}
-                onDateChange={(date) => updateFilter("fromDate", date)}
+                onDateChange={(date) => updateFilter('fromDate', date)}
                 placeholder='Select from date'
                 maxDate={maxFromDate}
                 className='w-full'
@@ -271,7 +271,7 @@ export function DataTableFilters({
               </Label>
               <DatePicker
                 date={localFilters.toDate}
-                onDateChange={(date) => updateFilter("toDate", date)}
+                onDateChange={(date) => updateFilter('toDate', date)}
                 placeholder='Select to date'
                 minDate={minToDate}
                 className='w-full'

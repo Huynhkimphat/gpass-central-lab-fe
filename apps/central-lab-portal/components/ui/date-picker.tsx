@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
-import { IconCalendar } from "@tabler/icons-react";
-import { format } from "date-fns";
+import { IconCalendar } from '@tabler/icons-react';
+import { format } from 'date-fns';
 
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 
 interface DatePickerProps {
   date?: Date;
@@ -23,7 +23,7 @@ interface DatePickerProps {
 export function DatePicker({
   date,
   onDateChange,
-  placeholder = "Pick a date",
+  placeholder = 'Pick a date',
   disabled = false,
   minDate,
   maxDate,
@@ -38,14 +38,14 @@ export function DatePicker({
           <Button
             variant='outline'
             className={cn(
-              "w-full justify-start text-left font-normal",
-              !date && "text-muted-foreground",
+              'w-full justify-start text-left font-normal',
+              !date && 'text-muted-foreground',
               className
             )}
             disabled={disabled}
           >
             <IconCalendar className='mr-2 h-4 w-4' />
-            {date ? format(date, "PPP") : <span>{placeholder}</span>}
+            {date ? format(date, 'PPP') : <span>{placeholder}</span>}
           </Button>
         }
       />
