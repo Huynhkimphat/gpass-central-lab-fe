@@ -1,6 +1,7 @@
 "use server";
 
 import type { ZodError } from "zod";
+
 import {
   type CentralLabApplicationData,
   centralLabApplicationSchema,
@@ -26,16 +27,13 @@ export interface CentralLabApplicationResponse {
  * @param data - Form data from react-hook-form
  * @returns Central Lab Application response with success/error status
  */
-export async function submitCentralLabApplication(
-  data: CentralLabApplicationData,
-) {
+export async function submitCentralLabApplication(data: CentralLabApplicationData) {
   try {
     const validatedData = centralLabApplicationSchema.parse(data);
 
     const payload = {
       content: validatedData,
-      contactLineId:
-        validatedData.step1LabTestInformation.contactPersonLineId || "",
+      contactLineId: validatedData.step1LabTestInformation.contactPersonLineId || "",
       status: "waiting",
     };
 
@@ -50,8 +48,7 @@ export async function submitCentralLabApplication(
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(
-        errorData.message ||
-          `API request failed with status ${response.status}`,
+        errorData.message || `API request failed with status ${response.status}`
       );
     }
 
@@ -60,8 +57,7 @@ export async function submitCentralLabApplication(
 
     return {
       success: true,
-      message:
-        result.message || "Central Lab Application submitted successfully!",
+      message: result.message || "Central Lab Application submitted successfully!",
       data: { validatedData },
       id: formattedResult.data?.id,
     };

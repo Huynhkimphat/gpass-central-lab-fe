@@ -1,11 +1,11 @@
-import type { TranslationObject, TranslationFile } from "../types";
+import type { TranslationFile, TranslationObject } from "../types";
 
 /**
  * Convert translation object to formatted JSON string
  */
 export function stringifyTranslations(
   data: TranslationObject,
-  indent: number = 2,
+  indent: number = 2
 ): string {
   return JSON.stringify(data, null, indent) + "\n";
 }
@@ -77,7 +77,7 @@ export function readFileAsText(file: File): Promise<string> {
  * Load translation files from file input
  */
 export async function loadTranslationFilesFromInput(
-  files: FileList,
+  files: FileList
 ): Promise<Array<{ filename: string; content: string }>> {
   const results: Array<{ filename: string; content: string }> = [];
 

@@ -1,15 +1,16 @@
 "use client";
 
-import { useState, useTransition, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, X, RefreshCw } from "lucide-react";
+import { useEffect, useState, useTransition } from "react";
+
+import { RefreshCw, Search, X } from "lucide-react";
 import { useDebouncedCallback } from "use-debounce";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useNavigation } from "@/hooks/use-navigation";
 import { DataTableFilters } from "@/components/ui/data-table-filters";
+import { Input } from "@/components/ui/input";
 import { useDataTableFilters } from "@/components/ui/use-data-table-filters";
+import { useNavigation } from "@/hooks/use-navigation";
 
 export function PortalFilters() {
   const searchParams = useSearchParams();
@@ -69,26 +70,26 @@ export function PortalFilters() {
   };
 
   return (
-    <div className="flex items-center gap-2">
-      <div className="flex flex-1 items-center gap-2">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+    <div className='flex items-center gap-2'>
+      <div className='flex flex-1 items-center gap-2'>
+        <div className='relative flex-1 max-w-md'>
+          <Search className='absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground' />
           <Input
-            placeholder="Search by batch lot, farm name, or farmer..."
+            placeholder='Search by batch lot, farm name, or farmer...'
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="pl-10 pr-10 text-base"
+            className='pl-10 pr-10 text-base'
             style={{ opacity: isPending ? 0.7 : 1 }}
           />
           {searchValue && (
             <Button
-              variant="ghost"
-              size="sm"
+              variant='ghost'
+              size='sm'
               onClick={handleClearSearch}
-              className="absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 p-0"
+              className='absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 p-0'
             >
-              <X className="h-4 w-4" />
+              <X className='h-4 w-4' />
             </Button>
           )}
         </div>
@@ -100,12 +101,7 @@ export function PortalFilters() {
         onClearFilters={handleClearFilters}
       />
 
-      <Button
-        variant="outline"
-        size="icon"
-        onClick={handleRefresh}
-        disabled={isPending}
-      >
+      <Button variant='outline' size='icon' onClick={handleRefresh} disabled={isPending}>
         <RefreshCw className={`h-5 w-5 ${isPending ? "animate-spin" : ""}`} />
       </Button>
     </div>

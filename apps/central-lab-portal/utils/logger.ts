@@ -17,7 +17,7 @@ export const logHttpRequest = (
   url: string,
   status: number,
   duration: number,
-  serviceName?: string,
+  serviceName?: string
 ) => {
   const timestamp = new Date().toISOString().replace("T", " ").substring(0, 19);
   const environment = process.env.NEXT_PUBLIC_DEPLOYMENT_ENV || "development";
@@ -28,12 +28,11 @@ export const logHttpRequest = (
     // Production: Simple plain text
     // eslint-disable-next-line no-console
     console.log(
-      `${timestamp} ${serviceInfo} ${method} ${url} ${status} in ${duration}ms`,
+      `${timestamp} ${serviceInfo} ${method} ${url} ${status} in ${duration}ms`
     );
   } else {
     // Development: Colorful output with accessibility-friendly colors
-    const statusColor =
-      status >= 500 ? "red" : status >= 400 ? "yellow" : "green";
+    const statusColor = status >= 500 ? "red" : status >= 400 ? "yellow" : "green";
     const methodColor =
       method === "GET"
         ? "blue"
@@ -52,7 +51,7 @@ export const logHttpRequest = (
       chalk[methodColor].bold(method),
       chalk.whiteBright(url),
       chalk[statusColor].bold(status),
-      chalk.dim(`in ${duration}ms`),
+      chalk.dim(`in ${duration}ms`)
     );
   }
 };

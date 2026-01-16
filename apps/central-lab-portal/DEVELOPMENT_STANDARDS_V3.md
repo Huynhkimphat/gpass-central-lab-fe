@@ -153,6 +153,7 @@ Add `"use client"` directive when you need:
 "use client";
 
 import { useState } from "react";
+
 import { Bell } from "lucide-react";
 
 export function Notifications() {
@@ -176,9 +177,9 @@ Each component should have a single, clear purpose:
 // ✅ GOOD - Single responsibility
 export function NotificationBell({ count }: { count: number }) {
   return (
-    <button className="relative">
-      <Bell className="h-5 w-5" />
-      {count > 0 && <span className="absolute -top-1 -right-1 ...">{count}</span>}
+    <button className='relative'>
+      <Bell className='h-5 w-5' />
+      {count > 0 && <span className='absolute -top-1 -right-1 ...'>{count}</span>}
     </button>
   );
 }
@@ -199,7 +200,7 @@ Break down complex components into smaller, composable pieces:
 // components/app-sidebar.tsx
 export function AppSidebar({ user }: AppSidebarProps) {
   return (
-    <Sidebar variant="inset" collapsible="icon">
+    <Sidebar variant='inset' collapsible='icon'>
       <AppSidebarHeader />
       <AppSidebarMenu />
       <AppSidebarFooter user={user} />
@@ -302,7 +303,8 @@ All Shadcn/ui components follow this pattern:
 "use client";
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { cva, type VariantProps } from "class-variance-authority";
+import { type VariantProps, cva } from "class-variance-authority";
+
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva("inline-flex items-center justify-center rounded-4xl ...", {
@@ -326,8 +328,19 @@ const buttonVariants = cva("inline-flex items-center justify-center rounded-4xl 
   },
 });
 
-function Button({ className, variant = "default", size = "default", ...props }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
-  return <ButtonPrimitive data-slot="button" className={cn(buttonVariants({ variant, size, className }))} {...props} />;
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  return (
+    <ButtonPrimitive
+      data-slot='button'
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  );
 }
 
 export { Button, buttonVariants };
@@ -340,7 +353,7 @@ export { Button, buttonVariants };
 ```tsx
 import { Button } from "@/components/ui/button";
 
-<Button variant="default" size="lg">
+<Button variant='default' size='lg'>
   Click Me
 </Button>;
 ```
@@ -348,11 +361,12 @@ import { Button } from "@/components/ui/button";
 #### With Icons
 
 ```tsx
-import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
 <Button>
-  <Plus className="h-4 w-4" />
+  <Plus className='h-4 w-4' />
   Add Item
 </Button>;
 ```
@@ -360,20 +374,22 @@ import { Plus } from "lucide-react";
 #### As Link
 
 ```tsx
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-<Button render={<Link href="/dashboard" />}>Go to Dashboard</Button>;
+import { Button } from "@/components/ui/button";
+
+<Button render={<Link href='/dashboard' />}>Go to Dashboard</Button>;
 ```
 
 #### With Loading State
 
 ```tsx
-import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
 <Button disabled={isLoading}>
-  {isLoading && <Loader2 className="animate-spin" />}
+  {isLoading && <Loader2 className='animate-spin' />}
   {isLoading ? "Loading..." : "Submit"}
 </Button>;
 ```
@@ -383,7 +399,13 @@ import { Loader2 } from "lucide-react";
 #### Dialog
 
 ```tsx
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 <Dialog>
   <DialogTrigger render={<Button />}>Open Dialog</DialogTrigger>
@@ -402,7 +424,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 <Popover>
-  <PopoverTrigger render={<Button variant="outline" />}>Open Popover</PopoverTrigger>
+  <PopoverTrigger render={<Button variant='outline' />}>Open Popover</PopoverTrigger>
   <PopoverContent>
     <p>Popover content</p>
   </PopoverContent>
@@ -412,10 +434,15 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 #### Dropdown Menu
 
 ```tsx
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 <DropdownMenu>
-  <DropdownMenuTrigger render={<Button variant="ghost" />}>Menu</DropdownMenuTrigger>
+  <DropdownMenuTrigger render={<Button variant='ghost' />}>Menu</DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuItem>Item 1</DropdownMenuItem>
     <DropdownMenuItem>Item 2</DropdownMenuItem>
@@ -459,7 +486,7 @@ Create custom variants for dark mode:
 Usage in components:
 
 ```tsx
-<div className="bg-white dark:bg-gray-900">Content</div>
+<div className='bg-white dark:bg-gray-900'>Content</div>
 ```
 
 #### 3. CSS Variables for Theming
@@ -505,7 +532,15 @@ Prefer Tailwind utility classes over custom CSS:
 ```tsx
 import { cn } from "@/lib/utils";
 
-<div className={cn("base-classes", isActive && "active-classes", variant === "primary" && "primary-classes")}>Content</div>;
+<div
+  className={cn(
+    "base-classes",
+    isActive && "active-classes",
+    variant === "primary" && "primary-classes"
+  )}
+>
+  Content
+</div>;
 ```
 
 #### 3. Consistent Spacing Scale
@@ -604,7 +639,11 @@ export type UserRole = "admin" | "user" | "guest";
 export type NotificationType = "success" | "warning" | "info" | "error";
 
 // ✅ GOOD - Type for complex types
-export type AsyncState<T> = { status: "idle" } | { status: "loading" } | { status: "success"; data: T } | { status: "error"; error: Error };
+export type AsyncState<T> =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; error: Error };
 ```
 
 #### 3. Avoid `any`
@@ -714,7 +753,13 @@ export function NotificationBell({ count, onClick, className }: NotificationBell
 }
 
 // ❌ BAD - Inline props
-export function NotificationBell({ count, onClick }: { count: number; onClick?: () => void }) {
+export function NotificationBell({
+  count,
+  onClick,
+}: {
+  count: number;
+  onClick?: () => void;
+}) {
   return <button onClick={onClick}>{count}</button>;
 }
 ```
@@ -854,7 +899,9 @@ export function Notifications() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
 
   const markAsRead = (id: string) => {
-    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
+    );
   };
 
   return (
@@ -872,7 +919,7 @@ Use TanStack Query for server data:
 ```tsx
 "use client";
 
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useNotifications() {
   const queryClient = useQueryClient();
@@ -920,7 +967,11 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 
   const toggle = () => setIsOpen((prev) => !prev);
 
-  return <SidebarContext.Provider value={{ isOpen, toggle }}>{children}</SidebarContext.Provider>;
+  return (
+    <SidebarContext.Provider value={{ isOpen, toggle }}>
+      {children}
+    </SidebarContext.Provider>
+  );
 }
 
 export function useSidebar() {
@@ -983,6 +1034,7 @@ export async function markAllNotificationsAsRead() {
 "use client";
 
 import { useActionState } from "react";
+
 import { markNotificationAsRead } from "@/app/actions/notifications";
 
 export function NotificationItem({ notification }: { notification: Notification }) {
@@ -990,8 +1042,8 @@ export function NotificationItem({ notification }: { notification: Notification 
 
   return (
     <form action={formAction}>
-      <input type="hidden" name="id" value={notification.id} />
-      <button type="submit" disabled={isPending}>
+      <input type='hidden' name='id' value={notification.id} />
+      <button type='submit' disabled={isPending}>
         {isPending ? "Marking..." : "Mark as Read"}
       </button>
     </form>
@@ -1005,6 +1057,7 @@ export function NotificationItem({ notification }: { notification: Notification 
 "use client";
 
 import { useTransition } from "react";
+
 import { markNotificationAsRead } from "@/app/actions/notifications";
 
 export function NotificationItem({ notification }: { notification: Notification }) {
@@ -1035,9 +1088,10 @@ Use React Hook Form with Zod for form validation:
 ```tsx
 "use client";
 
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -1064,20 +1118,24 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
       <div>
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" {...register("email")} />
-        {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
+        <Label htmlFor='email'>Email</Label>
+        <Input id='email' type='email' {...register("email")} />
+        {errors.email && (
+          <p className='text-sm text-destructive'>{errors.email.message}</p>
+        )}
       </div>
 
       <div>
-        <Label htmlFor="password">Password</Label>
-        <Input id="password" type="password" {...register("password")} />
-        {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
+        <Label htmlFor='password'>Password</Label>
+        <Input id='password' type='password' {...register("password")} />
+        {errors.password && (
+          <p className='text-sm text-destructive'>{errors.password.message}</p>
+        )}
       </div>
 
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type='submit' disabled={isSubmitting}>
         {isSubmitting ? "Logging in..." : "Log In"}
       </Button>
     </form>
@@ -1091,7 +1149,9 @@ export function LoginForm() {
 "use client";
 
 import { useActionState } from "react";
+
 import { useFormStatus } from "react-dom";
+
 import { loginAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1099,7 +1159,7 @@ import { Input } from "@/components/ui/input";
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending}>
+    <Button type='submit' disabled={pending}>
       {pending ? "Logging in..." : "Log In"}
     </Button>
   );
@@ -1109,14 +1169,14 @@ export function LoginForm() {
   const [state, formAction] = useActionState(loginAction, null);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className='space-y-4'>
       <div>
-        <Input name="email" type="email" placeholder="Email" required />
+        <Input name='email' type='email' placeholder='Email' required />
       </div>
       <div>
-        <Input name="password" type="password" placeholder="Password" required />
+        <Input name='password' type='password' placeholder='Password' required />
       </div>
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
+      {state?.error && <p className='text-sm text-destructive'>{state.error}</p>}
       <SubmitButton />
     </form>
   );
@@ -1217,11 +1277,11 @@ Use Next.js Image component:
 import Image from "next/image";
 
 <Image
-  src="/placeholder-user.jpg"
-  alt="User avatar"
+  src='/placeholder-user.jpg'
+  alt='User avatar'
   width={40}
   height={40}
-  className="rounded-full"
+  className='rounded-full'
   priority // For above-the-fold images
 />;
 ```
@@ -1238,7 +1298,10 @@ interface NotificationItemProps {
   onMarkAsRead: (id: string) => void;
 }
 
-export const NotificationItem = memo(function NotificationItem({ notification, onMarkAsRead }: NotificationItemProps) {
+export const NotificationItem = memo(function NotificationItem({
+  notification,
+  onMarkAsRead,
+}: NotificationItemProps) {
   return <div onClick={() => onMarkAsRead(notification.id)}>{notification.title}</div>;
 });
 ```
@@ -1346,7 +1409,7 @@ export function Dialog({ isOpen }: { isOpen: boolean }) {
   }, [isOpen]);
 
   return (
-    <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true">
+    <div ref={dialogRef} tabIndex={-1} role='dialog' aria-modal='true'>
       {/* Dialog content */}
     </div>
   );
@@ -1361,8 +1424,9 @@ export function Dialog({ isOpen }: { isOpen: boolean }) {
 
 ```tsx
 // components/__tests__/button.test.tsx
-import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
 import { Button } from "../ui/button";
 
 describe("Button", () => {
@@ -1390,8 +1454,9 @@ describe("Button", () => {
 
 ```tsx
 // components/__tests__/notifications.test.tsx
-import { describe, it, expect } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
 import { Notifications } from "../notifications";
 
 describe("Notifications", () => {
@@ -1478,8 +1543,8 @@ pnpm format
 
 ```tsx
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 import type { User } from "@/types/user";
 ```
 
@@ -1489,6 +1554,7 @@ import type { User } from "@/types/user";
 "use client";
 
 import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -1542,7 +1608,7 @@ export async function myAction(formData: FormData) {
 // hooks/use-my-hook.ts
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export function useMyHook(initialValue: string) {
   const [value, setValue] = useState(initialValue);

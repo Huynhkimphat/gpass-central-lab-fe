@@ -1,4 +1,5 @@
 import { cache } from "react";
+
 import { getLocale } from "./cookies";
 
 // ============================================================================
@@ -60,7 +61,7 @@ export const getDictionaryWithLocale = cache(async () => {
  */
 function interpolate(text: string, values: Record<string, unknown>): string {
   return text.replace(/\{\{(\w+)\}\}/g, (_, key) =>
-    values[key] !== undefined ? String(values[key]) : `{{${key}}}`,
+    values[key] !== undefined ? String(values[key]) : `{{${key}}}`
   );
 }
 

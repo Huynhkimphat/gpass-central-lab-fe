@@ -20,9 +20,7 @@ import { useEffect, useState } from "react";
  * ```
  */
 export const useFullscreenContainer = (): HTMLElement | undefined => {
-  const [container, setContainer] = useState<HTMLElement | undefined>(
-    undefined,
-  );
+  const [container, setContainer] = useState<HTMLElement | undefined>(undefined);
 
   useEffect(() => {
     const handleFullscreenChange = () => {

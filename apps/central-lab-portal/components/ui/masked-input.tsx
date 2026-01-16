@@ -1,7 +1,9 @@
 "use client";
 
-import { forwardRef, type InputHTMLAttributes, type RefObject } from "react";
+import { type InputHTMLAttributes, type RefObject, forwardRef } from "react";
+
 import { IMaskInput } from "react-imask";
+
 import { cn } from "@/lib/utils";
 
 const INPUT_CLASSES =
@@ -22,10 +24,7 @@ interface MaskedInputProps extends Omit<
 
 const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(
   ({ className, mask, onAccept, onChange, unmask = true, ...props }, ref) => {
-    const handleAccept = (
-      value: string,
-      maskRef: { unmaskedValue: string },
-    ) => {
+    const handleAccept = (value: string, maskRef: { unmaskedValue: string }) => {
       if (onAccept) {
         onAccept(value, maskRef);
       }
@@ -48,13 +47,12 @@ const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(
         inputRef={(el) => {
           if (typeof ref === "function") ref(el as HTMLInputElement);
           else if (ref)
-            (ref as RefObject<HTMLInputElement | null>).current =
-              el as HTMLInputElement;
+            (ref as RefObject<HTMLInputElement | null>).current = el as HTMLInputElement;
         }}
         {...(props as any)}
       />
     );
-  },
+  }
 );
 
 /**
@@ -65,13 +63,8 @@ export const MaskedPhoneNumberInput = forwardRef<
   HTMLInputElement,
   Omit<MaskedInputProps, "mask">
 >((props, ref) => (
-  <div className="relative">
-    <MaskedInput
-      {...props}
-      ref={ref}
-      mask="000 000 000"
-      className="peer pl-16"
-    />
+  <div className='relative'>
+    <MaskedInput {...props} ref={ref} mask='000 000 000' className='peer pl-16' />
     <span className={PREFIX_CLASSES}>(+66)</span>
   </div>
 ));
@@ -83,9 +76,7 @@ export const MaskedPhoneNumberInput = forwardRef<
 export const MaskedTaxIdInput = forwardRef<
   HTMLInputElement,
   Omit<MaskedInputProps, "mask">
->((props, ref) => (
-  <MaskedInput {...props} ref={ref} mask="0 - 0000 - 00000 - 00 - 0" />
-));
+>((props, ref) => <MaskedInput {...props} ref={ref} mask='0 - 0000 - 00000 - 00 - 0' />);
 
 /**
  * MaskedFaxNumberInput - Fax number field with (+66) prefix
@@ -95,13 +86,8 @@ export const MaskedFaxNumberInput = forwardRef<
   HTMLInputElement,
   Omit<MaskedInputProps, "mask">
 >((props, ref) => (
-  <div className="relative">
-    <MaskedInput
-      {...props}
-      ref={ref}
-      mask="0 000 0000"
-      className="peer pl-16"
-    />
+  <div className='relative'>
+    <MaskedInput {...props} ref={ref} mask='0 000 0000' className='peer pl-16' />
     <span className={PREFIX_CLASSES}>(+66)</span>
   </div>
 ));

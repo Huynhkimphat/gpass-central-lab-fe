@@ -1,5 +1,4 @@
 node_modules/
 .next/
-src/components/
 vitest-coverage/
 vitest-reporter/

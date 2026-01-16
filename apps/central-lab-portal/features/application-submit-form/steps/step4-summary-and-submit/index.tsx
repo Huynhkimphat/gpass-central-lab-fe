@@ -1,6 +1,7 @@
 "use client";
 
 import { useFormContext, useWatch } from "react-hook-form";
+
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
 import { InputController } from "@/components/form-controllers";
 import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
@@ -33,19 +34,17 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 
   return (
     <StepContainer
-      title="Summary and Submit"
-      description="Please review your information before submitting"
+      title='Summary and Submit'
+      description='Please review your information before submitting'
     >
-      <div className="space-y-7">
+      <div className='space-y-7'>
         <ImportantNotice />
 
         <FormPreviewDialog />
 
         <SummaryStep1
           onHandleEdit={onHandleEdit}
-          step1LabTestInformation={
-            step1LabTestInformation as Step1LabTestInformationData
-          }
+          step1LabTestInformation={step1LabTestInformation as Step1LabTestInformationData}
         />
 
         <SummaryStep2
@@ -60,11 +59,11 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 
         {/* Send By Field */}
         <InputController
-          name="step4SummaryAndSubmit.sendBy"
+          name='step4SummaryAndSubmit.sendBy'
           control={control}
-          label="Send By"
+          label='Send By'
           required
-          placeholder="Enter your name (max 50 characters)"
+          placeholder='Enter your name (max 50 characters)'
           maxLength={50}
         />
       </div>

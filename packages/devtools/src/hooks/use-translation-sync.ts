@@ -1,13 +1,13 @@
 "use client";
 "use memo"; // React Compiler opt-in
-
 import { useState } from "react";
+
 import type { TranslationFile } from "../types";
 import {
-  downloadTranslationFile,
-  downloadAllTranslations,
-  stringifyTranslations,
   copyToClipboard,
+  downloadAllTranslations,
+  downloadTranslationFile,
+  stringifyTranslations,
 } from "../utils/file-writer";
 
 export interface UseTranslationSyncReturn {

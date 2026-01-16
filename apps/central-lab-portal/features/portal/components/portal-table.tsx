@@ -1,14 +1,15 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+
 import { SortingState } from "@tanstack/react-table";
 
 import { DataTable } from "@/components/ui/data-table";
 import { useNavigation } from "@/hooks/use-navigation";
 
-import { ApplicationData, ApplicationSearchParams } from "../type";
 import { useColumns } from "../hooks/use-columns";
-import { useEffect } from "react";
+import { ApplicationData, ApplicationSearchParams } from "../type";
 import { queryToUrlString } from "../utils";
 
 interface PortalTableProps {
@@ -19,13 +20,7 @@ interface PortalTableProps {
   pageSize: number;
 }
 
-export function PortalTable({
-  data,
-  total,
-  page,
-  pageSize,
-  query,
-}: PortalTableProps) {
+export function PortalTable({ data, total, page, pageSize, query }: PortalTableProps) {
   const { columns } = useColumns();
   const searchParams = useSearchParams();
   const { navigate } = useNavigation();
@@ -34,10 +29,7 @@ export function PortalTable({
   const pageIndex = page - 1; // Convert to 0-based index
   const pageCount = Math.ceil(total / pageSize);
 
-  const handlePaginationChange = (
-    newPageIndex: number,
-    newPageSize: number,
-  ) => {
+  const handlePaginationChange = (newPageIndex: number, newPageSize: number) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", String(newPageIndex + 1)); // Convert back to 1-based
     params.set("size", String(newPageSize));

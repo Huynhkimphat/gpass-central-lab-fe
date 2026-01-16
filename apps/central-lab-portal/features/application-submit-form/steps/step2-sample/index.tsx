@@ -1,14 +1,13 @@
 "use client";
 
-import { Loader2, Plus } from "lucide-react";
 import { useState } from "react";
+
+import { Loader2, Plus } from "lucide-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
+
 import { SampleListItem } from "@/components/central-lab-application-form/sample-list-item";
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
-import {
-  RadioGroupController,
-  TextareaController,
-} from "@/components/form-controllers";
+import { RadioGroupController, TextareaController } from "@/components/form-controllers";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field";
 import { RadioGroupItem } from "@/components/ui/radio-group";
@@ -64,22 +63,19 @@ export const Step2Sample = () => {
   };
 
   return (
-    <StepContainer
-      title="Sample"
-      description="Please provide sample information"
-    >
+    <StepContainer title='Sample' description='Please provide sample information'>
       {/* Objective */}
       <RadioGroupController
-        name="step2Sample.objectives"
+        name='step2Sample.objectives'
         control={control}
-        label="Objective"
+        label='Objective'
         required
-        className="md:grid md:grid-cols-2 md:gap-x-4"
+        className='md:grid md:grid-cols-2 md:gap-x-4'
       >
         {objectivesOptions.map((option) => (
           <FieldLabel
             key={option.value}
-            className="cla-field-value flex items-center gap-2 cursor-pointer font-normal"
+            className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
           >
             <RadioGroupItem value={option.value} />
             {option.label}
@@ -89,25 +85,25 @@ export const Step2Sample = () => {
 
       {objectives === "other" && (
         <TextareaController
-          name="step2Sample.objectivesOther"
+          name='step2Sample.objectivesOther'
           control={control}
-          label="Please specify"
+          label='Please specify'
           required
-          placeholder="Enter other objective (max 500 characters)"
+          placeholder='Enter other objective (max 500 characters)'
           maxLength={500}
         />
       )}
 
       {/* More Information */}
       <RadioGroupController
-        name="step2Sample.moreInformation"
+        name='step2Sample.moreInformation'
         control={control}
-        label="More Information"
+        label='More Information'
       >
         {moreInformationOptions.map((option) => (
           <FieldLabel
             key={option.value}
-            className="cla-field-value flex items-center cursor-pointer font-normal"
+            className='cla-field-value flex items-center cursor-pointer font-normal'
           >
             <RadioGroupItem value={option.value} />
             {option.label}
@@ -117,26 +113,26 @@ export const Step2Sample = () => {
 
       {moreInformation === "show-standard-limitation" && (
         <TextareaController
-          name="step2Sample.standardLimitation"
+          name='step2Sample.standardLimitation'
           control={control}
-          label="Standard Limitation"
+          label='Standard Limitation'
           required
-          placeholder="Enter standard limitation (max 500 characters)"
+          placeholder='Enter standard limitation (max 500 characters)'
           maxLength={500}
         />
       )}
 
       {/* Container After Tested */}
       <RadioGroupController
-        name="step2Sample.containerAfterTested"
+        name='step2Sample.containerAfterTested'
         control={control}
-        label="Container After Tested"
+        label='Container After Tested'
         required
       >
         {containerAfterTestedOptions.map((option) => (
           <FieldLabel
             key={option.value}
-            className="cla-field-value flex items-center cursor-pointer font-normal"
+            className='cla-field-value flex items-center cursor-pointer font-normal'
           >
             <RadioGroupItem value={option.value} />
             {option.label}
@@ -146,16 +142,16 @@ export const Step2Sample = () => {
 
       {/* Temperature at Sample Received */}
       <RadioGroupController
-        name="step2Sample.temperatureAtSampleReceived"
+        name='step2Sample.temperatureAtSampleReceived'
         control={control}
-        label="Temperature at Sample Received"
+        label='Temperature at Sample Received'
         required
-        className="sm:flex-row sm:gap-8"
+        className='sm:flex-row sm:gap-8'
       >
         {temperatureAtSampleReceivedOptions.map((option) => (
           <FieldLabel
             key={option.value}
-            className="cla-field-value flex items-center cursor-pointer font-normal"
+            className='cla-field-value flex items-center cursor-pointer font-normal'
           >
             <RadioGroupItem value={option.value} />
             {option.label}
@@ -165,15 +161,15 @@ export const Step2Sample = () => {
 
       {/* Sample Delivery Means */}
       <RadioGroupController
-        name="step2Sample.sampleDeliveryMeans"
+        name='step2Sample.sampleDeliveryMeans'
         control={control}
-        label="Sample Delivery Means"
+        label='Sample Delivery Means'
         required
       >
         {sampleDeliveryMeansOptions.map((option) => (
           <FieldLabel
             key={option.value}
-            className="cla-field-value flex items-center cursor-pointer font-normal"
+            className='cla-field-value flex items-center cursor-pointer font-normal'
           >
             <RadioGroupItem value={option.value} />
             {option.label}
@@ -183,38 +179,38 @@ export const Step2Sample = () => {
 
       {sampleDeliveryMeans === "other" && (
         <TextareaController
-          name="step2Sample.sampleDeliveryMeansOther"
+          name='step2Sample.sampleDeliveryMeansOther'
           control={control}
-          label="Please specify"
+          label='Please specify'
           required
-          placeholder="Enter other delivery means (max 500 characters)"
+          placeholder='Enter other delivery means (max 500 characters)'
           maxLength={500}
         />
       )}
 
       {/* Sample List */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-gray-900">
-            Sample List <span className="text-red-500">*</span>
+      <div className='space-y-4'>
+        <div className='flex items-center justify-between'>
+          <h3 className='text-lg font-semibold text-gray-900'>
+            Sample List <span className='text-red-500'>*</span>
           </h3>
           <Button
-            type="button"
-            variant="outline"
-            size="lg"
+            type='button'
+            variant='outline'
+            size='lg'
             onClick={handleAddSample}
             disabled={isAdding}
           >
             {isAdding ? (
-              <Loader2 className="size-5 mr-2 animate-spin" />
+              <Loader2 className='size-5 mr-2 animate-spin' />
             ) : (
-              <Plus className="size-5 mr-2" />
+              <Plus className='size-5 mr-2' />
             )}
             Add Sample
           </Button>
         </div>
 
-        <div className="space-y-4">
+        <div className='space-y-4'>
           {fields.map((field, index) => (
             <SampleListItem
               key={field.id}

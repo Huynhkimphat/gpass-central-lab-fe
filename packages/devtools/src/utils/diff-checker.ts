@@ -1,18 +1,18 @@
-import type { TranslationDiff, FlatTranslationEntry } from "../types";
+import type { FlatTranslationEntry, TranslationDiff } from "../types";
 
 /**
  * Compare translations and generate diff
  */
 export function generateTranslationDiff(
   entries: FlatTranslationEntry[],
-  languages: string[],
+  languages: string[]
 ): TranslationDiff[] {
   const diffs: TranslationDiff[] = [];
 
   for (const entry of entries) {
     const availableLanguages = Object.keys(entry.values);
     const missingLanguages = languages.filter(
-      (lang) => !availableLanguages.includes(lang),
+      (lang) => !availableLanguages.includes(lang)
     );
 
     if (missingLanguages.length > 0) {
@@ -33,12 +33,12 @@ export function generateTranslationDiff(
  */
 export function calculateCompletionPercentage(
   entries: FlatTranslationEntry[],
-  language: string,
+  language: string
 ): number {
   if (entries.length === 0) return 0;
 
   const translatedCount = entries.filter(
-    (entry) => entry.values[language] !== undefined,
+    (entry) => entry.values[language] !== undefined
   ).length;
 
   return Math.round((translatedCount / entries.length) * 100);
@@ -49,7 +49,7 @@ export function calculateCompletionPercentage(
  */
 export function getLanguageStatistics(
   entries: FlatTranslationEntry[],
-  languages: string[],
+  languages: string[]
 ): Record<
   string,
   { total: number; translated: number; missing: number; percentage: number }
@@ -62,7 +62,7 @@ export function getLanguageStatistics(
   for (const language of languages) {
     const total = entries.length;
     const translated = entries.filter(
-      (entry) => entry.values[language] !== undefined,
+      (entry) => entry.values[language] !== undefined
     ).length;
     const missing = total - translated;
     const percentage = calculateCompletionPercentage(entries, language);

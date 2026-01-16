@@ -1,6 +1,7 @@
 "use client";
 
 import { StepContainer } from "@/components/central-lab-application-form/step-container";
+
 import { CentralLabSection } from "./components/CentralLabSection";
 import { ContactPersonSection } from "./components/ContactPersonSection";
 import { DeliverySection } from "./components/DeliverySection";
@@ -18,8 +19,8 @@ export const Step1LabTestInformation = () => {
 
   return (
     <StepContainer
-      title="Lab Test Information"
-      description="Please provide your laboratory test information"
+      title='Lab Test Information'
+      description='Please provide your laboratory test information'
     >
       <CentralLabSection />
 

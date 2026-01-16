@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+
 import { TOKEN_COOKIE_NAME } from "./lib/constants";
 
 const basePath = "/central-lab";

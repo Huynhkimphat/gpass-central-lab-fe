@@ -1,5 +1,6 @@
-import { createTheme, type ThemeOptions } from "@mui/material/styles";
-import { typography, spacing, breakpoints } from "./theme-tokens";
+import { type ThemeOptions, createTheme } from "@mui/material/styles";
+
+import { breakpoints, spacing, typography } from "./theme-tokens";
 
 /**
  * Government UI Theme Configuration
@@ -133,7 +134,7 @@ const governmentTypography = {
  */
 export function createGovernmentTheme(
   options?: ThemeOptions,
-  highContrast: boolean = false,
+  highContrast: boolean = false
 ) {
   return createTheme({
     colorSchemes: { light: true, dark: true },

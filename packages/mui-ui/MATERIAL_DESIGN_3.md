@@ -94,7 +94,7 @@ elevationTokens.level5; // Highest elevation
 Colors use HSL format for better CSS variable manipulation:
 
 ```typescript
-import { hslColors, colors } from "@dt/mui-ui/theme";
+import { colors, hslColors } from "@dt/mui-ui/theme";
 
 // Raw HSL values (for CSS variables)
 hslColors.primary.DEFAULT; // "207 90% 54%"
@@ -158,7 +158,7 @@ import Card from "@mui/material/Card";
 import TextField from "@dt/mui-ui/components/text-field";
 
 // Default: variant="outlined", size="small", borderRadius: 12px
-<TextField label="Label" />;
+<TextField label='Label' />;
 ```
 
 ### Chips
@@ -167,7 +167,7 @@ import TextField from "@dt/mui-ui/components/text-field";
 import Chip from "@mui/material/Chip";
 
 // Default: borderRadius: 8px, fontWeight: 500
-<Chip label="Tag" />;
+<Chip label='Tag' />;
 ```
 
 ## Usage Examples
@@ -185,7 +185,7 @@ export default function App({ children }) {
 ### Using Design Tokens
 
 ```tsx
-import { shapeTokens, elevationTokens } from "@dt/mui-ui/theme";
+import { elevationTokens, shapeTokens } from "@dt/mui-ui/theme";
 import Box from "@mui/material/Box";
 
 function CustomCard() {

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import type { TranslationFile, FlatTranslationEntry } from "../types";
+import { useCallback, useState } from "react";
+
+import type { FlatTranslationEntry, TranslationFile } from "../types";
 import {
-  parseTranslationFile,
   mergeTranslationFiles,
+  parseTranslationFile,
   setNestedValue,
 } from "../utils/file-parser";
 import { loadTranslationFilesFromInput } from "../utils/file-writer";
@@ -79,7 +80,7 @@ export function useTranslationFiles(): UseTranslationFilesReturn {
         return updatedFiles;
       });
     },
-    [],
+    []
   );
 
   const addLanguage = useCallback((language: string) => {

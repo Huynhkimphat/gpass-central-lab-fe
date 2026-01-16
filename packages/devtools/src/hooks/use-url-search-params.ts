@@ -1,9 +1,8 @@
 "use client";
 "use memo"; // React Compiler opt-in
-
-import { startTransition } from "react";
 import type { Route } from "next";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { startTransition } from "react";
 
 export function useTranslationFilters() {
   const router = useRouter();
@@ -17,8 +16,7 @@ export function useTranslationFilters() {
   const updateFilter = (key: string, value: string | boolean) => {
     const params = new URLSearchParams(searchParams);
 
-    const stringValue =
-      typeof value === "boolean" ? (value ? "1" : "0") : value;
+    const stringValue = typeof value === "boolean" ? (value ? "1" : "0") : value;
 
     // Remove default values to keep URL clean
     if (!stringValue || stringValue === "0" || stringValue === "all") {

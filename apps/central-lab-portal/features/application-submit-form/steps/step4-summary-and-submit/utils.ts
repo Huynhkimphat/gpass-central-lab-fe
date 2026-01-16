@@ -12,11 +12,9 @@ import {
 import { EMPTY_VALUE } from "@/lib/constants";
 
 // Generic utility function to get display name from options array
-export const getDisplayNameFromOptions = <
-  T extends { value: string; label: string },
->(
+export const getDisplayNameFromOptions = <T extends { value: string; label: string }>(
   options: readonly T[],
-  value: string,
+  value: string
 ): string => {
   const option = options.find((opt) => opt.value === value);
   return option?.label || value;

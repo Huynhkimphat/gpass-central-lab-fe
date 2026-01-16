@@ -1,23 +1,24 @@
 "use client";
 "use memo"; // React Compiler opt-in
-
 import { useTransition } from "react";
-import { useDebouncedCallback } from "use-debounce";
+
+import DownloadIcon from "@mui/icons-material/Download";
+import FilterListIcon from "@mui/icons-material/FilterList";
+import RefreshIcon from "@mui/icons-material/Refresh";
+import UploadFileIcon from "@mui/icons-material/UploadFile";
 import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Switch from "@mui/material/Switch";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
-import Select from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+import Switch from "@mui/material/Switch";
+import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import DownloadIcon from "@mui/icons-material/Download";
-import RefreshIcon from "@mui/icons-material/Refresh";
-import FilterListIcon from "@mui/icons-material/FilterList";
-import UploadFileIcon from "@mui/icons-material/UploadFile";
+import { useDebouncedCallback } from "use-debounce";
+
 import { useTranslationFilters } from "../hooks/use-url-search-params";
 
 interface TranslationToolbarProps {
@@ -70,28 +71,26 @@ export default function TranslationToolbar({
         }}
       >
         <TextField
-          placeholder="Search translations..."
+          placeholder='Search translations...'
           defaultValue={filters.search}
           onChange={(e) => handleSearchChange(e.target.value)}
-          size="small"
+          size='small'
           sx={{ flexGrow: 1, opacity: isPending ? 0.5 : 1 }}
           slotProps={{
             input: {
-              startAdornment: (
-                <FilterListIcon sx={{ mr: 1, color: "text.secondary" }} />
-              ),
+              startAdornment: <FilterListIcon sx={{ mr: 1, color: "text.secondary" }} />,
             },
           }}
         />
 
-        <FormControl size="small" sx={{ minWidth: { xs: "100%", sm: 180 } }}>
+        <FormControl size='small' sx={{ minWidth: { xs: "100%", sm: 180 } }}>
           <InputLabel>Feature</InputLabel>
           <Select
             value={filters.feature}
-            label="Feature"
+            label='Feature'
             onChange={(e) => filters.setFeature(e.target.value)}
           >
-            <MenuItem value="all">All Features</MenuItem>
+            <MenuItem value='all'>All Features</MenuItem>
             {availableFeatures.map((feature) => (
               <MenuItem key={feature} value={feature}>
                 {feature}
@@ -124,31 +123,27 @@ export default function TranslationToolbar({
               <Switch
                 checked={filters.showMissing}
                 onChange={(e) => filters.setShowMissing(e.target.checked)}
-                size="small"
+                size='small'
               />
             }
-            label={<Typography variant="body2">Show only missing</Typography>}
+            label={<Typography variant='body2'>Show only missing</Typography>}
           />
 
           <Box sx={{ display: "flex", gap: 1 }}>
             <Chip
               label={`${filteredEntries} / ${totalEntries}`}
-              size="small"
-              variant="outlined"
+              size='small'
+              variant='outlined'
             />
-            <Chip
-              label={`${languages.length} lang`}
-              size="small"
-              variant="outlined"
-            />
+            <Chip label={`${languages.length} lang`} size='small' variant='outlined' />
           </Box>
         </Box>
 
         <Box sx={{ display: "flex", gap: 1 }}>
           {onUpload && (
             <Button
-              variant="outlined"
-              size="small"
+              variant='outlined'
+              size='small'
               startIcon={<UploadFileIcon />}
               onClick={onUpload}
             >
@@ -156,16 +151,16 @@ export default function TranslationToolbar({
             </Button>
           )}
           <Button
-            variant="outlined"
-            size="small"
+            variant='outlined'
+            size='small'
             startIcon={<DownloadIcon />}
             onClick={onDownloadAll}
           >
             Download
           </Button>
           <Button
-            variant="text"
-            size="small"
+            variant='text'
+            size='small'
             startIcon={<RefreshIcon />}
             onClick={handleRefresh}
           >

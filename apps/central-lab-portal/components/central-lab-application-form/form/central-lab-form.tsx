@@ -14,16 +14,14 @@ interface CentralLabFormContextType {
   isSubmitting?: boolean;
 }
 
-const CentralLabFormContext = createContext<
-  CentralLabFormContextType | undefined
->(undefined);
+const CentralLabFormContext = createContext<CentralLabFormContextType | undefined>(
+  undefined
+);
 
 export const useCentralLabFormContext = () => {
   const context = useContext(CentralLabFormContext);
   if (!context) {
-    throw new Error(
-      "useCentralLabFormContext must be used within CentralLabForm",
-    );
+    throw new Error("useCentralLabFormContext must be used within CentralLabForm");
   }
   return context;
 };

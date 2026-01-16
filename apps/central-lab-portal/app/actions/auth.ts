@@ -1,12 +1,12 @@
 "use server";
 
-import { cache } from "react";
 import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 
 import { clearAuthCookies, getAuthToken } from "@/lib/auth";
-import { fetchMe, getDummyUser } from "@/utils/server-api";
 import { User } from "@/types/user";
+import { fetchMe, getDummyUser } from "@/utils/server-api";
 
 /**
  * Clear auth cookies and redirect to login

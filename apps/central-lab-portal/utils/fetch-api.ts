@@ -2,14 +2,12 @@
 
 import { cookies } from "next/headers";
 
-import { NEXT_LOCALE } from "@/lib/constants";
 import { getHeaderAccessToken } from "@/lib/auth";
+import { NEXT_LOCALE } from "@/lib/constants";
+
+import { type QueryParamsFilter, buildRequestParams } from "./fetch-api-helpers";
 import { logHttpRequest } from "./logger";
 import { toCamel, toSnake } from "./transform";
-import {
-  type QueryParamsFilter,
-  buildRequestParams,
-} from "./fetch-api-helpers";
 
 /**
  * Extended RequestInit with Next.js specific options
@@ -108,7 +106,7 @@ export async function getCookieContext(): Promise<CookieContext> {
  */
 export async function fetchApi<T>(
   path: string,
-  options: FetchApiOptions = {},
+  options: FetchApiOptions = {}
 ): Promise<T> {
   const {
     params,
@@ -136,7 +134,7 @@ export async function fetchApi<T>(
   if (params) {
     const requestParams = buildRequestParams(params);
     const queryString = new URLSearchParams(
-      requestParams as Record<string, string>,
+      requestParams as Record<string, string>
     ).toString();
     url = queryString ? `${path}?${queryString}` : path;
   }
@@ -167,9 +165,7 @@ export async function fetchApi<T>(
 
   // Transform and add body if present
   if (body) {
-    requestOptions.body = JSON.stringify(
-      transformRequest ? toSnake(body) : body,
-    );
+    requestOptions.body = JSON.stringify(transformRequest ? toSnake(body) : body);
   }
 
   // Log request start time
@@ -186,15 +182,13 @@ export async function fetchApi<T>(
         url,
         response.status,
         duration,
-        logLabel || "fetchApi",
+        logLabel || "fetchApi"
       );
     }
 
     // Handle non-OK responses
     if (!response.ok) {
-      throw new Error(
-        `HTTP ${response.status}: ${response.statusText} - ${url}`,
-      );
+      throw new Error(`HTTP ${response.status}: ${response.statusText} - ${url}`);
     }
 
     // Parse response
@@ -215,7 +209,7 @@ export async function fetchApi<T>(
         url,
         500,
         duration,
-        logLabel || "fetchApi",
+        logLabel || "fetchApi"
       );
     }
     throw error;
@@ -227,7 +221,7 @@ export async function fetchApi<T>(
  */
 export async function get<T>(
   path: string,
-  options?: Omit<FetchApiOptions, "method">,
+  options?: Omit<FetchApiOptions, "method">
 ): Promise<T> {
   return fetchApi<T>(path, { ...options, method: "GET" });
 }
@@ -238,7 +232,7 @@ export async function get<T>(
 export async function post<T>(
   path: string,
   body?: unknown,
-  options?: Omit<FetchApiOptions, "method" | "body">,
+  options?: Omit<FetchApiOptions, "method" | "body">
 ): Promise<T> {
   return fetchApi<T>(path, { ...options, method: "POST", body });
 }
@@ -249,7 +243,7 @@ export async function post<T>(
 export async function put<T>(
   path: string,
   body?: unknown,
-  options?: Omit<FetchApiOptions, "method" | "body">,
+  options?: Omit<FetchApiOptions, "method" | "body">
 ): Promise<T> {
   return fetchApi<T>(path, { ...options, method: "PUT", body });
 }
@@ -260,7 +254,7 @@ export async function put<T>(
 export async function patch<T>(
   path: string,
   body?: unknown,
-  options?: Omit<FetchApiOptions, "method" | "body">,
+  options?: Omit<FetchApiOptions, "method" | "body">
 ): Promise<T> {
   return fetchApi<T>(path, { ...options, method: "PATCH", body });
 }
@@ -270,7 +264,7 @@ export async function patch<T>(
  */
 export async function del<T>(
   path: string,
-  options?: Omit<FetchApiOptions, "method">,
+  options?: Omit<FetchApiOptions, "method">
 ): Promise<T> {
   return fetchApi<T>(path, { ...options, method: "DELETE" });
 }

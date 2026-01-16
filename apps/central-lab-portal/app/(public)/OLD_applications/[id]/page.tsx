@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+
 import DownloadPdfButton from "@/components/application-detail/download-pdf-button";
 import ApplicationDetail from "@/features/application-detail";
 import { getApplicationById } from "@/features/application-detail/action";
@@ -18,7 +19,7 @@ export default async function ApplicationPage({
   const data: ApplicationContent = applicationData.content;
 
   return (
-    <main className="min-h-screen min-w-[1312px] bg-gray-100 py-8 px-4">
+    <main className='min-h-screen min-w-[1312px] bg-gray-100 py-8 px-4'>
       <DownloadPdfButton />
       <ApplicationDetail data={data} />
     </main>

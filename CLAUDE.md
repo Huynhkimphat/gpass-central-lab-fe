@@ -186,7 +186,11 @@ Use React Query hooks for server state including:
 
 ```typescript
 // src/store/auth-store.ts
+// src/hooks/queries/use-products.ts
+import { useQuery } from "@tanstack/react-query";
 import { create } from "zustand";
+
+import { getProducts } from "@/services/products";
 
 interface AuthState {
   user: User | null;
@@ -197,10 +201,6 @@ export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   setUser: (user) => set({ user }),
 }));
-
-// src/hooks/queries/use-products.ts
-import { useQuery } from "@tanstack/react-query";
-import { getProducts } from "@/services/products";
 
 export function useProducts(params: ProductParams) {
   return useQuery({
@@ -245,11 +245,19 @@ src/
 "use server";
 
 import { cacheLife, revalidateTag } from "next/cache";
+
 import { apiCore } from "services/common";
+
 import { type CookieContext, fetchApi, getCookieContext } from "@/utils/fetch-api";
 import { type QueryParamsFilter } from "@/utils/fetch-api-helpers";
+
 import { CONTAINER_CACHE_TAG } from "./config";
-import { Container, ContainerItem, ContainerTableParams, ContainerTableResponse } from "./type";
+import {
+  Container,
+  ContainerItem,
+  ContainerTableParams,
+  ContainerTableResponse,
+} from "./type";
 
 /**
  * Get container list with server-side caching
@@ -295,7 +303,9 @@ async function getContainerCached(ctx: CookieContext, params?: ContainerTablePar
 function transformContainer(container: Container): ContainerItem[] {
   if (!container?.items?.length) return [];
 
-  return container.items.map((item) => Object.assign({}, item, { id: item.containerId.toString() }));
+  return container.items.map((item) =>
+    Object.assign({}, item, { id: item.containerId.toString() })
+  );
 }
 
 /**
@@ -398,8 +408,11 @@ export function ProductForm() {
 "use server";
 
 import { revalidateTag } from "next/cache";
+
 import { apiCore } from "services/common";
+
 import { fetchApi, getCookieContext } from "@/utils/fetch-api";
+
 import { PRODUCTS_CACHE_TAG } from "./config";
 
 export async function createProduct(prevState: any, formData: FormData) {
@@ -600,6 +613,7 @@ export async function updateUser(formData: FormData) {
 "use client";
 
 import { useActionState } from "react";
+
 import { updateUser } from "@/app/actions/user";
 
 export function EditForm({ user }) {
@@ -607,7 +621,7 @@ export function EditForm({ user }) {
 
   return (
     <form action={formAction}>
-      <input name="name" defaultValue={user.name} />
+      <input name='name' defaultValue={user.name} />
       <button disabled={isPending}>{isPending ? "Saving..." : "Save"}</button>
       {state?.success && <p>Saved successfully!</p>}
     </form>
@@ -627,7 +641,7 @@ export function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <button type="submit" disabled={pending}>
+    <button type='submit' disabled={pending}>
       {pending ? "Submitting..." : "Submit"}
     </button>
   );
@@ -640,7 +654,7 @@ export function SubmitButton() {
 export function ContactForm({ action }) {
   return (
     <form action={action}>
-      <input name="email" />
+      <input name='email' />
       <SubmitButton />
     </form>
   );
@@ -654,10 +668,17 @@ export function ContactForm({ action }) {
 "use client";
 
 import { useOptimistic } from "react";
+
 import { addTodo } from "@/app/actions/todos";
 
 export function TodoList({ todos }) {
-  const [optimisticTodos, addOptimisticTodo] = useOptimistic(todos, (state, newTodo: string) => [...state, { id: Date.now(), text: newTodo, pending: true }]);
+  const [optimisticTodos, addOptimisticTodo] = useOptimistic(
+    todos,
+    (state, newTodo: string) => [
+      ...state,
+      { id: Date.now(), text: newTodo, pending: true },
+    ]
+  );
 
   async function handleSubmit(formData: FormData) {
     const todo = formData.get("todo") as string;
@@ -668,8 +689,8 @@ export function TodoList({ todos }) {
   return (
     <>
       <form action={handleSubmit}>
-        <input name="todo" />
-        <button type="submit">Add</button>
+        <input name='todo' />
+        <button type='submit'>Add</button>
       </form>
       <ul>
         {optimisticTodos.map((todo) => (
@@ -806,7 +827,10 @@ export const getProduct = cache(async (id: string) => {
 
 // For database queries (non-fetch)
 export const getUserWithStats = cache(async (id: string) => {
-  const [user, stats] = await Promise.all([db.user.findUnique({ where: { id } }), db.stats.findUnique({ where: { userId: id } })]);
+  const [user, stats] = await Promise.all([
+    db.user.findUnique({ where: { id } }),
+    db.stats.findUnique({ where: { userId: id } }),
+  ]);
   return { ...user, stats };
 });
 ```
@@ -869,7 +893,11 @@ type SearchParams = Promise<{
   page?: string;
 }>;
 
-export default async function ProductsPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const params = await searchParams;
   const category = params.category ?? "all";
   const sort = params.sort ?? "newest";
@@ -894,7 +922,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 // app/products/filters.tsx
 "use client";
 
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 
 export function ProductFilters() {
@@ -908,7 +936,7 @@ export function ProductFilters() {
       params.set(name, value);
       return params.toString();
     },
-    [searchParams],
+    [searchParams]
   );
 
   const setCategory = (category: string) => {
@@ -921,16 +949,22 @@ export function ProductFilters() {
 
   return (
     <div>
-      <select value={searchParams.get("category") ?? "all"} onChange={(e) => setCategory(e.target.value)}>
-        <option value="all">All</option>
-        <option value="electronics">Electronics</option>
-        <option value="clothing">Clothing</option>
+      <select
+        value={searchParams.get("category") ?? "all"}
+        onChange={(e) => setCategory(e.target.value)}
+      >
+        <option value='all'>All</option>
+        <option value='electronics'>Electronics</option>
+        <option value='clothing'>Clothing</option>
       </select>
 
-      <select value={searchParams.get("sort") ?? "newest"} onChange={(e) => setSort(e.target.value)}>
-        <option value="newest">Newest</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
+      <select
+        value={searchParams.get("sort") ?? "newest"}
+        onChange={(e) => setSort(e.target.value)}
+      >
+        <option value='newest'>Newest</option>
+        <option value='price-asc'>Price: Low to High</option>
+        <option value='price-desc'>Price: High to Low</option>
       </select>
     </div>
   );
@@ -985,10 +1019,13 @@ export default async function ProductsPage({ searchParams }: PageProps) {
 // app/products/filters-nuqs.tsx
 "use client";
 
-import { useQueryState, parseAsString, parseAsInteger } from "nuqs";
+import { parseAsInteger, parseAsString, useQueryState } from "nuqs";
 
 export function ProductFiltersNuqs() {
-  const [category, setCategory] = useQueryState("category", parseAsString.withDefault("all"));
+  const [category, setCategory] = useQueryState(
+    "category",
+    parseAsString.withDefault("all")
+  );
 
   const [sort, setSort] = useQueryState("sort", parseAsString.withDefault("newest"));
 
@@ -997,15 +1034,15 @@ export function ProductFiltersNuqs() {
   return (
     <div>
       <select value={category} onChange={(e) => setCategory(e.target.value)}>
-        <option value="all">All</option>
-        <option value="electronics">Electronics</option>
-        <option value="clothing">Clothing</option>
+        <option value='all'>All</option>
+        <option value='electronics'>Electronics</option>
+        <option value='clothing'>Clothing</option>
       </select>
 
       <select value={sort} onChange={(e) => setSort(e.target.value)}>
-        <option value="newest">Newest</option>
-        <option value="price-asc">Price: Low to High</option>
-        <option value="price-desc">Price: High to Low</option>
+        <option value='newest'>Newest</option>
+        <option value='price-asc'>Price: Low to High</option>
+        <option value='price-desc'>Price: High to Low</option>
       </select>
 
       <button onClick={() => setPage(page + 1)}>Next Page</button>
@@ -1020,7 +1057,7 @@ export function ProductFiltersNuqs() {
 // app/products/advanced-filters.tsx
 "use client";
 
-import { useQueryStates, parseAsString, parseAsInteger, parseAsArrayOf } from "nuqs";
+import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 
 export function AdvancedFilters() {
   const [filters, setFilters] = useQueryStates({
@@ -1047,14 +1084,27 @@ export function AdvancedFilters() {
 
   return (
     <div>
-      <select value={filters.category} onChange={(e) => updateFilters({ category: e.target.value })}>
-        <option value="all">All Categories</option>
-        <option value="electronics">Electronics</option>
+      <select
+        value={filters.category}
+        onChange={(e) => updateFilters({ category: e.target.value })}
+      >
+        <option value='all'>All Categories</option>
+        <option value='electronics'>Electronics</option>
       </select>
 
-      <input type="number" value={filters.minPrice ?? ""} onChange={(e) => updateFilters({ minPrice: parseInt(e.target.value) || null })} placeholder="Min Price" />
+      <input
+        type='number'
+        value={filters.minPrice ?? ""}
+        onChange={(e) => updateFilters({ minPrice: parseInt(e.target.value) || null })}
+        placeholder='Min Price'
+      />
 
-      <input type="number" value={filters.maxPrice ?? ""} onChange={(e) => updateFilters({ maxPrice: parseInt(e.target.value) || null })} placeholder="Max Price" />
+      <input
+        type='number'
+        value={filters.maxPrice ?? ""}
+        onChange={(e) => updateFilters({ maxPrice: parseInt(e.target.value) || null })}
+        placeholder='Max Price'
+      />
 
       <button onClick={clearFilters}>Clear All Filters</button>
     </div>
@@ -1066,15 +1116,16 @@ export function AdvancedFilters() {
 
 ```tsx
 // app/products/layout.tsx
+// app/products/page.tsx
+import { Suspense } from "react";
+
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+
+import { ProductFiltersNuqs } from "./filters-nuqs";
 
 export default function ProductsLayout({ children }) {
   return <NuqsAdapter>{children}</NuqsAdapter>;
 }
-
-// app/products/page.tsx
-import { Suspense } from "react";
-import { ProductFiltersNuqs } from "./filters-nuqs";
 
 export default function ProductsPage() {
   return (
@@ -1096,22 +1147,22 @@ export default function ProductsPage() {
 **Composition Pattern (Preferred):**
 
 ```tsx
+// Usage - compose from smaller pieces
+// app/products/product-card.tsx
+import { Card, CardContent, CardHeader } from '@/components/card';
+
 // app/components/card.tsx (Server Component)
 export function Card({ children }: { children: React.ReactNode }) {
-  return <div className="card">{children}</div>;
+  return <div className='card'>{children}</div>;
 }
 
 export function CardHeader({ children }: { children: React.ReactNode }) {
-  return <div className="card-header">{children}</div>;
+  return <div className='card-header'>{children}</div>;
 }
 
 export function CardContent({ children }: { children: React.ReactNode }) {
-  return <div className="card-content">{children}</div>;
+  return <div className='card-content'>{children}</div>;
 }
-
-// Usage - compose from smaller pieces
-// app/products/product-card.tsx
-import { Card, CardHeader, CardContent } from "@/components/card";
 
 export function ProductCard({ product }) {
   return (
@@ -1132,12 +1183,15 @@ export function ProductCard({ product }) {
 
 ```tsx
 // hooks/use-user-data.ts (Facade)
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { useAuth } from "./use-auth";
-import { usePreferences } from "./use-preferences";
-import { useNotifications } from "./use-notifications";
+import { useEffect, useState } from 'react';
+
+import { useUserData } from '@/hooks/use-user-data';
+
+import { useAuth } from './use-auth';
+import { useNotifications } from './use-notifications';
+import { usePreferences } from './use-preferences';
 
 // Facade that combines multiple hooks
 export function useUserData() {
@@ -1168,9 +1222,7 @@ export function useUserData() {
 
 // Usage in Client Component
 // app/dashboard/user-dashboard.tsx
-("use client");
-
-import { useUserData } from "@/hooks/use-user-data";
+('use client');
 
 export function UserDashboard() {
   const { user, preferences, notifications, isReady } = useUserData();
@@ -1268,7 +1320,11 @@ export default async function UserPage({ params }) {
   const { id } = await params;
 
   // Fetch in parallel
-  const [user, posts, comments] = await Promise.all([getUser(id), getUserPosts(id), getUserComments(id)]);
+  const [user, posts, comments] = await Promise.all([
+    getUser(id),
+    getUserPosts(id),
+    getUserComments(id),
+  ]);
 
   return (
     <div>
@@ -1288,7 +1344,11 @@ export default async function UserPage({ params }) {
 // app/products/[id]/page.tsx
 import type { Metadata } from "next";
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
   const { id } = await params;
   const product = await getProduct(id);
 
@@ -1318,7 +1378,13 @@ export default async function ProductPage({ params }) {
 // app/products/error.tsx
 "use client";
 
-export default function ProductsError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function ProductsError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
   return (
     <div>
       <h2>Something went wrong!</h2>
@@ -1383,8 +1449,9 @@ The portal uses a centralized `fetchApi` utility that handles:
 **Example:**
 
 ```typescript
-import { fetchApi, getCookieContext } from "@/utils/fetch-api";
 import { apiCore } from "services/common";
+
+import { fetchApi, getCookieContext } from "@/utils/fetch-api";
 
 const ctx = await getCookieContext();
 const url = apiCore("/doa/container", "v1");

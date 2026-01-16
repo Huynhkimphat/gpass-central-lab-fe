@@ -2,9 +2,10 @@
 
 import { cacheLife, revalidateTag } from "next/cache";
 
-import { fetchApi, getCookieContext } from "@/utils/fetch-api";
-import { ApplicationData } from "../type";
 import { apiCentralLab } from "@/utils/api";
+import { fetchApi, getCookieContext } from "@/utils/fetch-api";
+
+import { ApplicationData } from "../type";
 
 /**
  * Get single application details by ID
@@ -18,14 +19,11 @@ async function getApplicationDetailByIdCached(id: string) {
   cacheLife("seconds");
 
   const url = apiCentralLab(`/applications/${id}`, "v1");
-  const response = await fetchApi<{ message: string; data: ApplicationData }>(
-    url,
-    {
-      method: "GET",
-      cacheTags: [`application-detail-${id}`],
-      logLabel: "ApplicationDetail",
-    },
-  );
+  const response = await fetchApi<{ message: string; data: ApplicationData }>(url, {
+    method: "GET",
+    cacheTags: [`application-detail-${id}`],
+    logLabel: "ApplicationDetail",
+  });
 
   if (!response) {
     throw new Error("Failed to fetch application details");

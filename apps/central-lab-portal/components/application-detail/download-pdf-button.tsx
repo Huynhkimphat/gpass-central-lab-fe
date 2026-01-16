@@ -1,8 +1,10 @@
 "use client";
+import { useState } from "react";
+
 import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
 import { Download, Loader2 } from "lucide-react";
-import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -31,8 +33,7 @@ const applyHtml2CanvasFixes = (clonedDoc: Document) => {
 
   // Fix 1: Convert items-baseline to items-start for flex containers
   // html2canvas doesn't properly calculate baseline alignment
-  const baselineFlexElements =
-    clonedElement.querySelectorAll(".items-baseline");
+  const baselineFlexElements = clonedElement.querySelectorAll(".items-baseline");
   for (const el of baselineFlexElements) {
     const htmlEl = el as HTMLElement;
     htmlEl.style.alignItems = "flex-start";
@@ -183,9 +184,7 @@ export default function DownloadPdfButton() {
       pdf.addImage(imgData, "PNG", xOffset, yOffset, finalWidth, finalHeight);
 
       // Download the PDF
-      pdf.save(
-        `application-detail-${new Date().toISOString().split("T")[0]}.pdf`,
-      );
+      pdf.save(`application-detail-${new Date().toISOString().split("T")[0]}.pdf`);
     } catch (error) {
       console.error("Error generating PDF:", error);
     } finally {
@@ -194,23 +193,23 @@ export default function DownloadPdfButton() {
   };
 
   return (
-    <div className="fixed top-8 right-8 z-50 no-print">
-      <div className="flex gap-2 bg-white/80 backdrop-blur-sm p-2 rounded-lg border border-border shadow-lg">
+    <div className='fixed top-8 right-8 z-50 no-print'>
+      <div className='flex gap-2 bg-white/80 backdrop-blur-sm p-2 rounded-lg border border-border shadow-lg'>
         <Button
           onClick={handleDownloadPdf}
           disabled={isGenerating}
           className={cn(
-            "flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-all disabled:opacity-50 disabled:cursor-not-allowed",
+            "flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           )}
         >
           {isGenerating ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className='h-4 w-4 animate-spin' />
               <span>Generating PDF...</span>
             </>
           ) : (
             <>
-              <Download className="h-4 w-4" />
+              <Download className='h-4 w-4' />
               <span>Download PDF</span>
             </>
           )}

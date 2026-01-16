@@ -1,23 +1,21 @@
 "use client";
 
 import { useState } from "react";
+
+import { formatDistanceToNow } from "date-fns";
 import {
+  AlertTriangle,
   Bell,
   CheckCircle2,
-  AlertTriangle,
-  Info,
-  UserPlus,
   FileText,
+  Info,
   Package,
+  UserPlus,
 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { formatDistanceToNow } from "date-fns";
 
 // Notification types
 export type NotificationType =
@@ -126,56 +124,52 @@ export function Notifications() {
   const markAsRead = (id: string) => {
     setNotifications((prev) =>
       prev.map((notification) =>
-        notification.id === id
-          ? { ...notification, isRead: true }
-          : notification,
-      ),
+        notification.id === id ? { ...notification, isRead: true } : notification
+      )
     );
   };
 
   const markAllAsRead = () => {
     setNotifications((prev) =>
-      prev.map((notification) => ({ ...notification, isRead: true })),
+      prev.map((notification) => ({ ...notification, isRead: true }))
     );
   };
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="h-5 w-5" />
+        <Button variant='ghost' size='icon' className='relative'>
+          <Bell className='h-5 w-5' />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+            <span className='absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground'>
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
-          <span className="sr-only">Notifications</span>
+          <span className='sr-only'>Notifications</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[380px] p-0" align="end">
-        <div className="flex items-center justify-between border-b px-4 py-3">
-          <h3 className="font-semibold text-base">Notifications</h3>
+      <PopoverContent className='w-[380px] p-0' align='end'>
+        <div className='flex items-center justify-between border-b px-4 py-3'>
+          <h3 className='font-semibold text-base'>Notifications</h3>
           {unreadCount > 0 && (
             <Button
-              variant="ghost"
-              size="sm"
-              className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground"
+              variant='ghost'
+              size='sm'
+              className='h-auto p-0 text-sm text-muted-foreground hover:text-foreground'
               onClick={markAllAsRead}
             >
               Mark all as read
             </Button>
           )}
         </div>
-        <div className="max-h-[400px] overflow-y-auto">
+        <div className='max-h-[400px] overflow-y-auto'>
           {notifications.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center">
-              <Bell className="h-12 w-12 text-muted-foreground/50 mb-2" />
-              <p className="text-base text-muted-foreground">
-                No notifications yet
-              </p>
+            <div className='flex flex-col items-center justify-center py-8 text-center'>
+              <Bell className='h-12 w-12 text-muted-foreground/50 mb-2' />
+              <p className='text-base text-muted-foreground'>No notifications yet</p>
             </div>
           ) : (
-            <div className="divide-y">
+            <div className='divide-y'>
               {notifications.map((notification) => {
                 const Icon = notificationIcons[notification.type];
                 const iconColor = notificationColors[notification.type];
@@ -186,26 +180,26 @@ export function Notifications() {
                     onClick={() => markAsRead(notification.id)}
                     className={cn(
                       "w-full px-4 py-3 text-left transition-colors hover:bg-muted/50",
-                      !notification.isRead && "bg-muted/30",
+                      !notification.isRead && "bg-muted/30"
                     )}
                   >
-                    <div className="flex gap-3">
+                    <div className='flex gap-3'>
                       <div className={cn("mt-0.5 flex-shrink-0", iconColor)}>
-                        <Icon className="h-5 w-5" />
+                        <Icon className='h-5 w-5' />
                       </div>
-                      <div className="flex-1 space-y-1 min-w-0">
+                      <div className='flex-1 space-y-1 min-w-0'>
                         <p
                           className={cn(
                             "text-base leading-tight",
-                            !notification.isRead && "font-semibold",
+                            !notification.isRead && "font-semibold"
                           )}
                         >
                           {notification.title}
                         </p>
-                        <p className="text-sm text-muted-foreground leading-tight line-clamp-2">
+                        <p className='text-sm text-muted-foreground leading-tight line-clamp-2'>
                           {notification.description}
                         </p>
-                        <p className="text-sm text-muted-foreground/80 leading-tight">
+                        <p className='text-sm text-muted-foreground/80 leading-tight'>
                           {formatDistanceToNow(notification.timestamp, {
                             addSuffix: true,
                           })}{" "}
@@ -213,8 +207,8 @@ export function Notifications() {
                         </p>
                       </div>
                       {!notification.isRead && (
-                        <div className="flex-shrink-0 mt-1">
-                          <div className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-500" />
+                        <div className='flex-shrink-0 mt-1'>
+                          <div className='h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-500' />
                         </div>
                       )}
                     </div>
@@ -225,10 +219,10 @@ export function Notifications() {
           )}
         </div>
         {notifications.length > 0 && (
-          <div className="border-t p-2">
+          <div className='border-t p-2'>
             <Button
-              variant="ghost"
-              className="w-full text-sm text-muted-foreground hover:text-foreground"
+              variant='ghost'
+              className='w-full text-sm text-muted-foreground hover:text-foreground'
               onClick={() => setIsOpen(false)}
             >
               View all notifications

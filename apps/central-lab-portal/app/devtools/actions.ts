@@ -45,7 +45,7 @@ export async function loadTranslationFiles(): Promise<TranslationFileData[]> {
  */
 export async function saveTranslationFile(
   filename: string,
-  content: string,
+  content: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const translationsDir = join(process.cwd(), "messages");

@@ -1,7 +1,7 @@
 export const formatCurrency = (
   amount: number = 0,
   decimalPlaces?: number,
-  currency?: string,
+  currency?: string
 ) => {
   return `${formatNumber(amount, decimalPlaces)} ${currency}`.trim();
 };
@@ -17,10 +17,7 @@ export const kgToTon = (kg: number = 0, decimalPlaces = 1) => {
   return formatNumber(kg / 1000, decimalPlaces);
 };
 
-export const getRandomInRange = (
-  [min, max]: [number, number],
-  step: number = 1,
-) => {
+export const getRandomInRange = ([min, max]: [number, number], step: number = 1) => {
   const range = max - min;
   const randomOffset = Math.floor(Math.random() * (range / step + 1)) * step;
   return min + randomOffset;

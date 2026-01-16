@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useFormStatus } from "react-dom";
+
 import { useCentralLabFormContext } from "@/components/central-lab-application-form/form/central-lab-form";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +41,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
       {
         threshold: 0,
         rootMargin: "0px 0px 0px 0px",
-      },
+      }
     );
 
     const currentRef = containerRef.current;
@@ -61,7 +63,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
           <div
             className={cn(
               "flex items-center justify-between",
-              !isStickyMode && "pt-6 border-t border-gray-200",
+              !isStickyMode && "pt-6 border-t border-gray-200"
             )}
           >
             {children}
@@ -73,34 +75,34 @@ export const FormActions = ({ children }: FormActionsProps) => {
         <div
           className={cn(
             "flex items-center justify-between text-lg gap-6 md:gap-8",
-            !isStickyMode && "pt-6 border-t border-gray-200",
+            !isStickyMode && "pt-6 border-t border-gray-200"
           )}
         >
           <button
-            type="button"
+            type='button'
             onClick={onPrevious}
             className={cn(
               "flex items-center justify-center gap-2 p-3 w-[50%] text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors",
-              isFirstStep && "invisible",
+              isFirstStep && "invisible"
             )}
           >
-            <ArrowLeft className="size-5" />
+            <ArrowLeft className='size-5' />
             Previous
           </button>
 
           {!isLastStep ? (
             <button
-              type="submit"
-              className="flex items-center justify-center gap-2 p-3 w-[50%] border border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm"
+              type='submit'
+              className='flex items-center justify-center gap-2 p-3 w-[50%] border border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
             >
               Next
-              <ArrowRight className="size-5" />
+              <ArrowRight className='size-5' />
             </button>
           ) : (
             <button
-              type="submit"
+              type='submit'
               disabled={isSubmitting}
-              className="p-3 bg-primary border border-primary justify-center text-primary-foreground w-[50%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
+              className='p-3 bg-primary border border-primary justify-center text-primary-foreground w-[50%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm'
             >
               {isSubmitting ? "Submitting..." : "Submit"}
             </button>
@@ -108,17 +110,17 @@ export const FormActions = ({ children }: FormActionsProps) => {
         </div>
       );
     },
-    [children, isFirstStep, isLastStep, onPrevious, isSubmitting],
+    [children, isFirstStep, isLastStep, onPrevious, isSubmitting]
   );
 
   return (
     <>
       {/* Static buttons displayed at the bottom of the form */}
-      <div ref={containerRef} className="mt-auto">
+      <div ref={containerRef} className='mt-auto'>
         <div
           className={cn(
             "transition-all duration-300",
-            isSticky ? "opacity-0 invisible" : "opacity-100 visible",
+            isSticky ? "opacity-0 invisible" : "opacity-100 visible"
           )}
         >
           {renderButtons(false)}
@@ -133,12 +135,10 @@ export const FormActions = ({ children }: FormActionsProps) => {
           "transition-all duration-300 ease-in-out",
           isSticky
             ? "translate-y-0 opacity-100 visible"
-            : "translate-y-full opacity-0 invisible pointer-events-none",
+            : "translate-y-full opacity-0 invisible pointer-events-none"
         )}
       >
-        <div className="mx-auto max-w-4xl px-4 md:px-6">
-          {renderButtons(true)}
-        </div>
+        <div className='mx-auto max-w-4xl px-4 md:px-6'>{renderButtons(true)}</div>
       </div>
     </>
   );

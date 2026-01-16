@@ -1,12 +1,14 @@
 "use client";
 
 import type React from "react";
+
 import {
   type Control,
   type FieldValues,
   type Path,
   useController,
 } from "react-hook-form";
+
 import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
 import { Input } from "@/components/ui/input";
 
@@ -47,12 +49,7 @@ export const InputController = <T extends FieldValues>({
       description={description}
       invalid={!!error}
     >
-      <Input
-        {...field}
-        {...props}
-        className={className}
-        value={field.value ?? ""}
-      />
+      <Input {...field} {...props} className={className} value={field.value ?? ""} />
     </FieldWrapper>
   );
 };

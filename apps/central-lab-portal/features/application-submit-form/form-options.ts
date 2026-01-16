@@ -9,8 +9,8 @@ import {
   ReportLanguage,
   SampleCondition,
   SampleTemperature,
-  TestMethod,
   TRInformChannel,
+  TestMethod,
 } from "@/types/central-lab-form";
 
 export const centralLabBranchOptions = [

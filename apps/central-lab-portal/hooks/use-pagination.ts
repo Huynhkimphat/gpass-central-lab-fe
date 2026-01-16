@@ -27,11 +27,9 @@ export const usePagination = ({ page, size }: UsePaginationOptions) => {
     navigate(`?${params.toString()}`, { scroll: false });
   };
 
-  const handlePageChange = (currentPage: number) =>
-    updatePagination(currentPage);
+  const handlePageChange = (currentPage: number) => updatePagination(currentPage);
 
-  const handlePageSizeChange = (pageSize: number) =>
-    updatePagination(0, pageSize);
+  const handlePageSizeChange = (pageSize: number) => updatePagination(0, pageSize);
 
   return {
     handlePageChange,

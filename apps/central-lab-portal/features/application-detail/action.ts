@@ -1,17 +1,12 @@
 "use server";
 
 import { getConfig } from "@/lib/config";
-import type {
-  ApplicationData,
-  ApplicationDetailResponse,
-} from "@/types/application";
+import type { ApplicationData, ApplicationDetailResponse } from "@/types/application";
 import { toCamel } from "@/utils/transform";
 
 const { apiUrl } = getConfig();
 
-export const getApplicationById = async (
-  id: string,
-): Promise<ApplicationData | null> => {
+export const getApplicationById = async (id: string): Promise<ApplicationData | null> => {
   try {
     const response = await fetch(`${apiUrl}/v1/applications/${id}`, {
       headers: {
@@ -27,7 +22,7 @@ export const getApplicationById = async (
       console.error(
         `Failed to fetch application ${id}:`,
         response.status,
-        response.statusText,
+        response.statusText
       );
       return null;
     }

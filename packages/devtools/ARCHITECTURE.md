@@ -98,7 +98,7 @@ export function useTranslationFilters() {
       // ... update logic
       router.replace(`${pathname}?${params}`, { scroll: false });
     },
-    [searchParams, pathname, router],
+    [searchParams, pathname, router]
   );
 
   return {
@@ -128,7 +128,13 @@ export function useTranslationFilters() {
 ```tsx
 "use memo";
 
-export function useFilteredTranslations({ entries, languages, searchQuery, showOnlyMissing, selectedFeature }) {
+export function useFilteredTranslations({
+  entries,
+  languages,
+  searchQuery,
+  showOnlyMissing,
+  selectedFeature,
+}) {
   // useMemo for expensive computations (React Compiler friendly)
   const availableFeatures = useMemo(() => {
     /* ... */
@@ -334,8 +340,9 @@ const handleSearch = useDebouncedCallback((value) => {
 ### New (native APIs)
 
 ```tsx
-import { useTranslationFilters } from "@dt/devtools/hooks/use-translation-filters";
 import { useTransition } from "react";
+
+import { useTranslationFilters } from "@dt/devtools/hooks/use-translation-filters";
 
 const filters = useTranslationFilters();
 const [_, startTransition] = useTransition();

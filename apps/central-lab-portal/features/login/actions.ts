@@ -23,7 +23,7 @@ export type LoginState = {
 
 export async function loginAction(
   _prevState: LoginState | null,
-  formData: FormData,
+  formData: FormData
 ): Promise<LoginState> {
   try {
     // Extract form data
@@ -41,8 +41,7 @@ export async function loginAction(
       };
     }
 
-    const { email: validEmail, password: validPassword } =
-      validationResult.data;
+    const { email: validEmail, password: validPassword } = validationResult.data;
 
     // Dummy login for testing
     const cookieStore = await cookies();

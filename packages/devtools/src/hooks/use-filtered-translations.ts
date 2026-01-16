@@ -1,13 +1,10 @@
 "use client";
 "use memo"; // React Compiler opt-in
-
 import { useMemo } from "react";
+
 import type { FlatTranslationEntry } from "../types";
-import {
-  searchTranslations,
-  findMissingTranslations,
-} from "../utils/file-parser";
 import { getLanguageStatistics } from "../utils/diff-checker";
+import { findMissingTranslations, searchTranslations } from "../utils/file-parser";
 
 interface UseFilteredTranslationsParams {
   entries: FlatTranslationEntry[];

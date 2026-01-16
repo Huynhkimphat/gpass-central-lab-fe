@@ -14,8 +14,7 @@ export default function ApplicationDetailSampleTable({
     "border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal";
   const cellClass =
     "border-b border-r border-black h-8 flex items-center justify-center px-1 text-center overflow-hidden";
-  const lastCellInRowClass =
-    "border-b border-black h-8 flex items-center justify-center";
+  const lastCellInRowClass = "border-b border-black h-8 flex items-center justify-center";
 
   // Ensure we always show at least 10 rows
   const displayRows = [...sampleList];
@@ -24,11 +23,11 @@ export default function ApplicationDetailSampleTable({
   }
 
   return (
-    <div className="col-span-12 border-r border-black">
+    <div className='col-span-12 border-r border-black'>
       <div
         className={cn(
           "grid grid-cols-[0.5fr_1.5fr_0.5fr_0.5fr_2.5fr_0.5fr_1fr_0.5fr_0.5fr_1fr]",
-          "cla-review-form-section-field-label",
+          "cla-review-form-section-field-label"
         )}
       >
         {/* Row 1: Main Headers */}
@@ -44,13 +43,11 @@ export default function ApplicationDetailSampleTable({
         <div className={cn(headerClass, "row-span-3")}>
           จำนวนหน่วย <br /> บรรจุทั้งหมด / <br /> Total <br /> Container
         </div>
-        <div className={cn(headerClass, "row-span-3")}>
-          รายการทดสอบ / Test item
-        </div>
+        <div className={cn(headerClass, "row-span-3")}>รายการทดสอบ / Test item</div>
         <div className={cn(headerClass, "row-span-3")}>
           หน่วย <br /> ทดสอบ / <br /> Unit of <br /> Testing
         </div>
-        <div className="border-b border-black flex items-center justify-center p-1 text-center font-bold col-span-4">
+        <div className='border-b border-black flex items-center justify-center p-1 text-center font-bold col-span-4'>
           สำหรับเจ้าหน้าที่ / Staff Only
         </div>
 
@@ -59,16 +56,16 @@ export default function ApplicationDetailSampleTable({
           className={cn(
             subHeaderStaffClass,
             "row-span-2 col-start-7 row-start-2",
-            "cla-review-form-section-field-label",
+            "cla-review-form-section-field-label"
           )}
         >
           รหัสตัวอย่าง/ <br /> Sample code
-          <div className="mt-0.5 underline">___/______</div>
+          <div className='mt-0.5 underline'>___/______</div>
         </div>
         <div
           className={cn(
             "border-b border-r border-black flex items-center justify-center p-1 text-center font-bold col-span-2 col-start-8 row-start-2",
-            "cla-review-form-section-field-label",
+            "cla-review-form-section-field-label"
           )}
         >
           สภาพตัวอย่าง
@@ -76,7 +73,7 @@ export default function ApplicationDetailSampleTable({
         <div
           className={cn(
             "border-b border-black flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2",
-            "cla-review-form-section-field-label",
+            "cla-review-form-section-field-label"
           )}
         >
           ราคา (บาท) <br /> Price (Baht)
@@ -87,7 +84,7 @@ export default function ApplicationDetailSampleTable({
           className={cn(
             conditionHeaderClass,
             "col-start-8 row-start-3",
-            "cla-review-form-section-field-label",
+            "cla-review-form-section-field-label"
           )}
         >
           ปกติ <br /> Normal
@@ -96,7 +93,7 @@ export default function ApplicationDetailSampleTable({
           className={cn(
             conditionHeaderClass,
             "col-start-9 row-start-3",
-            "cla-review-form-section-field-label",
+            "cla-review-form-section-field-label"
           )}
         >
           ไม่ปกติ <br /> Defect
@@ -104,11 +101,10 @@ export default function ApplicationDetailSampleTable({
 
         {/* Body Rows */}
         {displayRows.map((sample, i) => (
-          <div key={`sample-row-${i + 1}`} className="contents">
+          <div key={`sample-row-${i + 1}`} className='contents'>
             <div className={cellClass}>{i + 1}</div>
             <div className={cellClass}>
-              {sample.sampleName &&
-                `${sample.sampleName} (${sample.customerCode})`}
+              {sample.sampleName && `${sample.sampleName} (${sample.customerCode})`}
             </div>
             <div className={cellClass}>
               {sample.quantityPerContainer} {sample.containerUnit}

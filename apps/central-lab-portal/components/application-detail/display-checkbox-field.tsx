@@ -1,4 +1,5 @@
 import { Square, SquareCheckBig } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 interface DisplayCheckboxFieldProps {
@@ -21,7 +22,7 @@ export default function DisplayCheckboxField({
       ) : (
         <Square className={checkboxClasses} />
       )}
-      {label && <span className="leading-tight">{label}</span>}
+      {label && <span className='leading-tight'>{label}</span>}
     </div>
   );
 }

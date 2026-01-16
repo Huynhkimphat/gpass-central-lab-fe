@@ -1,5 +1,5 @@
-import { format, parse, startOfDay, endOfDay, fromUnixTime } from "date-fns";
-import { th, enUS } from "date-fns/locale";
+import { endOfDay, format, fromUnixTime, parse, startOfDay } from "date-fns";
+import { enUS, th } from "date-fns/locale";
 
 import { type Locale } from "@/lib/i18n";
 
@@ -58,7 +58,7 @@ export const toEndDateTime = (date: Date | DateTime): Date => {
  */
 export const formatGregorianDate = (
   date: DateTime,
-  formatStr: string = GREGORIAN_DATE_FORMAT,
+  formatStr: string = GREGORIAN_DATE_FORMAT
 ): string => {
   const dateObj = toDate(date);
   return format(dateObj, formatStr, { locale: localeMap[currentLocale] });
@@ -69,7 +69,7 @@ export const formatGregorianDate = (
  */
 export const formatGregorianDateTime = (
   date: DateTime,
-  formatStr: string = GREGORIAN_DATE_TIME_FORMAT,
+  formatStr: string = GREGORIAN_DATE_TIME_FORMAT
 ): string => {
   const dateObj = toDate(date);
   return format(dateObj, formatStr, { locale: localeMap[currentLocale] });
@@ -88,7 +88,7 @@ const toBuddhistYear = (date: Date): number => {
  */
 export const formatThaiDate = (
   thDate: DateTime,
-  formatStr: string = GREGORIAN_DATE_FORMAT,
+  formatStr: string = GREGORIAN_DATE_FORMAT
 ): string => {
   const dateObj = toDate(thDate);
   const formattedDate = format(dateObj, formatStr, { locale: th });
@@ -97,10 +97,7 @@ export const formatThaiDate = (
   const buddhistYear = toBuddhistYear(dateObj);
   const gregorianYear = dateObj.getFullYear();
 
-  return formattedDate.replace(
-    gregorianYear.toString(),
-    buddhistYear.toString(),
-  );
+  return formattedDate.replace(gregorianYear.toString(), buddhistYear.toString());
 };
 
 /**
@@ -108,7 +105,7 @@ export const formatThaiDate = (
  */
 export const formatThaiDateTime = (
   thDate: DateTime,
-  formatStr: string = GREGORIAN_DATE_TIME_FORMAT,
+  formatStr: string = GREGORIAN_DATE_TIME_FORMAT
 ): string => {
   const dateObj = toDate(thDate);
   const formattedDateTime = format(dateObj, formatStr, { locale: th });
@@ -117,10 +114,7 @@ export const formatThaiDateTime = (
   const buddhistYear = toBuddhistYear(dateObj);
   const gregorianYear = dateObj.getFullYear();
 
-  return formattedDateTime.replace(
-    gregorianYear.toString(),
-    buddhistYear.toString(),
-  );
+  return formattedDateTime.replace(gregorianYear.toString(), buddhistYear.toString());
 };
 
 /**
@@ -129,7 +123,7 @@ export const formatThaiDateTime = (
 export const parseDate = (
   dateString: string,
   formatStr: string = GREGORIAN_DATE_FORMAT,
-  locale?: Locale,
+  locale?: Locale
 ): Date => {
   return parse(dateString, formatStr, new Date(), {
     locale: localeMap[locale || currentLocale],

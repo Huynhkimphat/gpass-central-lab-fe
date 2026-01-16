@@ -22,7 +22,7 @@ export default function DisplayTextField({
         // Note: html2canvas converts this to items-start during PDF export
         "flex items-baseline gap-1",
         "pdf-display-field", // Marker class for PDF export targeting
-        className,
+        className
       )}
     >
       <span className={cn("whitespace-nowrap", labelClassName)}>{label} :</span>
@@ -31,7 +31,7 @@ export default function DisplayTextField({
           // Using pdf-text-underline for consistent PDF export
           // This includes: border-b border-black border-dotted px-1 with proper line-height
           "flex-1 pdf-text-underline min-h-5",
-          valueClassName,
+          valueClassName
         )}
       >
         {value || ""}

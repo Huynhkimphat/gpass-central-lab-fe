@@ -1,5 +1,5 @@
-import { resolve } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 export function loadEnv() {
   const nodeEnv = process.env.NODE_ENV || "development";

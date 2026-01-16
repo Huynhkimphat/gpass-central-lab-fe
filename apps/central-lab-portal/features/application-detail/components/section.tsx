@@ -49,18 +49,18 @@ export default function ApplicationDetailSection({
           "border-r border-b border-black flex items-stretch",
           colSpanClasses[colSpan] || "col-span-12",
           rowSpanClasses[rowSpan] || "row-span-1",
-          className,
+          className
         )}
       >
         <div
           className={cn(
             "cla-review-form-section-title",
-            "p-1 flex justify-center text-center",
+            "p-1 flex justify-center text-center"
           )}
         >
           {title}
         </div>
-        <div className="flex-1 p-1 flex items-start">{children}</div>
+        <div className='flex-1 p-1 flex items-start'>{children}</div>
       </div>
     );
   }
@@ -71,16 +71,11 @@ export default function ApplicationDetailSection({
         "border-r border-b border-black p-1",
         colSpanClasses[colSpan] || "col-span-12",
         rowSpanClasses[rowSpan] || "row-span-1",
-        className,
+        className
       )}
     >
       {title && (
-        <div
-          className={cn(
-            "cla-review-form-section-title",
-            "mt-1 mb-2 text-center",
-          )}
-        >
+        <div className={cn("cla-review-form-section-title", "mt-1 mb-2 text-center")}>
           {title}
         </div>
       )}

@@ -1,4 +1,5 @@
 import z from "zod";
+
 import { REQUIRED_MESSAGE } from "@/features/application-submit-form/utils";
 import {
   ContainerAfterTested,
@@ -47,7 +48,7 @@ export const step2SampleSchema = z
             message: REQUIRED_MESSAGE,
           }),
           testItem: z.string().trim().min(1, REQUIRED_MESSAGE),
-        }),
+        })
       )
       .min(1, "At least one sample is required"),
   })
@@ -61,28 +62,25 @@ export const step2SampleSchema = z
     {
       message: REQUIRED_MESSAGE,
       path: ["objectivesOther"],
-    },
+    }
   )
   .refine(
     (data) => {
       if (data.moreInformation === MoreInformation.SHOW_STANDARD_LIMITATION) {
-        return (
-          data.standardLimitation && data.standardLimitation.trim().length > 0
-        );
+        return data.standardLimitation && data.standardLimitation.trim().length > 0;
       }
       return true;
     },
     {
       message: REQUIRED_MESSAGE,
       path: ["standardLimitation"],
-    },
+    }
   )
   .refine(
     (data) => {
       if (data.sampleDeliveryMeans === DeliveryMeans.OTHER) {
         return (
-          data.sampleDeliveryMeansOther &&
-          data.sampleDeliveryMeansOther.trim().length > 0
+          data.sampleDeliveryMeansOther && data.sampleDeliveryMeansOther.trim().length > 0
         );
       }
       return true;
@@ -90,7 +88,7 @@ export const step2SampleSchema = z
     {
       message: REQUIRED_MESSAGE,
       path: ["sampleDeliveryMeansOther"],
-    },
+    }
   );
 
 export type Step2SampleData = z.infer<typeof step2SampleSchema>;

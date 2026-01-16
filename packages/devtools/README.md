@@ -44,6 +44,7 @@ pnpm add @dt/devtools
 ```tsx
 // app/devtools/page.tsx (Server Component)
 import { Suspense } from "react";
+
 import TranslationEditor from "@dt/devtools/translation-editor-simple";
 
 export default async function DevToolsPage() {
@@ -78,7 +79,7 @@ export async function loadTranslationFiles() {
         const content = await fs.readFile(path.join(translationsDir, filename), "utf-8");
         const language = filename.replace(".json", "");
         return { language, filename, content };
-      }),
+      })
   );
 
   return translations;
@@ -172,7 +173,12 @@ function SearchInput() {
     });
   };
 
-  return <input onChange={(e) => handleSearch(e.target.value)} style={{ opacity: isPending ? 0.5 : 1 }} />;
+  return (
+    <input
+      onChange={(e) => handleSearch(e.target.value)}
+      style={{ opacity: isPending ? 0.5 : 1 }}
+    />
+  );
 }
 ```
 
@@ -325,10 +331,17 @@ export function CustomFilters() {
 
   return (
     <div>
-      <input placeholder="Search..." onChange={(e) => filters.setSearch(e.target.value)} />
+      <input
+        placeholder='Search...'
+        onChange={(e) => filters.setSearch(e.target.value)}
+      />
 
       <label>
-        <input type="checkbox" checked={filters.showMissing} onChange={(e) => filters.setShowMissing(e.target.checked)} />
+        <input
+          type='checkbox'
+          checked={filters.showMissing}
+          onChange={(e) => filters.setShowMissing(e.target.checked)}
+        />
         Show only missing
       </label>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+
 import { format } from "date-fns";
 
 import { useNavigation } from "@/hooks/use-navigation";
@@ -22,9 +23,7 @@ export function usePortalFilter() {
     toDate: toDateParam ?? null,
   };
 
-  const updateSearchParams = (
-    updates: Record<string, string | null | undefined>,
-  ) => {
+  const updateSearchParams = (updates: Record<string, string | null | undefined>) => {
     const params = new URLSearchParams(searchParams.toString());
 
     Object.entries(updates).forEach(([key, value]) => {

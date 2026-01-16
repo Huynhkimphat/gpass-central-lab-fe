@@ -1,33 +1,31 @@
 import * as React from "react";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
+import { type VariantProps, cva } from "class-variance-authority";
 
-import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      role="list"
-      data-slot="item-group"
+      role='list'
+      data-slot='item-group'
       className={cn(
         "gap-4 has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 group/item-group flex w-full flex-col",
-        className,
+        className
       )}
       {...props}
     />
   );
 }
 
-function ItemSeparator({
-  className,
-  ...props
-}: React.ComponentProps<typeof Separator>) {
+function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
   return (
     <Separator
-      data-slot="item-separator"
-      orientation="horizontal"
+      data-slot='item-separator'
+      orientation='horizontal'
       className={cn("my-2", className)}
       {...props}
     />
@@ -53,7 +51,7 @@ const itemVariants = cva(
       variant: "default",
       size: "default",
     },
-  },
+  }
 );
 
 function Item({
@@ -69,7 +67,7 @@ function Item({
       {
         className: cn(itemVariants({ variant, size, className })),
       },
-      props,
+      props
     ),
     render,
     state: {
@@ -94,7 +92,7 @@ const itemMediaVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  },
+  }
 );
 
 function ItemMedia({
@@ -104,7 +102,7 @@ function ItemMedia({
 }: React.ComponentProps<"div"> & VariantProps<typeof itemMediaVariants>) {
   return (
     <div
-      data-slot="item-media"
+      data-slot='item-media'
       data-variant={variant}
       className={cn(itemMediaVariants({ variant, className }))}
       {...props}
@@ -115,10 +113,10 @@ function ItemMedia({
 function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="item-content"
+      data-slot='item-content'
       className={cn(
         "gap-1 group-data-[size=xs]/item:gap-0.5 flex flex-1 flex-col [&+[data-slot=item-content]]:flex-none",
-        className,
+        className
       )}
       {...props}
     />
@@ -128,10 +126,10 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
 function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="item-title"
+      data-slot='item-title'
       className={cn(
         "gap-2 text-sm leading-snug font-medium underline-offset-4 line-clamp-1 flex w-fit items-center",
-        className,
+        className
       )}
       {...props}
     />
@@ -141,10 +139,10 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
 function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
-      data-slot="item-description"
+      data-slot='item-description'
       className={cn(
         "text-muted-foreground text-left text-sm [&>a:hover]:text-primary line-clamp-2 font-normal [&>a]:underline [&>a]:underline-offset-4",
-        className,
+        className
       )}
       {...props}
     />
@@ -154,7 +152,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
 function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="item-actions"
+      data-slot='item-actions'
       className={cn("gap-2 flex items-center", className)}
       {...props}
     />
@@ -164,11 +162,8 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
 function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="item-header"
-      className={cn(
-        "gap-2 flex basis-full items-center justify-between",
-        className,
-      )}
+      data-slot='item-header'
+      className={cn("gap-2 flex basis-full items-center justify-between", className)}
       {...props}
     />
   );
@@ -177,11 +172,8 @@ function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
 function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="item-footer"
-      className={cn(
-        "gap-2 flex basis-full items-center justify-between",
-        className,
-      )}
+      data-slot='item-footer'
+      className={cn("gap-2 flex basis-full items-center justify-between", className)}
       {...props}
     />
   );

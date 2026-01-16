@@ -1,12 +1,12 @@
 "use client";
 
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import WarningIcon from "@mui/icons-material/Warning";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import Typography from "@mui/material/Typography";
 import LinearProgress from "@mui/material/LinearProgress";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import WarningIcon from "@mui/icons-material/Warning";
+import Typography from "@mui/material/Typography";
 
 interface LanguageStatsProps {
   language: string;
@@ -22,7 +22,7 @@ export default function LanguageStats({ language, stats }: LanguageStatsProps) {
   const isComplete = stats.percentage === 100;
 
   return (
-    <Card variant="outlined" sx={{ height: "100%" }}>
+    <Card variant='outlined' sx={{ height: "100%" }}>
       <CardContent sx={{ p: 2 }}>
         <Box
           sx={{
@@ -39,14 +39,14 @@ export default function LanguageStats({ language, stats }: LanguageStatsProps) {
               <WarningIcon sx={{ color: "warning.main", fontSize: 20 }} />
             )}
             <Typography
-              variant="subtitle2"
+              variant='subtitle2'
               sx={{ textTransform: "uppercase", fontWeight: 600 }}
             >
               {language}
             </Typography>
           </Box>
           <Typography
-            variant="h6"
+            variant='h6'
             fontWeight={600}
             color={isComplete ? "success.main" : "text.primary"}
           >
@@ -55,7 +55,7 @@ export default function LanguageStats({ language, stats }: LanguageStatsProps) {
         </Box>
 
         <LinearProgress
-          variant="determinate"
+          variant='determinate'
           value={stats.percentage}
           sx={{
             mb: 2,
@@ -71,38 +71,26 @@ export default function LanguageStats({ language, stats }: LanguageStatsProps) {
 
         <Box sx={{ display: "flex", gap: 2 }}>
           <Box sx={{ flex: 1 }}>
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              display="block"
-            >
+            <Typography variant='caption' color='text.secondary' display='block'>
               Total
             </Typography>
-            <Typography variant="body2" fontWeight={600}>
+            <Typography variant='body2' fontWeight={600}>
               {stats.total}
             </Typography>
           </Box>
           <Box sx={{ flex: 1 }}>
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              display="block"
-            >
+            <Typography variant='caption' color='text.secondary' display='block'>
               Done
             </Typography>
-            <Typography variant="body2" fontWeight={600} color="success.main">
+            <Typography variant='body2' fontWeight={600} color='success.main'>
               {stats.translated}
             </Typography>
           </Box>
           <Box sx={{ flex: 1 }}>
-            <Typography
-              variant="caption"
-              color="text.secondary"
-              display="block"
-            >
+            <Typography variant='caption' color='text.secondary' display='block'>
               Missing
             </Typography>
-            <Typography variant="body2" fontWeight={600} color="error.main">
+            <Typography variant='body2' fontWeight={600} color='error.main'>
               {stats.missing}
             </Typography>
           </Box>

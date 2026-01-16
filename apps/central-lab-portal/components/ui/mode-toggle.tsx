@@ -1,8 +1,9 @@
 "use client";
 
-import { Sun, Moon } from "lucide-react";
-import { useTheme } from "next-themes";
 import * as React from "react";
+
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
 
@@ -29,22 +30,22 @@ export function ModeToggle() {
         setTheme(newMode);
       });
     },
-    [resolvedTheme, setTheme],
+    [resolvedTheme, setTheme]
   );
 
   return (
     <Button
-      variant="secondary"
-      size="icon"
-      className="group/toggle size-8"
+      variant='secondary'
+      size='icon'
+      className='group/toggle size-8'
       onClick={handleThemeToggle}
     >
       {resolvedTheme === "dark" ? (
-        <Moon className="h-5 w-5" />
+        <Moon className='h-5 w-5' />
       ) : (
-        <Sun className="h-5 w-5" />
+        <Sun className='h-5 w-5' />
       )}
-      <span className="sr-only">Toggle theme</span>
+      <span className='sr-only'>Toggle theme</span>
     </Button>
   );
 }

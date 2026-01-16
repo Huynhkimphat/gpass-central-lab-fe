@@ -20,7 +20,7 @@ export default function ApplicationDetail({
     <div
       className={cn(
         "application-root w-[1280px] mx-auto p-8 bg-white shadow-lg border border-black text-sm font-sans min-h-[1414px]",
-        className,
+        className
       )}
     >
       {children}

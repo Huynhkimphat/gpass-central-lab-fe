@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
 import { MobileStepProgressBar } from "@/components/central-lab-application-form/mobile-step-progress-bar";
 import { Stepper } from "@/components/stepper";
 import { cn } from "@/lib/utils";
@@ -38,7 +39,7 @@ export const FormNavigation = ({
         threshold: 0,
         // Use rootMargin to trigger slightly before/after it hits the edge for smoothness
         rootMargin: "-1px 0px 0px 0px",
-      },
+      }
     );
 
     const currentSentinel = sentinelRef.current;
@@ -56,22 +57,18 @@ export const FormNavigation = ({
   return (
     <>
       {/* Desktop/Tablet Stepper - hidden on mobile */}
-      <div className="hidden md:block mb-8">
-        <Stepper
-          steps={steps}
-          currentStep={currentStep}
-          onStepClick={onStepClick}
-        />
+      <div className='hidden md:block mb-8'>
+        <Stepper steps={steps} currentStep={currentStep} onStepClick={onStepClick} />
       </div>
 
       {/* Mobile Progress Bar - hidden on desktop/tablet */}
-      <div className="block md:hidden mb-6" ref={sentinelRef}>
+      <div className='block md:hidden mb-6' ref={sentinelRef}>
         <MobileStepProgressBar
           currentStep={currentStep}
           totalSteps={totalSteps}
           className={cn(
             "transition-opacity duration-300",
-            isSticky ? "opacity-0 invisible" : "opacity-100 visible",
+            isSticky ? "opacity-0 invisible" : "opacity-100 visible"
           )}
         />
       </div>
@@ -81,15 +78,15 @@ export const FormNavigation = ({
           "md:hidden fixed top-0 left-0 right-0 z-50 p-0 transition-all duration-300 ease-in-out",
           isSticky
             ? "translate-y-0 opacity-100 visible"
-            : "-translate-y-full opacity-0 invisible pointer-events-none",
+            : "-translate-y-full opacity-0 invisible pointer-events-none"
         )}
       >
-        <div className="bg-white border-none shadow-[0_0_3px_6px_rgba(255,255,255,0.3)] p-1">
+        <div className='bg-white border-none shadow-[0_0_3px_6px_rgba(255,255,255,0.3)] p-1'>
           <MobileStepProgressBar
             currentStep={currentStep}
             totalSteps={totalSteps}
             hideLabels
-            className="rounded-none"
+            className='rounded-none'
           />
         </div>
       </div>

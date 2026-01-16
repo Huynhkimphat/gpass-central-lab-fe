@@ -14,7 +14,7 @@ export function useNavigation() {
   const navigate = (
     url: Route | string,
     options?: { scroll?: boolean },
-    isPush?: true,
+    isPush?: true
   ) => {
     // If URL starts with '?', preserve the current pathname
     // If URL is just '?', use pathname without query params

@@ -1,4 +1,5 @@
 import z from "zod";
+
 import { REQUIRED_MESSAGE } from "@/features/application-submit-form/utils";
 import { phoneNumberRegex } from "@/lib/constants";
 import {
@@ -52,10 +53,7 @@ export const step1LabTestInformationSchema = z
       .optional()
       .or(z.literal("")),
     contactPersonLineId: z.string().trim().optional(),
-    contactPersonEmail: z
-      .email("Invalid email address")
-      .optional()
-      .or(z.literal("")),
+    contactPersonEmail: z.email("Invalid email address").optional().or(z.literal("")),
   })
   .refine(
     (data) => {
@@ -67,7 +65,7 @@ export const step1LabTestInformationSchema = z
     {
       message: REQUIRED_MESSAGE,
       path: ["byPostAddress"],
-    },
+    }
   )
   .refine(
     (data) => {
@@ -79,35 +77,31 @@ export const step1LabTestInformationSchema = z
     {
       message: REQUIRED_MESSAGE,
       path: ["contactPersonFax"],
-    },
+    }
   )
   .refine(
     (data) => {
       if (data.trInform === TRInformChannel.LINE) {
-        return (
-          data.contactPersonLineId && data.contactPersonLineId.trim().length > 0
-        );
+        return data.contactPersonLineId && data.contactPersonLineId.trim().length > 0;
       }
       return true;
     },
     {
       message: REQUIRED_MESSAGE,
       path: ["contactPersonLineId"],
-    },
+    }
   )
   .refine(
     (data) => {
       if (data.trInform === TRInformChannel.EMAIL) {
-        return (
-          data.contactPersonEmail && data.contactPersonEmail.trim().length > 0
-        );
+        return data.contactPersonEmail && data.contactPersonEmail.trim().length > 0;
       }
       return true;
     },
     {
       message: REQUIRED_MESSAGE,
       path: ["contactPersonEmail"],
-    },
+    }
   )
   .superRefine((data, ctx) => {
     const taxFields = [
@@ -118,13 +112,10 @@ export const step1LabTestInformationSchema = z
     ] as const;
 
     const filledTaxFields = taxFields.filter(
-      (field) => field.value && field.value.trim().length > 0,
+      (field) => field.value && field.value.trim().length > 0
     );
 
-    if (
-      filledTaxFields.length > 0 &&
-      filledTaxFields.length < taxFields.length
-    ) {
+    if (filledTaxFields.length > 0 && filledTaxFields.length < taxFields.length) {
       for (const field of taxFields) {
         if (!field.value || field.value.trim().length === 0) {
           ctx.addIssue({
@@ -136,10 +127,7 @@ export const step1LabTestInformationSchema = z
       }
     }
 
-    if (
-      data.taxIdentificationNumber &&
-      data.taxIdentificationNumber.trim().length > 0
-    ) {
+    if (data.taxIdentificationNumber && data.taxIdentificationNumber.trim().length > 0) {
       if (!/^[0-9]{13}$/.test(data.taxIdentificationNumber.trim())) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -150,6 +138,4 @@ export const step1LabTestInformationSchema = z
     }
   });
 
-export type Step1LabTestInformationData = z.infer<
-  typeof step1LabTestInformationSchema
->;
+export type Step1LabTestInformationData = z.infer<typeof step1LabTestInformationSchema>;

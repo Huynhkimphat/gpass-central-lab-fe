@@ -33,11 +33,7 @@ export const getHeaderAccessToken = async function () {
 export async function clearAuthCookies() {
   const cookieStore = await cookies();
 
-  const cookiesToClear = [
-    TOKEN_COOKIE_NAME,
-    PROFILE_ID_COOKIE_NAME,
-    HEADER_ACCESS_TOKEN,
-  ];
+  const cookiesToClear = [TOKEN_COOKIE_NAME, PROFILE_ID_COOKIE_NAME, HEADER_ACCESS_TOKEN];
 
   cookiesToClear.forEach((cookieName) => {
     if (cookieStore.has(cookieName)) {

@@ -1,12 +1,14 @@
 "use client";
 
 import type React from "react";
+
 import {
   type Control,
   type FieldValues,
   type Path,
   useController,
 } from "react-hook-form";
+
 import { FieldWrapper } from "@/components/form-controllers/FieldWrapper";
 
 interface MaskedInputControllerProps<T extends FieldValues> {
@@ -48,12 +50,7 @@ export const MaskedInputController = <T extends FieldValues>({
       description={description}
       invalid={!!error}
     >
-      <Component
-        {...field}
-        {...props}
-        className={className}
-        value={field.value ?? ""}
-      />
+      <Component {...field} {...props} className={className} value={field.value ?? ""} />
     </FieldWrapper>
   );
 };

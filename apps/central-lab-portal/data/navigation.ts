@@ -1,11 +1,11 @@
 import {
-  // IconDashboard,
-  IconUsers,
-  IconSettings,
   // IconFileText,
   // IconChartBar,
   IconPackage,
   // IconShoppingCart,
+  IconSettings,
+  // IconDashboard,
+  IconUsers,
 } from "@tabler/icons-react";
 
 export interface NavigationItem {

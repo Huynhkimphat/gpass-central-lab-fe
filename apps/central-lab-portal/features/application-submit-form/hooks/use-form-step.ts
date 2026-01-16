@@ -24,7 +24,7 @@ export const useFormStep = () => {
         router.push(`?${params.toString()}`);
       }
     },
-    [router, searchParams],
+    [router, searchParams]
   );
 
   const nextStep = useCallback(() => {

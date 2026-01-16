@@ -1,7 +1,8 @@
 "use client";
 
-import { Color, createTheme, type ThemeOptions } from "@mui/material/styles";
-import { typography, spacing, breakpoints } from "./theme-tokens";
+import { Color, type ThemeOptions, createTheme } from "@mui/material/styles";
+
+import { breakpoints, spacing, typography } from "./theme-tokens";
 
 declare module "@mui/material/styles" {
   interface Palette {

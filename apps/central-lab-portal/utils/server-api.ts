@@ -3,8 +3,8 @@
 import { cookies } from "next/headers";
 import { cache } from "react";
 
-import { User } from "@/types/user";
 import { HEADER_ACCESS_TOKEN } from "@/lib/constants";
+import { User } from "@/types/user";
 
 import { logHttpRequest } from "./logger";
 import { toCamel } from "./transform";
@@ -50,7 +50,7 @@ export const fetchMe = cache(async (): Promise<User | null> => {
       }
 
       throw new Error(
-        `Failed to fetch user data: ${response.status} ${response.statusText}`,
+        `Failed to fetch user data: ${response.status} ${response.statusText}`
       );
     }
 

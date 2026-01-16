@@ -22,9 +22,7 @@ export type CheckboxProps = MuiCheckboxProps & {
  */
 export default function Checkbox({ label, ...props }: CheckboxProps) {
   if (label) {
-    return (
-      <FormControlLabel control={<MuiCheckbox {...props} />} label={label} />
-    );
+    return <FormControlLabel control={<MuiCheckbox {...props} />} label={label} />;
   }
   return <MuiCheckbox {...props} />;
 }

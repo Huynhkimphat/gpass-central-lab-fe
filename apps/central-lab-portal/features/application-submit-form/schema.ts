@@ -1,4 +1,5 @@
 import z from "zod";
+
 import { step1LabTestInformationSchema } from "@/features/application-submit-form/steps/step1-lab-test-information/schema";
 import { step2SampleSchema } from "@/features/application-submit-form/steps/step2-sample/schema";
 import { step3OptionSchema } from "@/features/application-submit-form/steps/step3-option/schema";
@@ -13,8 +14,8 @@ import {
   PaymentMethod,
   SampleCondition,
   SampleTemperature,
-  TestMethod,
   TRInformChannel,
+  TestMethod,
 } from "@/types/central-lab-form";
 
 export const centralLabApplicationSchema = z.object({
@@ -24,9 +25,7 @@ export const centralLabApplicationSchema = z.object({
   step4SummaryAndSubmit: step4SummaryAndSubmitSchema,
 });
 
-export type CentralLabApplicationData = z.infer<
-  typeof centralLabApplicationSchema
->;
+export type CentralLabApplicationData = z.infer<typeof centralLabApplicationSchema>;
 
 export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step1LabTestInformation: {

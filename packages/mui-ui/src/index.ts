@@ -1,9 +1,5 @@
 // Theme exports
-export {
-  default as ThemeProvider,
-  createAppTheme,
-  defaultTheme,
-} from "./theme";
+export { default as ThemeProvider, createAppTheme, defaultTheme } from "./theme";
 export {
   createGovernmentTheme,
   defaultGovernmentTheme,

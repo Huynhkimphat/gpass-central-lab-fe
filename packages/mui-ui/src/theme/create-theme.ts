@@ -1,6 +1,6 @@
 "use client";
 
-import { createTheme, ThemeOptions } from "@mui/material/styles";
+import { ThemeOptions, createTheme } from "@mui/material/styles";
 
 export function createAppTheme(options?: ThemeOptions) {
   return createTheme({

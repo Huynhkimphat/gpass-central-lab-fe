@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+
 import { useFormContext } from "react-hook-form";
+
 import type { CentralLabApplicationData } from "@/features/application-submit-form/schema";
 
 export const TAX_FIELD_NAMES = [
@@ -12,8 +14,7 @@ export const TAX_FIELD_NAMES = [
 export const useTaxInvoiceLogic = () => {
   const { control, watch, trigger, setValue } =
     useFormContext<CentralLabApplicationData>();
-  const [sameCompanyForTaxReport, setSameCompanyForTaxReport] =
-    useState<boolean>(false);
+  const [sameCompanyForTaxReport, setSameCompanyForTaxReport] = useState<boolean>(false);
 
   // Watch source fields for sync
   const companyNameTh = watch("step1LabTestInformation.companyNameTh");
@@ -23,7 +24,7 @@ export const useTaxInvoiceLogic = () => {
   const taxCompanyName = watch("step1LabTestInformation.taxCompanyName");
   const taxCompanyAddress = watch("step1LabTestInformation.taxCompanyAddress");
   const taxIdentificationNumber = watch(
-    "step1LabTestInformation.taxIdentificationNumber",
+    "step1LabTestInformation.taxIdentificationNumber"
   );
   const branchName = watch("step1LabTestInformation.branchName");
 
@@ -31,7 +32,7 @@ export const useTaxInvoiceLogic = () => {
     taxCompanyName?.trim() ||
     taxCompanyAddress?.trim() ||
     taxIdentificationNumber?.trim() ||
-    branchName?.trim(),
+    branchName?.trim()
   );
 
   // Sync logic
@@ -50,10 +51,7 @@ export const useTaxInvoiceLogic = () => {
   useEffect(() => {
     const subscription = watch((_, { name }) => {
       // Trigger group validation
-      if (
-        name &&
-        TAX_FIELD_NAMES.some((fieldName) => name.startsWith(fieldName))
-      ) {
+      if (name && TAX_FIELD_NAMES.some((fieldName) => name.startsWith(fieldName))) {
         trigger(TAX_FIELD_NAMES);
       }
     });

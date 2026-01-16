@@ -1,17 +1,12 @@
 import { flatten, unflatten } from "flat";
-import type {
-  TranslationObject,
-  FlatTranslationEntry,
-  TranslationFile,
-} from "../types";
+
+import type { FlatTranslationEntry, TranslationFile, TranslationObject } from "../types";
 
 /**
  * Flatten nested translation object into dot-notation entries
  * Uses the 'flat' npm package for robust flattening
  */
-export function flattenTranslations(
-  obj: TranslationObject,
-): FlatTranslationEntry[] {
+export function flattenTranslations(obj: TranslationObject): FlatTranslationEntry[] {
   const entries: FlatTranslationEntry[] = [];
 
   // Use flat package for nested flattening
@@ -36,7 +31,7 @@ export function flattenTranslations(
  * Uses the 'flat' npm package for robust unflattening
  */
 export function unflattenTranslations(
-  entries: Array<{ key: string; value: string }>,
+  entries: Array<{ key: string; value: string }>
 ): TranslationObject {
   const flatObj: Record<string, string> = {};
 
@@ -50,10 +45,7 @@ export function unflattenTranslations(
 /**
  * Get value from nested object using dot-notation key
  */
-export function getNestedValue(
-  obj: TranslationObject,
-  key: string,
-): string | undefined {
+export function getNestedValue(obj: TranslationObject, key: string): string | undefined {
   const flattened = flatten(obj, { delimiter: "." }) as Record<string, unknown>;
   const value = flattened[key];
   return typeof value === "string" ? value : undefined;
@@ -66,16 +58,13 @@ export function getNestedValue(
 export function setNestedValue(
   obj: TranslationObject,
   key: string,
-  value: string,
+  value: string
 ): TranslationObject {
   // Use native structuredClone for deep cloning (better than JSON.parse/stringify)
   const result = structuredClone(obj);
 
   // Flatten, set value, then unflatten
-  const flattened = flatten(result, { delimiter: "." }) as Record<
-    string,
-    string
-  >;
+  const flattened = flatten(result, { delimiter: "." }) as Record<string, string>;
   flattened[key] = value;
 
   return unflatten(flattened, { delimiter: "." }) as TranslationObject;
@@ -87,7 +76,7 @@ export function setNestedValue(
 export function parseTranslationFile(
   content: string,
   language: string,
-  filename: string,
+  filename: string
 ): TranslationFile {
   try {
     const data = JSON.parse(content) as TranslationObject;
@@ -99,7 +88,7 @@ export function parseTranslationFile(
     };
   } catch (error) {
     throw new Error(
-      `Failed to parse ${filename}: ${error instanceof Error ? error.message : "Unknown error"}`,
+      `Failed to parse ${filename}: ${error instanceof Error ? error.message : "Unknown error"}`
     );
   }
 }
@@ -107,9 +96,7 @@ export function parseTranslationFile(
 /**
  * Merge multiple translation files into flat entries with all language values
  */
-export function mergeTranslationFiles(
-  files: TranslationFile[],
-): FlatTranslationEntry[] {
+export function mergeTranslationFiles(files: TranslationFile[]): FlatTranslationEntry[] {
   if (files.length === 0) return [];
 
   // Get all unique keys from all files
@@ -155,7 +142,7 @@ export function mergeTranslationFiles(
  */
 export function findMissingTranslations(
   entries: FlatTranslationEntry[],
-  languages: string[],
+  languages: string[]
 ): FlatTranslationEntry[] {
   return entries.filter((entry) => {
     return languages.some((lang) => !(lang in entry.values));
@@ -167,7 +154,7 @@ export function findMissingTranslations(
  */
 export function searchTranslations(
   entries: FlatTranslationEntry[],
-  query: string,
+  query: string
 ): FlatTranslationEntry[] {
   if (!query.trim()) return entries;
 
@@ -181,7 +168,7 @@ export function searchTranslations(
 
     // Search in values
     return Object.values(entry.values).some((value) =>
-      value.toLowerCase().includes(lowerQuery),
+      value.toLowerCase().includes(lowerQuery)
     );
   });
 }

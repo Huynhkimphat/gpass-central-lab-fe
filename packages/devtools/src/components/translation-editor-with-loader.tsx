@@ -1,22 +1,21 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import Container from "@mui/material/Container";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { useEffect, useMemo, useState } from "react";
+
 import Alert from "@mui/material/Alert";
-import Grid from "@mui/material/Grid";
+import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+
 import { useTranslationFiles } from "../hooks/use-translation-files";
 import { useTranslationSync } from "../hooks/use-translation-sync";
-import {
-  searchTranslations,
-  findMissingTranslations,
-} from "../utils/file-parser";
 import { getLanguageStatistics } from "../utils/diff-checker";
+import { findMissingTranslations, searchTranslations } from "../utils/file-parser";
 import FileUploader from "./file-uploader";
-import TranslationTable from "./translation-table";
 import LanguageStats from "./language-stats";
+import TranslationTable from "./translation-table";
 import TranslationToolbar from "./translation-toolbar-simple";
 import TranslationToolbarSimple from "./translation-toolbar-simple";
 
@@ -85,9 +84,7 @@ export default function TranslationEditorWithLoader({
         }
       } catch (err) {
         setLoadError(
-          err instanceof Error
-            ? err.message
-            : "Failed to load translation files",
+          err instanceof Error ? err.message : "Failed to load translation files"
         );
       } finally {
         setInitialLoading(false);
@@ -154,7 +151,7 @@ export default function TranslationEditorWithLoader({
   // Show loading spinner during initial load
   if (initialLoading) {
     return (
-      <Container maxWidth="xl" sx={{ py: 3 }}>
+      <Container maxWidth='xl' sx={{ py: 3 }}>
         <Box
           sx={{
             display: "flex",
@@ -165,7 +162,7 @@ export default function TranslationEditorWithLoader({
           }}
         >
           <CircularProgress size={48} />
-          <Typography variant="body1" color="text.secondary">
+          <Typography variant='body1' color='text.secondary'>
             Loading translation files...
           </Typography>
         </Box>
@@ -174,44 +171,41 @@ export default function TranslationEditorWithLoader({
   }
 
   return (
-    <Container maxWidth="xl" sx={{ py: 3 }}>
+    <Container maxWidth='xl' sx={{ py: 3 }}>
       <Box sx={{ mb: 4 }}>
-        <Typography variant="h4" gutterBottom fontWeight={500}>
+        <Typography variant='h4' gutterBottom fontWeight={500}>
           Translation DevTools
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           Manage and edit translation files for your applications
         </Typography>
       </Box>
 
       {error && (
-        <Alert severity="error" sx={{ mb: 3 }}>
+        <Alert severity='error' sx={{ mb: 3 }}>
           {error}
         </Alert>
       )}
 
       {loadError && (
-        <Alert severity="warning" sx={{ mb: 3 }}>
+        <Alert severity='warning' sx={{ mb: 3 }}>
           {loadError}
         </Alert>
       )}
 
       {syncError && (
-        <Alert severity="error" sx={{ mb: 3 }}>
+        <Alert severity='error' sx={{ mb: 3 }}>
           {syncError}
         </Alert>
       )}
 
       {files.length === 0 ? (
-        <FileUploader
-          onFilesSelected={handleManualUpload}
-          loading={filesLoading}
-        />
+        <FileUploader onFilesSelected={handleManualUpload} loading={filesLoading} />
       ) : (
         <>
           {/* Language Statistics */}
           <Box sx={{ mb: 3 }}>
-            <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 500 }}>
+            <Typography variant='subtitle2' sx={{ mb: 2, fontWeight: 500 }}>
               Language Overview
             </Typography>
             <Grid container spacing={2}>

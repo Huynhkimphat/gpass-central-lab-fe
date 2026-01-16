@@ -1,8 +1,11 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useOptimistic, useState, useTransition } from "react";
+
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+
 import { useConfig } from "@/providers/config-context";
+
 import { submitCentralLabApplication } from "../action";
 import {
   type CentralLabApplicationData,
@@ -26,12 +29,10 @@ export const useApplicationSubmitForm = () => {
   } = useFormStep();
   const { formData, updateFormData, clearStorage } = useFormStorage();
 
-  const [submissions, setSubmissions] = useState<CentralLabApplicationData[]>(
-    [],
-  );
+  const [submissions, setSubmissions] = useState<CentralLabApplicationData[]>([]);
   const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
     submissions,
-    (current, next: CentralLabApplicationData) => [...current, next],
+    (current, next: CentralLabApplicationData) => [...current, next]
   );
 
   const methods = useForm<CentralLabApplicationData>({
@@ -71,9 +72,7 @@ export const useApplicationSubmitForm = () => {
       nextStep();
     } else {
       setTimeout(() => {
-        const errorEl = document.querySelector(
-          '[data-invalid="true"], .text-red-800',
-        );
+        const errorEl = document.querySelector('[data-invalid="true"], .text-red-800');
         errorEl?.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 100);
     }
@@ -89,10 +88,7 @@ export const useApplicationSubmitForm = () => {
           label: "View Application",
           onClick: () => {
             if (applicationId) {
-              window.open(
-                `${publicDomain}/applications/${applicationId}`,
-                "_blank",
-              );
+              window.open(`${publicDomain}/applications/${applicationId}`, "_blank");
             }
           },
         },

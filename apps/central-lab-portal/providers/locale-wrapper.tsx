@@ -1,4 +1,5 @@
 import { getDictionaryWithLocale } from "@/lib/i18n";
+
 import { I18nProvider } from "./locale-context";
 
 /**
@@ -15,11 +16,7 @@ import { I18nProvider } from "./locale-context";
  *   {children}
  * </LocaleWrapper>
  */
-export default async function LocaleWrapper({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function LocaleWrapper({ children }: { children: React.ReactNode }) {
   const { locale, messages } = await getDictionaryWithLocale();
 
   return (

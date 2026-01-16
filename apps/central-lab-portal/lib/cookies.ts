@@ -3,14 +3,13 @@
 import { cookies } from "next/headers";
 import { cache } from "react";
 
+import { getConfig } from "./config";
 import {
   HEADER_ACCESS_TOKEN,
   NEXT_LOCALE,
   PROFILE_ID_COOKIE_NAME,
   TOKEN_COOKIE_NAME,
 } from "./constants";
-
-import { getConfig } from "./config";
 import { Locale } from "./i18n";
 
 const { isLocalDev, appEnv } = getConfig();

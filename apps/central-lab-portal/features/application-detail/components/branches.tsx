@@ -61,22 +61,14 @@ type Branch = {
   value: CentralLabBranch;
 };
 
-const BranchItem = ({
-  branch,
-  isSelected,
-}: {
-  branch: Branch;
-  isSelected: boolean;
-}) => {
+const BranchItem = ({ branch, isSelected }: { branch: Branch; isSelected: boolean }) => {
   return (
-    <div className="flex items-start gap-2 w-[45%]">
+    <div className='flex items-start gap-2 w-[45%]'>
       <DisplayCheckboxField isSelected={isSelected} />
       <div>
-        <p className="font-bold">{branch.name}</p>
+        <p className='font-bold'>{branch.name}</p>
         <p>{branch.address}</p>
-        <p>
-          {`Tel. ${branch.phone} Fax. ${branch.fax}, E-mail : ${branch.email}`}
-        </p>
+        <p>{`Tel. ${branch.phone} Fax. ${branch.fax}, E-mail : ${branch.email}`}</p>
       </div>
     </div>
   );
@@ -88,7 +80,7 @@ export default function ApplicationDetailBranches({
   selectedBranch: string;
 }) {
   return (
-    <div className="flex justify-between flex-wrap text-[12px] mb-4 space-y-2">
+    <div className='flex justify-between flex-wrap text-[12px] mb-4 space-y-2'>
       {branches.map((branch) => (
         <BranchItem
           key={branch.name}

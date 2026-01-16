@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { type Route } from "next";
+import Link from "next/link";
+
 import {
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-  SidebarMenuSubButton,
   SidebarMenuBadge,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import { NavigationItem } from "@/data/navigation";
 
@@ -28,7 +29,7 @@ export function NavigationSubmenu({
           <SidebarMenuSubButton
             render={<Link href={child.href as Route} />}
             isActive={isCurrentPage(child.href)}
-            className="h-10"
+            className='h-10'
             onClick={(e) => {
               if (isCurrentPage(child.href)) {
                 e.preventDefault();

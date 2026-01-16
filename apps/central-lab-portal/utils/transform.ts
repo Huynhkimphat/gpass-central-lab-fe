@@ -1,12 +1,7 @@
+import { camelCase as camelCaseString, snakeCase as snakeCaseString } from "change-case";
+import { camelCase as camelCaseKeys, snakeCase as snakeCaseKeys } from "change-case/keys";
+
 import { Sort } from "@/types/common";
-import {
-  camelCase as camelCaseString,
-  snakeCase as snakeCaseString,
-} from "change-case";
-import {
-  camelCase as camelCaseKeys,
-  snakeCase as snakeCaseKeys,
-} from "change-case/keys";
 
 const camelToSnake = (str: string = "") => snakeCaseString(str);
 
@@ -36,11 +31,7 @@ const removeEmptyField = <R>(obj: R): R => {
       if (Object.keys(cleanedObject as Record<string, unknown>).length > 0) {
         result[key] = cleanedObject;
       }
-    } else if (
-      typeof value === "boolean" ||
-      typeof value === "number" ||
-      value
-    ) {
+    } else if (typeof value === "boolean" || typeof value === "number" || value) {
       result[key] = value;
     }
   }

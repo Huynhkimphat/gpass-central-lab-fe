@@ -1,5 +1,11 @@
 "use client";
 
+import { Route } from "next";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { Home } from "lucide-react";
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,10 +14,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Home } from "lucide-react";
-import { Route } from "next";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 interface BreadcrumbConfig {
   label: string;
@@ -43,8 +45,7 @@ export function PathBreadcrumbs() {
   const breadcrumbs: BreadcrumbConfig[] = segments.map((segment, index) => {
     const href = "/" + segments.slice(0, index + 1).join("/");
     const label =
-      routeLabels[segment] ||
-      segment.charAt(0).toUpperCase() + segment.slice(1);
+      routeLabels[segment] || segment.charAt(0).toUpperCase() + segment.slice(1);
 
     return { label, href };
   });
@@ -54,8 +55,8 @@ export function PathBreadcrumbs() {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href="/">
-              <Home className="h-4 w-4" />
+            <Link href='/'>
+              <Home className='h-4 w-4' />
             </Link>
           </BreadcrumbLink>
         </BreadcrumbItem>

@@ -8,7 +8,7 @@ export const toCurl = (input: RequestInfo, init?: RequestInit) => {
   const url = typeof input === "string" ? input : input.url;
   const method = init?.method || "GET";
   const headerItems = new Headers(
-    init?.headers || (input instanceof Request ? input.headers : {}),
+    init?.headers || (input instanceof Request ? input.headers : {})
   );
   const body = init?.body;
 
@@ -30,9 +30,7 @@ export const toCurl = (input: RequestInfo, init?: RequestInit) => {
   };
 };
 
-export const buildRequestParams = (
-  params: QueryParamsFilter,
-): QueryParamsFilter => {
+export const buildRequestParams = (params: QueryParamsFilter): QueryParamsFilter => {
   const searchParams = new URLSearchParams();
   const snakeCaseParams = toSnake(params) as QueryParamsFilter;
 

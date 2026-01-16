@@ -1,9 +1,4 @@
-import {
-  AppImage,
-  PaginationData,
-  SearchParamsAsString,
-  Sort,
-} from "@/types/common";
+import { AppImage, PaginationData, SearchParamsAsString, Sort } from "@/types/common";
 import { User } from "@/types/user";
 
 export enum ApplicationType {

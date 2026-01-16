@@ -2,6 +2,7 @@
 
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
 interface ScalableFormContainerProps {
@@ -23,9 +24,7 @@ export const ScalableFormContainer = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-  const [containerHeight, setContainerHeight] = useState<number | undefined>(
-    undefined,
-  );
+  const [containerHeight, setContainerHeight] = useState<number | undefined>(undefined);
 
   useEffect(() => {
     const updateScale = () => {

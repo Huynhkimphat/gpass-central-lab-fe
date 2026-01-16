@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { type ReactNode, createContext, useContext, useMemo } from "react";
+
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { createT } from "@/lib/i18n";
 import { initDateLocale } from "@/utils/date";
@@ -33,11 +34,7 @@ interface I18nProviderProps {
  *   {children}
  * </I18nProvider>
  */
-export function I18nProvider({
-  locale,
-  messages,
-  children,
-}: I18nProviderProps) {
+export function I18nProvider({ locale, messages, children }: I18nProviderProps) {
   // Initialize date locale
   initDateLocale(locale);
 
@@ -46,7 +43,7 @@ export function I18nProvider({
       locale,
       t: createT(messages),
     }),
-    [locale, messages],
+    [locale, messages]
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

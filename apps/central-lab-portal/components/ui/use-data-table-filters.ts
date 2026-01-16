@@ -1,10 +1,12 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { format, parse, subMonths, startOfDay, endOfDay } from "date-fns";
 
+import { endOfDay, format, parse, startOfDay, subMonths } from "date-fns";
+
+import { ApplicationStatus, ApplicationType } from "@/features/portal/type";
 import { useNavigation } from "@/hooks/use-navigation";
-import { ApplicationType, ApplicationStatus } from "@/features/portal/type";
+
 import { DataTableFilterValues } from "./data-table-filters";
 
 /**
@@ -90,9 +92,7 @@ export function useDataTableFilters() {
     toDate,
   };
 
-  const updateSearchParams = (
-    updates: Record<string, string | null | undefined>,
-  ) => {
+  const updateSearchParams = (updates: Record<string, string | null | undefined>) => {
     const params = new URLSearchParams(searchParams.toString());
 
     Object.entries(updates).forEach(([key, value]) => {
@@ -114,8 +114,7 @@ export function useDataTableFilters() {
     // Application Types - convert array to comma-separated string
     if (updatedFilters.applicationTypes !== undefined) {
       updates.applicationTypes =
-        updatedFilters.applicationTypes &&
-        updatedFilters.applicationTypes.length > 0
+        updatedFilters.applicationTypes && updatedFilters.applicationTypes.length > 0
           ? updatedFilters.applicationTypes.join(",")
           : null;
     }
@@ -160,7 +159,7 @@ export function useDataTableFilters() {
     (filters.applicationStatuses && filters.applicationStatuses.length > 0) ||
     filters.labBranch ||
     filters.fromDate ||
-    filters.toDate,
+    filters.toDate
   );
 
   // Count active filters

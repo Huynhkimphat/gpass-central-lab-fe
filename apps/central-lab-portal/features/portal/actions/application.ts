@@ -2,13 +2,14 @@
 
 import { cacheLife, revalidateTag } from "next/cache";
 
+import { apiCentralLab } from "@/utils/api";
 import { fetchApi, getCookieContext } from "@/utils/fetch-api";
 import { type QueryParamsFilter } from "@/utils/fetch-api-helpers";
+
 import { ApplicationApiRequestParam, ApplicationTableResponse } from "../type";
-import { apiCentralLab } from "@/utils/api";
 
 export async function getApplicationPortal(
-  reqParams?: Partial<ApplicationApiRequestParam>,
+  reqParams?: Partial<ApplicationApiRequestParam>
 ) {
   // const ctx = await getCookieContext();
   return getApplicationListCached(reqParams);
@@ -16,7 +17,7 @@ export async function getApplicationPortal(
 
 async function getApplicationListCached(
   // ctx: CookieContext,
-  params?: Partial<ApplicationApiRequestParam>,
+  params?: Partial<ApplicationApiRequestParam>
 ) {
   "use cache";
   cacheLife("seconds");

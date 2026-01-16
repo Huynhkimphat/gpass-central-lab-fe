@@ -1,35 +1,31 @@
-import { format, subMonths, startOfDay, endOfDay, getUnixTime } from "date-fns";
+import { endOfDay, format, getUnixTime, startOfDay, subMonths } from "date-fns";
+
+import { Sort } from "@/types/common";
 
 import {
-  ApplicationSearchParams,
   ApplicationApiRequestParam,
   ApplicationPageProps,
+  ApplicationSearchParams,
   ApplicationStatus,
 } from "./type";
-import { Sort } from "@/types/common";
 
 /**
  * Parse URL search params to typed ApplicationSearchParams
  */
 export function parseSearchParams(
-  queryParams: Awaited<ApplicationPageProps["searchParams"]>,
+  queryParams: Awaited<ApplicationPageProps["searchParams"]>
 ): Partial<ApplicationSearchParams> {
   const q = typeof queryParams.q === "string" ? queryParams.q : undefined;
   const fromDate =
     typeof queryParams.fromDate === "string" ? queryParams.fromDate : undefined;
-  const toDate =
-    typeof queryParams.toDate === "string" ? queryParams.toDate : undefined;
+  const toDate = typeof queryParams.toDate === "string" ? queryParams.toDate : undefined;
 
-  const page =
-    typeof queryParams.page === "string" ? parseInt(queryParams.page, 10) : 1;
-  const size =
-    typeof queryParams.size === "string" ? parseInt(queryParams.size, 10) : 20;
+  const page = typeof queryParams.page === "string" ? parseInt(queryParams.page, 10) : 1;
+  const size = typeof queryParams.size === "string" ? parseInt(queryParams.size, 10) : 20;
 
   const status =
     typeof queryParams.status === "string" &&
-    Object.values(ApplicationStatus).includes(
-      queryParams.status as ApplicationStatus,
-    )
+    Object.values(ApplicationStatus).includes(queryParams.status as ApplicationStatus)
       ? (queryParams.status as ApplicationStatus)
       : undefined;
 
@@ -56,9 +52,7 @@ export function parseSearchParams(
 /**
  * Convert query object to URL search params string
  */
-export function queryToUrlString(
-  query: Partial<ApplicationSearchParams>,
-): string {
+export function queryToUrlString(query: Partial<ApplicationSearchParams>): string {
   const params = new URLSearchParams();
 
   if (query.q) params.set("q", query.q);
@@ -94,7 +88,7 @@ export function getDefaultToDate(): string {
  * Maps frontend query params to backend API format with validation
  */
 export function toApiParams(
-  params: Partial<ApplicationSearchParams>,
+  params: Partial<ApplicationSearchParams>
 ): Partial<ApplicationApiRequestParam> {
   let apiParams: Partial<ApplicationApiRequestParam> = {
     page: 1,
@@ -117,10 +111,7 @@ export function toApiParams(
 
   if (params.size) apiParams.page_size = params.size;
 
-  if (
-    params.sort?.field !== undefined &&
-    params.sort?.direction !== undefined
-  ) {
+  if (params.sort?.field !== undefined && params.sort?.direction !== undefined) {
     apiParams = {
       ...apiParams,
       sort_by: params.sort.field,

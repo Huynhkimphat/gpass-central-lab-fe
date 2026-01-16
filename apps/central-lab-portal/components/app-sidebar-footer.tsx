@@ -1,21 +1,35 @@
 "use client";
 
+import { type Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+
 import {
-  ChevronUp,
-  LogOut,
-  Settings as SettingsIcon,
-  User as UserIcon,
-  Sun,
-  Moon,
-  Languages,
-  HelpCircle,
   Check,
+  ChevronUp,
+  HelpCircle,
+  Languages,
+  LogOut,
+  Moon,
+  Settings as SettingsIcon,
+  Sun,
+  User as UserIcon,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 
+import { logout } from "@/app/actions/auth";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   SidebarFooter,
   SidebarMenu,
@@ -23,24 +37,11 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { userMenuItems } from "@/data/navigation";
-import { User } from "@/types/user";
-import { logout } from "@/app/actions/auth";
 import { setLocale } from "@/lib/cookies";
-import { i18n, type Locale, localeConfig } from "@/lib/i18n";
+import { type Locale, i18n, localeConfig } from "@/lib/i18n";
 import { useTranslation } from "@/providers/locale-context";
-import { type Route } from "next";
+import { User } from "@/types/user";
 
 interface AppSidebarFooterProps {
   user?: User;
@@ -77,46 +78,40 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   return (
     <SidebarFooter>
       <SidebarMenu>
-        <SidebarMenuItem className="w-full">
+        <SidebarMenuItem className='w-full'>
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
                 <SidebarMenuButton
-                  size="lg"
-                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground items-center"
+                  size='lg'
+                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground items-center'
                 />
               }
             >
               <Avatar
                 className={
-                  state === "collapsed"
-                    ? "h-10 w-10 rounded-lg"
-                    : "h-8 w-8 rounded-lg"
+                  state === "collapsed" ? "h-10 w-10 rounded-lg" : "h-8 w-8 rounded-lg"
                 }
               >
                 <AvatarImage src={defaultUser.avatar} alt={defaultUser.name} />
-                <AvatarFallback className="rounded-lg">
+                <AvatarFallback className='rounded-lg'>
                   <UserIcon />
                 </AvatarFallback>
               </Avatar>
               {state !== "collapsed" && (
                 <>
-                  <div className="flex flex-col flex-1 text-left text-base leading-tight justify-center">
-                    <span className="truncate font-semibold">
-                      {defaultUser.name}
-                    </span>
-                    <span className="truncate text-sm">
-                      {defaultUser.email}
-                    </span>
+                  <div className='flex flex-col flex-1 text-left text-base leading-tight justify-center'>
+                    <span className='truncate font-semibold'>{defaultUser.name}</span>
+                    <span className='truncate text-sm'>{defaultUser.email}</span>
                   </div>
-                  <ChevronUp className="ml-auto size-4" />
+                  <ChevronUp className='ml-auto size-4' />
                 </>
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-              side="top"
-              align="end"
+              className='w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg'
+              side='top'
+              align='end'
               sideOffset={4}
             >
               {userMenuItems.map((item) =>
@@ -124,9 +119,9 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                   <DropdownMenuItem
                     key={item.href}
                     onClick={handleLogout}
-                    className="cursor-pointer"
+                    className='cursor-pointer'
                   >
-                    <LogOut className="size-4" />
+                    <LogOut className='size-4' />
                     {item.title}
                   </DropdownMenuItem>
                 ) : (
@@ -134,28 +129,23 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                     key={item.href}
                     render={<Link href={item.href as Route} />}
                   >
-                    {item.title === "Profile" && (
-                      <UserIcon className="size-4" />
-                    )}
+                    {item.title === "Profile" && <UserIcon className='size-4' />}
                     {item.title === "Account Settings" && (
-                      <SettingsIcon className="size-4" />
+                      <SettingsIcon className='size-4' />
                     )}
                     {item.title}
                   </DropdownMenuItem>
-                ),
+                )
               )}
 
               <DropdownMenuSeparator />
 
               {/* Theme Toggle */}
-              <DropdownMenuItem
-                onClick={handleThemeToggle}
-                className="cursor-pointer"
-              >
+              <DropdownMenuItem onClick={handleThemeToggle} className='cursor-pointer'>
                 {resolvedTheme === "dark" ? (
-                  <Moon className="size-4" />
+                  <Moon className='size-4' />
                 ) : (
-                  <Sun className="size-4" />
+                  <Sun className='size-4' />
                 )}
                 {resolvedTheme === "dark" ? "Dark Mode" : "Light Mode"}
               </DropdownMenuItem>
@@ -163,7 +153,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               {/* Language Switcher */}
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
-                  <Languages className="size-4" />
+                  <Languages className='size-4' />
                   Language
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
@@ -171,12 +161,12 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                     <DropdownMenuItem
                       key={loc}
                       onClick={() => handleLocaleChange(loc)}
-                      className="cursor-pointer"
+                      className='cursor-pointer'
                       disabled={isPending}
                     >
-                      <span className="mr-2">{localeConfig[loc].flag}</span>
+                      <span className='mr-2'>{localeConfig[loc].flag}</span>
                       {localeConfig[loc].name}
-                      {locale === loc && <Check className="ml-auto size-4" />}
+                      {locale === loc && <Check className='ml-auto size-4' />}
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuSubContent>
@@ -187,9 +177,9 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               {/* Help & Support */}
               <DropdownMenuItem
                 render={<Link href={"/help" as Route} />}
-                className="cursor-pointer"
+                className='cursor-pointer'
               >
-                <HelpCircle className="size-4" />
+                <HelpCircle className='size-4' />
                 Help & Support
               </DropdownMenuItem>
             </DropdownMenuContent>
