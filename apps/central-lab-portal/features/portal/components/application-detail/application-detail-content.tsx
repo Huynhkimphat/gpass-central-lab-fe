@@ -4,6 +4,7 @@ import * as React from 'react';
 
 import { Download, Loader2, Send } from 'lucide-react';
 
+import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,18 +30,13 @@ const DEFAULT_VALUE = '--';
 export function ApplicationDetailContent({ application }: ApplicationDetailContentProps) {
   const { formatDate } = useFormatDate();
   const isMobile = useIsMobile();
-  const [viewMode, setViewMode] = React.useState<'wizard' | 'print'>('wizard');
+  const [viewMode, setViewMode] = React.useState<'wizard' | 'print'>('print');
 
   // Format the title
   const title = application.number;
 
   const handleViewModeChange = (checked: boolean) => {
     setViewMode(checked ? 'print' : 'wizard');
-  };
-
-  const handleDownloadPDF = () => {
-    // TODO: Implement PDF download logic
-    console.log('Download PDF for application:', application.id);
   };
 
   const handleSubmitTestResult = () => {
@@ -102,7 +98,7 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
           <CardContent className='p-0'>
             <div className='relative min-h-[60vh] h-full p-6'>
               {viewMode === 'wizard' ? (
-                <WizardViewContent />
+                <WizardViewContent application={application.content} />
               ) : (
                 <PrintViewContent application={application.content} />
               )}
@@ -111,7 +107,7 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
         </Card>
       </ResizablePanel>
 
-      <ResizableHandle withHandle={!isMobile} className='bg-transparent' />
+      <ResizableHandle withHandle={!isMobile} />
 
       {/* Right Column - 30% (Initially) */}
       <ResizablePanel
@@ -165,14 +161,7 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
 
               {/* Action Buttons */}
               <div className='pt-4 space-y-3'>
-                <Button
-                  onClick={handleDownloadPDF}
-                  className='w-full text-base'
-                  variant='outline'
-                >
-                  <Download className='mr-2 h-5 w-5' />
-                  Download PDF
-                </Button>
+                <DownloadPdfButton />
 
                 <Button
                   onClick={handleSubmitTestResult}

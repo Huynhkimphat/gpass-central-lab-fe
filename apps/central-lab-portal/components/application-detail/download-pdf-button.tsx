@@ -193,28 +193,23 @@ export default function DownloadPdfButton() {
   };
 
   return (
-    <div className='fixed top-8 right-8 z-50 no-print'>
-      <div className='flex gap-2 bg-white/80 backdrop-blur-sm p-2 rounded-lg border border-border shadow-lg'>
-        <Button
-          onClick={handleDownloadPdf}
-          disabled={isGenerating}
-          className={cn(
-            'flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-all disabled:opacity-50 disabled:cursor-not-allowed'
-          )}
-        >
-          {isGenerating ? (
-            <>
-              <Loader2 className='h-4 w-4 animate-spin' />
-              <span>Generating PDF...</span>
-            </>
-          ) : (
-            <>
-              <Download className='h-4 w-4' />
-              <span>Download PDF</span>
-            </>
-          )}
-        </Button>
-      </div>
-    </div>
+    <Button
+      onClick={handleDownloadPdf}
+      disabled={isGenerating}
+      className='w-full text-base'
+      variant='outline'
+    >
+      {isGenerating ? (
+        <>
+          <Loader2 className='h-4 w-4 animate-spin' />
+          <span>Generating PDF...</span>
+        </>
+      ) : (
+        <>
+          <Download className='h-4 w-4' />
+          <span>Download PDF</span>
+        </>
+      )}
+    </Button>
   );
 }
