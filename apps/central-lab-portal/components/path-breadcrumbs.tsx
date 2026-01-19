@@ -54,10 +54,8 @@ export function PathBreadcrumbs() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink asChild>
-            <Link href='/'>
-              <Home className='h-4 w-4' />
-            </Link>
+          <BreadcrumbLink render={<Link href='/' />}>
+            <Home className='h-4 w-4' />
           </BreadcrumbLink>
         </BreadcrumbItem>
 
@@ -71,8 +69,8 @@ export function PathBreadcrumbs() {
                 {isLast ? (
                   <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                 ) : (
-                  <BreadcrumbLink asChild>
-                    <Link href={crumb.href as Route}>{crumb.label}</Link>
+                  <BreadcrumbLink render={<Link href={crumb.href as Route} />}>
+                    {crumb.label}
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>

@@ -31,21 +31,23 @@ export function DataTableColumnHeader<TData, TValue>({
   return (
     <div className={cn('flex items-center gap-2', className)}>
       <DropdownMenu modal={false}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant='ghost'
-            size='sm'
-            className='data-[state=open]:bg-accent -ml-3 h-8 text-base'
-          >
-            <span>{title}</span>
-            {column.getIsSorted() === 'desc' ? (
-              <ArrowDown className='ml-2 h-5 w-5' />
-            ) : column.getIsSorted() === 'asc' ? (
-              <ArrowUp className='ml-2 h-5 w-5' />
-            ) : (
-              <ChevronsUpDown className='ml-2 h-5 w-5' />
-            )}
-          </Button>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant='ghost'
+              size='sm'
+              className='data-[state=open]:bg-accent -ml-3 h-8 text-base'
+            />
+          }
+        >
+          <span>{title}</span>
+          {column.getIsSorted() === 'desc' ? (
+            <ArrowDown className='ml-2 h-5 w-5' />
+          ) : column.getIsSorted() === 'asc' ? (
+            <ArrowUp className='ml-2 h-5 w-5' />
+          ) : (
+            <ChevronsUpDown className='ml-2 h-5 w-5' />
+          )}
         </DropdownMenuTrigger>
         <DropdownMenuContent align='start'>
           <DropdownMenuItem
