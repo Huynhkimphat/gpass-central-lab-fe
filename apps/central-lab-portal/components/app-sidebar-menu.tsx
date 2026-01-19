@@ -5,9 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, MessageSquarePlus } from 'lucide-react';
 
 import { NavigationSubmenu } from '@/components/navigation-submenu';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Collapsible,
   CollapsibleContent,
@@ -18,20 +20,24 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
+  SidebarGroupLabel,
+  SidebarSeparator,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { NavigationItem, sidebarNavigationItems } from '@/lib/sidebar.config';
+import { cn } from '@/lib/utils';
+
+const baseNavClass = 'rounded-lg bg-transparent hover:bg-accent/50 hover:bg-none';
+const activeNavClass = 'bg-accent border-border';
+const inactiveNavClass = 'border-transparent';
 
 export function AppSidebarMenu() {
   const pathname = usePathname();
   const { state } = useSidebar();
   const [openItems, setOpenItems] = useState<Set<string>>(new Set());
   const [openPopovers, setOpenPopovers] = useState<Set<string>>(new Set());
+  const isCollapsed = state === 'collapsed';
 
   const getPathname = (url: string) => {
     try {
@@ -50,7 +56,6 @@ export function AppSidebarMenu() {
   const isUnderPath = (href: string) => {
     const currentPath = getPathname(pathname);
     const targetPath = getPathname(href);
-    // Check if current path starts with target path (for nested routes like /applications/[id])
     return currentPath.startsWith(targetPath + '/') || currentPath === targetPath;
   };
 
@@ -62,11 +67,9 @@ export function AppSidebarMenu() {
   };
 
   const isItemActive = (item: NavigationItem): boolean => {
-    // For items without children, check if we're under their path
     if (!item.children || item.children.length === 0) {
       return isUnderPath(item.href);
     }
-    // For items with children, check exact match or if any child is active
     return isCurrentPage(item.href) || hasActiveChild(item);
   };
 
@@ -92,10 +95,22 @@ export function AppSidebarMenu() {
   };
 
   return (
-    <SidebarContent>
-      <SidebarGroup>
+    <SidebarContent className='overflow-x-hidden overflow-y-auto'>
+      {/* New application submit */}
+      {/* <NewApplicationItem isCollapsed={isCollapsed} /> */}
+
+      {/* Navigation Items */}
+      <SidebarGroup className='flex-1'>
+        <SidebarGroupLabel
+          className={cn(
+            'text-xs font-medium text-muted-foreground uppercase tracking-wider',
+            isCollapsed && 'sr-only'
+          )}
+        >
+          Navigation
+        </SidebarGroupLabel>
         <SidebarGroupContent>
-          <SidebarMenu>
+          <div className='flex flex-col gap-1'>
             {sidebarNavigationItems.map((item) => {
               const isActive = isItemActive(item);
               const isOpen = openItems.has(item.href) || hasActiveChild(item);
@@ -110,119 +125,218 @@ export function AppSidebarMenu() {
                     open={isOpen}
                     onOpenChange={() => toggleItem(item.href)}
                   >
-                    <SidebarMenuItem>
-                      {state === 'collapsed' ? (
-                        <Popover
-                          open={isPopoverOpen}
-                          onOpenChange={(open) => {
-                            setOpenPopovers((prev) => {
-                              const newSet = new Set(prev);
-                              if (open) {
-                                newSet.add(item.href);
-                              } else {
-                                newSet.delete(item.href);
+                    {isCollapsed ? (
+                      <Popover
+                        open={isPopoverOpen}
+                        onOpenChange={(open) => {
+                          setOpenPopovers((prev) => {
+                            const newSet = new Set(prev);
+                            if (open) {
+                              newSet.add(item.href);
+                            } else {
+                              newSet.delete(item.href);
+                            }
+                            return newSet;
+                          });
+                        }}
+                      >
+                        <div className='flex justify-center'>
+                          <Tooltip>
+                            <TooltipTrigger
+                              render={
+                                <PopoverTrigger
+                                  render={
+                                    <Button
+                                      variant='outline'
+                                      size='icon'
+                                      onClick={(e) => handleNavigationClick(e, item)}
+                                      className={cn(
+                                        'size-10',
+                                        baseNavClass,
+                                        isActive ? activeNavClass : inactiveNavClass
+                                      )}
+                                    />
+                                  }
+                                />
                               }
-                              return newSet;
-                            });
-                          }}
+                            >
+                              <item.icon className='size-5' />
+                            </TooltipTrigger>
+                            <TooltipContent side='right'>{item.title}</TooltipContent>
+                          </Tooltip>
+                        </div>
+                        <PopoverContent
+                          side='right'
+                          align='start'
+                          sideOffset={8}
+                          className='w-full p-2'
                         >
-                          <PopoverTrigger
+                          <div className='text-sm font-medium mb-2 px-2'>
+                            {item.title}
+                          </div>
+                          <NavigationSubmenu
+                            items={item.children!}
+                            isCurrentPage={isCurrentPage}
+                            onItemClick={() => {
+                              setOpenPopovers((prev) => {
+                                const newSet = new Set(prev);
+                                newSet.delete(item.href);
+                                return newSet;
+                              });
+                            }}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                    ) : (
+                      <>
+                        <div className='flex items-center gap-1'>
+                          <Button
+                            variant='outline'
+                            onClick={(e) => handleNavigationClick(e, item)}
+                            className={cn(
+                              'flex-1 justify-start gap-2',
+                              baseNavClass,
+                              isActive ? activeNavClass : inactiveNavClass
+                            )}
+                          >
+                            <item.icon className='size-4' />
+                            <span>{item.title}</span>
+                          </Button>
+                          <CollapsibleTrigger
                             render={
-                              <SidebarMenuButton
-                                size='lg'
-                                isActive={isActive}
-                                onClick={(e) => handleNavigationClick(e, item)}
-                                tooltip={{
-                                  children: item.title,
-                                  side: 'right',
-                                }}
+                              <Button
+                                variant='ghost'
+                                size='icon'
+                                className='size-9 shrink-0'
                               />
                             }
                           >
-                            <item.icon className='size-8' />
-                            <span>{item.title}</span>
-                          </PopoverTrigger>
-                          <PopoverContent
-                            side='right'
-                            align='start'
-                            sideOffset={8}
-                            className='w-56 p-2'
-                          >
-                            <div className='text-base font-medium mb-2 px-2'>
-                              {item.title}
-                            </div>
-                            <NavigationSubmenu
-                              items={item.children!}
-                              isCurrentPage={isCurrentPage}
-                              onItemClick={() => {
-                                setOpenPopovers((prev) => {
-                                  const newSet = new Set(prev);
-                                  newSet.delete(item.href);
-                                  return newSet;
-                                });
-                              }}
-                            />
-                          </PopoverContent>
-                        </Popover>
-                      ) : (
-                        <>
-                          <SidebarMenuButton
-                            size='lg'
-                            isActive={isActive}
-                            onClick={(e) => handleNavigationClick(e, item)}
-                          >
-                            <item.icon className='size-6' />
-                            <span className='text-base'>{item.title}</span>
-                          </SidebarMenuButton>
-                          <CollapsibleTrigger render={<SidebarMenuAction showOnHover />}>
                             <ChevronRight
-                              className={`transition-transform ${isOpen ? 'rotate-90' : ''}`}
+                              className={cn(
+                                'size-4 transition-transform duration-200',
+                                isOpen && 'rotate-90'
+                              )}
                             />
                             <span className='sr-only'>Toggle</span>
                           </CollapsibleTrigger>
-                          <CollapsibleContent>
-                            <NavigationSubmenu
-                              items={item.children!}
-                              isCurrentPage={isCurrentPage}
-                            />
-                          </CollapsibleContent>
-                        </>
-                      )}
-                    </SidebarMenuItem>
+                        </div>
+                        <CollapsibleContent>
+                          <NavigationSubmenu
+                            items={item.children!}
+                            isCurrentPage={isCurrentPage}
+                          />
+                        </CollapsibleContent>
+                      </>
+                    )}
                   </Collapsible>
                 );
               }
 
+              // Regular navigation item (no children)
+              if (isCollapsed) {
+                return (
+                  <div key={item.href} className='flex justify-center'>
+                    <Tooltip>
+                      <TooltipTrigger
+                        render={
+                          <Button
+                            variant='outline'
+                            size='icon'
+                            className={cn(
+                              'size-10',
+                              baseNavClass,
+                              isActive ? activeNavClass : inactiveNavClass
+                            )}
+                            render={<Link href={item.href as Route} />}
+                            onClick={(e) => {
+                              if (isCurrentPage(item.href)) {
+                                e.preventDefault();
+                              }
+                            }}
+                          />
+                        }
+                      >
+                        <item.icon className='size-5' />
+                      </TooltipTrigger>
+                      <TooltipContent side='right'>{item.title}</TooltipContent>
+                    </Tooltip>
+                  </div>
+                );
+              }
+
               return (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    size='lg'
-                    render={<Link href={item.href as Route} />}
-                    isActive={isActive}
-                    onClick={(e) => {
-                      if (isCurrentPage(item.href)) {
-                        e.preventDefault();
-                      }
-                    }}
-                    tooltip={
-                      state === 'collapsed'
-                        ? {
-                            children: item.title,
-                            side: 'right',
-                          }
-                        : undefined
+                <Button
+                  key={item.href}
+                  variant='outline'
+                  className={cn(
+                    'w-full justify-start gap-2',
+                    baseNavClass,
+                    isActive ? activeNavClass : inactiveNavClass
+                  )}
+                  render={<Link href={item.href as Route} />}
+                  onClick={(e) => {
+                    if (isCurrentPage(item.href)) {
+                      e.preventDefault();
                     }
-                  >
-                    <item.icon className={state === 'collapsed' ? 'size-8' : 'size-6'} />
-                    <span className='text-base'>{item.title}</span>
-                    {item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                  }}
+                >
+                  <item.icon className='size-4' />
+                  <span>{item.title}</span>
+                  {item.badge && (
+                    <Badge
+                      variant='secondary'
+                      className='ml-auto bg-primary/10 text-primary'
+                    >
+                      {item.badge}
+                    </Badge>
+                  )}
+                </Button>
               );
             })}
-          </SidebarMenu>
+          </div>
         </SidebarGroupContent>
       </SidebarGroup>
     </SidebarContent>
+  );
+}
+
+function NewApplicationItem({ isCollapsed }: { isCollapsed: boolean }) {
+  return (
+    <>
+      <SidebarGroup className='py-4'>
+        <SidebarGroupContent className='px-0'>
+          {isCollapsed ? (
+            <div className='flex justify-center py-2'>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      variant='outline'
+                      size='icon'
+                      className='size-10 rounded-lg border-dashed hover:border-solid hover:bg-accent/50'
+                      render={<Link href={'/application-submit' as Route} />}
+                    />
+                  }
+                >
+                  <MessageSquarePlus className='size-5' />
+                </TooltipTrigger>
+                <TooltipContent side='right'>New Application</TooltipContent>
+              </Tooltip>
+            </div>
+          ) : (
+            <Button
+              variant='outline'
+              className='w-full justify-start gap-2 border-dashed hover:border-solid hover:bg-accent/50'
+              render={<Link href={'/application-submit' as Route} />}
+            >
+              <MessageSquarePlus className='size-4' />
+              <span>New Application</span>
+            </Button>
+          )}
+        </SidebarGroupContent>
+      </SidebarGroup>
+
+      <SidebarSeparator />
+    </>
   );
 }

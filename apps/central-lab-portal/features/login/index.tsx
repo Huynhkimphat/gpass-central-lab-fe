@@ -53,7 +53,7 @@ const Login = () => {
                 type='email'
                 placeholder={t('login.username-placeholder')}
                 disabled={isPending}
-                defaultValue='test@example.com'
+                defaultValue='admin-user@example.com'
                 required
                 className={state?.fieldErrors?.email ? 'border-red-500' : ''}
               />

@@ -1,19 +1,35 @@
 'use client';
 
 import { AppSidebarFooter } from '@/components/app-sidebar-footer';
-import { AppSidebarHeader } from '@/components/app-sidebar-header';
+import {
+  AppSidebarHeader,
+  type Organization,
+} from '@/components/app-sidebar-header';
 import { AppSidebarMenu } from '@/components/app-sidebar-menu';
 import { Sidebar } from '@/components/ui/sidebar';
 import { User } from '@/types/user';
 
 interface AppSidebarProps {
   user?: User;
+  organizations?: Organization[];
+  currentOrganization?: Organization;
+  onOrganizationChange?: (org: Organization) => void;
 }
 
-export function AppSidebar({ user }: AppSidebarProps) {
+export function AppSidebar({
+  user,
+  organizations,
+  currentOrganization,
+  onOrganizationChange,
+}: AppSidebarProps) {
   return (
     <Sidebar variant='inset' collapsible='icon'>
-      <AppSidebarHeader />
+      <AppSidebarHeader
+        user={user}
+        organizations={organizations}
+        currentOrganization={currentOrganization}
+        onOrganizationChange={onOrganizationChange}
+      />
       <AppSidebarMenu />
       <AppSidebarFooter user={user} />
     </Sidebar>

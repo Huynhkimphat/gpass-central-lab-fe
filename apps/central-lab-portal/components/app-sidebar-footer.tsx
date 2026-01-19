@@ -2,15 +2,15 @@
 
 import { type Route } from 'next';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 
 import {
   Check,
-  ChevronUp,
+  ChevronsUpDown,
   HelpCircle,
   Languages,
   LogOut,
+  Monitor,
   Moon,
   Settings as SettingsIcon,
   Sun,
@@ -23,7 +23,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubContent,
@@ -39,7 +41,7 @@ import {
 } from '@/components/ui/sidebar';
 import { setLocale } from '@/lib/cookies';
 import { type Locale, i18n, localeConfig } from '@/lib/i18n';
-import { userMenuItems } from '@/lib/sidebar.config';
+import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
 
@@ -50,109 +52,155 @@ interface AppSidebarFooterProps {
 export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   const { state } = useSidebar();
   const { locale } = useTranslation();
-  const { setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme, theme } = useTheme();
   const [isPending, startTransition] = useTransition();
+  const isCollapsed = state === 'collapsed';
 
   const handleLogout = async () => {
     await logout();
   };
 
-  const handleThemeToggle = () => {
-    const newMode = resolvedTheme === 'dark' ? 'light' : 'dark';
-    setTheme(newMode);
-  };
-
   const handleLocaleChange = (newLocale: Locale) => {
     startTransition(async () => {
       await setLocale(newLocale);
-      window.location.reload();
+      startTransition(() => {
+        window.location.reload();
+      });
     });
   };
 
-  const defaultUser = {
-    name: user?.name || 'Demo User',
-    email: user?.email || 'demo@example.com',
-    avatar: user?.avatar || '',
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map((word) => word[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
   };
 
+  const userName =
+    user?.name || (user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User');
+  const userEmail = user?.email || 'user@example.com';
+  const userInitials = getInitials(userName);
+
   return (
-    <SidebarFooter>
+    <SidebarFooter className='border-t border-sidebar-border'>
       <SidebarMenu>
-        <SidebarMenuItem className='w-full'>
+        <SidebarMenuItem className={cn(isCollapsed && 'flex justify-center')}>
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
                 <SidebarMenuButton
                   size='lg'
-                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground items-center'
+                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
                 />
               }
             >
-              <Avatar
-                className={
-                  state === 'collapsed' ? 'h-10 w-10 rounded-lg' : 'h-8 w-8 rounded-lg'
-                }
-              >
-                <AvatarImage src={defaultUser.avatar} alt={defaultUser.name} />
-                <AvatarFallback className='rounded-lg'>
-                  <UserIcon />
+              <Avatar className='size-8 rounded-lg'>
+                <AvatarImage src={user?.avatar} alt={userName} />
+                <AvatarFallback className='rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white text-xs font-medium'>
+                  {userInitials}
                 </AvatarFallback>
               </Avatar>
-              {state !== 'collapsed' && (
+              {!isCollapsed && (
                 <>
-                  <div className='flex flex-col flex-1 text-left text-base leading-tight justify-center'>
-                    <span className='truncate font-semibold'>{defaultUser.name}</span>
-                    <span className='truncate text-sm'>{defaultUser.email}</span>
+                  <div className='grid flex-1 text-left text-sm leading-tight'>
+                    <span className='truncate font-semibold'>{userName}</span>
+                    <span className='truncate text-xs text-muted-foreground'>
+                      {userEmail}
+                    </span>
                   </div>
-                  <ChevronUp className='ml-auto size-4' />
+                  <ChevronsUpDown className='ml-auto size-4 text-muted-foreground' />
                 </>
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              className='w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg'
-              side='top'
-              align='end'
+              className='w-[--radix-dropdown-menu-trigger-width] min-w-64 rounded-lg'
+              side={isCollapsed ? 'right' : 'top'}
+              align={isCollapsed ? 'end' : 'start'}
               sideOffset={4}
             >
-              {userMenuItems.map((item) =>
-                item.title === 'Logout' ? (
-                  <DropdownMenuItem
-                    key={item.href}
-                    onClick={handleLogout}
-                    className='cursor-pointer'
-                  >
-                    <LogOut className='size-4' />
-                    {item.title}
-                  </DropdownMenuItem>
-                ) : (
-                  <DropdownMenuItem
-                    key={item.href}
-                    render={<Link href={item.href as Route} />}
-                  >
-                    {item.title === 'Profile' && <UserIcon className='size-4' />}
-                    {item.title === 'Account Settings' && (
-                      <SettingsIcon className='size-4' />
-                    )}
-                    {item.title}
-                  </DropdownMenuItem>
-                )
-              )}
+              {/* User Info Header */}
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className='p-0 font-normal'>
+                  <div className='flex items-center gap-2 px-2 py-2'>
+                    <Avatar className='size-10 rounded-lg'>
+                      <AvatarImage src={user?.avatar} alt={userName} />
+                      <AvatarFallback className='rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white text-sm font-medium'>
+                        {userInitials}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className='grid flex-1 text-left text-sm leading-tight'>
+                      <span className='truncate font-semibold'>{userName}</span>
+                      <span className='truncate text-xs text-muted-foreground'>
+                        {userEmail}
+                      </span>
+                    </div>
+                  </div>
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
 
               <DropdownMenuSeparator />
 
-              {/* Theme Toggle */}
-              <DropdownMenuItem onClick={handleThemeToggle} className='cursor-pointer'>
-                {resolvedTheme === 'dark' ? (
-                  <Moon className='size-4' />
-                ) : (
-                  <Sun className='size-4' />
-                )}
-                {resolvedTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+              {/* Profile & Settings */}
+              <DropdownMenuItem
+                render={<Link href={'/profile' as Route} />}
+                className='cursor-pointer gap-2'
+              >
+                <UserIcon className='size-4' />
+                Profile
               </DropdownMenuItem>
+              <DropdownMenuItem
+                render={<Link href={'/settings' as Route} />}
+                className='cursor-pointer gap-2'
+              >
+                <SettingsIcon className='size-4' />
+                Settings
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+
+              {/* Theme Switcher */}
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger className='gap-2'>
+                  {resolvedTheme === 'dark' ? (
+                    <Moon className='size-4' />
+                  ) : (
+                    <Sun className='size-4' />
+                  )}
+                  Theme
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('light')}
+                    className='cursor-pointer gap-2'
+                  >
+                    <Sun className='size-4' />
+                    Light
+                    {theme === 'light' && <Check className='ml-auto size-4' />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('dark')}
+                    className='cursor-pointer gap-2'
+                  >
+                    <Moon className='size-4' />
+                    Dark
+                    {theme === 'dark' && <Check className='ml-auto size-4' />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('system')}
+                    className='cursor-pointer gap-2'
+                  >
+                    <Monitor className='size-4' />
+                    System
+                    {theme === 'system' && <Check className='ml-auto size-4' />}
+                  </DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
 
               {/* Language Switcher */}
               <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
+                <DropdownMenuSubTrigger className='gap-2'>
                   <Languages className='size-4' />
                   Language
                 </DropdownMenuSubTrigger>
@@ -161,10 +209,10 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                     <DropdownMenuItem
                       key={loc}
                       onClick={() => handleLocaleChange(loc)}
-                      className='cursor-pointer'
+                      className='cursor-pointer gap-2'
                       disabled={isPending}
                     >
-                      <span className='mr-2'>{localeConfig[loc].flag}</span>
+                      <span>{localeConfig[loc].flag}</span>
                       {localeConfig[loc].name}
                       {locale === loc && <Check className='ml-auto size-4' />}
                     </DropdownMenuItem>
@@ -174,13 +222,31 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
 
               <DropdownMenuSeparator />
 
+              {/* Keyboard Shortcuts */}
+              {/* <DropdownMenuItem className='cursor-pointer gap-2'>
+                <Keyboard className='size-4' />
+                Keyboard shortcuts
+                <span className='ml-auto text-xs text-muted-foreground'>?</span>
+              </DropdownMenuItem> */}
+
               {/* Help & Support */}
               <DropdownMenuItem
                 render={<Link href={'/help' as Route} />}
-                className='cursor-pointer'
+                className='cursor-pointer gap-2'
               >
                 <HelpCircle className='size-4' />
-                Help & Support
+                Help & support
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+
+              {/* Logout */}
+              <DropdownMenuItem
+                onClick={handleLogout}
+                className='cursor-pointer gap-2 text-destructive focus:text-destructive'
+              >
+                <LogOut className='size-4' />
+                Log out
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
