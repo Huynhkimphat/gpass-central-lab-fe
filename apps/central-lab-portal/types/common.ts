@@ -4,6 +4,8 @@ export type SearchParamsAsString<T> = {
   [K in keyof T]: string;
 };
 
+export type QueryParamsFilter = Record<string, unknown>;
+
 export interface Sort {
   field: string;
   direction: 'asc' | 'desc' | null;

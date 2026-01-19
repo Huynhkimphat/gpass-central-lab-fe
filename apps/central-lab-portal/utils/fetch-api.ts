@@ -4,9 +4,10 @@ import { cookies } from 'next/headers';
 
 import { getHeaderAccessToken } from '@/lib/auth';
 import { NEXT_LOCALE } from '@/lib/constants';
+import { QueryParamsFilter } from '@/types/common';
 
-import { type QueryParamsFilter, buildRequestParams } from './fetch-api-helpers';
-import { logHttpRequest } from './logger';
+import { buildRequestParams } from './fetch-api-helpers';
+import { logHttpRequest } from './logger.server';
 import { toCamel, toSnake } from './transform';
 
 /**

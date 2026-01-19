@@ -2,7 +2,7 @@
 
 import { cacheLife, revalidateTag } from 'next/cache';
 
-import { apiCentralLab } from '@/utils/api';
+import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi, getCookieContext } from '@/utils/fetch-api';
 
 import { ApplicationData } from '../type';

@@ -1,8 +1,8 @@
 'server only';
 
-import { toSnake } from './transform';
+import { QueryParamsFilter } from '@/types/common';
 
-export type QueryParamsFilter = Record<string, unknown>;
+import { toSnake } from './transform';
 
 export const toCurl = (input: RequestInfo, init?: RequestInit) => {
   const url = typeof input === 'string' ? input : input.url;

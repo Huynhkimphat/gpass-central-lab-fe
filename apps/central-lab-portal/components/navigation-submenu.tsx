@@ -9,7 +9,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
-import { NavigationItem } from '@/data/navigation';
+import { NavigationItem } from '@/lib/sidebar.config';
 
 interface NavigationSubmenuProps {
   items: NavigationItem[];
