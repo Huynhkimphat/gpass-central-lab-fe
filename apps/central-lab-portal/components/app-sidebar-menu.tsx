@@ -28,9 +28,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { NavigationItem, sidebarNavigationItems } from '@/lib/sidebar.config';
 import { cn } from '@/lib/utils';
 
-const baseNavClass = 'rounded-lg bg-transparent hover:bg-accent/50 hover:bg-none';
+const baseNavClass = 'rounded-lg  hover:bg-accent/50 hover:bg-none';
 const activeNavClass = 'bg-accent border-border';
-const inactiveNavClass = 'border-transparent';
+const inactiveNavClass = 'bg-none border-transparent';
 
 export function AppSidebarMenu() {
   const pathname = usePathname();
