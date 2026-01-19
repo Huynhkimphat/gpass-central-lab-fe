@@ -45,7 +45,7 @@ export async function loginAction(
 
     // Dummy login for testing
     const cookieStore = await cookies();
-    if (validEmail === 'test@example.com' && validPassword === 'password') {
+    if (validEmail === 'admin-user@example.com' && validPassword === 'password') {
       cookieStore.set(TOKEN_COOKIE_NAME, 'dummy-token', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -83,7 +83,7 @@ export async function loginAction(
 
     return {
       success: false,
-      error: 'Invalid credentials. Use test@example.com / password',
+      error: 'Invalid credentials. Use admin-user@example.com / password',
     };
   } catch (error) {
     // Re-throw redirect errors - they're intentional, not actual errors

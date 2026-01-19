@@ -75,10 +75,10 @@ export const fetchMe = cache(async (): Promise<User | null> => {
 export const getDummyUser = (): Partial<User> => {
   return {
     id: 'dummy-user-id',
-    email: 'test@example.com',
-    firstName: 'Test',
+    email: 'admin-user@example.com',
+    firstName: 'Admin',
     lastName: 'User',
-    name: 'Test User',
+    name: 'Admin User',
     avatar: '',
     role: 'admin',
   };
