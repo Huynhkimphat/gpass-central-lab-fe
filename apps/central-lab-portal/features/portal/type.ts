@@ -1,3 +1,4 @@
+import { ApplicationContent } from '@/types/application';
 import { AppImage, PaginationData, SearchParamsAsString, Sort } from '@/types/common';
 import { User } from '@/types/user';
 
@@ -26,6 +27,7 @@ export interface ApplicationSearchParams {
 
 export interface ApplicationData {
   id: string;
+  content: ApplicationContent;
   number: string;
   type: ApplicationType;
   status: ApplicationStatus;

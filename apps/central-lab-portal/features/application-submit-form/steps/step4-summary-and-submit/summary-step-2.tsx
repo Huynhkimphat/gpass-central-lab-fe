@@ -26,23 +26,25 @@ const SummarySection = ({ title, children, className = '' }: SummarySectionProps
 );
 
 interface SummaryStep2Props {
-  onHandleEdit: (step: number) => void;
+  onHandleEdit?: (step: number) => void;
   step2Sample: Step2SampleData;
 }
 
 export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) => {
   return (
-    <div className='border border-gray-200 rounded-lg p-8'>
+    <div className='border border-gray-200 rounded-lg p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
         <h3 className='text-xl font-semibold text-primary'>Sample</h3>
-        <button
-          type='button'
-          onClick={() => onHandleEdit(2)}
-          className='flex items-center gap-1 text-sm text-primary hover:text-primary/80'
-        >
-          <Edit2 className='size-4' />
-          Edit
-        </button>
+        {onHandleEdit && (
+          <button
+            type='button'
+            onClick={() => onHandleEdit(2)}
+            className='flex items-center gap-1 text-sm text-primary hover:text-primary/80'
+          >
+            <Edit2 className='size-4' />
+            Edit
+          </button>
+        )}
       </div>
       <div className='space-y-10 text-base'>
         {step2Sample && (

@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
 import { getApplicationById } from '@/features/portal/actions/detail';
-import { ApplicationDetailContent } from '@/features/portal/components/application-detail-content';
+import { ApplicationDetailContent } from '@/features/portal/components/application-detail/application-detail-content';
 
 interface ApplicationDetailPageProps {
   params: Promise<{ id: string }>;

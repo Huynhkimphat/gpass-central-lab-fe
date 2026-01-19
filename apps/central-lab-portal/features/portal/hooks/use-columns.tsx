@@ -23,8 +23,8 @@ export function useColumns() {
   const router = useRouter();
 
   const handleViewClick = (application: ApplicationData) => {
-    return null;
-    // router.push(`/central-lab/${application.id}`);
+    // return null;
+    router.push(`/central-lab/${application.id}`);
   };
 
   const columns = [

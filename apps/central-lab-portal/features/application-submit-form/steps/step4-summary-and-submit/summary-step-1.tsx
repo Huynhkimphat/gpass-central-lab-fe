@@ -24,7 +24,7 @@ const SummarySection = ({ title, children, className = '' }: SummarySectionProps
 );
 
 interface SummaryStep1Props {
-  onHandleEdit: (step: number) => void;
+  onHandleEdit?: (step: number) => void;
   step1LabTestInformation: Step1LabTestInformationData;
 }
 
@@ -33,17 +33,19 @@ export const SummaryStep1 = ({
   step1LabTestInformation,
 }: SummaryStep1Props) => {
   return (
-    <div className='border border-gray-200 rounded-lg p-8'>
+    <div className='border border-gray-200 rounded-lg p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
         <h3 className='text-xl font-semibold text-primary'>Lab Test Information</h3>
-        <button
-          type='button'
-          onClick={() => onHandleEdit(1)}
-          className='flex items-center gap-1 text-sm text-primary hover:text-primary/80'
-        >
-          <Edit2 className='size-4' />
-          Edit
-        </button>
+        {onHandleEdit && (
+          <button
+            type='button'
+            onClick={() => onHandleEdit(1)}
+            className='flex items-center gap-1 text-sm text-primary hover:text-primary/80'
+          >
+            <Edit2 className='size-4' />
+            Edit
+          </button>
+        )}
       </div>
       <div className='space-y-10 text-base'>
         {step1LabTestInformation && (
