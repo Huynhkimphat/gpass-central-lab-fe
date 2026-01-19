@@ -137,7 +137,7 @@ export function AppSidebarHeader({
               ))}
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                render={<Link href={'/organizations/new' as Route} />}
+                render={<Link href={'#' as Route} />}
                 className='cursor-pointer gap-2 p-2'
               >
                 <div className='flex size-6 items-center justify-center rounded-md border border-dashed'>
