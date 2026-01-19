@@ -6,7 +6,7 @@ import { getApplicationPortal } from '@/features/portal/actions/application';
 import { TotalBranchChart } from '@/features/portal/components/charts/branch';
 import { TotalApplication } from '@/features/portal/components/charts/total-application';
 import { StatusChart } from '@/features/portal/components/charts/total-status';
-import { PortalFilters } from '@/features/portal/components/portal-filters';
+import { PortalFiltersDefault } from '@/features/portal/components/portal-filters';
 import PortalSummary from '@/features/portal/components/portal-summary';
 import { PortalTable } from '@/features/portal/components/portal-table';
 import {
@@ -88,7 +88,7 @@ export default async function CentralLabPage({ searchParams }: ApplicationPagePr
       {/* Table Section */}
       <Card>
         <CardContent className='space-y-4'>
-          <PortalFilters />
+          <PortalFiltersDefault />
 
           <Suspense fallback={<TableSkeleton />}>
             <PortalTableAsync apiParams={apiParams} query={query} />
