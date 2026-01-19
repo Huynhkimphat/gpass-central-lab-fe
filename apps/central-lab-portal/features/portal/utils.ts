@@ -1,6 +1,7 @@
 import { endOfDay, format, getUnixTime, startOfDay, subMonths } from 'date-fns';
 
 import { Sort } from '@/types/common';
+import { camelToSnake } from '@/utils/transform';
 
 import {
   ApplicationApiRequestParam,
@@ -114,10 +115,10 @@ export function toApiParams(
   if (params.sort?.field !== undefined && params.sort?.direction !== undefined) {
     apiParams = {
       ...apiParams,
-      sort_by: params.sort.field,
+      sort_by: camelToSnake(params.sort.field),
       sort_dir: params.sort.direction,
     };
   }
 
-  return params;
+  return apiParams;
 }

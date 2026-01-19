@@ -5,7 +5,7 @@
  * - Server: Use getConfig()
  * - Client: Use useConfig() hook which fetches from /api/config
  */
-import type { AppConfig } from '@/types/config';
+import { AppConfig } from '@/types/common';
 
 /**
  * Parse boolean from string

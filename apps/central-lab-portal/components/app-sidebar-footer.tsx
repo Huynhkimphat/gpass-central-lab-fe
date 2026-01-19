@@ -37,9 +37,9 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { userMenuItems } from '@/data/navigation';
 import { setLocale } from '@/lib/cookies';
 import { type Locale, i18n, localeConfig } from '@/lib/i18n';
+import { userMenuItems } from '@/lib/sidebar.config';
 import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
 

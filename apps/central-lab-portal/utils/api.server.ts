@@ -6,7 +6,7 @@ import { cache } from 'react';
 import { HEADER_ACCESS_TOKEN } from '@/lib/constants';
 import { User } from '@/types/user';
 
-import { logHttpRequest } from './logger';
+import { logHttpRequest } from './logger.server';
 import { toCamel } from './transform';
 
 /**

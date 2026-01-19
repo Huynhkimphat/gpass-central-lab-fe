@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation';
 import { ColumnDef } from '@tanstack/react-table';
 import { Eye } from 'lucide-react';
 
+import { DataTableColumnHeader } from '@/components/data-table/data-table-column-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { DataTableColumnHeader } from '@/components/ui/data-table-column-header';
+import { Checkbox } from '@/components/ui/checkbox';
 import useFormatDate from '@/hooks/use-format-date';
 
 import { AppStatusConfig } from '../config';
@@ -27,6 +28,32 @@ export function useColumns() {
   };
 
   const columns = [
+    {
+      id: 'select',
+      header: ({ table }) => (
+        <div className='flex items-center justify-center'>
+          <Checkbox
+            checked={table.getIsAllPageRowsSelected()}
+            indeterminate={
+              !table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()
+            }
+            onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+            aria-label='Select all'
+          />
+        </div>
+      ),
+      cell: ({ row }) => (
+        <div className='flex items-center justify-center'>
+          <Checkbox
+            checked={row.getIsSelected()}
+            onCheckedChange={(value) => row.toggleSelected(!!value)}
+            aria-label='Select row'
+          />
+        </div>
+      ),
+      enableSorting: false,
+      enableHiding: false,
+    },
     {
       accessorKey: 'number',
       header: ({ column }) => (

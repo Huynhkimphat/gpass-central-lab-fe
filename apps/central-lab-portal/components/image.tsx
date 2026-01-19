@@ -3,7 +3,7 @@
 import Image, { type ImageProps as NextImageProps } from 'next/image';
 import { type FC, useState } from 'react';
 
-import { getAssetUrl, getInternalAssetUrl } from '@/utils';
+import { getAssetUrl, getInternalAssetUrl } from '@/lib/utils';
 
 type Props = NextImageProps & {
   internalAsset?: boolean; // default false

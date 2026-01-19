@@ -25,7 +25,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { NavigationItem, navigationItems } from '@/data/navigation';
+import { NavigationItem, sidebarNavigationItems } from '@/lib/sidebar.config';
 
 export function AppSidebarMenu() {
   const pathname = usePathname();
@@ -96,7 +96,7 @@ export function AppSidebarMenu() {
       <SidebarGroup>
         <SidebarGroupContent>
           <SidebarMenu>
-            {navigationItems.map((item) => {
+            {sidebarNavigationItems.map((item) => {
               const isActive = isItemActive(item);
               const isOpen = openItems.has(item.href) || hasActiveChild(item);
               const hasChildren = item.children && item.children.length > 0;

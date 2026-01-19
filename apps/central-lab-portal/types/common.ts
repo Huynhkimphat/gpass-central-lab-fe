@@ -4,6 +4,8 @@ export type SearchParamsAsString<T> = {
   [K in keyof T]: string;
 };
 
+export type QueryParamsFilter = Record<string, unknown>;
+
 export interface Sort {
   field: string;
   direction: 'asc' | 'desc' | null;
@@ -22,4 +24,32 @@ export interface PaginationData {
   pageSize: number;
   total: number;
   totalPages: number;
+}
+
+export interface AppConfig {
+  // Base Path
+  basePath: string;
+
+  // App Env
+  appEnv: string;
+
+  // Asset Domain
+  assetDomain: string;
+
+  // Public Domain
+  publicDomain: string;
+
+  // CSP Allowed Domain
+  cspAllowedDomain: string;
+
+  // API Configuration
+  apiUrl: string;
+
+  // Feature Flags
+  featureFlags: {
+    [key: string]: boolean;
+  };
+
+  // Is Local Dev
+  isLocalDev: boolean;
 }

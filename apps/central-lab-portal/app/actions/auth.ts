@@ -6,7 +6,7 @@ import { cache } from 'react';
 
 import { clearAuthCookies, getAuthToken } from '@/lib/auth';
 import { User } from '@/types/user';
-import { fetchMe, getDummyUser } from '@/utils/server-api';
+import { fetchMe, getDummyUser } from '@/utils/api.server';
 
 /**
  * Clear auth cookies and redirect to login

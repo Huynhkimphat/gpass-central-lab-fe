@@ -2,9 +2,9 @@
 
 import { cacheLife, revalidateTag } from 'next/cache';
 
-import { apiCentralLab } from '@/utils/api';
+import { QueryParamsFilter } from '@/types/common';
+import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi, getCookieContext } from '@/utils/fetch-api';
-import { type QueryParamsFilter } from '@/utils/fetch-api-helpers';
 
 import { ApplicationApiRequestParam, ApplicationTableResponse } from '../type';
 
