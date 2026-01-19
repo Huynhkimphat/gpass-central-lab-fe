@@ -1,10 +1,7 @@
 'use client';
 
 import { AppSidebarFooter } from '@/components/app-sidebar-footer';
-import {
-  AppSidebarHeader,
-  type Organization,
-} from '@/components/app-sidebar-header';
+import { AppSidebarHeader, type Organization } from '@/components/app-sidebar-header';
 import { AppSidebarMenu } from '@/components/app-sidebar-menu';
 import { Sidebar } from '@/components/ui/sidebar';
 import { User } from '@/types/user';
