@@ -1,7 +1,5 @@
 'use client';
 
-import { createContext, useContext, useState } from 'react';
-
 import {
   IconCalendar,
   IconFilter,
@@ -26,48 +24,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 
 import { AppStatusConfig, AppTypeConfig } from '../config';
-import {
-  type UsePortalFilterParamsReturn,
-  usePortalFilterParams,
-} from '../hooks/use-portal-filter-params';
-
-// ============================================================================
-// Context
-// ============================================================================
-
-const PortalFiltersContext = createContext<UsePortalFilterParamsReturn | null>(null);
-
-function usePortalFiltersContext() {
-  const context = useContext(PortalFiltersContext);
-  if (!context) {
-    throw new Error(
-      'PortalFilters compound components must be used within PortalFilters'
-    );
-  }
-  return context;
-}
-
-// ============================================================================
-// Root Component
-// ============================================================================
-
-interface PortalFiltersProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-function PortalFiltersRoot({ children, className }: PortalFiltersProps) {
-  const filterParams = usePortalFilterParams();
-
-  return (
-    <PortalFiltersContext.Provider value={filterParams}>
-      <div className={cn('flex flex-wrap items-center gap-2', className)}>{children}</div>
-    </PortalFiltersContext.Provider>
-  );
-}
+import { usePortalFilter } from '../hooks/use-portal-filter';
 
 // ============================================================================
 // Search Input Component
@@ -78,12 +39,11 @@ interface SearchProps {
   className?: string;
 }
 
-function Search({ placeholder = 'Search...', className }: SearchProps) {
-  const { isPending, params, updateParam } = usePortalFiltersContext();
+export function PortalSearch({ placeholder = 'Search...', className }: SearchProps) {
+  const { isPending, filters, actions } = usePortalFilter();
 
-  // Debounced search with 200ms delay
   const debouncedSearch = useDebouncedCallback((value: string) => {
-    updateParam('q', value || null);
+    actions.updateSearchParams({ q: value || null });
   }, 200);
 
   return (
@@ -94,7 +54,7 @@ function Search({ placeholder = 'Search...', className }: SearchProps) {
         <IconSearch className='absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
       )}
       <Input
-        defaultValue={params.q ?? ''}
+        defaultValue={filters.q ?? ''}
         onChange={(e) => debouncedSearch(e.target.value)}
         placeholder={placeholder}
         className='h-9 pl-9'
@@ -104,62 +64,47 @@ function Search({ placeholder = 'Search...', className }: SearchProps) {
 }
 
 // ============================================================================
-// Filter Popover Component (contains date range, type, status)
+// Filter Popover Component - uses URL as single source of truth
 // ============================================================================
 
 interface FilterPopoverProps {
   className?: string;
 }
 
-function FilterPopover({ className }: FilterPopoverProps) {
-  const { isPending, params, activeFilterCount, updateParams } =
-    usePortalFiltersContext();
-  const [open, setOpen] = useState(false);
+export function PortalFilterPopover({ className }: FilterPopoverProps) {
+  const { isPending, filters, activeFilterCount, actions } = usePortalFilter();
 
-  // Local state for filters - initialized from URL when popover opens
-  const [fromDate, setFromDate] = useState<Date | undefined>(() =>
-    params.fromDate ? parse(params.fromDate, 'yyyy-MM-dd', new Date()) : undefined
-  );
-  const [toDate, setToDate] = useState<Date | undefined>(() =>
-    params.toDate ? parse(params.toDate, 'yyyy-MM-dd', new Date()) : undefined
-  );
-  const [type, setType] = useState(params.type || 'all');
-  const [status, setStatus] = useState(params.status || 'all');
+  // Derive date objects from URL params (computed, no useState)
+  const fromDate = filters.fromDate
+    ? parse(filters.fromDate, 'yyyy-MM-dd', new Date())
+    : undefined;
+  const toDate = filters.toDate
+    ? parse(filters.toDate, 'yyyy-MM-dd', new Date())
+    : undefined;
 
-  // Reset local state to URL values when popover opens
-  const handleOpenChange = (isOpen: boolean) => {
-    if (isOpen) {
-      setFromDate(
-        params.fromDate ? parse(params.fromDate, 'yyyy-MM-dd', new Date()) : undefined
-      );
-      setToDate(
-        params.toDate ? parse(params.toDate, 'yyyy-MM-dd', new Date()) : undefined
-      );
-      setType(params.type || 'all');
-      setStatus(params.status || 'all');
+  const handleFilterChange = (key: string, value: string | Date | null | undefined) => {
+    let processedValue: string | null = null;
+
+    if (value instanceof Date) {
+      processedValue = format(value, 'yyyy-MM-dd');
+    } else if (value && value !== 'all') {
+      processedValue = value;
     }
-    setOpen(isOpen);
-  };
 
-  const handleApply = () => {
-    updateParams({
-      fromDate: fromDate ? format(fromDate, 'yyyy-MM-dd') : null,
-      toDate: toDate ? format(toDate, 'yyyy-MM-dd') : null,
-      type: type === 'all' ? null : type,
-      status: status === 'all' ? null : status,
-    });
-    setOpen(false);
+    actions.updateSearchParams({ [key]: processedValue });
   };
 
   const handleReset = () => {
-    setFromDate(undefined);
-    setToDate(undefined);
-    setType('all');
-    setStatus('all');
+    actions.updateSearchParams({
+      fromDate: null,
+      toDate: null,
+      type: null,
+      status: null,
+    });
   };
 
   return (
-    <Popover open={open} onOpenChange={handleOpenChange}>
+    <Popover>
       <PopoverTrigger
         render={
           <Button
@@ -187,13 +132,13 @@ function FilterPopover({ className }: FilterPopoverProps) {
             <div className='grid grid-cols-2 gap-2'>
               <DatePickerField
                 date={fromDate}
-                onDateChange={setFromDate}
+                onDateChange={(date) => handleFilterChange('fromDate', date)}
                 placeholder='From'
                 maxDate={toDate}
               />
               <DatePickerField
                 date={toDate}
-                onDateChange={setToDate}
+                onDateChange={(date) => handleFilterChange('toDate', date)}
                 placeholder='To'
                 minDate={fromDate}
               />
@@ -203,7 +148,10 @@ function FilterPopover({ className }: FilterPopoverProps) {
           {/* Type Filter */}
           <div className='space-y-2'>
             <Label className='text-sm text-muted-foreground'>Type</Label>
-            <Select value={type} onValueChange={(v) => setType(v || 'all')}>
+            <Select
+              value={filters.type || 'all'}
+              onValueChange={(value) => handleFilterChange('type', value)}
+            >
               <SelectTrigger className='w-full'>
                 <SelectValue />
               </SelectTrigger>
@@ -221,7 +169,10 @@ function FilterPopover({ className }: FilterPopoverProps) {
           {/* Status Filter */}
           <div className='space-y-2'>
             <Label className='text-sm text-muted-foreground'>Status</Label>
-            <Select value={status} onValueChange={(v) => setStatus(v || 'all')}>
+            <Select
+              value={filters.status || 'all'}
+              onValueChange={(value) => handleFilterChange('status', value)}
+            >
               <SelectTrigger className='w-full'>
                 <SelectValue />
               </SelectTrigger>
@@ -236,13 +187,10 @@ function FilterPopover({ className }: FilterPopoverProps) {
             </Select>
           </div>
 
-          {/* Actions */}
-          <div className='flex justify-between pt-2'>
+          {/* Reset Button */}
+          <div className='flex justify-end pt-2'>
             <Button variant='ghost' size='sm' onClick={handleReset}>
-              Reset
-            </Button>
-            <Button size='sm' onClick={handleApply}>
-              Apply Filters
+              Reset Filters
             </Button>
           </div>
         </div>
@@ -252,7 +200,7 @@ function FilterPopover({ className }: FilterPopoverProps) {
 }
 
 // ============================================================================
-// Date Picker Field (internal component for FilterPopover)
+// Date Picker Field
 // ============================================================================
 
 interface DatePickerFieldProps {
@@ -270,10 +218,8 @@ function DatePickerField({
   minDate,
   maxDate,
 }: DatePickerFieldProps) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover>
       <PopoverTrigger
         render={
           <Button
@@ -292,10 +238,7 @@ function DatePickerField({
         <Calendar
           mode='single'
           selected={date}
-          onSelect={(selectedDate) => {
-            onDateChange(selectedDate);
-            setOpen(false);
-          }}
+          onSelect={onDateChange}
           disabled={(day) => {
             if (minDate && day < minDate) return true;
             if (maxDate && day > maxDate) return true;
@@ -309,15 +252,15 @@ function DatePickerField({
 }
 
 // ============================================================================
-// Clear Filters Button
+// Clear Button
 // ============================================================================
 
-interface ClearFiltersProps {
+interface ClearProps {
   className?: string;
 }
 
-function ClearFilters({ className }: ClearFiltersProps) {
-  const { isPending, hasActiveFilters, clearAllFilters } = usePortalFiltersContext();
+export function PortalClearFilters({ className }: ClearProps) {
+  const { isPending, hasActiveFilters, actions } = usePortalFilter();
 
   if (!hasActiveFilters) return null;
 
@@ -325,7 +268,7 @@ function ClearFilters({ className }: ClearFiltersProps) {
     <Button
       variant='ghost'
       size='sm'
-      onClick={clearAllFilters}
+      onClick={actions.handleClearFilters}
       disabled={isPending}
       className={cn('text-muted-foreground', className)}
     >
@@ -339,12 +282,13 @@ function ClearFilters({ className }: ClearFiltersProps) {
 // Refresh Button
 // ============================================================================
 
-interface RefreshButtonProps {
+interface RefreshProps {
   className?: string;
 }
 
-function RefreshButton({ className }: RefreshButtonProps) {
-  const { isPending, refresh } = usePortalFiltersContext();
+export function PortalRefreshButton({ className }: RefreshProps) {
+  const { isPending } = usePortalFilter();
+  const { refresh } = useNavigation();
 
   return (
     <Button
@@ -360,30 +304,30 @@ function RefreshButton({ className }: RefreshButtonProps) {
 }
 
 // ============================================================================
-// Compound Component Export
+// Filters Container (optional wrapper for layout)
 // ============================================================================
 
-export const PortalFilters = Object.assign(PortalFiltersRoot, {
-  Search,
-  FilterPopover,
-  ClearFilters,
-  RefreshButton,
-});
+interface FiltersContainerProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function PortalFiltersContainer({ children, className }: FiltersContainerProps) {
+  return (
+    <div className={cn('flex flex-wrap items-center gap-2', className)}>{children}</div>
+  );
+}
 
 // ============================================================================
-// Preset Compositions
+// Default Composition
 // ============================================================================
 
-/**
- * Default filter layout with search and filter popover
- * Usage: <PortalFiltersDefault />
- */
 export function PortalFiltersDefault() {
   return (
-    <PortalFilters>
-      <PortalFilters.Search placeholder='Search by...' />
-      <PortalFilters.FilterPopover />
-      <PortalFilters.RefreshButton />
-    </PortalFilters>
+    <PortalFiltersContainer>
+      <PortalSearch placeholder='Search by...' />
+      <PortalFilterPopover />
+      <PortalRefreshButton />
+    </PortalFiltersContainer>
   );
 }
