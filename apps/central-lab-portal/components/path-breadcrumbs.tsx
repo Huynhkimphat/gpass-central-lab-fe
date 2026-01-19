@@ -3,6 +3,7 @@
 import { Route } from 'next';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Fragment } from 'react';
 
 import { Home } from 'lucide-react';
 
@@ -63,9 +64,9 @@ export function PathBreadcrumbs() {
           const isLast = index === breadcrumbs.length - 1;
 
           return (
-            <>
-              <BreadcrumbSeparator key={`sep-${index}`} />
-              <BreadcrumbItem key={crumb.href}>
+            <Fragment key={crumb.href}>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
                 {isLast ? (
                   <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                 ) : (
@@ -74,7 +75,7 @@ export function PathBreadcrumbs() {
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>
-            </>
+            </Fragment>
           );
         })}
       </BreadcrumbList>
