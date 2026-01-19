@@ -28,9 +28,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { NavigationItem, sidebarNavigationItems } from '@/lib/sidebar.config';
 import { cn } from '@/lib/utils';
 
-const baseNavClass = 'rounded-lg bg-transparent hover:bg-accent/50 hover:bg-none';
+const baseNavClass = 'rounded-lg hover:bg-accent/50';
 const activeNavClass = 'bg-accent border-border';
-const inactiveNavClass = 'border-transparent';
 
 export function AppSidebarMenu() {
   const pathname = usePathname();
@@ -147,13 +146,13 @@ export function AppSidebarMenu() {
                                 <PopoverTrigger
                                   render={
                                     <Button
-                                      variant='outline'
+                                      variant={isActive ? 'outline' : 'ghost'}
                                       size='icon'
                                       onClick={(e) => handleNavigationClick(e, item)}
                                       className={cn(
                                         'size-10',
                                         baseNavClass,
-                                        isActive ? activeNavClass : inactiveNavClass
+                                        isActive && activeNavClass
                                       )}
                                     />
                                   }
@@ -191,12 +190,12 @@ export function AppSidebarMenu() {
                       <>
                         <div className='flex items-center gap-1'>
                           <Button
-                            variant='outline'
+                            variant={isActive ? 'outline' : 'ghost'}
                             onClick={(e) => handleNavigationClick(e, item)}
                             className={cn(
                               'flex-1 justify-start gap-2',
                               baseNavClass,
-                              isActive ? activeNavClass : inactiveNavClass
+                              isActive && activeNavClass
                             )}
                           >
                             <item.icon className='size-4' />
@@ -240,12 +239,12 @@ export function AppSidebarMenu() {
                       <TooltipTrigger
                         render={
                           <Button
-                            variant='outline'
+                            variant={isActive ? 'outline' : 'ghost'}
                             size='icon'
                             className={cn(
                               'size-10',
                               baseNavClass,
-                              isActive ? activeNavClass : inactiveNavClass
+                              isActive && activeNavClass
                             )}
                             render={<Link href={item.href as Route} />}
                             onClick={(e) => {
@@ -267,11 +266,11 @@ export function AppSidebarMenu() {
               return (
                 <Button
                   key={item.href}
-                  variant='outline'
+                  variant={isActive ? 'outline' : 'ghost'}
                   className={cn(
                     'w-full justify-start gap-2',
                     baseNavClass,
-                    isActive ? activeNavClass : inactiveNavClass
+                    isActive && activeNavClass
                   )}
                   render={<Link href={item.href as Route} />}
                   onClick={(e) => {

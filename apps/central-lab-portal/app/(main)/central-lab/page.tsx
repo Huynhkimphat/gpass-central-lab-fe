@@ -2,15 +2,19 @@ import { Suspense } from 'react';
 
 import { getCurrentUser } from '@/app/actions/auth';
 import { Card, CardContent } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
 import { getApplicationPortal } from '@/features/portal/actions/application';
 import { TotalBranchChart } from '@/features/portal/components/charts/branch';
 import { TotalApplication } from '@/features/portal/components/charts/total-application';
 import { StatusChart } from '@/features/portal/components/charts/total-status';
-import { PortalFilters } from '@/features/portal/components/portal-filters';
+import { PortalFiltersDefault } from '@/features/portal/components/portal-filters';
 import PortalSummary from '@/features/portal/components/portal-summary';
 import { PortalTable } from '@/features/portal/components/portal-table';
-import { ApplicationData } from '@/features/portal/type';
+import {
+  ApplicationApiRequestParam,
+  ApplicationData,
+  ApplicationPageProps,
+  ApplicationSearchParams,
+} from '@/features/portal/type';
 import {
   getDefaultFromDate,
   getDefaultToDate,
@@ -18,28 +22,33 @@ import {
   toApiParams,
 } from '@/features/portal/utils';
 
-type PageProps = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
+import {
+  BranchChartSkeleton,
+  StatusChartSkeleton,
+  TableSkeleton,
+  TotalApplicationSkeleton,
+} from './_components/skeletons';
 
-async function ApplicationDataLoader(query: ReturnType<typeof parseSearchParams>) {
-  const apiParams = toApiParams(query);
-
-  const responseData = await getApplicationPortal(apiParams);
-  return responseData;
-}
-
+/**
+ * Aggregate branch counts from application data
+ * Groups applications by labBranch and counts occurrences
+ */
 function getBranchCounts(data: ApplicationData[]) {
   const branchCounts = new Map<string, number>();
   for (const app of data) {
     const branch = app.labBranch;
-    branchCounts.set(branch, (branchCounts.get(branch) || 0) + 1);
+    if (branch) {
+      branchCounts.set(branch, (branchCounts.get(branch) || 0) + 1);
+    }
   }
-  return Array.from(branchCounts.entries()).map(([name, total]) => ({ name, total }));
+  // Sort by total descending
+  return Array.from(branchCounts.entries())
+    .map(([name, total]) => ({ name, total }))
+    .sort((a, b) => b.total - a.total);
 }
 
-export default async function CentralLabPage({ searchParams }: PageProps) {
-  // Check authentication before fetching any data
+export default async function CentralLabPage({ searchParams }: ApplicationPageProps) {
+  // Check authentication before rendering
   await getCurrentUser();
 
   const params = await searchParams;
@@ -56,29 +65,33 @@ export default async function CentralLabPage({ searchParams }: PageProps) {
     : params;
   // END
 
-  const query = parseSearchParams(finalParams); // params
-
-  // Fetch data from server action
-  const applicationData = await ApplicationDataLoader(query);
-
-  const branchData = getBranchCounts(applicationData.data);
+  const query = parseSearchParams(finalParams);
+  const apiParams = toApiParams(query);
 
   return (
     <div className='space-y-6'>
-      <TopView totalApp={Number(applicationData.data.length)} branchData={branchData} />
+      {/* Summary Charts - Each with independent Suspense boundary */}
+      <PortalSummary>
+        <Suspense fallback={<TotalApplicationSkeleton />}>
+          <TotalApplicationAsync apiParams={apiParams} />
+        </Suspense>
 
+        <Suspense fallback={<StatusChartSkeleton />}>
+          <StatusChart />
+        </Suspense>
+
+        <Suspense fallback={<BranchChartSkeleton />}>
+          <BranchChartAsync apiParams={apiParams} />
+        </Suspense>
+      </PortalSummary>
+
+      {/* Table Section */}
       <Card>
         <CardContent className='space-y-4'>
-          <PortalFilters />
+          <PortalFiltersDefault />
 
           <Suspense fallback={<TableSkeleton />}>
-            <PortalTable
-              data={applicationData.data}
-              query={query}
-              total={applicationData.pagination.total}
-              page={applicationData.pagination.page}
-              pageSize={applicationData.pagination.pageSize}
-            />
+            <PortalTableAsync apiParams={apiParams} query={query} />
           </Suspense>
         </CardContent>
       </Card>
@@ -86,28 +99,43 @@ export default async function CentralLabPage({ searchParams }: PageProps) {
   );
 }
 
-function TableSkeleton() {
-  return (
-    <div className='space-y-4'>
-      <Skeleton className='h-10 w-full' />
-      <Skeleton className='h-64 w-full' />
-      <Skeleton className='h-10 w-full' />
-    </div>
-  );
+type AsyncComponentProps = {
+  apiParams: Partial<ApplicationApiRequestParam>;
+};
+
+/**
+ * Async component that fetches and displays total application count
+ */
+async function TotalApplicationAsync({ apiParams }: AsyncComponentProps) {
+  const data = await getApplicationPortal(apiParams);
+  return <TotalApplication value={data.data.length} />;
 }
 
-function TopView({
-  totalApp,
-  branchData,
-}: {
-  totalApp: number;
-  branchData: { name: string; total: number }[];
-}) {
+/**
+ * Async component that fetches and displays branch chart
+ */
+async function BranchChartAsync({ apiParams }: AsyncComponentProps) {
+  const data = await getApplicationPortal(apiParams);
+  const branchData = getBranchCounts(data.data);
+  return <TotalBranchChart data={branchData} />;
+}
+
+/**
+ * Async component that fetches and displays the portal table
+ */
+async function PortalTableAsync({
+  apiParams,
+  query,
+}: AsyncComponentProps & { query: Partial<ApplicationSearchParams> }) {
+  const data = await getApplicationPortal(apiParams);
+
   return (
-    <PortalSummary>
-      <TotalApplication value={totalApp} />
-      <StatusChart />
-      <TotalBranchChart data={branchData} />
-    </PortalSummary>
+    <PortalTable
+      data={data.data}
+      query={query}
+      total={data.pagination.total}
+      page={data.pagination.page}
+      pageSize={data.pagination.pageSize}
+    />
   );
 }

@@ -50,7 +50,7 @@ export function StatusChart() {
           config={{
             total: {
               label: 'Total',
-              color: 'hsl(var(--chart-1))',
+              color: 'var(--chart-1)',
             },
           }}
           className='h-[100px] w-full'

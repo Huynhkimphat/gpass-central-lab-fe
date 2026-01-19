@@ -8,6 +8,7 @@ import {
   ApplicationPageProps,
   ApplicationSearchParams,
   ApplicationStatus,
+  ApplicationType,
 } from './type';
 
 /**
@@ -23,6 +24,12 @@ export function parseSearchParams(
 
   const page = typeof queryParams.page === 'string' ? parseInt(queryParams.page, 10) : 1;
   const size = typeof queryParams.size === 'string' ? parseInt(queryParams.size, 10) : 20;
+
+  const type =
+    typeof queryParams.type === 'string' &&
+    Object.values(ApplicationType).includes(queryParams.type as ApplicationType)
+      ? (queryParams.type as ApplicationType)
+      : undefined;
 
   const status =
     typeof queryParams.status === 'string' &&
@@ -45,6 +52,7 @@ export function parseSearchParams(
     toDate,
     page,
     size,
+    type,
     status,
     sort,
   };
@@ -61,6 +69,7 @@ export function queryToUrlString(query: Partial<ApplicationSearchParams>): strin
   if (query.toDate) params.set('toDate', query.toDate);
   if (query.page) params.set('page', String(query.page));
   if (query.size) params.set('size', String(query.size));
+  if (query.type) params.set('type', query.type);
   if (query.status) params.set('status', query.status);
   if (query.sort) {
     params.set('sort', `${query.sort.field}:${query.sort.direction}`);

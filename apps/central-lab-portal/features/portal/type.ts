@@ -21,6 +21,7 @@ export interface ApplicationSearchParams {
   toDate: string;
   page: number;
   size: number;
+  type: ApplicationType;
   status: ApplicationStatus;
   sort: Sort;
 }
