@@ -16,7 +16,7 @@ export interface NavigationItem {
   children?: NavigationItem[];
 }
 
-export const navigationItems: NavigationItem[] = [
+export const sidebarNavigationItems: NavigationItem[] = [
   // {
   //   title: "Dashboard",
   //   href: "/dashboard",
