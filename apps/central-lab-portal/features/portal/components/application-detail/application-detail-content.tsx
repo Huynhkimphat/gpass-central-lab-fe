@@ -14,10 +14,11 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { Switch } from '@/components/ui/switch';
+import { PrintViewContent } from '@/features/portal/components/application-detail/print-view-content';
+import { WizardViewContent } from '@/features/portal/components/application-detail/wizard-view-content';
+import { ApplicationData, ApplicationStatus } from '@/features/portal/type';
 import useFormatDate from '@/hooks/use-format-date';
 import { useIsMobile } from '@/hooks/use-mobile';
-
-import { ApplicationData, ApplicationStatus } from '../type';
 
 interface ApplicationDetailContentProps {
   application: ApplicationData;
@@ -101,13 +102,9 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
           <CardContent className='p-0'>
             <div className='relative min-h-[60vh] h-full p-6'>
               {viewMode === 'wizard' ? (
-                <div className='flex h-full min-h-[400px] items-center justify-center border-2 border-dashed rounded-lg'>
-                  <p className='text-muted-foreground'>Wizard View Content Placeholder</p>
-                </div>
+                <WizardViewContent />
               ) : (
-                <div className='flex h-full min-h-[400px] items-center justify-center border-2 border-dashed rounded-lg'>
-                  <p className='text-muted-foreground'>Print View Content Placeholder</p>
-                </div>
+                <PrintViewContent application={application.content} />
               )}
             </div>
           </CardContent>
