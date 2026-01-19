@@ -47,19 +47,19 @@ export function UserNav({ user }: UserNavProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant='ghost' className='relative h-8 w-8 rounded-full'>
-          <Avatar className='h-8 w-8'>
-            <AvatarImage
-              src={displayUser.avatar || displayUser.image || ''}
-              alt={displayUser.name || displayUser.email}
-              referrerPolicy='no-referrer'
-            />
-            <AvatarFallback>{getInitials(displayUser.name)}</AvatarFallback>
-          </Avatar>
-        </Button>
+      <DropdownMenuTrigger
+        render={<Button variant='ghost' className='relative h-8 w-8 rounded-full' />}
+      >
+        <Avatar className='h-8 w-8'>
+          <AvatarImage
+            src={displayUser.avatar || ''}
+            alt={displayUser.name || displayUser.email}
+            referrerPolicy='no-referrer'
+          />
+          <AvatarFallback>{getInitials(displayUser.name)}</AvatarFallback>
+        </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className='w-56' align='end' forceMount>
+      <DropdownMenuContent className='w-56' align='end'>
         <DropdownMenuLabel className='font-normal'>
           <div className='flex flex-col space-y-1'>
             <p className='text-base font-medium leading-none'>
@@ -72,20 +72,22 @@ export function UserNav({ user }: UserNavProps) {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href='/profile' className='flex items-center cursor-pointer'>
-              <UserIcon className='mr-2 h-4 w-4' />
-              <span>Profile</span>
-            </Link>
+          <DropdownMenuItem
+            render={<Link href='/profile' className='flex items-center cursor-pointer' />}
+          >
+            <UserIcon className='mr-2 h-4 w-4' />
+            <span>Profile</span>
           </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link
-              href={'/settings' as Route}
-              className='flex items-center cursor-pointer'
-            >
-              <Settings className='mr-2 h-4 w-4' />
-              <span>Settings</span>
-            </Link>
+          <DropdownMenuItem
+            render={
+              <Link
+                href={'/settings' as Route}
+                className='flex items-center cursor-pointer'
+              />
+            }
+          >
+            <Settings className='mr-2 h-4 w-4' />
+            <span>Settings</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

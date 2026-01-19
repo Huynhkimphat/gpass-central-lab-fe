@@ -137,16 +137,14 @@ export function Notifications() {
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger asChild>
-        <Button variant='ghost' size='icon' className='relative'>
-          <Bell className='h-5 w-5' />
-          {unreadCount > 0 && (
-            <span className='absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground'>
-              {unreadCount > 9 ? '9+' : unreadCount}
-            </span>
-          )}
-          <span className='sr-only'>Notifications</span>
-        </Button>
+      <PopoverTrigger render={<Button variant='ghost' size='icon' className='relative' />}>
+        <Bell className='h-5 w-5' />
+        {unreadCount > 0 && (
+          <span className='absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground'>
+            {unreadCount > 9 ? '9+' : unreadCount}
+          </span>
+        )}
+        <span className='sr-only'>Notifications</span>
       </PopoverTrigger>
       <PopoverContent className='w-[380px] p-0' align='end'>
         <div className='flex items-center justify-between border-b px-4 py-3'>
@@ -184,7 +182,7 @@ export function Notifications() {
                     )}
                   >
                     <div className='flex gap-3'>
-                      <div className={cn('mt-0.5 flex-shrink-0', iconColor)}>
+                      <div className={cn('mt-0.5 shrink-0', iconColor)}>
                         <Icon className='h-5 w-5' />
                       </div>
                       <div className='flex-1 space-y-1 min-w-0'>
@@ -207,7 +205,7 @@ export function Notifications() {
                         </p>
                       </div>
                       {!notification.isRead && (
-                        <div className='flex-shrink-0 mt-1'>
+                        <div className='shrink-0 mt-1'>
                           <div className='h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-500' />
                         </div>
                       )}
