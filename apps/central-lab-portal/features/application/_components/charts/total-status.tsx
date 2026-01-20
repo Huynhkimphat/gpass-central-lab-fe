@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+
 import { Label, Pie, PieChart } from 'recharts';
 
 import {
@@ -59,7 +60,10 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function StatusChart({ data }: { data: StatusChartData[] }) {
-  const total = React.useMemo(() => data.reduce((sum, item) => sum + item.count, 0), [data]);
+  const total = React.useMemo(
+    () => data.reduce((sum, item) => sum + item.count, 0),
+    [data]
+  );
 
   const chartData = data.map((item) => ({
     status: item.status,
@@ -74,7 +78,10 @@ export function StatusChart({ data }: { data: StatusChartData[] }) {
         <CardDescription>Applications by status</CardDescription>
       </CardHeader>
       <CardContent className='flex-1 min-h-0 pt-0 pb-1'>
-        <ChartContainer config={chartConfig} className='mx-auto aspect-square h-full max-h-[150px]'>
+        <ChartContainer
+          config={chartConfig}
+          className='mx-auto aspect-square h-full max-h-[150px]'
+        >
           <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
             <Pie

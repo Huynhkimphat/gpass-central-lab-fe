@@ -2,13 +2,16 @@ import { Suspense } from 'react';
 
 import { getCurrentUser } from '@/app/actions/auth';
 import { Card, CardContent } from '@/components/ui/card';
+import { TotalBranchChart } from '@/features/application/_components/charts/branch';
+import { TotalApplication } from '@/features/application/_components/charts/total-application';
+import {
+  StatusChart,
+  type StatusChartData,
+} from '@/features/application/_components/charts/total-status';
+import { PortalFiltersDefault } from '@/features/application/_components/portal-filters';
+import PortalSummary from '@/features/application/_components/portal-summary';
+import { PortalTable } from '@/features/application/_components/portal-table';
 import { getApplicationPortal } from '@/features/application/actions/application';
-import { TotalBranchChart } from '@/features/application/components/charts/branch';
-import { TotalApplication } from '@/features/application/components/charts/total-application';
-import { StatusChart, type StatusChartData } from '@/features/application/components/charts/total-status';
-import { PortalFiltersDefault } from '@/features/application/components/portal-filters';
-import PortalSummary from '@/features/application/components/portal-summary';
-import { PortalTable } from '@/features/application/components/portal-table';
 import {
   ApplicationApiRequestParam,
   ApplicationData,
@@ -28,7 +31,7 @@ import {
   StatusChartSkeleton,
   TableSkeleton,
   TotalApplicationSkeleton,
-} from './_components/skeletons';
+} from '../../../features/application/_components/application-skeletons';
 
 /**
  * Aggregate branch counts from application data

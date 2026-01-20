@@ -9,7 +9,7 @@ import { DataTable } from '@/components/data-table/data-table';
 import { useSidebar } from '@/components/ui/sidebar';
 import { useNavigation } from '@/hooks/use-navigation';
 
-import { useColumns } from '../hooks/use-columns';
+import { useColumns } from '../_hooks/use-columns';
 import { ApplicationData, ApplicationSearchParams } from '../type';
 import { queryToUrlString } from '../utils';
 

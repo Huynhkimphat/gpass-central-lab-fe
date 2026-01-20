@@ -26,7 +26,11 @@ export type Dictionary = typeof import('../messages/en.json');
 // Preloaded Dictionaries (Static Import - Recommended)
 // ============================================================================
 
-export { getDictionary, getAllDictionaries, preloadedDictionaries } from './i18n-dictionaries';
+export {
+  getDictionary,
+  getAllDictionaries,
+  preloadedDictionaries,
+} from './i18n-dictionaries';
 
 // ============================================================================
 // Dynamic Dictionary Loading (Deprecated - kept for backward compatibility)

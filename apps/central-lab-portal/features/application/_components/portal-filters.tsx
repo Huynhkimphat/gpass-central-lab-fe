@@ -30,8 +30,8 @@ import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 
+import { usePortalFilter } from '../_hooks/use-portal-filter';
 import { AppStatusConfig, AppTypeConfig } from '../config';
-import { usePortalFilter } from '../hooks/use-portal-filter';
 
 // ============================================================================
 // Search Input Component

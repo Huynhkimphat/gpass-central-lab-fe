@@ -1,9 +1,10 @@
 'use client';
 
-import { ArrowLeft, ChevronDown, Home, RefreshCw, ServerCrash } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+
+import { ArrowLeft, ChevronDown, Home, RefreshCw, ServerCrash } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -69,10 +70,7 @@ export default function Error({ error, reset }: DefaultCatchBoundaryProps) {
       >
         View details
         <ChevronDown
-          className={cn(
-            'size-4 transition-transform',
-            showDetails && 'rotate-180'
-          )}
+          className={cn('size-4 transition-transform', showDetails && 'rotate-180')}
         />
       </button>
 
@@ -82,9 +80,7 @@ export default function Error({ error, reset }: DefaultCatchBoundaryProps) {
             {error.message || 'Unknown error'}
           </p>
           {error.digest && (
-            <p className='mt-2 text-muted-foreground'>
-              Error ID: {error.digest}
-            </p>
+            <p className='mt-2 text-muted-foreground'>Error ID: {error.digest}</p>
           )}
         </div>
       )}
