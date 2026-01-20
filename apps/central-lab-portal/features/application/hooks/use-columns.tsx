@@ -23,10 +23,6 @@ export function useColumns() {
   const { formatDate } = useFormatDate();
   const { navigate } = useNavigation();
 
-  const handleViewClick = (application: ApplicationData) => {
-    navigate(`/application/${application.id}`);
-  };
-
   const columns = [
     {
       id: 'select',
@@ -43,7 +39,10 @@ export function useColumns() {
         </div>
       ),
       cell: ({ row }) => (
-        <div className='flex items-center justify-center'>
+        <div
+          className='flex items-center justify-center'
+          onClick={(e) => e.stopPropagation()}
+        >
           <Checkbox
             checked={row.getIsSelected()}
             onCheckedChange={(value) => row.toggleSelected(!!value)}
@@ -143,7 +142,7 @@ export function useColumns() {
       header: () => <div className='text-center'>Actions</div>,
       cell: ({ row }) => (
         <div className='flex justify-center'>
-          <Button variant='ghost' size='sm' onClick={() => handleViewClick(row.original)}>
+          <Button variant='ghost' size='sm'>
             <Eye className='mr-2 h-4 w-4' />
             View
           </Button>

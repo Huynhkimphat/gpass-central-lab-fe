@@ -25,6 +25,10 @@ export function PortalTable({ data, total, page, pageSize, query }: PortalTableP
   const searchParams = useSearchParams();
   const { navigate } = useNavigation();
 
+  const handleRowClick = (row: ApplicationData) => {
+    navigate(`/application/${row.id}`, {}, true);
+  };
+
   // Calculate pagination for server-side
   const pageIndex = page - 1; // Convert to 0-based index
   const pageCount = Math.ceil(total / pageSize);
@@ -62,6 +66,7 @@ export function PortalTable({ data, total, page, pageSize, query }: PortalTableP
       columns={columns}
       data={data}
       serverSide
+      onRowClick={handleRowClick}
       pagination={{
         pageIndex,
         pageSize,
