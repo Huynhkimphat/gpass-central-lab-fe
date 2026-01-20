@@ -1,12 +1,12 @@
-import ApplicationDetailBranches from '@/features/application-detail/components/branches';
-import ApplicationDetailDocumentNumber from '@/features/application-detail/components/document-number';
-import ApplicationDetailFooter from '@/features/application-detail/components/footer';
-import ApplicationDetailHeader from '@/features/application-detail/components/header';
-import ApplicationDetailInfoGrid from '@/features/application-detail/components/info-grid';
-import ApplicationDetailSampleDeliveryMeans from '@/features/application-detail/components/sample-delivery-means';
-import ApplicationDetailSampleTable from '@/features/application-detail/components/sample-table';
-import ApplicationDetailSection from '@/features/application-detail/components/section';
-import ApplicationDetailTitle from '@/features/application-detail/components/title';
+import ApplicationDetailBranches from '@/features/application-detail/_components/branches';
+import ApplicationDetailDocumentNumber from '@/features/application-detail/_components/document-number';
+import ApplicationDetailFooter from '@/features/application-detail/_components/footer';
+import ApplicationDetailHeader from '@/features/application-detail/_components/header';
+import ApplicationDetailInfoGrid from '@/features/application-detail/_components/info-grid';
+import ApplicationDetailSampleDeliveryMeans from '@/features/application-detail/_components/sample-delivery-means';
+import ApplicationDetailSampleTable from '@/features/application-detail/_components/sample-table';
+import ApplicationDetailSection from '@/features/application-detail/_components/section';
+import ApplicationDetailTitle from '@/features/application-detail/_components/title';
 import { cn } from '@/lib/utils';
 
 export default function ApplicationDetail({
