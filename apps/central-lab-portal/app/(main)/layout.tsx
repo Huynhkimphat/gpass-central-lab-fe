@@ -5,8 +5,8 @@ import { getCurrentUser } from '@/app/actions/auth';
 import { AppSidebar } from '@/components/app-sidebar';
 import { Notifications } from '@/components/notifications';
 import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
-import { Separator } from '@/components/ui/separator';
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarToggle } from '@/components/sidebar-toggle';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 export default async function MainLayout({ children }: React.PropsWithChildren) {
   const user = await getCurrentUser();
@@ -18,10 +18,9 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
     <SidebarProvider>
       <AppSidebar user={user} />
       <SidebarInset>
-        <header className='flex h-16 shrink-0 items-center gap-2 justify-between border-b'>
+        <header className='sticky top-0 z-10 bg-background flex h-12 shrink-0 items-center gap-2 justify-between border-b'>
           <div className='flex items-center gap-2 px-4'>
-            <SidebarTrigger />
-            <Separator orientation='vertical' className='mr-2 h-8' />
+            <SidebarToggle className='md:hidden' />
             <PathBreadcrumbs />
           </div>
           <div className='flex items-center gap-3 px-4'>
@@ -29,9 +28,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
           </div>
         </header>
 
-        <main className='flex flex-1 flex-col gap-4 p-4 min-w-0 overflow-hidden h-[calc(100vh-4rem)]'>
-          {children}
-        </main>
+        <main className='flex flex-1 flex-col gap-4 p-4 pb-6 min-w-0'>{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -61,26 +61,21 @@ function getChartData(realData: BranchChartData[]): BranchChartData[] {
 
 export function TotalBranchChart({ data }: { data: BranchChartData[] }) {
   const chartData = getChartData(data);
-  // Fixed height for consistent display
-  const chartHeight = Math.max(150, chartData.length * 40);
 
   return (
-    <Card>
-      <CardHeader>
+    <Card size='sm' className='flex flex-col max-h-full overflow-hidden'>
+      <CardHeader className='shrink-0 pb-1'>
         <CardTitle>Branches</CardTitle>
         <CardDescription>Applications per branch</CardDescription>
       </CardHeader>
 
-      <CardContent>
-        <ChartContainer
-          config={chartConfig}
-          style={{ height: `${chartHeight}px`, width: '100%' }}
-        >
+      <CardContent className='flex-1 min-h-0 overflow-auto pt-0'>
+        <ChartContainer config={chartConfig} className='h-[140px] w-full'>
           <BarChart
             accessibilityLayer
             data={chartData}
             layout='vertical'
-            margin={{ left: 0, right: 40 }}
+            margin={{ left: 0, right: 32, top: 0, bottom: 0 }}
           >
             <CartesianGrid horizontal={false} vertical={false} />
             <YAxis

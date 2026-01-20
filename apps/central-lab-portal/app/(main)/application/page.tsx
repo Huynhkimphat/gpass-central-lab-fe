@@ -5,7 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { getApplicationPortal } from '@/features/application/actions/application';
 import { TotalBranchChart } from '@/features/application/components/charts/branch';
 import { TotalApplication } from '@/features/application/components/charts/total-application';
-import { StatusChart } from '@/features/application/components/charts/total-status';
+import { StatusChart, type StatusChartData } from '@/features/application/components/charts/total-status';
 import { PortalFiltersDefault } from '@/features/application/components/portal-filters';
 import PortalSummary from '@/features/application/components/portal-summary';
 import { PortalTable } from '@/features/application/components/portal-table';
@@ -14,6 +14,7 @@ import {
   ApplicationData,
   ApplicationPageProps,
   ApplicationSearchParams,
+  ApplicationStatus,
 } from '@/features/application/type';
 import {
   getDefaultFromDate,
@@ -47,6 +48,30 @@ function getBranchCounts(data: ApplicationData[]) {
     .sort((a, b) => b.total - a.total);
 }
 
+/**
+ * Aggregate status counts from application data
+ * Groups applications by status and counts occurrences
+ */
+function getStatusCounts(data: ApplicationData[]): StatusChartData[] {
+  const statusCounts = new Map<ApplicationStatus, number>();
+
+  // Initialize all statuses with 0
+  Object.values(ApplicationStatus).forEach((status) => {
+    statusCounts.set(status, 0);
+  });
+
+  // Count occurrences
+  for (const app of data) {
+    const currentCount = statusCounts.get(app.status) || 0;
+    statusCounts.set(app.status, currentCount + 1);
+  }
+
+  // Convert to array, filter out zero counts for cleaner chart
+  return Array.from(statusCounts.entries())
+    .filter(([, count]) => count > 0)
+    .map(([status, count]) => ({ status, count }));
+}
+
 export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
   // Check authentication before rendering
   await getCurrentUser();
@@ -77,7 +102,7 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
         </Suspense>
 
         <Suspense fallback={<StatusChartSkeleton />}>
-          <StatusChart />
+          <StatusChartAsync apiParams={apiParams} />
         </Suspense>
 
         <Suspense fallback={<BranchChartSkeleton />}>
@@ -109,6 +134,15 @@ type AsyncComponentProps = {
 async function TotalApplicationAsync({ apiParams }: AsyncComponentProps) {
   const data = await getApplicationPortal(apiParams);
   return <TotalApplication value={data.data.length} />;
+}
+
+/**
+ * Async component that fetches and displays status distribution chart
+ */
+async function StatusChartAsync({ apiParams }: AsyncComponentProps) {
+  const data = await getApplicationPortal(apiParams);
+  const statusData = getStatusCounts(data.data);
+  return <StatusChart data={statusData} />;
 }
 
 /**
