@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
@@ -9,7 +8,7 @@ async function ApplicationDetailLoader({ id }: { id: string }) {
   const application = await getApplicationById(id);
 
   if (!application) {
-    notFound();
+    return null;
   }
 
   return <ApplicationDetailContent application={application} />;
@@ -21,11 +20,9 @@ export default async function ApplicationDetailPage({
   const { id } = await params;
 
   return (
-    <div className='w-full p-6'>
-      <Suspense fallback={<ApplicationDetailSkeleton />}>
-        <ApplicationDetailLoader id={id} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<ApplicationDetailSkeleton />}>
+      <ApplicationDetailLoader id={id} />
+    </Suspense>
   );
 }
 
