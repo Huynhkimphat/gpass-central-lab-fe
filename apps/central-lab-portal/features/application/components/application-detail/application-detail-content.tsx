@@ -81,7 +81,7 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
         minSize={isMobile ? 0 : 50}
         maxSize={isMobile ? 100 : 80}
       >
-        <Card className='h-full'>
+        <Card className='h-full rounded-none'>
           <CardHeader className='flex flex-row items-center justify-between space-y-0'>
             <CardTitle className='text-2xl'>{title}</CardTitle>
             <div className='flex items-center space-x-2'>
@@ -116,7 +116,7 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
         maxSize={isMobile ? 100 : 50}
       >
         <div className={isMobile ? 'pt-6' : 'pl-6'}>
-          <Card>
+          <Card className='rounded-none'>
             <CardHeader>
               <CardTitle className='text-xl'>Application Details</CardTitle>
             </CardHeader>

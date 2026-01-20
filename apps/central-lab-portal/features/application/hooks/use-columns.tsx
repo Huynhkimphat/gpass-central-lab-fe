@@ -1,7 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-
 import { ColumnDef } from '@tanstack/react-table';
 import { Eye } from 'lucide-react';
 
@@ -22,6 +20,10 @@ export function useColumns() {
 
   const { formatDate } = useFormatDate();
   const { navigate } = useNavigation();
+
+  const handleViewClick = (application: ApplicationData) => {
+    navigate(`/application/${application.id}`);
+  };
 
   const columns = [
     {
@@ -142,7 +144,14 @@ export function useColumns() {
       header: () => <div className='text-center'>Actions</div>,
       cell: ({ row }) => (
         <div className='flex justify-center'>
-          <Button variant='ghost' size='sm'>
+          <Button
+            variant='ghost'
+            size='sm'
+            onClick={(e) => {
+              e.stopPropagation();
+              handleViewClick(row.original);
+            }}
+          >
             <Eye className='mr-2 h-4 w-4' />
             View
           </Button>
