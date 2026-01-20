@@ -29,7 +29,9 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
           </div>
         </header>
 
-        <main className='flex flex-1 flex-col gap-4 p-4'>{children}</main>
+        <main className='flex flex-1 flex-col gap-4 p-4 min-w-0 overflow-hidden h-[calc(100vh-4rem)]'>
+          {children}
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );

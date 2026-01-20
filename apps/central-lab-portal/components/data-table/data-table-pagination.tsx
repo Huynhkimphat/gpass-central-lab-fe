@@ -58,12 +58,12 @@ export function DataTablePagination<TData>({ table }: DataTablePaginationProps<T
   const pageNumbers = getPageNumbers(currentPage, totalPages);
 
   return (
-    <div className='flex items-center justify-between px-2'>
-      <div className='text-muted-foreground flex-1 text-base'>
+    <div className='flex flex-row flex-wrap items-center justify-between gap-4 px-2'>
+      <div className='text-muted-foreground text-base'>
         {table.getFilteredSelectedRowModel().rows.length} of{' '}
         {table.getFilteredRowModel().rows.length} row(s) selected.
       </div>
-      <div className='flex items-center space-x-6 lg:space-x-8'>
+      <div className='ml-auto inline-flex flex-row flex-wrap items-center gap-4 lg:gap-8'>
         <div className='flex items-center space-x-2'>
           <p className='text-muted-foreground font-medium'>Rows per page</p>
           <Select
