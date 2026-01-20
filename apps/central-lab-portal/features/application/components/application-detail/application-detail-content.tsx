@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import { useEffect, useState } from 'react';
 
 import { Download, Loader2, Send } from 'lucide-react';
 
@@ -14,6 +14,7 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
+import { useSidebar } from '@/components/ui/sidebar';
 import { Switch } from '@/components/ui/switch';
 import { PrintViewContent } from '@/features/application/components/application-detail/print-view-content';
 import { WizardViewContent } from '@/features/application/components/application-detail/wizard-view-content';
@@ -30,7 +31,12 @@ const DEFAULT_VALUE = '--';
 export function ApplicationDetailContent({ application }: ApplicationDetailContentProps) {
   const { formatDate } = useFormatDate();
   const isMobile = useIsMobile();
-  const [viewMode, setViewMode] = React.useState<'wizard' | 'print'>('print');
+  const { setOpen } = useSidebar();
+  const [viewMode, setViewMode] = useState<'wizard' | 'print'>('print');
+
+  useEffect(() => {
+    setOpen(false);
+  }, []);
 
   // Format the title
   const title = application.number;
