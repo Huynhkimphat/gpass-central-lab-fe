@@ -122,9 +122,14 @@
     @apply border-border outline-ring/50;
   }
   html {
-    font-size: 110%;
+    font-size: 100%;
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: 110%;
+    }
   }
   body {
-    @apply bg-background text-foreground w-full overflow-x-hidden;
+    @apply bg-background text-foreground w-full min-h-dvh;
   }
 }
