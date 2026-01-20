@@ -68,12 +68,6 @@ export function AppSidebarHeader({
       .slice(0, 2);
   };
 
-  const userInitials = user?.name
-    ? getInitials(user.name)
-    : user?.firstName
-      ? getInitials(`${user.firstName} ${user.lastName || ''}`)
-      : 'U';
-
   return (
     <SidebarHeader className='border-b border-sidebar-border'>
       <SidebarMenu>
@@ -88,10 +82,10 @@ export function AppSidebarHeader({
               }
             >
               {isCollapsed ? (
-                <Avatar className='size-8 rounded-lg'>
-                  <AvatarImage src={user?.avatar} alt={user?.name || 'User'} />
-                  <AvatarFallback className='rounded-lg bg-gradient-to-br from-orange-400 to-orange-600 text-white text-xs font-medium'>
-                    {userInitials}
+                <Avatar className='size-8'>
+                  <AvatarImage src={activeOrg.logo} alt={activeOrg.name} />
+                  <AvatarFallback className='bg-gradient-to-br from-orange-400 to-orange-600 text-white text-xs font-medium'>
+                    {getInitials(activeOrg.name)}
                   </AvatarFallback>
                 </Avatar>
               ) : (
