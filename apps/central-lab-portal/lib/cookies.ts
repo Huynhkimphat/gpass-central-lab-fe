@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers';
 import { cache } from 'react';
 
-import { getConfig } from './config';
+import { getConfigSync } from './config-sync';
 import {
   HEADER_ACCESS_TOKEN,
   NEXT_LOCALE,
@@ -12,7 +12,7 @@ import {
 } from './constants';
 import { Locale } from './i18n';
 
-const { isLocalDev, appEnv } = getConfig();
+const { isLocalDev, appEnv } = getConfigSync();
 
 /**
  * Locale

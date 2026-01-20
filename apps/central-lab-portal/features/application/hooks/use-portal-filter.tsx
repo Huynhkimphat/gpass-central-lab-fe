@@ -6,24 +6,24 @@ import { format } from 'date-fns';
 
 import { useNavigation } from '@/hooks/use-navigation';
 
-export type PortalFilters = {
-  q: string | null;
-  fromDate: string | null;
-  toDate: string | null;
-  type: string | null;
-  status: string | null;
-};
+export interface PortalFilters {
+  q: string;
+  fromDate: string;
+  toDate: string;
+  type: string;
+  status: string;
+}
 
 export function usePortalFilter() {
   const searchParams = useSearchParams();
   const { isPending, navigate } = useNavigation();
 
-  const filters: PortalFilters = {
-    q: searchParams.get('q'),
-    fromDate: searchParams.get('fromDate'),
-    toDate: searchParams.get('toDate'),
-    type: searchParams.get('type'),
-    status: searchParams.get('status'),
+  const filters: Partial<PortalFilters> = {
+    q: searchParams.get('q') ?? undefined,
+    fromDate: searchParams.get('fromDate') ?? undefined,
+    toDate: searchParams.get('toDate') ?? undefined,
+    type: searchParams.get('type') ?? undefined,
+    status: searchParams.get('status') ?? undefined,
   };
 
   const updateSearchParams = (updates: Record<string, string | null | undefined>) => {

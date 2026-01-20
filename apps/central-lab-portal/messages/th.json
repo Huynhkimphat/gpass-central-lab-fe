@@ -2,6 +2,13 @@
   "app": {
     "title": "พอร์ทัลห้องปฏิบัติการกลาง"
   },
+  "common": {
+    "all": "ทั้งหมด",
+    "status": "สถานะ",
+    "type": "พิมพ์",
+    "filters": "Filters",
+    "date_range": "Date Range"
+  },
   "login": {
     "title": "พอร์ทัลห้องปฏิบัติการกลาง",
     "description": "กรอกข้อมูลเพื่อเข้าสู่ระบบ",
@@ -12,5 +19,11 @@
     "sign-in-button": "เข้าสู่ระบบ",
     "signing-in": "กำลังเข้าสู่ระบบ...",
     "forgot-password": "ลืมรหัสผ่าน?"
+  },
+  "features": {
+    "application": {
+      "all_status": "สถานะทั้งหมด",
+      "all_type": "ประเภททั้งหมด"
+    }
   }
 }

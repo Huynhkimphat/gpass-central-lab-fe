@@ -1,7 +1,5 @@
 import { cache } from 'react';
 
-import { getLocale } from './cookies';
-
 // ============================================================================
 // Configuration
 // ============================================================================
@@ -19,37 +17,35 @@ export const localeConfig = {
 } as const;
 
 // ============================================================================
-// Dictionary Loading
+// Dictionary Type
 // ============================================================================
 
 export type Dictionary = typeof import('../messages/en.json');
+
+// ============================================================================
+// Preloaded Dictionaries (Static Import - Recommended)
+// ============================================================================
+
+export { getDictionary, getAllDictionaries, preloadedDictionaries } from './i18n-dictionaries';
+
+// ============================================================================
+// Dynamic Dictionary Loading (Deprecated - kept for backward compatibility)
+// ============================================================================
 
 const dictionaries = {
   en: () => import('../messages/en.json').then((m) => m.default),
   th: () => import('../messages/th.json').then((m) => m.default),
 };
 
-const getDictionary = cache(async (locale: Locale) => {
+/**
+ * @deprecated Use getDictionary() from i18n-dictionaries.ts for cacheable operations
+ */
+export const getDictionaryAsync = cache(async (locale: Locale) => {
   try {
     return await dictionaries[locale]();
   } catch {
     return await dictionaries.th();
   }
-});
-
-/**
- * Get locale and dictionary with translation function
- * Used by both LocaleWrapper (client) and serverTranslation (server)
- */
-export const getDictionaryWithLocale = cache(async () => {
-  const locale = await getLocale();
-  const messages = await getDictionary(locale);
-
-  return {
-    locale,
-    messages,
-    t: createT(messages),
-  };
 });
 
 // ============================================================================

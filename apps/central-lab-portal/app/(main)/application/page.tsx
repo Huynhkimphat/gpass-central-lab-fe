@@ -2,25 +2,25 @@ import { Suspense } from 'react';
 
 import { getCurrentUser } from '@/app/actions/auth';
 import { Card, CardContent } from '@/components/ui/card';
-import { getApplicationPortal } from '@/features/portal/actions/application';
-import { TotalBranchChart } from '@/features/portal/components/charts/branch';
-import { TotalApplication } from '@/features/portal/components/charts/total-application';
-import { StatusChart } from '@/features/portal/components/charts/total-status';
-import { PortalFiltersDefault } from '@/features/portal/components/portal-filters';
-import PortalSummary from '@/features/portal/components/portal-summary';
-import { PortalTable } from '@/features/portal/components/portal-table';
+import { getApplicationPortal } from '@/features/application/actions/application';
+import { TotalBranchChart } from '@/features/application/components/charts/branch';
+import { TotalApplication } from '@/features/application/components/charts/total-application';
+import { StatusChart } from '@/features/application/components/charts/total-status';
+import { PortalFiltersDefault } from '@/features/application/components/portal-filters';
+import PortalSummary from '@/features/application/components/portal-summary';
+import { PortalTable } from '@/features/application/components/portal-table';
 import {
   ApplicationApiRequestParam,
   ApplicationData,
   ApplicationPageProps,
   ApplicationSearchParams,
-} from '@/features/portal/type';
+} from '@/features/application/type';
 import {
   getDefaultFromDate,
   getDefaultToDate,
   parseSearchParams,
   toApiParams,
-} from '@/features/portal/utils';
+} from '@/features/application/utils';
 
 import {
   BranchChartSkeleton,
@@ -47,7 +47,7 @@ function getBranchCounts(data: ApplicationData[]) {
     .sort((a, b) => b.total - a.total);
 }
 
-export default async function CentralLabPage({ searchParams }: ApplicationPageProps) {
+export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
   // Check authentication before rendering
   await getCurrentUser();
 

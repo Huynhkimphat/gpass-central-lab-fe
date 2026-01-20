@@ -61,6 +61,6 @@ export interface ApplicationApiRequestParam {
   to_date: number;
 }
 
-export interface ApplicationPageProps extends PageProps<'/central-lab'> {
+export interface ApplicationPageProps extends PageProps<'/application'> {
   searchParams: Promise<Partial<SearchParamsAsString<ApplicationSearchParams>>>;
 }

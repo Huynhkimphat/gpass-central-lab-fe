@@ -198,7 +198,7 @@ export function AppSidebarMenu() {
                               isActive && activeNavClass
                             )}
                           >
-                            <item.icon className='size-4' />
+                            <item.icon className='size-5' />
                             <span>{item.title}</span>
                           </Button>
                           <CollapsibleTrigger
@@ -279,7 +279,7 @@ export function AppSidebarMenu() {
                     }
                   }}
                 >
-                  <item.icon className='size-4' />
+                  <item.icon className='size-5' />
                   <span>{item.title}</span>
                   {item.badge && (
                     <Badge

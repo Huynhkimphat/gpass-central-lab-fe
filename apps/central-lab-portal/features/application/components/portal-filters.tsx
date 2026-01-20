@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
 import {
   IconCalendar,
   IconFilter,
@@ -26,6 +28,7 @@ import {
 } from '@/components/ui/select';
 import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/providers/locale-context';
 
 import { AppStatusConfig, AppTypeConfig } from '../config';
 import { usePortalFilter } from '../hooks/use-portal-filter';
@@ -71,40 +74,69 @@ interface FilterPopoverProps {
   className?: string;
 }
 
+interface LocalFilters {
+  fromDate?: Date;
+  toDate?: Date;
+  type?: string;
+  status?: string;
+}
+
 export function PortalFilterPopover({ className }: FilterPopoverProps) {
   const { isPending, filters, activeFilterCount, actions } = usePortalFilter();
+  const { t } = useTranslation();
 
-  // Derive date objects from URL params (computed, no useState)
-  const fromDate = filters.fromDate
-    ? parse(filters.fromDate, 'yyyy-MM-dd', new Date())
-    : undefined;
-  const toDate = filters.toDate
-    ? parse(filters.toDate, 'yyyy-MM-dd', new Date())
-    : undefined;
+  const [isOpen, setIsOpen] = useState(false);
 
-  const handleFilterChange = (key: string, value: string | Date | null | undefined) => {
-    let processedValue: string | null = null;
+  const [localFilters, setLocalFilters] = useState<LocalFilters>({});
 
-    if (value instanceof Date) {
-      processedValue = format(value, 'yyyy-MM-dd');
-    } else if (value && value !== 'all') {
-      processedValue = value;
+  useEffect(() => {
+    if (isOpen) {
+      setLocalFilters({
+        fromDate: filters.fromDate
+          ? parse(filters.fromDate, 'yyyy-MM-dd', new Date())
+          : undefined,
+        toDate: filters.toDate
+          ? parse(filters.toDate, 'yyyy-MM-dd', new Date())
+          : undefined,
+        type: filters.type,
+        status: filters.status,
+      });
     }
+  }, [isOpen, filters.fromDate, filters.toDate, filters.type, filters.status]);
 
-    actions.updateSearchParams({ [key]: processedValue });
+  const handleLocalFilterChange = (
+    key: keyof LocalFilters,
+    value: Date | string | null | undefined
+  ) => {
+    setLocalFilters((prev) => ({
+      ...prev,
+      [key]: value === 'all' || value === null ? undefined : value,
+    }));
+  };
+
+  const handleApply = () => {
+    actions.updateSearchParams({
+      fromDate: localFilters.fromDate
+        ? format(localFilters.fromDate, 'yyyy-MM-dd')
+        : null,
+      toDate: localFilters.toDate ? format(localFilters.toDate, 'yyyy-MM-dd') : null,
+      type: localFilters.type || null,
+      status: localFilters.status || null,
+    });
+    setIsOpen(false);
   };
 
   const handleReset = () => {
-    actions.updateSearchParams({
-      fromDate: null,
-      toDate: null,
-      type: null,
-      status: null,
+    setLocalFilters({
+      fromDate: undefined,
+      toDate: undefined,
+      type: undefined,
+      status: undefined,
     });
   };
 
   return (
-    <Popover>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger
         render={
           <Button
@@ -115,7 +147,7 @@ export function PortalFilterPopover({ className }: FilterPopoverProps) {
         }
       >
         <IconFilter className='size-4' />
-        <span>Filters</span>
+        <span>{t('common.filters')}</span>
         {activeFilterCount > 0 && (
           <Badge variant='secondary' className='size-5 p-0 justify-center'>
             {activeFilterCount}
@@ -124,42 +156,44 @@ export function PortalFilterPopover({ className }: FilterPopoverProps) {
       </PopoverTrigger>
       <PopoverContent className='w-80' align='end'>
         <div className='space-y-4'>
-          <div className='font-medium'>Filter Options</div>
+          {/* <div className='font-medium'>Filter Options</div> */}
 
           {/* Date Range */}
           <div className='space-y-2'>
-            <Label className='text-sm text-muted-foreground'>Date Range</Label>
+            <Label className='text-sm text-muted-foreground'>
+              {t('common.date_range')}
+            </Label>
             <div className='grid grid-cols-2 gap-2'>
               <DatePickerField
-                date={fromDate}
-                onDateChange={(date) => handleFilterChange('fromDate', date)}
-                placeholder='From'
-                maxDate={toDate}
+                date={localFilters.fromDate}
+                onDateChange={(date) => handleLocalFilterChange('fromDate', date)}
+                placeholder='From date'
+                maxDate={localFilters.toDate}
               />
               <DatePickerField
-                date={toDate}
-                onDateChange={(date) => handleFilterChange('toDate', date)}
-                placeholder='To'
-                minDate={fromDate}
+                date={localFilters.toDate}
+                onDateChange={(date) => handleLocalFilterChange('toDate', date)}
+                placeholder='To date'
+                minDate={localFilters.fromDate}
               />
             </div>
           </div>
 
           {/* Type Filter */}
           <div className='space-y-2'>
-            <Label className='text-sm text-muted-foreground'>Type</Label>
+            <Label className='text-sm text-muted-foreground'>{t('common.type')}</Label>
             <Select
-              value={filters.type || 'all'}
-              onValueChange={(value) => handleFilterChange('type', value)}
+              value={AppTypeConfig[localFilters.type] ?? t('common.all')}
+              onValueChange={(value) => handleLocalFilterChange('type', value)}
             >
               <SelectTrigger className='w-full'>
-                <SelectValue />
+                <SelectValue placeholder='Select type' />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value='all'>All Types</SelectItem>
-                {Object.entries(AppTypeConfig).map(([value, config]) => (
+                <SelectItem value='all'>{t('features.application.all_type')}</SelectItem>
+                {Object.entries(AppTypeConfig).map(([value, label]) => (
                   <SelectItem key={value} value={value}>
-                    {config.label}
+                    {label}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -168,29 +202,34 @@ export function PortalFilterPopover({ className }: FilterPopoverProps) {
 
           {/* Status Filter */}
           <div className='space-y-2'>
-            <Label className='text-sm text-muted-foreground'>Status</Label>
+            <Label className='text-sm text-muted-foreground'>{t('common.status')}</Label>
             <Select
-              value={filters.status || 'all'}
-              onValueChange={(value) => handleFilterChange('status', value)}
+              value={AppStatusConfig[localFilters.status] ?? t('common.all')}
+              onValueChange={(value) => handleLocalFilterChange('status', value)}
             >
               <SelectTrigger className='w-full'>
-                <SelectValue />
+                <SelectValue placeholder='Select status' />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value='all'>All Status</SelectItem>
-                {Object.entries(AppStatusConfig).map(([value, config]) => (
+                <SelectItem value='all'>
+                  {t('features.application.all_status')}
+                </SelectItem>
+                {Object.entries(AppStatusConfig).map(([value, label]) => (
                   <SelectItem key={value} value={value}>
-                    {config.label}
+                    {label}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
 
-          {/* Reset Button */}
-          <div className='flex justify-end pt-2'>
+          {/* Action Buttons */}
+          <div className='flex justify-between pt-2'>
             <Button variant='ghost' size='sm' onClick={handleReset}>
-              Reset Filters
+              Reset
+            </Button>
+            <Button size='sm' onClick={handleApply}>
+              Apply Filters
             </Button>
           </div>
         </div>

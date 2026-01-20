@@ -16,8 +16,9 @@ function toBool(value: string | undefined): boolean {
 
 /**
  * Get configuration - reads from environment variables (server-side only)
+ * Cached to avoid "uncached data" errors during prerendering
  */
-export function getConfig(): AppConfig {
+export async function getConfig(): Promise<AppConfig> {
   return {
     basePath: '/central-lab',
     appEnv: process.env.GPASS_CENTRAL_LAB_DEPLOYMENT_ENV || 'development',

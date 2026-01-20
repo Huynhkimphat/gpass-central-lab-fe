@@ -3,6 +3,7 @@ import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
 import { ThemeProvider } from '@/components/theme-provider';
+import { preloadedDictionaries } from '@/lib/i18n-dictionaries';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
 
@@ -29,20 +30,20 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
     <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
       <body className='antialiased'>
-        <Suspense fallback={<>Loading...</>}>
-          <ConfigWrapper>
-            <LocaleWrapper>
-              <ThemeProvider
-                attribute='class'
-                defaultTheme='system'
-                enableSystem
-                disableTransitionOnChange
-              >
+        <ThemeProvider
+          attribute='class'
+          defaultTheme='system'
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Suspense fallback={<>Loading...</>}>
+            <ConfigWrapper>
+              <LocaleWrapper dictionaries={preloadedDictionaries}>
                 {children}
-              </ThemeProvider>
-            </LocaleWrapper>
-          </ConfigWrapper>
-        </Suspense>
+              </LocaleWrapper>
+            </ConfigWrapper>
+          </Suspense>
+        </ThemeProvider>
       </body>
     </html>
   );

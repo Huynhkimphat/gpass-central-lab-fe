@@ -15,9 +15,9 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { Switch } from '@/components/ui/switch';
-import { PrintViewContent } from '@/features/portal/components/application-detail/print-view-content';
-import { WizardViewContent } from '@/features/portal/components/application-detail/wizard-view-content';
-import { ApplicationData, ApplicationStatus } from '@/features/portal/type';
+import { PrintViewContent } from '@/features/application/components/application-detail/print-view-content';
+import { WizardViewContent } from '@/features/application/components/application-detail/wizard-view-content';
+import { ApplicationData, ApplicationStatus } from '@/features/application/type';
 import useFormatDate from '@/hooks/use-format-date';
 import { useIsMobile } from '@/hooks/use-mobile';
 

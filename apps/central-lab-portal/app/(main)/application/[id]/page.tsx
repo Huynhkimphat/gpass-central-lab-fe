@@ -2,21 +2,11 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
-import { getApplicationById } from '@/features/portal/actions/detail';
-import { ApplicationDetailContent } from '@/features/portal/components/application-detail/application-detail-content';
-
-interface ApplicationDetailPageProps {
-  params: Promise<{ id: string }>;
-}
+import { getApplicationById } from '@/features/application/actions/detail';
+import { ApplicationDetailContent } from '@/features/application/components/application-detail/application-detail-content';
 
 async function ApplicationDetailLoader({ id }: { id: string }) {
-  let application;
-  try {
-    application = await getApplicationById(id);
-  } catch (error) {
-    console.error('Failed to fetch application:', error);
-    notFound();
-  }
+  const application = await getApplicationById(id);
 
   if (!application) {
     notFound();
@@ -27,7 +17,7 @@ async function ApplicationDetailLoader({ id }: { id: string }) {
 
 export default async function ApplicationDetailPage({
   params,
-}: ApplicationDetailPageProps) {
+}: PageProps<'/application/[id]'>) {
   const { id } = await params;
 
   return (
