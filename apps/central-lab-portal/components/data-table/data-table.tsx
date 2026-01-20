@@ -32,6 +32,7 @@ interface DataTableProps<TData, TValue> {
   onPaginationChange?: (page: number, pageSize: number) => void;
   onSortingChange?: (sorting: SortingState) => void;
   onFilterChange?: (filters: ColumnFiltersState) => void;
+  onRowClick?: (row: TData) => void;
   serverSide?: boolean;
   pagination?: {
     pageIndex: number;
@@ -46,6 +47,7 @@ export function DataTable<TData, TValue>({
   onPaginationChange,
   onSortingChange,
   onFilterChange,
+  onRowClick,
   serverSide = false,
   pagination,
 }: DataTableProps<TData, TValue>) {
@@ -134,7 +136,12 @@ export function DataTable<TData, TValue>({
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                <TableRow
+                  key={row.id}
+                  data-state={row.getIsSelected() && 'selected'}
+                  onClick={() => onRowClick?.(row.original)}
+                  className='cursor-pointer'
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

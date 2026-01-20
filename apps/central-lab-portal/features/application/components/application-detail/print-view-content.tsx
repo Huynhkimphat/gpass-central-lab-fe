@@ -9,7 +9,7 @@ export const PrintViewContent = ({
 }) => {
   return (
     <div className='flex h-full min-h-[400px] items-center justify-center border-2 border-dashed rounded-lg'>
-      <ScalableFormContainer baseWidth={1280}>
+      <ScalableFormContainer>
         <ApplicationDetail data={application} className='shadow-none border-none' />
       </ScalableFormContainer>
     </div>
