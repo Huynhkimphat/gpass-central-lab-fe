@@ -6,21 +6,24 @@ import { format } from 'date-fns';
 
 import { useNavigation } from '@/hooks/use-navigation';
 
-type PortalFilters = {
-  fromDate: string | null;
-  toDate: string | null;
-};
+export interface PortalFilters {
+  q: string;
+  fromDate: string;
+  toDate: string;
+  type: string;
+  status: string;
+}
 
 export function usePortalFilter() {
   const searchParams = useSearchParams();
-  const { navigate } = useNavigation();
+  const { isPending, navigate } = useNavigation();
 
-  const fromDateParam = searchParams.get('fromDate');
-  const toDateParam = searchParams.get('toDate');
-
-  const filters: PortalFilters = {
-    fromDate: fromDateParam ?? null,
-    toDate: toDateParam ?? null,
+  const filters: Partial<PortalFilters> = {
+    q: searchParams.get('q') ?? undefined,
+    fromDate: searchParams.get('fromDate') ?? undefined,
+    toDate: searchParams.get('toDate') ?? undefined,
+    type: searchParams.get('type') ?? undefined,
+    status: searchParams.get('status') ?? undefined,
   };
 
   const updateSearchParams = (updates: Record<string, string | null | undefined>) => {
@@ -39,8 +42,13 @@ export function usePortalFilter() {
 
   const handleFiltersChange = (updatedFilters: Partial<PortalFilters>) => {
     const updates: Record<string, string | null | undefined> = {
-      page: '1', // Reset to first page on filter change
+      page: '1',
     };
+
+    // Search query
+    if (updatedFilters.q !== undefined) {
+      updates.q = updatedFilters.q || null;
+    }
 
     // From date
     if (updatedFilters.fromDate !== undefined) {
@@ -56,29 +64,45 @@ export function usePortalFilter() {
         : null;
     }
 
+    // Type
+    if (updatedFilters.type !== undefined) {
+      updates.type = updatedFilters.type || null;
+    }
+
+    // Status
+    if (updatedFilters.status !== undefined) {
+      updates.status = updatedFilters.status || null;
+    }
+
     updateSearchParams(updates);
   };
 
   const handleClearFilters = () => {
-    const clearedFilters: Partial<PortalFilters> = {
-      fromDate: null,
-      toDate: null,
-    };
-    handleFiltersChange(clearedFilters);
+    navigate('?', { scroll: false });
   };
 
-  const hasActiveFilters = Boolean(filters.fromDate || filters.toDate);
-
+  // Count active filters (excluding q, page, size)
   let activeFilterCount = 0;
-  if (filters.fromDate || filters.toDate) activeFilterCount++;
+  if (filters.fromDate) activeFilterCount++;
+  if (filters.toDate) activeFilterCount++;
+  if (filters.type) activeFilterCount++;
+  if (filters.status) activeFilterCount++;
+
+  // Check if any filters are active (excluding page and size)
+  const hasActiveFilters = Boolean(
+    filters.q || filters.fromDate || filters.toDate || filters.type || filters.status
+  );
 
   return {
     filters,
+    isPending,
+    searchParams,
     hasActiveFilters,
     activeFilterCount,
     actions: {
       handleFiltersChange,
       handleClearFilters,
+      updateSearchParams,
     },
   };
 }

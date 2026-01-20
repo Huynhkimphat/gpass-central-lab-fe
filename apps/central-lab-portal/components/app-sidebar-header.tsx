@@ -101,7 +101,7 @@ export function AppSidebarHeader({
                       {getInitials(activeOrg.name)}
                     </span>
                   </div>
-                  <div className='grid flex-1 text-left text-sm leading-tight'>
+                  <div className='grid flex-1 text-left leading-tight'>
                     <span className='truncate font-semibold'>{activeOrg.name}</span>
                     {activeOrg.plan && (
                       <span className='truncate text-xs text-muted-foreground'>

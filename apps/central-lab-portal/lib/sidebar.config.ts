@@ -24,7 +24,7 @@ export const sidebarNavigationItems: NavigationItem[] = [
   // },
   {
     title: 'Applications',
-    href: '/',
+    href: '/application',
     icon: IconPackage,
   },
   // {

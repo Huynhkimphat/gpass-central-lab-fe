@@ -1,4 +1,4 @@
-import path from "node:path";
+import path from 'node:path';
 
 // https://nextjs.org/docs/app/guides/content-security-policy#without-nonces
 const cspHeader = `
@@ -23,31 +23,31 @@ const nextConfig = {
   // images: {
   //   unoptimized: true,
   // },
-  assetPrefix: "/central-lab",
-  basePath: "/central-lab",
+  assetPrefix: '/central-lab',
+  basePath: '/central-lab',
   cacheComponents: true,
   typedRoutes: true,
   images: {
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "directus-asset.dt-dev.vnsilicon.cloud",
-        pathname: "/**",
+        protocol: 'https',
+        hostname: 'directus-asset.dt-dev.vnsilicon.cloud',
+        pathname: '/**',
       },
       {
-        protocol: "https",
-        hostname: "directus-asset.dt-staging.vnsilicon.cloud",
-        pathname: "/**",
+        protocol: 'https',
+        hostname: 'directus-asset.dt-staging.vnsilicon.cloud',
+        pathname: '/**',
       },
       {
-        protocol: "https",
-        hostname: "directus-asset.e-trace.bks.com",
-        pathname: "/**",
+        protocol: 'https',
+        hostname: 'directus-asset.e-trace.bks.com',
+        pathname: '/**',
       },
       {
-        protocol: "https",
-        hostname: "directus-asset-sandbox.e-trace.bks.com",
-        pathname: "/**",
+        protocol: 'https',
+        hostname: 'directus-asset-sandbox.e-trace.bks.com',
+        pathname: '/**',
       },
     ],
     qualities: [50, 75, 100], // nextjs 16 by default set to 75 only
@@ -56,14 +56,14 @@ const nextConfig = {
     return {
       beforeFiles: [
         {
-          source: "/central-lab",
-          destination: "/404",
+          source: '/central-lab',
+          destination: '/404',
         },
       ],
       afterFiles: [
         {
-          source: "/",
-          destination: "/central-lab",
+          source: '/',
+          destination: '/central-lab',
         },
       ],
       fallback: [],
@@ -72,27 +72,27 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
+        source: '/(.*)',
         headers: [
           {
-            key: "Content-Security-Policy",
-            value: cspHeader.replace(/\n/g, ""),
+            key: 'Content-Security-Policy',
+            value: cspHeader.replace(/\n/g, ''),
           },
         ],
       },
     ];
   },
-  output: "standalone",
+  output: 'standalone',
   turbopack: {
     resolveAlias: {
-      "@": path.resolve("./src"),
-      "@features": path.resolve("./src/features"),
+      '@': path.resolve('./src'),
+      '@features': path.resolve('./src/features'),
     },
-    resolveExtensions: [".tsx", ".ts", ".jsx", ".js", ".json"],
+    resolveExtensions: ['.tsx', '.ts', '.jsx', '.js', '.json'],
   },
-  devIndicators: { position: "bottom-right" },
+  devIndicators: { position: 'bottom-right' },
   reactCompiler: {
-    compilationMode: "annotation",
+    compilationMode: 'annotation',
   },
 };
 

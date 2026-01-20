@@ -10,9 +10,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import useFormatDate from '@/hooks/use-format-date';
+import { useNavigation } from '@/hooks/use-navigation';
 
-import { AppStatusConfig } from '../config';
-import { ApplicationData, ApplicationStatus } from '../type';
+import { AppStatusConfig, AppTypeConfig } from '../config';
+import { ApplicationData, ApplicationStatus, ApplicationType } from '../type';
 
 const DEFAULT_VALUE = '--';
 
@@ -20,11 +21,10 @@ export function useColumns() {
   'use memo';
 
   const { formatDate } = useFormatDate();
-  const router = useRouter();
+  const { navigate } = useNavigation();
 
   const handleViewClick = (application: ApplicationData) => {
-    // return null;
-    router.push(`/central-lab/${application.id}`);
+    navigate(`/application/${application.id}`);
   };
 
   const columns = [
@@ -70,7 +70,16 @@ export function useColumns() {
     {
       accessorKey: 'type',
       header: ({ column }) => <DataTableColumnHeader column={column} title='Type' />,
-      cell: ({ row }) => <div>{row.getValue('type') || DEFAULT_VALUE}</div>,
+      cell: ({ row }) => {
+        const type = row.getValue('type') as ApplicationType;
+        const label = AppTypeConfig[type] ?? DEFAULT_VALUE;
+
+        return (
+          <Badge variant={'outline'} className='capitalize'>
+            {label}
+          </Badge>
+        );
+      },
       enableSorting: false,
     },
 
@@ -79,12 +88,11 @@ export function useColumns() {
       header: ({ column }) => <DataTableColumnHeader column={column} title='Status' />,
       cell: ({ row }) => {
         const status = row.getValue('status') as ApplicationStatus;
-        const config =
-          AppStatusConfig[status] ?? AppStatusConfig[ApplicationStatus.WAITING];
+        const label = AppStatusConfig[status] ?? DEFAULT_VALUE;
 
         return (
-          <Badge variant={config.variant} className='capitalize'>
-            {config.label}
+          <Badge variant={'outline'} className='capitalize'>
+            {label}
           </Badge>
         );
       },

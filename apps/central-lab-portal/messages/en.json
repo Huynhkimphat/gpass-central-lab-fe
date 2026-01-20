@@ -2,6 +2,13 @@
   "app": {
     "title": "Central Lab Portal"
   },
+  "common": {
+    "all": "All",
+    "status": "Status",
+    "type": "Type",
+    "filters": "Filters",
+    "date_range": "Date Range"
+  },
   "login": {
     "title": "Central Lab Portal",
     "description": "Enter your credentials to access the portal",
@@ -12,5 +19,11 @@
     "sign-in-button": "Sign In",
     "signing-in": "Signing in...",
     "forgot-password": "Forgot Password?"
+  },
+  "features": {
+    "application": {
+      "all_type": "All Types",
+      "all_status": "All Status"
+    }
   }
 }

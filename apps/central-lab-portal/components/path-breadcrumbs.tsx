@@ -23,12 +23,9 @@ interface BreadcrumbConfig {
 
 // You can customize this mapping based on your routes
 const routeLabels: Record<string, string> = {
-  dashboard: 'Dashboard',
   settings: 'Settings',
   users: 'Users',
-  products: 'Products',
   applications: 'Applications',
-  // Add more route labels as needed
 };
 
 export function PathBreadcrumbs() {
@@ -36,7 +33,6 @@ export function PathBreadcrumbs() {
 
   // Split pathname into segments, filter empty strings
   const segments = pathname.split('/').filter(Boolean);
-
   // Don't render breadcrumbs on home page
   if (segments.length === 0) {
     return null;
@@ -47,7 +43,6 @@ export function PathBreadcrumbs() {
     const href = '/' + segments.slice(0, index + 1).join('/');
     const label =
       routeLabels[segment] || segment.charAt(0).toUpperCase() + segment.slice(1);
-
     return { label, href };
   });
 

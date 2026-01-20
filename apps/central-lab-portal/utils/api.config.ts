@@ -1,4 +1,5 @@
 import { getConfig } from '@/lib/config';
+import { getConfigSync } from '@/lib/config-sync';
 
 // API Version Type for Type Safety
 export type ApiVersion = 'v1' | 'v2';
@@ -16,7 +17,7 @@ export type ApiVersion = 'v1' | 'v2';
  * api('doa/request-reset-password', 'v2')
     Returns: '<domain>/api/v2/doa/request-reset-password'
  */
-const config = getConfig();
+const config = getConfigSync();
 
 export const api = (path: string, version: ApiVersion): string => {
   const cleanPath = path.replace(/^\//, '');

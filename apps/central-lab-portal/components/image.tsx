@@ -3,7 +3,7 @@
 import Image, { type ImageProps as NextImageProps } from 'next/image';
 import { type FC, useState } from 'react';
 
-import { getAssetUrl, getInternalAssetUrl } from '@/lib/utils';
+import { useConfig } from '@/providers/config-context';
 
 type Props = NextImageProps & {
   internalAsset?: boolean; // default false
@@ -11,15 +11,16 @@ type Props = NextImageProps & {
 };
 
 const Index: FC<Props> = ({ internalAsset, src: srcProp, onFallback, ...props }) => {
+  const { basePath, assetDomain } = useConfig();
   const [src, setSrc] = useState(() => {
     if (internalAsset) {
-      return typeof srcProp === 'string' ? getInternalAssetUrl(srcProp) : srcProp;
+      return typeof srcProp === 'string' ? `${basePath}${srcProp}` : srcProp;
     }
-    return getAssetUrl(srcProp as string);
+    return `${assetDomain}/${srcProp}`;
   });
 
   const handleImageError = () => {
-    setSrc(getInternalAssetUrl('/thumbnail.png'));
+    setSrc(`${basePath}${'/thumbnail.png'}`);
     if (onFallback) onFallback();
   };
 

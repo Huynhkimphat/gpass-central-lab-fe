@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 
 import { endOfDay, format, parse, startOfDay, subMonths } from 'date-fns';
 
-import { ApplicationStatus, ApplicationType } from '@/features/portal/type';
+import { ApplicationStatus, ApplicationType } from '@/features/application/type';
 import { useNavigation } from '@/hooks/use-navigation';
 
 import { DataTableFilterValues } from './data-table-filters';

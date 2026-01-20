@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslation } from '@/providers/locale-context';
 import { DateTime } from '@/utils/date';
 import {
   formatGregorianDate,
@@ -8,21 +9,22 @@ import {
   formatThaiDateTime,
 } from '@/utils/date';
 
-// You can create a context provider for locale if needed
-// For now, we'll use a simple hook that accepts locale
-
 interface UseFormatDateOptions {
   locale?: 'en' | 'th';
 }
 
 const useFormatDate = (options?: UseFormatDateOptions) => {
-  const locale = options?.locale || 'th';
+  const { locale } = useTranslation();
+  let optionsLocale = locale;
 
+  if (options?.locale) {
+    optionsLocale = options.locale;
+  }
   const formatDate = (date: DateTime, format?: string) => {
     if (typeof date === 'number' && date < 0) {
       return '--';
     }
-    if (locale === 'th') {
+    if (optionsLocale === 'th') {
       return formatThaiDate(date, format);
     }
     return formatGregorianDate(date, format);
@@ -32,7 +34,7 @@ const useFormatDate = (options?: UseFormatDateOptions) => {
     if (typeof date === 'number' && date < 0) {
       return '--';
     }
-    if (locale === 'th') {
+    if (optionsLocale === 'th') {
       return formatThaiDateTime(date, format);
     }
     return formatGregorianDateTime(date, format);
