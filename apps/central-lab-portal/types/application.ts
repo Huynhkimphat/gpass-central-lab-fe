@@ -1,3 +1,5 @@
+import { ApplicationData } from '@/features/application/type';
+
 import type {
   ByPostOption,
   CentralLabBranch,
@@ -74,18 +76,6 @@ export interface ApplicationContent {
   step2Sample: Step2Sample;
   step3Option: Step3Option;
   step4SummaryAndSubmit: Step4SummaryAndSubmit;
-}
-
-export interface ApplicationData {
-  id: string;
-  status: string;
-  content: ApplicationContent;
-  userLineId: string;
-  deletedAt: string | null;
-  createdBy: string;
-  updatedBy: string | null;
-  createdAt: string;
-  updatedAt: string | null;
 }
 
 export interface ApplicationDetailResponse {

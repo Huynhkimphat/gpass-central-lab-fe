@@ -14,3 +14,45 @@ export const AppStatusConfig = {
   [ApplicationStatus.COMPLETED]: 'Completed',
   [ApplicationStatus.CANCELLED]: 'Cancelled',
 } as const;
+
+type BadgeVariant =
+  | 'default'
+  | 'secondary'
+  | 'destructive'
+  | 'outline'
+  | 'ghost'
+  | 'link';
+
+interface StatusConfig {
+  label: string;
+  variant: BadgeVariant;
+}
+
+export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = {
+  [ApplicationStatus.NEW]: {
+    label: 'New',
+    variant: 'outline',
+  },
+  [ApplicationStatus.WAITING]: {
+    label: 'Pending',
+    variant: 'outline',
+  },
+  [ApplicationStatus.PROCESSING]: {
+    label: 'Processing',
+    variant: 'secondary',
+  },
+  [ApplicationStatus.COMPLETED]: {
+    label: 'Completed',
+    variant: 'default',
+  },
+  [ApplicationStatus.CANCELLED]: {
+    label: 'Cancelled',
+    variant: 'destructive',
+  },
+};
+
+export function getStatusConfig(status: ApplicationStatus): StatusConfig {
+  return (
+    statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.WAITING]
+  );
+}
