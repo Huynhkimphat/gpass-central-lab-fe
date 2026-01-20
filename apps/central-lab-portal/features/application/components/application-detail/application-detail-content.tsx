@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { Download, Loader2, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
 import { Badge } from '@/components/ui/badge';
@@ -86,11 +86,12 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
         defaultSize={isMobile ? 100 : 70}
         minSize={isMobile ? 0 : 50}
         maxSize={isMobile ? 100 : 80}
+        className={isMobile ? '' : 'pr-2'}
       >
-        <Card className='h-full rounded-none'>
-          <CardHeader className='flex flex-row items-center justify-between space-y-0'>
+        <Card size='sm'>
+          <CardHeader className='flex flex-row items-center'>
             <CardTitle className='text-2xl'>{title}</CardTitle>
-            <div className='flex items-center space-x-2'>
+            <div className='inline-flex items-center ml-auto space-x-2'>
               <Label htmlFor='view-mode' className='text-sm font-medium'>
                 {viewMode === 'wizard' ? 'Wizard View' : 'Print View'}
               </Label>
@@ -101,14 +102,12 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
               />
             </div>
           </CardHeader>
-          <CardContent className='p-0'>
-            <div className='relative min-h-[60vh] h-full p-6'>
-              {viewMode === 'wizard' ? (
-                <WizardViewContent application={application.content} />
-              ) : (
-                <PrintViewContent application={application.content} />
-              )}
-            </div>
+          <CardContent>
+            {viewMode === 'wizard' ? (
+              <WizardViewContent application={application.content} />
+            ) : (
+              <PrintViewContent application={application.content} />
+            )}
           </CardContent>
         </Card>
       </ResizablePanel>
@@ -120,67 +119,66 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
         defaultSize={isMobile ? 100 : 30}
         minSize={isMobile ? 0 : 20}
         maxSize={isMobile ? 100 : 50}
+        className={isMobile ? 'pt-6' : 'pl-2'}
       >
-        <div className={isMobile ? 'pt-6' : 'pl-6'}>
-          <Card className='rounded-none'>
-            <CardHeader>
-              <CardTitle className='text-xl'>Application Details</CardTitle>
-            </CardHeader>
-            <CardContent className='space-y-4'>
-              {/* Application ID */}
-              <div className='space-y-1'>
-                <p className='text-base text-muted-foreground'>Application ID</p>
-                <p className='text-base font-semibold'>
-                  {application.number || DEFAULT_VALUE}
-                </p>
-              </div>
+        <Card size='sm'>
+          <CardHeader>
+            <CardTitle className='text-xl'>Application Details</CardTitle>
+          </CardHeader>
+          <CardContent className='space-y-4'>
+            {/* Application ID */}
+            <div className='space-y-1'>
+              <p className='text-base text-muted-foreground'>Application ID</p>
+              <p className='text-base font-semibold'>
+                {application.number || DEFAULT_VALUE}
+              </p>
+            </div>
 
-              {/* Status */}
-              <div className='space-y-1'>
-                <p className='text-base text-muted-foreground'>Status</p>
-                <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>
-              </div>
+            {/* Status */}
+            <div className='space-y-1'>
+              <p className='text-base text-muted-foreground'>Status</p>
+              <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>
+            </div>
 
-              {/* Payment ID */}
-              <div className='space-y-1'>
-                <p className='text-base text-muted-foreground'>Payment ID</p>
-                <p className='text-base font-semibold'>
-                  {application.paymentId || DEFAULT_VALUE}
-                </p>
-              </div>
+            {/* Payment ID */}
+            <div className='space-y-1'>
+              <p className='text-base text-muted-foreground'>Payment ID</p>
+              <p className='text-base font-semibold'>
+                {application.paymentId || DEFAULT_VALUE}
+              </p>
+            </div>
 
-              {/* Created By */}
-              <div className='space-y-1'>
-                <p className='text-base text-muted-foreground'>Created By</p>
-                <p className='text-base font-semibold'>
-                  {application.userCreated?.firstName || DEFAULT_VALUE}
-                </p>
-              </div>
+            {/* Created By */}
+            <div className='space-y-1'>
+              <p className='text-base text-muted-foreground'>Created By</p>
+              <p className='text-base font-semibold'>
+                {application.userCreated?.firstName || DEFAULT_VALUE}
+              </p>
+            </div>
 
-              {/* Created Date */}
-              <div className='space-y-1'>
-                <p className='text-base text-muted-foreground'>Created Date</p>
-                <p className='text-base font-semibold'>
-                  {formatDate(application.createdAt) || DEFAULT_VALUE}
-                </p>
-              </div>
+            {/* Created Date */}
+            <div className='space-y-1'>
+              <p className='text-base text-muted-foreground'>Created Date</p>
+              <p className='text-base font-semibold'>
+                {formatDate(application.createdAt) || DEFAULT_VALUE}
+              </p>
+            </div>
 
-              {/* Action Buttons */}
-              <div className='pt-4 space-y-3'>
-                <DownloadPdfButton />
+            {/* Action Buttons */}
+            <div className='pt-4 space-y-3'>
+              <DownloadPdfButton />
 
-                <Button
-                  onClick={handleSubmitTestResult}
-                  className='w-full text-base'
-                  variant='default'
-                >
-                  <Send className='mr-2 h-5 w-5' />
-                  Submit Test Result
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              <Button
+                onClick={handleSubmitTestResult}
+                className='w-full text-base'
+                variant='default'
+              >
+                <Send className='mr-2 h-5 w-5' />
+                Submit Test Result
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </ResizablePanel>
     </ResizablePanelGroup>
   );
