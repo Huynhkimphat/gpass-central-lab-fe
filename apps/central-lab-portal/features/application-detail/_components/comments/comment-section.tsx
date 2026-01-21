@@ -23,14 +23,14 @@ async function CommentSectionContent({ applicationId }: { applicationId: string 
 
 export function CommentSection({ applicationId }: CommentSectionProps) {
   return (
-    <Card size='sm'>
-      <CardHeader className='border-b !py-0'>
-        <CardTitle className='flex items-center gap-2 text-lg'>
+    <Card size='sm' className='flex h-full flex-col'>
+      <CardHeader className='shrink-0 border-b py-0!'>
+        <CardTitle className='inline-flex items-center gap-2'>
           <MessageSquare className='h-5 w-5' />
           Comments
         </CardTitle>
       </CardHeader>
-      <CardContent className='space-y-4'>
+      <CardContent className='min-h-0 flex-1'>
         <Suspense fallback={<CommentListSkeleton />}>
           <CommentSectionContent applicationId={applicationId} />
         </Suspense>

@@ -42,8 +42,8 @@ export function CommentList({ comments }: CommentListProps) {
   }
 
   return (
-    <ScrollArea className='h-[300px] pr-4'>
-      <div className='divide-y'>
+    <ScrollArea className='h-[270px] pr-4'>
+      <div className='divide-y divide-accent'>
         {comments.map((comment, index) => (
           <div
             key={comment.id}

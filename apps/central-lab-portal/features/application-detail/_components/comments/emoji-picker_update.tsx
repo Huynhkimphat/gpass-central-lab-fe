@@ -176,7 +176,7 @@ export function EmojiTextarea({
   attachments,
   onAttachmentsChange,
   maxLength = MAX_COMMENT_LENGTH,
-  rows = 2,
+  rows = 1,
   className,
   textareaRef: externalTextareaRef,
 }: EmojiTextareaProps) {
@@ -330,6 +330,15 @@ export function EmojiTextarea({
     }
   }, [selectedIndex, showSuggestions]);
 
+  // Auto-resize textarea based on content
+  const handleAutoResize = (e: React.FormEvent<HTMLTextAreaElement>) => {
+    const textarea = e.currentTarget;
+    textarea.style.height = 'auto';
+    const minHeight = rows * 24;
+    const maxHeight = 100;
+    textarea.style.height = `${Math.min(Math.max(textarea.scrollHeight, minHeight), maxHeight)}px`;
+  };
+
   // Drag & Drop handlers
   const handleDragEnter = (event: React.DragEvent) => {
     event.preventDefault();
@@ -389,12 +398,13 @@ export function EmojiTextarea({
           ref={textareaRef}
           value={value}
           onChange={handleContentChange}
+          onInput={handleAutoResize}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           maxLength={maxLength}
           disabled={disabled}
           rows={rows}
-          className='w-full resize-none bg-transparent text-sm placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
+          className='w-full resize-none overflow-y-auto bg-transparent text-sm placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
         />
 
         {/* Emoji Suggestions Dropdown */}
@@ -434,7 +444,7 @@ export function EmojiTextarea({
       )}
 
       {/* Bottom Bar */}
-      <div className='flex items-center justify-between border-t px-2 py-1.5'>
+      <div className='flex items-center justify-between border-t px-2 py-1'>
         <div className='flex items-center gap-2'>
           <Toolbar onFilesSelected={handleFilesSelected} disabled={disabled} />
           <span className='text-xs text-muted-foreground'>
