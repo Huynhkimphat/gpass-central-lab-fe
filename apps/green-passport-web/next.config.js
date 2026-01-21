@@ -5,7 +5,7 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data:;
+    img-src 'self' blob: data: https://lh3.googleusercontent.com;
     font-src 'self';
     object-src 'none';
     base-uri 'self';
@@ -23,6 +23,9 @@ const nextConfig = {
   // images: {
   //   unoptimized: true,
   // },
+  assetPrefix: '/green-passport',
+  basePath: '/green-passport',
+
   cacheComponents: true,
   typedRoutes: true,
   images: {
@@ -45,6 +48,11 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'directus-asset-sandbox.e-trace.bks.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
         pathname: '/**',
       },
     ],

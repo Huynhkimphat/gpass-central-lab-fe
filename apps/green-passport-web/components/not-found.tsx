@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 
+import { Button } from './ui/button';
+
 export function NotFound({ children }: { children?: React.ReactNode }) {
   return (
     <div className='space-y-2 p-2'>
@@ -9,12 +11,12 @@ export function NotFound({ children }: { children?: React.ReactNode }) {
         {children || <p>The page you are looking for does not exist.</p>}
       </div>
       <p className='flex items-center gap-2 flex-wrap'>
-        <button
+        <Button
           onClick={() => window.history.back()}
           className='bg-emerald-500 text-white px-2 py-1 rounded-sm uppercase font-black text-sm'
         >
           Go back
-        </button>
+        </Button>
         <Link
           href='/'
           className='bg-cyan-600 text-white px-2 py-1 rounded-sm uppercase font-black text-sm'

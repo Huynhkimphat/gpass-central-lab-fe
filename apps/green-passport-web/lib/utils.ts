@@ -9,7 +9,6 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// Returns a URL for an internally hosted asset (e.g. "/images/logo.png" -> "/central-lab/images/logo.png")
 export const getInternalAssetUrl = (src: string) => {
   return `${basePath}${src}`;
 };

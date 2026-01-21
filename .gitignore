@@ -43,3 +43,6 @@ yarn-error.log*
 
 # cursor
 /.cursor
+
+#augment
+.augment

@@ -1,0 +1,53 @@
+'use client';
+
+import { Heart } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+
+import { Comment } from '../../types';
+import { formatTimestamp } from '../../utils';
+import { useDownloadAppDialog } from '../download-app-dialog-provider';
+
+interface CommentReactionsProps {
+  comment: Comment;
+}
+
+export function CommentReactions({ comment }: CommentReactionsProps) {
+  const { openDialog } = useDownloadAppDialog();
+  const timestamp = formatTimestamp(comment.createdAt);
+  const likeCount = comment.likeCount;
+
+  return (
+    <div className='flex items-center justify-between pl-11'>
+      <div className='flex items-center gap-4'>
+        <span className='text-md text-gray-500'>{timestamp}</span>
+        <Button
+          variant='ghost'
+          size='sm'
+          className='h-auto px-2 text-md text-gray-600 hover:text-gray-900'
+          onClick={openDialog}
+        >
+          Like
+        </Button>
+        <Button
+          variant='ghost'
+          size='sm'
+          className='h-auto px-2 text-md text-gray-600 hover:text-gray-900'
+          onClick={openDialog}
+        >
+          Reply
+        </Button>
+      </div>
+
+      <Button
+        onClick={openDialog}
+        className='flex items-center gap-1 transition-opacity hover:opacity-80'
+        variant='ghost'
+        size='sm'
+      >
+        <Heart className='h-4 w-4 text-gray-500' />
+        <span className='text-xs text-gray-600'>{likeCount || 0}</span>
+      </Button>
+    </div>
+  );
+}
