@@ -67,7 +67,7 @@ export function ApplicationTimeline() {
               <div
                 className={cn(
                   'absolute left-0 bottom-0 border-l-2 border-dashed',
-                  isSub ? 'top-6' : 'top-9',
+                  isSub ? 'top-6' : 'top-12',
                   data[index + 1].completed ? 'border-primary' : 'border-muted'
                 )}
               />
@@ -77,13 +77,13 @@ export function ApplicationTimeline() {
             <div
               className={cn(
                 'absolute left-px -translate-x-1/2 flex items-center justify-center rounded-full ring-8 ring-background',
-                isSub ? 'h-6 w-6' : 'h-9 w-9',
+                isSub ? 'size-8' : 'size-12',
                 completed
                   ? 'bg-primary/10 border-2 border-primary/80 text-primary hover:bg-primary/20'
                   : 'bg-accent text-muted-foreground'
               )}
             >
-              <Icon className={cn(isSub ? 'h-3 w-3' : 'h-5 w-5')} />
+              <Icon className={cn(isSub ? 'size-4' : 'size-6')} />
             </div>
 
             {/* Content */}
@@ -96,7 +96,7 @@ export function ApplicationTimeline() {
               >
                 {title}
               </p>
-              <div className='flex items-center gap-2 mt-2 text-sm'>
+              <div className='flex items-center gap-2 mt-2 text-base text-muted-foreground'>
                 <IconCalendar className='h-4 w-4' />
                 <span>{date}</span>
               </div>

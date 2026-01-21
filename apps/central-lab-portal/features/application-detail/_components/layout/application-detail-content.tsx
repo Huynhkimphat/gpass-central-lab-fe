@@ -7,7 +7,13 @@ import { Send } from 'lucide-react';
 import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import {
   ResizableHandle,
@@ -163,6 +169,10 @@ export function ApplicationDetailContent({
         <Card size='sm' className='mt-6'>
           <CardHeader>
             <CardTitle className='text-xl'>Application Timeline</CardTitle>
+            <CardDescription className='text-lg text-card-foreground font-semibold'>
+              <span className='text-xl font-bold mr-1'>#</span>
+              {application.number}
+            </CardDescription>
           </CardHeader>
           <CardContent className='space-y-4'>
             <ApplicationTimeline />
