@@ -1,7 +1,5 @@
 import { ApplicationStatus, ApplicationType } from './type';
 
-export const PORTAL_CACHE_TAG = 'portal-applications';
-
 export const AppTypeConfig = {
   [ApplicationType.LAB_TEST]: 'Lab Test',
   [ApplicationType.REVIEW_DOC]: 'Review Document',
@@ -9,7 +7,7 @@ export const AppTypeConfig = {
 
 export const AppStatusConfig = {
   [ApplicationStatus.NEW]: 'New',
-  [ApplicationStatus.WAITING]: 'Pending',
+  [ApplicationStatus.PENDING]: 'Pending',
   [ApplicationStatus.PROCESSING]: 'Processing',
   [ApplicationStatus.COMPLETED]: 'Completed',
   [ApplicationStatus.CANCELLED]: 'Cancelled',
@@ -23,23 +21,39 @@ type BadgeVariant =
   | 'ghost'
   | 'link';
 
+interface TypeConfig {
+  label: string;
+  variant: BadgeVariant;
+}
+
 interface StatusConfig {
   label: string;
   variant: BadgeVariant;
 }
 
+export const typeConfigWithVariant: Record<ApplicationType, TypeConfig> = {
+  [ApplicationType.LAB_TEST]: {
+    label: 'Lab Test',
+    variant: 'outline',
+  },
+  [ApplicationType.REVIEW_DOC]: {
+    label: 'Review Document',
+    variant: 'secondary',
+  },
+};
+
 export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = {
   [ApplicationStatus.NEW]: {
     label: 'New',
-    variant: 'outline',
+    variant: 'secondary',
   },
-  [ApplicationStatus.WAITING]: {
+  [ApplicationStatus.PENDING]: {
     label: 'Pending',
     variant: 'outline',
   },
   [ApplicationStatus.PROCESSING]: {
     label: 'Processing',
-    variant: 'secondary',
+    variant: 'default',
   },
   [ApplicationStatus.COMPLETED]: {
     label: 'Completed',
@@ -51,8 +65,12 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
   },
 };
 
+export function getTypeConfig(type: ApplicationType): TypeConfig {
+  return typeConfigWithVariant[type] || typeConfigWithVariant[ApplicationType.LAB_TEST];
+}
+
 export function getStatusConfig(status: ApplicationStatus): StatusConfig {
   return (
-    statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.WAITING]
+    statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.PENDING]
   );
 }

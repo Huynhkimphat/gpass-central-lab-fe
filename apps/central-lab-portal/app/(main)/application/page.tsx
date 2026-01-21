@@ -136,7 +136,7 @@ type AsyncComponentProps = {
  */
 async function TotalApplicationAsync({ apiParams }: AsyncComponentProps) {
   const data = await getApplicationPortal(apiParams);
-  return <TotalApplication value={data.data.length} />;
+  return <TotalApplication value={data.pagination.total} />;
 }
 
 /**

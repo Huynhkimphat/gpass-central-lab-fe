@@ -10,7 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import useFormatDate from '@/hooks/use-format-date';
 import { useNavigation } from '@/hooks/use-navigation';
 
-import { AppStatusConfig, AppTypeConfig } from '../config';
+import { getStatusConfig, getTypeConfig } from '../config';
 import { ApplicationData, ApplicationStatus, ApplicationType } from '../type';
 
 const DEFAULT_VALUE = '--';
@@ -73,11 +73,11 @@ export function useColumns() {
       header: ({ column }) => <DataTableColumnHeader column={column} title='Type' />,
       cell: ({ row }) => {
         const type = row.getValue('type') as ApplicationType;
-        const label = AppTypeConfig[type] ?? DEFAULT_VALUE;
+        const config = getTypeConfig(type);
 
         return (
-          <Badge variant={'outline'} className='capitalize'>
-            {label}
+          <Badge variant={config.variant} className='capitalize'>
+            {config.label}
           </Badge>
         );
       },
@@ -89,11 +89,11 @@ export function useColumns() {
       header: ({ column }) => <DataTableColumnHeader column={column} title='Status' />,
       cell: ({ row }) => {
         const status = row.getValue('status') as ApplicationStatus;
-        const label = AppStatusConfig[status] ?? DEFAULT_VALUE;
+        const config = getStatusConfig(status);
 
         return (
-          <Badge variant={'outline'} className='capitalize'>
-            {label}
+          <Badge variant={config.variant} className='capitalize'>
+            {config.label}
           </Badge>
         );
       },
