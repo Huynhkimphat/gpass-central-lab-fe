@@ -1,6 +1,7 @@
-import { Step1Detail } from '@/features/application-detail/_components/steps-detail/step1-detail';
-import { Step2Detail } from '@/features/application-detail/_components/steps-detail/step2-detail';
-import { Step34Detail } from '@/features/application-detail/_components/steps-detail/step3-4-detail';
+import { Step1 } from '@/features/application-detail/_components/steps-detail/step1';
+import { Step2 } from '@/features/application-detail/_components/steps-detail/step2';
+import { Step3 } from '@/features/application-detail/_components/steps-detail/step3';
+import { Step4 } from '@/features/application-detail/_components/steps-detail/step4';
 import { ApplicationContent } from '@/types/application';
 
 export const WizardViewContent = ({
@@ -10,12 +11,10 @@ export const WizardViewContent = ({
 }) => {
   return (
     <div className='flex flex-col gap-4'>
-      <Step1Detail data={application.step1LabTestInformation} />
-      <Step2Detail data={application.step2Sample} />
-      <Step34Detail
-        step3Data={application.step3Option}
-        step4Data={application.step4SummaryAndSubmit}
-      />
+      <Step1 data={application.step1LabTestInformation} />
+      <Step2 data={application.step2Sample} />
+      <Step3 data={application.step3Option} />
+      <Step4 data={application.step4SummaryAndSubmit} />
     </div>
   );
 };

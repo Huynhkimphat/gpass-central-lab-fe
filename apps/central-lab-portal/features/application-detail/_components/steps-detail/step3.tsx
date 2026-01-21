@@ -10,12 +10,11 @@ import {
 import { getDisplayNameFromOptions } from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
 import { Step3Option, Step4SummaryAndSubmit } from '@/types/application';
 
-interface Step34DetailProps {
-  step3Data: Step3Option;
-  step4Data: Step4SummaryAndSubmit;
+interface Step3Props {
+  data: Step3Option;
 }
 
-export function Step34Detail({ step3Data, step4Data }: Step34DetailProps) {
+export function Step3({ data }: Step3Props) {
   return (
     <div className='flex flex-col gap-4'>
       {/* Test Options & Remarks */}
@@ -26,16 +25,13 @@ export function Step34Detail({ step3Data, step4Data }: Step34DetailProps) {
             <div className='md:col-span-3'>
               <InfoItem
                 label='Test Method'
-                value={getDisplayNameFromOptions(
-                  testMethodOptions,
-                  step3Data?.testMethod
-                )}
+                value={getDisplayNameFromOptions(testMethodOptions, data?.testMethod)}
               />
             </div>
             <div className='md:col-span-3'>
               <InfoItem
                 label='Payment'
-                value={getDisplayNameFromOptions(paymentOptions, step3Data?.payment)}
+                value={getDisplayNameFromOptions(paymentOptions, data?.payment)}
               />
             </div>
             <div className='md:col-span-6'>
@@ -45,18 +41,11 @@ export function Step34Detail({ step3Data, step4Data }: Step34DetailProps) {
                 </span>
                 <div className='mt-1 px-4 py-3 bg-primary/5 border border-slate-100 rounded-xl min-h-[48px] flex items-center'>
                   <span className='text-base text-slate-600 italic font-medium'>
-                    {step3Data?.remark ? `"${step3Data.remark}"` : '-'}
+                    {data?.remark ? `"${data.remark}"` : '-'}
                   </span>
                 </div>
               </div>
             </div>
-          </div>
-          <div className='md:col-span-3'>
-            <InfoItem
-              label='Submitted by'
-              value={step4Data?.sendBy}
-              valueClassName='text-slate-900 font-bold'
-            />
           </div>
         </CardContent>
       </Card>

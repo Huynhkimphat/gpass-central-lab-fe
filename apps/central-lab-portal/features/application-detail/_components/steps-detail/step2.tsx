@@ -15,7 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Step2Sample } from '@/types/application';
 
-interface Step2DetailProps {
+interface Step2Props {
   data: Step2Sample;
 }
 
@@ -38,7 +38,7 @@ const SampleField = ({
   );
 };
 
-export function Step2Detail({ data }: Step2DetailProps) {
+export function Step2({ data }: Step2Props) {
   if (!data) return null;
 
   return (

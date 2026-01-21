@@ -11,11 +11,11 @@ import {
 } from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
 import { Step1LabTestInformation } from '@/types/application';
 
-interface Step1DetailProps {
+interface Step1Props {
   data: Step1LabTestInformation;
 }
 
-export function Step1Detail({ data }: Step1DetailProps) {
+export function Step1({ data }: Step1Props) {
   if (!data) return null;
 
   return (
