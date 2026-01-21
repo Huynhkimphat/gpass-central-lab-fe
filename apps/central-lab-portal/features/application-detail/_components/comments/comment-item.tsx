@@ -6,6 +6,7 @@ import { formatDistanceToNow } from 'date-fns';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
+import { renderContentWithEmojis, useGitHubEmojis } from '../../hooks/use-github-emojis';
 import { Comment } from '../../types/comment';
 
 interface CommentItemProps {
@@ -23,6 +24,7 @@ function getInitials(name: string): string {
 
 export function CommentItem({ comment }: CommentItemProps) {
   const timeAgo = formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true });
+  const { emojis } = useGitHubEmojis();
 
   return (
     <div className='flex gap-3 py-3'>
@@ -40,7 +42,7 @@ export function CommentItem({ comment }: CommentItemProps) {
         </div>
 
         <p className='text-sm text-foreground whitespace-pre-wrap break-words'>
-          {comment.content}
+          {renderContentWithEmojis(comment.content, emojis)}
         </p>
 
         {comment.attachments?.length > 0 && (

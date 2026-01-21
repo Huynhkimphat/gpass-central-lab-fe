@@ -52,4 +52,6 @@ export interface AppConfig {
 
   // Is Local Dev
   isLocalDev: boolean;
+
+  token: string;
 }

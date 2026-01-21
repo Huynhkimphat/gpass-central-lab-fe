@@ -65,6 +65,11 @@ export function CommentSectionClient({
           mediaIds = await Promise.all(uploadPromises);
         }
 
+        console.log({
+          applicationId,
+          content,
+          media: mediaIds,
+        });
         await createComment({
           applicationId,
           content,
