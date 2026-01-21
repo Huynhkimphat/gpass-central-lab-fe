@@ -31,22 +31,12 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'directus-asset.dt-dev.vnsilicon.cloud',
+        hostname: 'directus-egap-asset.dt-dev.vnsilicon.cloud',
         pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: 'directus-asset.dt-staging.vnsilicon.cloud',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'directus-asset.e-trace.bks.com',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'directus-asset-sandbox.e-trace.bks.com',
+        hostname: 'directus-egap-asset.dt-staging.vnsilicon.cloud',
         pathname: '/**',
       },
     ],

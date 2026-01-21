@@ -15,6 +15,7 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { Switch } from '@/components/ui/switch';
+import { CommentSection } from '@/features/application-detail/_components/comments';
 import { PrintViewContent } from '@/features/application-detail/_components/layout/print-view-content';
 import { WizardViewContent } from '@/features/application-detail/_components/layout/wizard-view-content';
 import { getStatusConfig } from '@/features/application/config';
@@ -56,28 +57,33 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
         maxSize={isMobile ? 100 : 80}
         className={isMobile ? '' : 'pr-2'}
       >
-        <Card size='sm'>
-          <CardHeader className='flex flex-row items-center'>
-            <CardTitle className='text-2xl'>{application.number}</CardTitle>
-            <div className='inline-flex items-center ml-auto space-x-2'>
-              <Label htmlFor='view-mode' className='text-sm font-medium'>
-                {viewMode === 'wizard' ? 'Wizard View' : 'Print View'}
-              </Label>
-              <Switch
-                id='view-mode'
-                checked={viewMode === 'print'}
-                onCheckedChange={handleViewModeChange}
-              />
-            </div>
-          </CardHeader>
-          <CardContent>
-            {viewMode === 'wizard' ? (
-              <WizardViewContent application={application.content} />
-            ) : (
-              <PrintViewContent application={application.content} />
-            )}
-          </CardContent>
-        </Card>
+        <div className='flex flex-col gap-4 h-full'>
+          <Card size='sm'>
+            <CardHeader className='flex flex-row items-center'>
+              <CardTitle className='text-2xl'>{application.number}</CardTitle>
+              <div className='inline-flex items-center ml-auto space-x-2'>
+                <Label htmlFor='view-mode' className='text-sm font-medium'>
+                  {viewMode === 'wizard' ? 'Wizard View' : 'Print View'}
+                </Label>
+                <Switch
+                  id='view-mode'
+                  checked={viewMode === 'print'}
+                  onCheckedChange={handleViewModeChange}
+                />
+              </div>
+            </CardHeader>
+            <CardContent>
+              {viewMode === 'wizard' ? (
+                <WizardViewContent application={application.content} />
+              ) : (
+                <PrintViewContent application={application.content} />
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Comment Section */}
+          <CommentSection applicationId={application.id} />
+        </div>
       </ResizablePanel>
 
       <div className='px-1 h-full'>
