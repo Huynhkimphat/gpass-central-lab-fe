@@ -1,7 +1,6 @@
-import { SummaryField } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-field';
-import { SummaryStep1 } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-1';
-import { SummaryStep2 } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-2';
-import { SummaryStep3 } from '@/features/application-submit-form/steps/step4-summary-and-submit/summary-step-3';
+import { Step1Detail } from '@/features/application-detail/_components/steps-detail/step1-detail';
+import { Step2Detail } from '@/features/application-detail/_components/steps-detail/step2-detail';
+import { Step34Detail } from '@/features/application-detail/_components/steps-detail/step3-4-detail';
 import { ApplicationContent } from '@/types/application';
 
 export const WizardViewContent = ({
@@ -10,19 +9,13 @@ export const WizardViewContent = ({
   application: ApplicationContent;
 }) => {
   return (
-    <div className='flex flex-col gap-4 h-full min-h-[400px] border-2 border-dashed rounded-lg'>
-      <SummaryStep1 step1LabTestInformation={application.step1LabTestInformation} />
-
-      <SummaryStep2 step2Sample={application.step2Sample} />
-
-      <SummaryStep3 step3Option={application.step3Option} />
-
-      <div className='border border-gray-200 rounded-lg p-8 w-full'>
-        <SummaryField
-          label='Submitted by'
-          value={application.step4SummaryAndSubmit.sendBy}
-        />
-      </div>
+    <div className='flex flex-col gap-4'>
+      <Step1Detail data={application.step1LabTestInformation} />
+      <Step2Detail data={application.step2Sample} />
+      <Step34Detail
+        step3Data={application.step3Option}
+        step4Data={application.step4SummaryAndSubmit}
+      />
     </div>
   );
 };

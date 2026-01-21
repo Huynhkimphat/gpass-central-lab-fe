@@ -1,6 +1,6 @@
 import DisplayCheckboxField from '@/components/application-detail/display-checkbox-field';
 import DisplayTextField from '@/components/application-detail/display-text-field';
-import ApplicationDetail from '@/features/application-detail/_components';
+import ApplicationDetail from '@/features/application-detail/_components/application-paper';
 import { cn } from '@/lib/utils';
 import type { ApplicationContent } from '@/types/application';
 import {
