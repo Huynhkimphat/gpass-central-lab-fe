@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
-import { Footer } from 'react-day-picker';
-
 import { ThemeProvider } from '@/components/theme-provider';
 import { Header } from '@/components/ui/header';
 import ConfigWrapper from '@/providers/config-wrapper';
@@ -44,7 +42,6 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
                 <div className='flex min-h-screen flex-col'>
                   <Header />
                   <main className='flex-1 bg-gray-50'>{children}</main>
-                  <Footer />
                 </div>
               </ThemeProvider>
             </LocaleWrapper>

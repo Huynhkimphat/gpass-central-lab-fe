@@ -5,6 +5,7 @@ import { AppPromotion } from '@/features/shared/_components/app-promotion';
 import { CommentsSkeleton } from '@/features/shared/_components/comment/comments-skeleton';
 import { Comments } from '@/features/shared/_components/comments';
 import { DownloadAppDialogProvider } from '@/features/shared/_components/download-app-dialog-provider';
+import { PostFooter } from '@/features/shared/_components/post/post-footer';
 import { Post } from '@/features/shared/_components/post/post-layout';
 import { PostSkeleton } from '@/features/shared/_components/post/post-skeleton';
 import { Comment, Post as PostType } from '@/features/shared/types';
@@ -63,14 +64,17 @@ export default async function SharedPage({ params }: SharedPageProps) {
       <div className='mx-auto max-w-7xl'>
         <DownloadAppDialogProvider>
           <div className='grid grid-cols-1 gap-6 md:grid-cols-12'>
-            <div className='space-y-6 md:col-span-8'>
-              <Suspense fallback={<PostSkeleton />}>
-                <PostContent postPromise={postPromise} />
-              </Suspense>
+            <div className='md:col-span-8 space-y-4'>
+              <div className='bg-white rounded-lg'>
+                <Suspense fallback={<PostSkeleton />}>
+                  <PostContent postPromise={postPromise} />
+                </Suspense>
 
-              <Suspense fallback={<CommentsSkeleton />}>
-                <CommentsContent commentsPromise={commentsPromise} />
-              </Suspense>
+                <Suspense fallback={<CommentsSkeleton />}>
+                  <CommentsContent commentsPromise={commentsPromise} />
+                </Suspense>
+              </div>
+              <PostFooter />
             </div>
 
             <div className='md:col-span-4'>

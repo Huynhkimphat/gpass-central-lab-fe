@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 
 import Image from '@/components/image';
@@ -9,11 +7,9 @@ interface SharedFooterProps {
   className?: string;
 }
 
-export function Footer({ className }: SharedFooterProps) {
+export function PostFooter({ className }: SharedFooterProps) {
   return (
-    <footer
-      className={cn('sticky bottom-0 z-40 w-full border-t bg-white shadow-lg', className)}
-    >
+    <footer className={cn('w-full bg-white shadow-lg rounded-lg', className)}>
       <div className='container mx-auto px-4 py-6 md:px-6'>
         <div className='flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8'>
           <div className='flex-shrink-0'>

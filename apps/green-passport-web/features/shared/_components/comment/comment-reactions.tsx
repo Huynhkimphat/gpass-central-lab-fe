@@ -1,7 +1,6 @@
 'use client';
 
-import { Heart } from 'lucide-react';
-
+import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { Comment } from '../../types';
@@ -45,7 +44,14 @@ export function CommentReactions({ comment }: CommentReactionsProps) {
         variant='ghost'
         size='sm'
       >
-        <Heart className='h-4 w-4 text-gray-500' />
+        <Image
+          internalAsset
+          src='/icons/like.svg'
+          alt='Like'
+          width={16}
+          height={16}
+          className='h-4 w-4 text-gray-500'
+        />
         <span className='text-xs text-gray-600'>{likeCount || 0}</span>
       </Button>
     </div>

@@ -18,6 +18,7 @@ export function PostHeader({ post }: PostHeaderProps) {
   const displayName = getUserDisplayName(post.user);
   const avatarUrl = getAvatarUrl(post.user.avatar);
   const timestamp = formatTimestamp(post.createdAt);
+  const isVerified = post.user.isKol;
 
   return (
     <div className='flex items-center justify-between p-4'>
@@ -39,7 +40,19 @@ export function PostHeader({ post }: PostHeaderProps) {
         </Button>
 
         <div className='flex flex-col'>
-          <span className='text-base font-semibold text-gray-900'>{displayName}</span>
+          <div className='flex items-center gap-1'>
+            <span className='text-base font-semibold text-gray-900'>{displayName}</span>
+            {isVerified && (
+              <Image
+                internalAsset
+                src='/icons/verified.svg'
+                alt='Verified'
+                width={20}
+                height={20}
+                className='h-4 w-4'
+              />
+            )}
+          </div>
           <span className='text-md text-gray-500'>{timestamp}</span>
         </div>
       </div>
