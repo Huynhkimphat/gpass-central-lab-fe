@@ -7,7 +7,7 @@ import { SendHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 import type { PendingAttachment } from '../../types/comment';
-import { EmojiTextarea } from './emoji-picker_update';
+import { EmojiTextarea } from './emoji-textarea';
 
 interface CommentInputProps {
   onSubmit: (content: string, attachments: PendingAttachment[]) => void;
