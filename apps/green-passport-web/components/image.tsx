@@ -7,15 +7,22 @@ import { getAssetUrl, getInternalAssetUrl } from '@/lib/utils';
 
 type Props = NextImageProps & {
   internalAsset?: boolean; // default false
+  noHost?: boolean; //default false
   onFallback?: () => void;
 };
 
-const Index: FC<Props> = ({ internalAsset, src: srcProp, onFallback, ...props }) => {
+const Index: FC<Props> = ({
+  internalAsset,
+  noHost,
+  src: srcProp,
+  onFallback,
+  ...props
+}) => {
   const [src, setSrc] = useState(() => {
     if (internalAsset) {
       return typeof srcProp === 'string' ? getInternalAssetUrl(srcProp) : srcProp;
     }
-    return getAssetUrl(srcProp as string);
+    return noHost ? srcProp : getAssetUrl(srcProp as string);
   });
 
   const handleImageError = () => {
