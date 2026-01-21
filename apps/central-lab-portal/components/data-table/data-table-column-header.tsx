@@ -25,7 +25,7 @@ export function DataTableColumnHeader<TData, TValue>({
   className,
 }: DataTableColumnHeaderProps<TData, TValue>) {
   if (!column.getCanSort()) {
-    return <div className={cn('text-base', className)}>{title}</div>;
+    return <div className={cn('text-sm', className)}>{title}</div>;
   }
 
   return (
@@ -40,7 +40,7 @@ export function DataTableColumnHeader<TData, TValue>({
             />
           }
         >
-          <span>{title}</span>
+          <span className='text-sm'>{title}</span>
           {column.getIsSorted() === 'desc' ? (
             <ArrowDown className='ml-2 h-5 w-5' />
           ) : column.getIsSorted() === 'asc' ? (
@@ -52,14 +52,14 @@ export function DataTableColumnHeader<TData, TValue>({
         <DropdownMenuContent align='start'>
           <DropdownMenuItem
             onClick={() => column.toggleSorting(false)}
-            className='text-base'
+            className='text-sm'
           >
             <ArrowUp className='mr-2 h-4 w-4 text-muted-foreground/70' />
             Asc
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => column.toggleSorting(true)}
-            className='text-base'
+            className='text-sm'
           >
             <ArrowDown className='mr-2 h-4 w-4 text-muted-foreground/70' />
             Desc
@@ -67,7 +67,7 @@ export function DataTableColumnHeader<TData, TValue>({
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onClick={() => column.toggleVisibility(false)}
-            className='text-base'
+            className='text-sm'
           >
             <EyeOff className='mr-2 h-4 w-4 text-muted-foreground/70' />
             Hide

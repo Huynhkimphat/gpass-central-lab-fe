@@ -6,7 +6,6 @@ import { useEffect } from 'react';
 import { SortingState } from '@tanstack/react-table';
 
 import { DataTable } from '@/components/data-table/data-table';
-import { useSidebar } from '@/components/ui/sidebar';
 import { useNavigation } from '@/hooks/use-navigation';
 
 import { useColumns } from '../_hooks/use-columns';
@@ -25,10 +24,8 @@ export function PortalTable({ data, total, page, pageSize, query }: PortalTableP
   const { columns } = useColumns();
   const searchParams = useSearchParams();
   const { navigate } = useNavigation();
-  const { setOpen } = useSidebar();
 
   const handleRowClick = (row: ApplicationData) => {
-    setOpen(false);
     navigate(`/application/${row.id}`, {}, true);
   };
 

@@ -63,7 +63,7 @@ async function getCommentsCached(applicationId: string) {
 
   return {
     ...response,
-    data: response.data.map((item) => transformComment(item, config.assetDomain)),
+    data: response.data?.map((item) => transformComment(item, config.assetDomain)),
   };
 }
 

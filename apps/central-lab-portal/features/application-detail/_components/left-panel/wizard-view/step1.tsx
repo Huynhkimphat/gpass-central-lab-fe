@@ -1,8 +1,6 @@
 import { Building2, Info, ReceiptText, Truck, User } from 'lucide-react';
 
 import { Card, CardContent } from '@/components/ui/card';
-import { InfoItem } from '@/features/application-detail/_components/steps-detail/info-item';
-import { SectionHeader } from '@/features/application-detail/_components/steps-detail/section-header';
 import {
   byPostOptions,
   formatRequiredReportIn,
@@ -10,6 +8,9 @@ import {
   trInformOptions,
 } from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
 import { Step1LabTestInformation } from '@/types/application';
+
+import { InfoItem } from './info-item';
+import { SectionHeader } from './section-header';
 
 interface Step1Props {
   data: Step1LabTestInformation;

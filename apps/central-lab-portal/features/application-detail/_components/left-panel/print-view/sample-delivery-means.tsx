@@ -1,9 +1,10 @@
 import DisplayCheckboxField from '@/components/application-detail/display-checkbox-field';
-import ApplicationDetail from '@/features/application-detail/_components/application-paper';
 import { cn } from '@/lib/utils';
 import { DeliveryMeans } from '@/types/central-lab-form';
 
-export default function ApplicationDetailSampleDeliveryMeans({
+import ApplicationDetail from '.';
+
+export default function PrintViewSampleDeliveryMeans({
   deliveryMeans,
   deliveryMeansOther,
 }: {

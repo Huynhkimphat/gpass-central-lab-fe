@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+import { DEFAULT_EMOJI_KEYS } from '../../_hooks/use-github-emojis';
 import {
   ACCEPTED_IMAGE_EXTENSIONS,
   ACCEPTED_IMAGE_TYPES,
@@ -15,7 +16,6 @@ import {
   MAX_COMMENT_LENGTH,
 } from '../../config';
 import { EMOJI_MAP } from '../../emojis';
-import { DEFAULT_EMOJI_KEYS } from '../../hooks/use-github-emojis';
 import type { PendingAttachment } from '../../types/comment';
 import { CommentAttachments } from './comment-attachments';
 

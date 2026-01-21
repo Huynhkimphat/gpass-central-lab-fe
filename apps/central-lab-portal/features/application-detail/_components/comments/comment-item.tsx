@@ -6,7 +6,7 @@ import { formatDistanceToNow } from 'date-fns';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
-import { renderContentWithEmojis, useGitHubEmojis } from '../../hooks/use-github-emojis';
+import { renderContentWithEmojis, useGitHubEmojis } from '../../_hooks/use-github-emojis';
 import { Comment } from '../../types/comment';
 
 interface CommentItemProps {

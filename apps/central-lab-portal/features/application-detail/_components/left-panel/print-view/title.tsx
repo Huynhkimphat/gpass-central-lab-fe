@@ -1,4 +1,4 @@
-export default function ApplicationDetailTitle() {
+export default function PrintViewTitle() {
   return (
     <div className='text-center mb-6 relative'>
       <h2 className='text-2xl font-bold uppercase underline'>

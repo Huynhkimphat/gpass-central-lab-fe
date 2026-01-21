@@ -136,7 +136,7 @@ type AsyncComponentProps = {
  */
 async function TotalApplicationAsync({ apiParams }: AsyncComponentProps) {
   const data = await getApplicationPortal(apiParams);
-  return <TotalApplication value={data.pagination.total} />;
+  return <TotalApplication value={data.pagination?.total} />;
 }
 
 /**
@@ -144,7 +144,7 @@ async function TotalApplicationAsync({ apiParams }: AsyncComponentProps) {
  */
 async function StatusChartAsync({ apiParams }: AsyncComponentProps) {
   const data = await getApplicationPortal(apiParams);
-  const statusData = getStatusCounts(data.data);
+  const statusData = getStatusCounts(data.data ?? []);
   return <StatusChart data={statusData} />;
 }
 
@@ -153,7 +153,7 @@ async function StatusChartAsync({ apiParams }: AsyncComponentProps) {
  */
 async function BranchChartAsync({ apiParams }: AsyncComponentProps) {
   const data = await getApplicationPortal(apiParams);
-  const branchData = getBranchCounts(data.data);
+  const branchData = getBranchCounts(data.data ?? []);
   return <TotalBranchChart data={branchData} />;
 }
 
@@ -168,11 +168,11 @@ async function PortalTableAsync({
 
   return (
     <PortalTable
-      data={data.data}
+      data={data.data ?? []}
       query={query}
-      total={data.pagination.total}
-      page={data.pagination.page}
-      pageSize={data.pagination.pageSize}
+      total={data.pagination?.total}
+      page={data.pagination?.page}
+      pageSize={data.pagination?.pageSize}
     />
   );
 }

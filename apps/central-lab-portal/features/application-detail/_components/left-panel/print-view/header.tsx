@@ -1,6 +1,6 @@
 import Image from '@/components/image';
 
-export default function ApplicationDetailHeader() {
+export default function PrintViewHeader() {
   return (
     <div className='flex justify-between items-start border-b pb-4 mb-4'>
       <div className='flex gap-4'>

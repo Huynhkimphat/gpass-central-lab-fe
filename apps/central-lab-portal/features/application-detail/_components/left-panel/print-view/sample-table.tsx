@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import type { SampleListItem } from '@/types/application';
 
-export default function ApplicationDetailSampleTable({
+export default function PrintViewSampleTable({
   sampleList = [],
 }: {
   sampleList?: SampleListItem[];

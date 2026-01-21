@@ -27,7 +27,7 @@ export function CommentSectionClient({
 }: CommentSectionClientProps) {
   // Sort initial comments to ensure consistent order (oldest first)
   const sortedInitialComments = useMemo(
-    () => sortCommentsAscending(initialComments),
+    () => sortCommentsAscending(initialComments ?? []),
     [initialComments]
   );
 

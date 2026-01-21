@@ -74,7 +74,7 @@ const BranchItem = ({ branch, isSelected }: { branch: Branch; isSelected: boolea
   );
 };
 
-export default function ApplicationDetailBranches({
+export default function PrintViewBranches({
   selectedBranch,
 }: {
   selectedBranch: string;
