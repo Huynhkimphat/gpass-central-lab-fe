@@ -13,7 +13,7 @@ interface PostProps {
 
 export function Post({ post, className }: PostProps) {
   return (
-    <div className={cn('rounded-lg bg-white shadow-sm', className)}>
+    <div className={className}>
       <PostHeader post={post} />
 
       <PostContent content={post.content} />

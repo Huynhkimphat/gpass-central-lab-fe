@@ -35,13 +35,9 @@ export function CommentHeader({ user }: CommentHeaderProps) {
             className='h-full w-full object-cover'
           />
         </Button>
-        <Button
-          onClick={openDialog}
-          className='text-md font-semibold text-gray-900 transition-opacity'
-          variant='ghost'
-        >
-          {displayName}
-        </Button>
+        <div className='flex flex-col'>
+          <span className='text-base font-semibold text-gray-900'>{displayName}</span>
+        </div>
       </div>
 
       <Button

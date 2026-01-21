@@ -13,9 +13,7 @@ interface CommentProps {
 
 export function Comment({ comment, className }: CommentProps) {
   return (
-    <div
-      className={cn('flex flex-col space-y-3 border-b pb-4 last:border-b-0', className)}
-    >
+    <div className={cn('flex flex-col space-y-3', className)}>
       <CommentHeader user={comment.user} />
 
       <CommentContent comment={comment} />
