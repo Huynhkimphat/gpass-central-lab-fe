@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
+import { ApplicationDetailContent } from '@/features/application-detail/_components/layout/application-detail-content';
 import { getApplicationById } from '@/features/application-detail/actions/detail';
-import { ApplicationDetailContent } from '@/features/application-detail/components/layout/application-detail-content';
 
 async function ApplicationDetailLoader({ id }: { id: string }) {
   const application = await getApplicationById(id);

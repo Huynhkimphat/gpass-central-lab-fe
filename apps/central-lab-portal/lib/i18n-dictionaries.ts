@@ -9,10 +9,9 @@
  * - Use getDictionary(locale) for a specific locale
  * - Use getAllDictionaries() for client-side hydration
  */
-import type { Dictionary, Locale } from './i18n';
-
 import enMessages from '../messages/en.json';
 import thMessages from '../messages/th.json';
+import type { Dictionary, Locale } from './i18n';
 
 /**
  * Type-safe dictionary map with all locales
