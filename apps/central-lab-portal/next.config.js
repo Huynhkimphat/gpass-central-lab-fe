@@ -39,6 +39,11 @@ const nextConfig = {
         hostname: 'directus-egap-asset.dt-staging.vnsilicon.cloud',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'https://dt-dev.vnsilicon.cloud',
+        pathname: '/**',
+      },
     ],
     qualities: [50, 75, 100], // nextjs 16 by default set to 75 only
   },
@@ -83,6 +88,12 @@ const nextConfig = {
   devIndicators: { position: 'bottom-right' },
   reactCompiler: {
     compilationMode: 'annotation',
+  },
+  experimental: {
+    serverActions: {
+      // allowedOrigins: ['my-proxy.com', '*.my-proxy.com'],
+      bodySizeLimit: '5mb',
+    },
   },
 };
 

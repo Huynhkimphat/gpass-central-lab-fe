@@ -13,6 +13,7 @@ import type {
   CommentsApiResponse,
   CreateCommentApiResponse,
   CreateCommentPayload,
+  UploadFileApiResponse,
 } from '../types/comment';
 
 /**
@@ -45,7 +46,7 @@ export async function getComments(applicationId: string) {
 
 async function getCommentsCached(applicationId: string) {
   'use cache';
-  cacheLife('seconds');
+  cacheLife('minutes');
 
   const config = getConfig();
   const url = apiCentralLab(`/test-comment/${applicationId}`, 'v1');
@@ -81,6 +82,8 @@ export async function createComment(payload: CreateCommentPayload) {
     logLabel: 'CreateComment',
   });
 
+  console.log('createComment', payload);
+  console.log('reponse', response);
   if (!response) {
     throw new Error('Failed to create comment');
   }
@@ -102,4 +105,37 @@ export async function createComment(payload: CreateCommentPayload) {
 export async function revalidateComments(applicationId: string) {
   'use server';
   revalidateTag(`${COMMENT_CACHE_TAG}-${applicationId}`, { expire: 0 });
+}
+
+/**
+ * Upload a file for comment attachment
+ * @param formData - FormData containing the file
+ * @returns The uploaded file ID
+ */
+export async function uploadCommentFile(formData: FormData): Promise<string> {
+  // const ctx = await getCookieContext();
+  // const config = getConfig();
+  const url = `https://egap.dt-dev.vnsilicon.cloud/files`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    // headers: {
+    //   Authorization: `Bearer ${ctx.accessToken}`,
+    //   'X-app-language': ctx.locale,
+    // },
+    body: formData,
+  });
+
+  console.log('reponse', response);
+  if (!response.ok) {
+    throw new Error(`Failed to upload file: ${response.statusText}`);
+  }
+
+  const result: UploadFileApiResponse = await response.json();
+
+  if (!result.data?.id) {
+    throw new Error('Failed to get file ID from upload response');
+  }
+
+  return result.data.id;
 }

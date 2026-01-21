@@ -28,7 +28,7 @@ export interface CommentsApiResponse {
   message: string;
   msgCode: string;
   pagination: PaginationData;
-  data: Comment[];
+  data: CommentApiItem[];
   reqId: string;
 }
 
@@ -67,5 +67,29 @@ export interface CreateCommentApiResponse {
   message: string;
   msgCode: string;
   data: CommentApiItem;
+  reqId: string;
+}
+
+// File upload response from /s3-proxy/files
+export interface UploadFileData {
+  id: string;
+  filenameDisk: string;
+  filenameDownload: string;
+  filesize: string;
+  type: string;
+  title: string;
+  width?: number;
+  height?: number;
+  storage: string;
+  uploadedBy: string;
+  uploadedOn: string;
+  createdOn: string;
+  modifiedOn: string;
+}
+
+export interface UploadFileApiResponse {
+  message: string;
+  msgCode: string;
+  data: UploadFileData;
   reqId: string;
 }

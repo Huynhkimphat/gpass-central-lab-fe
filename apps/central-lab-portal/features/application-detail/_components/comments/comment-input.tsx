@@ -163,7 +163,7 @@ function DropZoneOverlay() {
 export function CommentInput({
   onSubmit,
   isSubmitting,
-  placeholder = 'Add your comment here... (type : for emoji)',
+  placeholder = 'Add your comment here...',
 }: CommentInputProps) {
   const [content, setContent] = useState('');
   const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
@@ -200,7 +200,11 @@ export function CommentInput({
     emojiAutocomplete.handleInputChange(newValue, cursorPosition);
   };
 
-  const handleEmojiSelect = (emoji: { name: string; char: string; keywords: string[] }) => {
+  const handleEmojiSelect = (emoji: {
+    name: string;
+    char: string;
+    keywords: string[];
+  }) => {
     const newContent = emojiAutocomplete.selectEmoji(emoji, content);
     if (newContent !== null) {
       setContent(newContent);
@@ -294,7 +298,10 @@ export function CommentInput({
 
   return (
     <div
-      className='relative rounded-lg border bg-background transition-shadow focus-within:ring-2 focus-within:ring-ring/50'
+      className={cn(
+        'relative rounded-lg border bg-background shadow-2xl transform transition-shadow',
+        'focus-within:ring-3 focus-within:ring-ring/50'
+      )}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}
       onDragOver={handleDragOver}
@@ -320,7 +327,7 @@ export function CommentInput({
           placeholder={placeholder}
           maxLength={MAX_COMMENT_LENGTH}
           disabled={isSubmitting}
-          rows={3}
+          rows={2}
           className='w-full resize-none bg-transparent text-sm placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50'
         />
       </div>

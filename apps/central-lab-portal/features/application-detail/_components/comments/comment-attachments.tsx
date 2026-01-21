@@ -25,37 +25,37 @@ export function CommentAttachments({ attachments, onRemove }: CommentAttachments
   }
 
   return (
-    <div className="flex flex-wrap gap-2 p-2 border-b">
+    <div className='flex flex-wrap gap-2 p-2 border-b'>
       {attachments.map((attachment) => (
         <div
           key={attachment.id}
-          className="relative group rounded-lg overflow-hidden border bg-muted/30"
+          className='relative group rounded-lg overflow-hidden border bg-muted/30'
         >
           {attachment.preview ? (
-            <div className="relative w-20 h-20">
+            <div className='relative w-20 h-20'>
               <Image
                 src={attachment.preview}
                 alt={attachment.file.name}
                 fill
-                className="object-cover"
+                className='object-cover'
               />
             </div>
           ) : (
-            <div className="px-3 py-2 text-xs max-w-[150px]">
-              <span className="font-medium truncate block">{attachment.file.name}</span>
-              <span className="text-muted-foreground">
+            <div className='px-3 py-2 text-xs max-w-[150px]'>
+              <span className='font-medium truncate block'>{attachment.file.name}</span>
+              <span className='text-muted-foreground'>
                 {formatFileSize(attachment.file.size)}
               </span>
             </div>
           )}
           <Button
-            type="button"
-            variant="destructive"
-            size="icon-xs"
-            className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity"
+            type='button'
+            variant='destructive'
+            size='icon-xs'
+            className='absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity'
             onClick={() => onRemove(attachment.id)}
           >
-            <X className="h-3 w-3" />
+            <X className='h-3 w-3' />
           </Button>
         </div>
       ))}
