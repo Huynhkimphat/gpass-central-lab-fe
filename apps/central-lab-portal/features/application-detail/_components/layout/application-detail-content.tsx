@@ -15,6 +15,7 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { Switch } from '@/components/ui/switch';
+import { ApplicationTimeline } from '@/features/application-detail/_components/application-timeline';
 import { PrintViewContent } from '@/features/application-detail/_components/layout/print-view-content';
 import { WizardViewContent } from '@/features/application-detail/_components/layout/wizard-view-content';
 import { getStatusConfig } from '@/features/application/config';
@@ -89,7 +90,7 @@ export function ApplicationDetailContent({
         </div>
       </ResizablePanel>
 
-      <div className='px-1 h-full'>
+      <div className='px-3 h-full'>
         <ResizableHandle withHandle={!isMobile} className='h-full' />
       </div>
 
@@ -156,6 +157,15 @@ export function ApplicationDetailContent({
                 Submit Test Result
               </Button>
             </div>
+          </CardContent>
+        </Card>
+
+        <Card size='sm' className='mt-6'>
+          <CardHeader>
+            <CardTitle className='text-xl'>Application Timeline</CardTitle>
+          </CardHeader>
+          <CardContent className='space-y-4'>
+            <ApplicationTimeline />
           </CardContent>
         </Card>
       </ResizablePanel>
