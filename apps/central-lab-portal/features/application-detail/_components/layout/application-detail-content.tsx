@@ -7,7 +7,13 @@ import { Send } from 'lucide-react';
 import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import {
   ResizableHandle,
@@ -15,6 +21,7 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { Switch } from '@/components/ui/switch';
+import { ApplicationTimeline } from '@/features/application-detail/_components/application-timeline';
 import { PrintViewContent } from '@/features/application-detail/_components/layout/print-view-content';
 import { WizardViewContent } from '@/features/application-detail/_components/layout/wizard-view-content';
 import { getStatusConfig } from '@/features/application/config';
@@ -89,7 +96,7 @@ export function ApplicationDetailContent({
         </div>
       </ResizablePanel>
 
-      <div className='px-1 h-full'>
+      <div className='px-3 h-full'>
         <ResizableHandle withHandle={!isMobile} className='h-full' />
       </div>
 
@@ -156,6 +163,19 @@ export function ApplicationDetailContent({
                 Submit Test Result
               </Button>
             </div>
+          </CardContent>
+        </Card>
+
+        <Card size='sm' className='mt-6'>
+          <CardHeader>
+            <CardTitle className='text-xl'>Application Timeline</CardTitle>
+            <CardDescription className='text-lg text-card-foreground font-semibold'>
+              <span className='text-xl font-bold mr-1'>#</span>
+              {application.number}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className='space-y-4'>
+            <ApplicationTimeline />
           </CardContent>
         </Card>
       </ResizablePanel>
