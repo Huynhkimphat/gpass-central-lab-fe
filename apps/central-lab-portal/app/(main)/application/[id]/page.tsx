@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
+import { CommentSection } from '@/features/application-detail/_components/comments';
 import { ApplicationDetailContent } from '@/features/application-detail/_components/layout/application-detail-content';
 import { getApplicationById } from '@/features/application-detail/actions/detail';
 
@@ -11,7 +12,12 @@ async function ApplicationDetailLoader({ id }: { id: string }) {
     return null;
   }
 
-  return <ApplicationDetailContent application={application.data} />;
+  return (
+    <ApplicationDetailContent
+      application={application.data}
+      commentSection={<CommentSection applicationId={id} />}
+    />
+  );
 }
 
 export default async function ApplicationDetailPage({

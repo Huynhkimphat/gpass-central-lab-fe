@@ -15,7 +15,6 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { Switch } from '@/components/ui/switch';
-import { CommentSection } from '@/features/application-detail/_components/comments';
 import { PrintViewContent } from '@/features/application-detail/_components/layout/print-view-content';
 import { WizardViewContent } from '@/features/application-detail/_components/layout/wizard-view-content';
 import { getStatusConfig } from '@/features/application/config';
@@ -25,11 +24,15 @@ import { useIsMobile } from '@/hooks/use-mobile';
 
 interface ApplicationDetailContentProps {
   application: ApplicationData;
+  commentSection?: React.ReactNode;
 }
 
 const DEFAULT_VALUE = '--';
 
-export function ApplicationDetailContent({ application }: ApplicationDetailContentProps) {
+export function ApplicationDetailContent({
+  application,
+  commentSection,
+}: ApplicationDetailContentProps) {
   const { formatDate } = useFormatDate();
   const isMobile = useIsMobile();
   const [viewMode, setViewMode] = useState<'wizard' | 'print'>('print');
@@ -82,7 +85,7 @@ export function ApplicationDetailContent({ application }: ApplicationDetailConte
           </Card>
 
           {/* Comment Section */}
-          <CommentSection applicationId={application.id} />
+          {commentSection}
         </div>
       </ResizablePanel>
 

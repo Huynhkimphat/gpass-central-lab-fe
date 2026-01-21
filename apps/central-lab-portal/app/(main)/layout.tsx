@@ -18,7 +18,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
     <SidebarProvider>
       <AppSidebar user={user} />
       <SidebarInset>
-        <header className='sticky top-0 z-10 bg-background flex h-12 shrink-0 items-center gap-2 justify-between border-b'>
+        <header className='sticky top-0 z-50 bg-background flex h-12 shrink-0 items-center gap-2 justify-between border-b'>
           <div className='flex items-center gap-2 px-4'>
             <SidebarToggle className='md:hidden' />
             <PathBreadcrumbs />
