@@ -54,11 +54,11 @@ export function Step1({ data }: Step1Props) {
                   value={data.taxCompanyAddress}
                   className='md:col-span-2'
                 />
-                <div className='bg-blue-50/60 border border-blue-100/80 rounded-xl p-4 flex gap-4 items-center'>
+                <div className='bg-primary/10 border border-primary/20 rounded-xl p-4 flex gap-4 items-center'>
                   <div className='bg-white p-1.5 rounded-full shadow-sm'>
-                    <Info className='size-4 text-blue-500 shrink-0' />
+                    <Info className='size-4 text-primary-500 shrink-0' />
                   </div>
-                  <p className='text-[13px] text-blue-700 font-semibold leading-snug'>
+                  <p className='text-[13px] text-primary-700 font-semibold leading-snug'>
                     Invoice will be generated upon test completion
                   </p>
                 </div>

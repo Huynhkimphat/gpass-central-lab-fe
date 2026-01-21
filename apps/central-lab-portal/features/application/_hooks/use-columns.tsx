@@ -61,7 +61,7 @@ export function useColumns() {
         <DataTableColumnHeader column={column} title='Application ID' />
       ),
       cell: ({ row }) => (
-        <div className='font-medium text-sm text-[#2563EB] cursor-pointer'>
+        <div className='font-medium text-sm text-primary cursor-pointer'>
           {row.getValue('number')}
         </div>
       ),
