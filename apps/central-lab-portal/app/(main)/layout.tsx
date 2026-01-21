@@ -17,18 +17,18 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
   return (
     <SidebarProvider>
       <AppSidebar user={user} />
-      <SidebarInset>
-        <header className='sticky top-0 z-50 bg-background flex h-12 shrink-0 items-center gap-2 justify-between border-b'>
-          <div className='flex items-center gap-2 px-4'>
+      <SidebarInset className='bg-accent'>
+        <header className='sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border/50 bg-background/80 backdrop-blur-sm px-4'>
+          <div className='flex items-center gap-3'>
             <SidebarToggle className='md:hidden' />
             <PathBreadcrumbs />
           </div>
-          <div className='flex items-center gap-3 px-4'>
+          <div className='flex items-center gap-3'>
             <Notifications />
           </div>
         </header>
 
-        <main className='flex flex-1 flex-col gap-4 p-4 pb-6 min-w-0'>{children}</main>
+        <main className='flex flex-1 flex-col gap-4 p-6 min-w-0'>{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

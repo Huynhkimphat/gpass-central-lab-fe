@@ -69,19 +69,14 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
     });
   };
 
-  const getInitials = (name: string) => {
-    return name
-      .split(' ')
-      .map((word) => word[0])
-      .join('')
-      .toUpperCase()
-      .slice(0, 2);
+  const getInitial = (name: string) => {
+    return name.charAt(0).toUpperCase();
   };
 
   const userName =
     user?.name || (user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User');
   const userEmail = user?.email || 'user@example.com';
-  const userInitials = getInitials(userName);
+  const userInitial = getInitial(userName);
 
   return (
     <SidebarFooter className='border-t border-sidebar-border'>
@@ -98,19 +93,19 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
             >
               <Avatar className='size-8 rounded-lg'>
                 <AvatarImage src={user?.avatar} alt={userName} />
-                <AvatarFallback className='rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white text-xs font-medium'>
-                  {userInitials}
+                <AvatarFallback className='rounded-lg bg-sidebar-primary text-sidebar-primary-foreground text-sm font-semibold'>
+                  {userInitial}
                 </AvatarFallback>
               </Avatar>
               {!isCollapsed && (
                 <>
                   <div className='grid flex-1 text-left text-sm leading-tight'>
                     <span className='truncate font-semibold'>{userName}</span>
-                    <span className='truncate text-xs text-muted-foreground'>
+                    <span className='truncate text-xs text-sidebar-foreground/60'>
                       {userEmail}
                     </span>
                   </div>
-                  <ChevronsUpDown className='ml-auto size-4 text-muted-foreground' />
+                  <ChevronsUpDown className='ml-auto size-4 text-sidebar-foreground/50' />
                 </>
               )}
             </DropdownMenuTrigger>
@@ -123,15 +118,15 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               {/* User Info Header */}
               <DropdownMenuGroup>
                 <DropdownMenuLabel className='p-0 font-normal'>
-                  <div className='flex items-center gap-2 px-2 py-2'>
-                    <Avatar className='size-10 rounded-lg'>
+                  <div className='flex items-center gap-3 px-2 py-2.5'>
+                    <Avatar className='size-10 rounded-lg ring-2 ring-primary/20'>
                       <AvatarImage src={user?.avatar} alt={userName} />
-                      <AvatarFallback className='rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white text-sm font-medium'>
-                        {userInitials}
+                      <AvatarFallback className='rounded-lg bg-primary text-primary-foreground text-base font-semibold'>
+                        {userInitial}
                       </AvatarFallback>
                     </Avatar>
-                    <div className='grid flex-1 text-left text-sm leading-tight'>
-                      <span className='truncate font-semibold'>{userName}</span>
+                    <div className='grid flex-1 text-left leading-tight'>
+                      <span className='truncate font-semibold text-sm'>{userName}</span>
                       <span className='truncate text-xs text-muted-foreground'>
                         {userEmail}
                       </span>

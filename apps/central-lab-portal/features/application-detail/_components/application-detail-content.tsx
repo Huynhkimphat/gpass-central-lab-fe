@@ -44,7 +44,7 @@ export function ApplicationDetailContent({
         defaultSize={isMobile ? 100 : 70}
         minSize={isMobile ? 0 : 50}
         maxSize={isMobile ? 100 : 80}
-        className={isMobile ? '' : 'pr-2'}
+        className={isMobile ? '' : 'pr-1'}
       >
         <div className='flex flex-col gap-4 h-full'>
           <Card size='sm'>
@@ -84,7 +84,7 @@ export function ApplicationDetailContent({
         defaultSize={isMobile ? 100 : 30}
         minSize={isMobile ? 0 : 30}
         maxSize={isMobile ? 100 : 50}
-        className={isMobile ? 'pt-6' : 'pl-2'}
+        className={isMobile ? 'pt-6' : 'pl-1'}
       >
         <ApplicationDetailView application={application} />
         <ApplicationTimeline application={application} />
