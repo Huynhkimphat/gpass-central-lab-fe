@@ -27,8 +27,8 @@ export function CommentItem({ comment }: CommentItemProps) {
   return (
     <div className='flex gap-3 py-3'>
       <Avatar size='default'>
-        {comment.user ? (
-          <AvatarImage src={comment.user.avatar} alt={comment.user.name} />
+        {comment?.userAvatar ? (
+          <AvatarImage src={comment.userAvatar} alt={comment.userName} />
         ) : null}
         <AvatarFallback>{getInitials('user name')}</AvatarFallback>
       </Avatar>
@@ -43,17 +43,17 @@ export function CommentItem({ comment }: CommentItemProps) {
           {comment.content}
         </p>
 
-        {comment.files?.length > 0 && (
+        {comment.attachments?.length > 0 && (
           <div className='mt-2 flex flex-wrap gap-2'>
-            {comment.files.map((attachment) => (
+            {comment.attachments.map((attachment) => (
               <div
-                key={attachment.fileId}
+                key={attachment.id}
                 className='relative rounded-lg overflow-hidden border bg-muted/30'
               >
-                {attachment.type.startsWith('image/') ?? (
+                {attachment.fileType.startsWith('image/') ?? (
                   <Image
-                    src={attachment.fileId}
-                    alt={attachment.fileId}
+                    src={attachment.fileUrl}
+                    alt={attachment.fileName}
                     width={200}
                     height={150}
                     className='object-cover max-w-[200px] max-h-[150px]'

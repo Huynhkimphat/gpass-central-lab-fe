@@ -8,7 +8,7 @@ export interface CommentFile {
   type: string;
 }
 
-export interface Comment {
+export interface CommentApiItem {
   id: string;
   applicationId: string;
   content: string;
@@ -33,16 +33,16 @@ export interface CommentsApiResponse {
 }
 
 // Transformed types for UI
-// export interface Comment {
-//   id: string;
-//   applicationId: string;
-//   userId: string;
-//   userName: string;
-//   userAvatar?: string;
-//   content: string;
-//   attachments: Attachment[];
-//   createdAt: string;
-// }
+export interface Comment {
+  id: string;
+  applicationId: string;
+  userId: string;
+  userName: string;
+  userAvatar?: string;
+  content: string;
+  attachments: Attachment[];
+  createdAt: string;
+}
 
 export interface Attachment {
   id: string;
@@ -66,6 +66,6 @@ export interface CreateCommentPayload {
 export interface CreateCommentApiResponse {
   message: string;
   msgCode: string;
-  data: Comment;
+  data: CommentApiItem;
   reqId: string;
 }
