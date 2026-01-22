@@ -96,15 +96,18 @@
   /* Radius */
   --radius: 0.625rem;
 
-  /* Sidebar - Premium dark green theme */
-  --sidebar: oklch(0.25 0.05 128);
-  --sidebar-foreground: oklch(0.95 0.01 128);
-  --sidebar-primary: oklch(0.72 0.18 55);
-  --sidebar-primary-foreground: oklch(0.15 0.02 128);
-  --sidebar-accent: oklch(0.32 0.06 128);
-  --sidebar-accent-foreground: oklch(0.95 0.01 128);
-  --sidebar-border: oklch(0.35 0.04 128);
-  --sidebar-ring: oklch(0.72 0.18 55);
+  /* Sidebar - Light background with Dark Green brand text */
+  --sidebar: oklch(0.99 0.005 128); /* Near white with a hint of sage */
+  --sidebar-foreground: oklch(0.35 0.12 128); /* The "Central Lab" Dark Green */
+
+  --sidebar-primary: oklch(0.56 0.16 128); /* Central Lab Olive (for active icons/tabs) */
+  --sidebar-primary-foreground: oklch(1 0 0); /* Pure white text on active backgrounds */
+
+  --sidebar-accent: oklch(0.94 0.03 128); /* Soft green hover highlight */
+  --sidebar-accent-foreground: oklch(0.35 0.12 128); /* Keep text dark green on hover */
+
+  --sidebar-border: oklch(0.92 0.02 128); /* Very faint border to keep it clean */
+  --sidebar-ring: oklch(0.56 0.16 128);
 }
 
 .dark {
