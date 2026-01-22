@@ -2,11 +2,11 @@ import { redirect } from 'next/navigation';
 
 import { getCurrentUser } from './actions/auth';
 
-export default async function CentralLabPage() {
+export default async function RootPage() {
   const user = await getCurrentUser();
   if (!user) {
-    redirect('/central-lab/login');
+    redirect('/login');
   }
 
-  redirect('/central-lab/application');
+  redirect('/application');
 }

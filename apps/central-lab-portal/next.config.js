@@ -23,8 +23,8 @@ const nextConfig = {
   // images: {
   //   unoptimized: true,
   // },
-  // assetPrefix: '/central-lab',
-  // basePath: '/central-lab',
+  assetPrefix: '/central-lab',
+  basePath: '/central-lab',
   cacheComponents: true,
   typedRoutes: true,
   images: {
@@ -47,23 +47,23 @@ const nextConfig = {
     ],
     qualities: [50, 75, 100], // nextjs 16 by default set to 75 only
   },
-  // async rewrites() {
-  //   return {
-  //     beforeFiles: [
-  //       {
-  //         source: '/central-lab',
-  //         destination: '/404',
-  //       },
-  //     ],
-  //     afterFiles: [
-  //       {
-  //         source: '/',
-  //         destination: '/central-lab',
-  //       },
-  //     ],
-  //     fallback: [],
-  //   };
-  // },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/central-lab',
+          destination: '/404',
+        },
+      ],
+      afterFiles: [
+        {
+          source: '/',
+          destination: '/central-lab',
+        },
+      ],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {
