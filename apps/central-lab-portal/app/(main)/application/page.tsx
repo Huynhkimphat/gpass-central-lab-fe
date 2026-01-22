@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 
-import { getCurrentUser } from '@/app/actions/auth';
 import { Card, CardContent } from '@/components/ui/card';
 import { TotalBranchChart } from '@/features/application/_components/charts/branch';
 import { TotalApplication } from '@/features/application/_components/charts/total-application';
@@ -13,10 +12,8 @@ import PortalSummary from '@/features/application/_components/portal-summary';
 import { PortalTable } from '@/features/application/_components/portal-table';
 import { getApplicationPortal } from '@/features/application/actions/application';
 import {
-  ApplicationApiRequestParam,
   ApplicationData,
   ApplicationPageProps,
-  ApplicationSearchParams,
   ApplicationStatus,
 } from '@/features/application/type';
 import {
@@ -75,41 +72,25 @@ function getStatusCounts(data: ApplicationData[]): StatusChartData[] {
     .map(([status, count]) => ({ status, count }));
 }
 
-export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
-  // Check authentication before rendering
-  await getCurrentUser();
-
-  const params = await searchParams;
-
-  /**
-   * For page that have init default params
-   *
-   * Only apply defaults if NO params exist at all (first visit)
-   * Otherwise, use exactly what's in the URL
-   */
-  const isFirstVisit = Object.keys(params).length === 0;
-  const finalParams = isFirstVisit
-    ? { ...params, fromDate: getDefaultFromDate(), toDate: getDefaultToDate() }
-    : params;
-  // END
-
-  const query = parseSearchParams(finalParams);
-  const apiParams = toApiParams(query);
-
+/**
+ * Application page - returns synchronous shell immediately
+ * All async data fetching happens inside Suspense boundaries
+ */
+export default function ApplicationPage({ searchParams }: ApplicationPageProps) {
   return (
     <div className='flex flex-col gap-4 h-full overflow-hidden'>
       {/* Summary Charts - Each with independent Suspense boundary */}
       <PortalSummary>
         <Suspense fallback={<TotalApplicationSkeleton />}>
-          <TotalApplicationAsync apiParams={apiParams} />
+          <TotalApplicationAsync searchParams={searchParams} />
         </Suspense>
 
         <Suspense fallback={<StatusChartSkeleton />}>
-          <StatusChartAsync apiParams={apiParams} />
+          <StatusChartAsync searchParams={searchParams} />
         </Suspense>
 
         <Suspense fallback={<BranchChartSkeleton />}>
-          <BranchChartAsync apiParams={apiParams} />
+          <BranchChartAsync searchParams={searchParams} />
         </Suspense>
       </PortalSummary>
 
@@ -119,7 +100,7 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
           <PortalFiltersDefault />
 
           <Suspense fallback={<TableSkeleton />}>
-            <PortalTableAsync apiParams={apiParams} query={query} />
+            <PortalTableAsync searchParams={searchParams} />
           </Suspense>
         </CardContent>
       </Card>
@@ -128,51 +109,70 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
 }
 
 type AsyncComponentProps = {
-  apiParams: Partial<ApplicationApiRequestParam>;
+  searchParams: ApplicationPageProps['searchParams'];
 };
+
+/**
+ * Helper to parse search params and convert to API params
+ */
+async function getApiParams(searchParams: ApplicationPageProps['searchParams']) {
+  const params = await searchParams;
+
+  // Only apply defaults if NO params exist at all (first visit)
+  const isFirstVisit = Object.keys(params).length === 0;
+  const finalParams = isFirstVisit
+    ? { ...params, fromDate: getDefaultFromDate(), toDate: getDefaultToDate() }
+    : params;
+
+  const query = parseSearchParams(finalParams);
+  const apiParams = toApiParams(query);
+
+  return { query, apiParams };
+}
 
 /**
  * Async component that fetches and displays total application count
  */
-async function TotalApplicationAsync({ apiParams }: AsyncComponentProps) {
+async function TotalApplicationAsync({ searchParams }: AsyncComponentProps) {
+  const { apiParams } = await getApiParams(searchParams);
   const data = await getApplicationPortal(apiParams);
-  return <TotalApplication value={data.pagination.total} />;
+  return <TotalApplication value={data.pagination?.total} />;
 }
 
 /**
  * Async component that fetches and displays status distribution chart
  */
-async function StatusChartAsync({ apiParams }: AsyncComponentProps) {
+async function StatusChartAsync({ searchParams }: AsyncComponentProps) {
+  const { apiParams } = await getApiParams(searchParams);
   const data = await getApplicationPortal(apiParams);
-  const statusData = getStatusCounts(data.data);
+  const statusData = getStatusCounts(data.data ?? []);
   return <StatusChart data={statusData} />;
 }
 
 /**
  * Async component that fetches and displays branch chart
  */
-async function BranchChartAsync({ apiParams }: AsyncComponentProps) {
+async function BranchChartAsync({ searchParams }: AsyncComponentProps) {
+  const { apiParams } = await getApiParams(searchParams);
   const data = await getApplicationPortal(apiParams);
-  const branchData = getBranchCounts(data.data);
+  const branchData = getBranchCounts(data.data ?? []);
   return <TotalBranchChart data={branchData} />;
 }
 
 /**
  * Async component that fetches and displays the portal table
  */
-async function PortalTableAsync({
-  apiParams,
-  query,
-}: AsyncComponentProps & { query: Partial<ApplicationSearchParams> }) {
+async function PortalTableAsync({ searchParams }: AsyncComponentProps) {
+  const { query, apiParams } = await getApiParams(searchParams);
   const data = await getApplicationPortal(apiParams);
 
   return (
     <PortalTable
-      data={data.data}
+      data={data.data ?? []}
       query={query}
-      total={data.pagination.total}
-      page={data.pagination.page}
-      pageSize={data.pagination.pageSize}
+      total={data.pagination?.total}
+      page={data.pagination?.page}
+      pageSize={data.pagination?.pageSize}
     />
   );
 }

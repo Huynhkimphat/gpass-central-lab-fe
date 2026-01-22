@@ -102,7 +102,7 @@ export function AppSidebarMenu() {
       <SidebarGroup className='flex-1'>
         <SidebarGroupLabel
           className={cn(
-            'text-xs font-medium text-muted-foreground uppercase tracking-wider',
+            'text-xs font-light text-muted-foreground uppercase tracking-wider',
             isCollapsed && 'sr-only'
           )}
         >

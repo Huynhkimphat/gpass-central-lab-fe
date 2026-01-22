@@ -1,7 +1,7 @@
-import { Step1 } from '@/features/application-detail/_components/steps-detail/step1';
-import { Step2 } from '@/features/application-detail/_components/steps-detail/step2';
-import { Step3 } from '@/features/application-detail/_components/steps-detail/step3';
-import { Step4 } from '@/features/application-detail/_components/steps-detail/step4';
+import { Step1 } from './step1';
+import { Step2 } from './step2';
+import { Step3 } from './step3';
+import { Step4 } from './step4';
 import { ApplicationContent } from '@/types/application';
 
 export const WizardViewContent = ({

@@ -27,7 +27,7 @@ const rowSpanClasses: Record<number, string> = {
   10: 'row-span-10',
 };
 
-export default function ApplicationDetailSection({
+export default function PrintViewSection({
   title,
   children,
   className,

@@ -5,7 +5,7 @@ const BlackEmptyLine = () => {
   return <div className='border-b border-black w-10 h-4' />;
 };
 
-export default function ApplicationDetailFooter({
+export default function PrintViewFooter({
   sendBy,
   tel,
 }: {

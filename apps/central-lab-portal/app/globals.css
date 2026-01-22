@@ -49,72 +49,121 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Background & Foreground */
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.28 0.01 30);
+
+  /* Card - Clean white with subtle warmth */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.6144 0.16677 150.6148);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.82 0.1 155);
-  --chart-2: oklch(0.66 0.18 152);
-  --chart-3: oklch(0.58 0.21 150);
-  --chart-4: oklch(0.5 0.2 148);
-  --chart-5: oklch(0.44 0.17 145);
+  --card-foreground: oklch(0.28 0.01 30);
+
+  /* Popover */
+  --popover: oklch(0.995 0 0);
+  --popover-foreground: oklch(0.28 0.01 30);
+
+  /* Primary - Central Lab Olive Green #558E0A */
+  --primary: oklch(0.56 0.16 128);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Secondary - Orange accent #FF800A for stunning contrast */
+  --secondary: oklch(0.72 0.18 55);
+  --secondary-foreground: oklch(0.99 0 0);
+
+  /* Muted - Soft gray with warmth */
+  --muted: oklch(0.95 0.005 90);
+  --muted-foreground: oklch(0.45 0.01 30);
+
+  /* Accent - Light sage green for backgrounds #F5F8F0 */
+  --accent: oklch(0.97 0.015 128);
+  --accent-foreground: oklch(0.28 0.01 30);
+
+  /* Destructive - Vivid red */
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  /* Border & Input - Subtle green tint */
+  --border: oklch(0.88 0.01 128);
+  --input: oklch(0.92 0.01 128);
+  --ring: oklch(0.56 0.16 128);
+
+  /* Chart colors - Vibrant Central Lab palette */
+  --chart-1: oklch(0.56 0.16 128);
+  --chart-2: oklch(0.65 0.14 128);
+  --chart-3: oklch(0.72 0.18 55);
+  --chart-4: oklch(0.55 0.12 200);
+  --chart-5: oklch(0.6 0.18 25);
+
+  /* Radius */
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Sidebar - Light background with Dark Green brand text */
+  --sidebar: oklch(0.99 0.005 128); /* Near white with a hint of sage */
+  --sidebar-foreground: oklch(0.35 0.12 128); /* The "Central Lab" Dark Green */
+
+  --sidebar-primary: oklch(0.56 0.16 128); /* Central Lab Olive (for active icons/tabs) */
+  --sidebar-primary-foreground: oklch(1 0 0); /* Pure white text on active backgrounds */
+
+  --sidebar-accent: oklch(0.94 0.03 128); /* Soft green hover highlight */
+  --sidebar-accent-foreground: oklch(0.35 0.12 128); /* Keep text dark green on hover */
+
+  --sidebar-border: oklch(0.92 0.02 128); /* Very faint border to keep it clean */
+  --sidebar-ring: oklch(0.56 0.16 128);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.87 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Background & Foreground */
+  --background: oklch(0.16 0.02 128);
+  --foreground: oklch(0.92 0.01 128);
+
+  /* Card - Dark with green undertone */
+  --card: oklch(0.2 0.02 128);
+  --card-foreground: oklch(0.92 0.01 128);
+
+  /* Popover */
+  --popover: oklch(0.22 0.02 128);
+  --popover-foreground: oklch(0.92 0.01 128);
+
+  /* Primary - Brighter green for dark mode */
+  --primary: oklch(0.62 0.16 128);
+  --primary-foreground: oklch(0.15 0.02 128);
+
+  /* Secondary - Vibrant orange */
+  --secondary: oklch(0.75 0.18 55);
+  --secondary-foreground: oklch(0.15 0.02 55);
+
+  /* Muted */
+  --muted: oklch(0.25 0.02 128);
+  --muted-foreground: oklch(0.65 0.01 128);
+
+  /* Accent */
+  --accent: oklch(0.28 0.04 128);
+  --accent-foreground: oklch(0.92 0.01 128);
+
+  /* Destructive */
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.95 0 0);
+
+  /* Border & Input */
+  --border: oklch(0.35 0.03 128);
+  --input: oklch(0.3 0.03 128);
+  --ring: oklch(0.62 0.16 128);
+
+  /* Chart colors - Vibrant for dark mode */
+  --chart-1: oklch(0.62 0.16 128);
+  --chart-2: oklch(0.7 0.14 128);
+  --chart-3: oklch(0.75 0.18 55);
+  --chart-4: oklch(0.6 0.12 200);
+  --chart-5: oklch(0.65 0.18 25);
+
+  /* Sidebar - Deep green theme */
+  --sidebar: oklch(0.18 0.03 128);
+  --sidebar-foreground: oklch(0.92 0.01 128);
+  --sidebar-primary: oklch(0.75 0.18 55);
+  --sidebar-primary-foreground: oklch(0.15 0.02 128);
+  --sidebar-accent: oklch(0.25 0.04 128);
+  --sidebar-accent-foreground: oklch(0.92 0.01 128);
+  --sidebar-border: oklch(0.3 0.03 128);
+  --sidebar-ring: oklch(0.75 0.18 55);
 }
 
 @layer base {
@@ -125,3 +174,16 @@
     @apply bg-background text-foreground w-full h-dvh overflow-y-auto;
   }
 }
+
+/* --color-yellow-green-50: #f5faeb;
+--color-yellow-green-100: #e9f3d4;
+--color-yellow-green-200: #d4e8ae;
+--color-yellow-green-300: #c2de90;
+--color-yellow-green-400: #9cc655;
+--color-yellow-green-500: #7eab37;
+--color-yellow-green-600: #618828;
+--color-yellow-green-700: #4a6823;
+--color-yellow-green-800: #3d5420;
+--color-yellow-green-900: #35481f;
+--color-yellow-green-950: #1a270c;
+ */

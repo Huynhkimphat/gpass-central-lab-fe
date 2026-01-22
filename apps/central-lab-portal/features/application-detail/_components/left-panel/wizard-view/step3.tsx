@@ -1,14 +1,15 @@
 import { Settings2, UserCheck } from 'lucide-react';
 
 import { Card, CardContent } from '@/components/ui/card';
-import { InfoItem } from '@/features/application-detail/_components/steps-detail/info-item';
-import { SectionHeader } from '@/features/application-detail/_components/steps-detail/section-header';
 import {
   paymentOptions,
   testMethodOptions,
 } from '@/features/application-submit-form/form-options';
 import { getDisplayNameFromOptions } from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
 import { Step3Option, Step4SummaryAndSubmit } from '@/types/application';
+
+import { InfoItem } from './info-item';
+import { SectionHeader } from './section-header';
 
 interface Step3Props {
   data: Step3Option;

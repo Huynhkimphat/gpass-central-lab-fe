@@ -1,6 +1,5 @@
 import DisplayCheckboxField from '@/components/application-detail/display-checkbox-field';
 import DisplayTextField from '@/components/application-detail/display-text-field';
-import ApplicationDetail from '@/features/application-detail/_components/application-paper';
 import { cn } from '@/lib/utils';
 import type { ApplicationContent } from '@/types/application';
 import {
@@ -15,6 +14,8 @@ import {
   TestMethod,
 } from '@/types/central-lab-form';
 
+import PrintView from './_components/left-panel/print-view';
+
 export default function Index({
   data,
   className,
@@ -22,21 +23,21 @@ export default function Index({
   data: ApplicationContent;
   className?: string;
 }) {
-  const step1 = data.step1LabTestInformation;
-  const step2 = data.step2Sample;
-  const step3 = data.step3Option;
-  const step4 = data.step4SummaryAndSubmit;
+  const step1 = data?.step1LabTestInformation;
+  const step2 = data?.step2Sample;
+  const step3 = data?.step3Option;
+  const step4 = data?.step4SummaryAndSubmit;
 
   return (
     <div id='printable-form' className='w-fit mx-auto'>
-      <ApplicationDetail className={className}>
-        <ApplicationDetail.Header />
-        <ApplicationDetail.Title />
-        <ApplicationDetail.Branches selectedBranch={step1?.centralLabBranch} />
+      <PrintView className={className}>
+        <PrintView.Header />
+        <PrintView.Title />
+        <PrintView.Branches selectedBranch={step1?.centralLabBranch} />
 
-        <ApplicationDetail.InfoGrid>
+        <PrintView.InfoGrid>
           {/* Row 1-6: Report Info & Delivery */}
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='ชื่อบริษัทและที่อยู่ที่ระบุในใบรายงานผล / Company name and address for Test report'
             colSpan={9}
             rowSpan={6}
@@ -67,9 +68,9 @@ export default function Index({
               />
               <div className='border-b border-black border-dotted h-4 w-full' />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='ผลฉบับจริง / Original TR Transfer'
             colSpan={3}
             rowSpan={6}
@@ -102,10 +103,10 @@ export default function Index({
                 </div>
               </div>
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
           {/* Row 7-10: Invoice & Notifications & Price Quote */}
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='ชื่อบริษัทและที่อยู่ที่ระบุในใบกำกับภาษี / Company name and address for Tax invoice'
             colSpan={9}
             rowSpan={3}
@@ -125,13 +126,9 @@ export default function Index({
             <div className='pdf-text-underline min-h-4 mt-2'>
               {step1?.taxCompanyAddress}
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
-            title='การแจ้งผลทดสอบ / TR Inform'
-            colSpan={3}
-            rowSpan={2}
-          >
+          <PrintView.Section title='การแจ้งผลทดสอบ / TR Inform' colSpan={3} rowSpan={2}>
             <div
               className={cn(
                 'grid grid-cols-2 gap-x-2 gap-y-1 mt-1',
@@ -152,13 +149,9 @@ export default function Index({
                 className='col-span-2'
               />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
-            title='อ้างอิงราคาจาก / Price Quote'
-            colSpan={3}
-            rowSpan={2}
-          >
+          <PrintView.Section title='อ้างอิงราคาจาก / Price Quote' colSpan={3} rowSpan={2}>
             <div
               className={cn(
                 'flex items-baseline gap-1',
@@ -168,10 +161,10 @@ export default function Index({
               <span>Quotation no.:</span>
               <span className='flex-1 border-b border-black border-dotted'></span>
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
           {/* Row 11-20: Contact Person, Objective, Sale, More Info */}
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='ผู้ติดต่อ / Contact person :'
             colSpan={3}
             rowSpan={10}
@@ -202,13 +195,9 @@ export default function Index({
               <div className='border-b border-black border-dotted h-3 mt-1' />
               <div className='border-b border-black border-dotted h-3 mt-1' />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
-            title='วัตถุประสงค์ / Objective :'
-            colSpan={6}
-            rowSpan={4}
-          >
+          <PrintView.Section title='วัตถุประสงค์ / Objective :' colSpan={6} rowSpan={4}>
             <div
               className={cn(
                 'grid grid-cols-2 gap-x-4 gap-y-1',
@@ -258,9 +247,9 @@ export default function Index({
                 )}
               </div>
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='เจ้าหน้าที่งานขายที่ติดต่อ / Contact Person (Sale)'
             colSpan={3}
             rowSpan={3}
@@ -274,9 +263,9 @@ export default function Index({
               <span>Name:</span>
               <span className='flex-1 border-b border-black border-dotted'></span>
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='ข้อมูลเพิ่มเติม / More information :'
             colSpan={9}
             rowSpan={6}
@@ -310,14 +299,10 @@ export default function Index({
                 label='ค่าความไม่แน่นอนของผลทดสอบ (คิดค่าธรรมเนียม) / The measurement uncertainty (Charge)'
               />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
           {/* Row 21-24: Logistics Details */}
-          <ApplicationDetail.Section
-            title='การชำระเงิน / Payment :'
-            colSpan={3}
-            rowSpan={4}
-          >
+          <PrintView.Section title='การชำระเงิน / Payment :' colSpan={3} rowSpan={4}>
             <div
               className={cn(
                 'grid grid-cols-2 gap-1',
@@ -346,9 +331,9 @@ export default function Index({
                 className='col-span-2'
               />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='ตัวอย่าง / ภาชนะที่ส่งทดสอบ : Sample / Container after tested'
             colSpan={5}
             rowSpan={4}
@@ -373,9 +358,9 @@ export default function Index({
                 label='ไม่รับคืน / No return'
               />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='อุณหภูมิขณะรับตัวอย่าง / Temperature at Sample Received :'
             colSpan={4}
             rowSpan={4}
@@ -398,19 +383,19 @@ export default function Index({
                 label='แช่แข็ง / Frozen'
               />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
           {/* Row 25-26: Sample Delivery Means */}
-          <ApplicationDetail.SampleDeliveryMeans
+          <PrintView.SampleDeliveryMeans
             deliveryMeans={step2?.sampleDeliveryMeans}
             deliveryMeansOther={step2?.sampleDeliveryMeansOther}
           />
 
           {/* Row 6: Sample Table */}
-          <ApplicationDetail.SampleTable sampleList={step2?.sampleList} />
+          <PrintView.SampleTable sampleList={step2?.sampleList} />
 
           {/* Row 7: Method & Remark & Totals */}
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='วิธีการทดสอบ / Test method :'
             colSpan={9}
             rowSpan={1}
@@ -431,9 +416,9 @@ export default function Index({
                 label='วิธีของลูกค้า / Customer method (โปรดระบุ)'
               />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section title='' colSpan={3} rowSpan={3} className='p-0'>
+          <PrintView.Section title='' colSpan={3} rowSpan={3} className='p-0'>
             <div
               className={cn(
                 'grid grid-cols-[1fr,auto] h-full',
@@ -452,9 +437,9 @@ export default function Index({
                 </div>
               </div>
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
-          <ApplicationDetail.Section
+          <PrintView.Section
             title='หมายเหตุ/Remark :'
             colSpan={9}
             rowSpan={2}
@@ -465,16 +450,13 @@ export default function Index({
               <div className='border-b border-black border-dotted w-full py-1' />
               <div className='border-b border-black border-dotted w-full py-1' />
             </div>
-          </ApplicationDetail.Section>
+          </PrintView.Section>
 
           {/* Row 8: Footer */}
-          <ApplicationDetail.Footer
-            sendBy={step4?.sendBy}
-            tel={step1?.contactPersonTel}
-          />
-        </ApplicationDetail.InfoGrid>
-        <ApplicationDetail.DocumentNumber />
-      </ApplicationDetail>
+          <PrintView.Footer sendBy={step4?.sendBy} tel={step1?.contactPersonTel} />
+        </PrintView.InfoGrid>
+        <PrintView.DocumentNumber />
+      </PrintView>
     </div>
   );
 }
