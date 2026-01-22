@@ -28,7 +28,7 @@ import {
   StatusChartSkeleton,
   TableSkeleton,
   TotalApplicationSkeleton,
-} from '../../../features/application/_components/application-skeletons';
+} from '../../../../features/application/_components/application-skeletons';
 
 /**
  * Aggregate branch counts from application data

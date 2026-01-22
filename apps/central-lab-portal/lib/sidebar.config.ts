@@ -24,7 +24,7 @@ export const sidebarNavigationItems: NavigationItem[] = [
   // },
   {
     title: 'Applications',
-    href: '/application',
+    href: '/central-lab/application',
     icon: IconPackage,
   },
   // {
@@ -75,27 +75,27 @@ export const sidebarNavigationItems: NavigationItem[] = [
   // },
   {
     title: 'Users',
-    href: '/profile',
+    href: '/central-lab/profile',
     icon: IconUsers,
   },
   {
     title: 'Settings',
-    href: '/settings',
+    href: '/central-lab/settings',
     icon: IconSettings,
     children: [
       {
         title: 'General',
-        href: '/settings/general',
+        href: '/central-lab/settings/general',
         icon: IconSettings,
       },
       {
         title: 'Security',
-        href: '/settings/security',
+        href: '/central-lab/settings/security',
         icon: IconSettings,
       },
       {
         title: 'Notifications',
-        href: '/settings/notifications',
+        href: '/central-lab/settings/notifications',
         icon: IconSettings,
       },
     ],
@@ -105,10 +105,10 @@ export const sidebarNavigationItems: NavigationItem[] = [
 export const userMenuItems = [
   {
     title: 'Profile',
-    href: '/profile',
+    href: '/central-lab/profile',
   },
   {
     title: 'Logout',
-    href: '/logout',
+    href: '/central-lab/logout',
   },
 ];

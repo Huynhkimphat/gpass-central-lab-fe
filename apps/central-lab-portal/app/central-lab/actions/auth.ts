@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidateTag } from 'next/cache';
+import { refresh, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 
@@ -16,7 +16,7 @@ export const logout = async function () {
   await clearAuthCookies();
   // Revalidate user cache
   revalidateTag('user-me', { expire: 0 });
-  redirect('/login');
+  redirect('/central-lab');
 };
 
 /**
@@ -38,7 +38,7 @@ export const getCurrentUser = cache(async (): Promise<User> => {
   let user: User | null;
   if (!token) {
     console.debug('No auth token, redirecting to login');
-    redirect('/login');
+    redirect('/central-lab/login');
   }
 
   // For development: use dummy user

@@ -26,7 +26,7 @@ export function PortalTable({ data, total, page, pageSize, query }: PortalTableP
   const { navigate } = useNavigation();
 
   const handleRowClick = (row: ApplicationData) => {
-    navigate(`/application/${row.id}`, {}, true);
+    navigate(`/central-lab/application/${row.id}`, {}, true);
   };
 
   // Calculate pagination for server-side
