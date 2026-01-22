@@ -18,7 +18,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
   return (
     <SidebarProvider>
       <AppSidebar user={undefined} />
-      <SidebarInset className='bg-neutral-50'>
+      <SidebarInset className='bg-neutral-50 dark:bg-neutral-800'>
         <header className='sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border/50 bg-background/80 backdrop-blur-sm px-4'>
           <div className='flex items-center gap-3'>
             <SidebarToggle className='md:hidden' />
