@@ -44,7 +44,6 @@ export function CommentItem({ comment }: CommentItemProps) {
         <p className='text-sm text-foreground whitespace-pre-wrap break-words'>
           {renderContentWithEmojis(comment.content, emojis)}
         </p>
-
         {comment.attachments?.length > 0 && (
           <div className='mt-2 flex flex-wrap gap-2'>
             {comment.attachments.map((attachment) => (
@@ -52,15 +51,13 @@ export function CommentItem({ comment }: CommentItemProps) {
                 key={attachment.id}
                 className='relative rounded-lg overflow-hidden border bg-muted/30'
               >
-                {attachment.fileType.startsWith('image/') ?? (
-                  <Image
-                    src={attachment.fileUrl}
-                    alt={attachment.fileName}
-                    width={200}
-                    height={150}
-                    className='object-cover max-w-[200px] max-h-[150px]'
-                  />
-                )}
+                <Image
+                  src={attachment.fileUrl}
+                  alt={attachment.fileName}
+                  width={200}
+                  height={150}
+                  className='object-cover max-w-[200px] max-h-[150px]'
+                />
               </div>
             ))}
           </div>

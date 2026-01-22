@@ -15,7 +15,6 @@ interface CommentSectionProps {
 async function CommentSectionContent({ applicationId }: { applicationId: string }) {
   const response = await getComments(applicationId);
   const comments = response.data;
-  console.log('comments', JSON.stringify(comments, null, 2));
 
   return (
     <CommentSectionClient applicationId={applicationId} initialComments={comments} />

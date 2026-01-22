@@ -30,7 +30,7 @@ function transformComment(item: CommentApiItem, assetDomain: string): Comment {
     attachments: item?.files?.map((file) => ({
       id: file.fileId,
       fileName: file.filenameDownload,
-      fileUrl: `${assetDomain}/assets/${file.fileId}`,
+      fileUrl: `${assetDomain}/${file.filenameDisk}`,
       fileType: file.type,
     })),
     createdAt: item.createdAt,
@@ -117,7 +117,7 @@ export async function uploadCommentFile(formData: FormData): Promise<string> {
   const config = getConfig();
   // const url = `${config.assetDomain}/files`;
 
-  const url = `https://egap.dt-dev.vnsilicon.cloud/files`;
+  const url = `https://dt-dev.vnsilicon.cloud/api/s3-proxy/files`;
 
   console.log('formData', formData);
   // custom

@@ -3,7 +3,7 @@ import { PaginationData } from '@/types/common';
 // API Response types (after camelCase transformation)
 export interface CommentFile {
   fileId: string;
-  title: string;
+  filenameDisk: string;
   filenameDownload: string;
   type: string;
 }

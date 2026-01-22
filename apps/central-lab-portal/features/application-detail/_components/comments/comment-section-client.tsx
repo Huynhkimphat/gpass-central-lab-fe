@@ -53,23 +53,18 @@ export function CommentSectionClient({
 
       try {
         // Upload files first and get file IDs
-        // let mediaIds: string[] | undefined;
+        let mediaIds: string[] | undefined;
 
-        // if (attachments.length > 0) {
-        //   const uploadPromises = attachments.map(async (attachment) => {
-        //     const formData = new FormData();
-        //     formData.append('file', attachment.file);
-        //     return uploadCommentFile(formData);
-        //   });
+        if (attachments.length > 0) {
+          const uploadPromises = attachments.map(async (attachment) => {
+            const formData = new FormData();
+            formData.append('file', attachment.file);
+            return uploadCommentFile(formData);
+          });
 
-        //   mediaIds = await Promise.all(uploadPromises);
-        // }
+          mediaIds = await Promise.all(uploadPromises);
+        }
 
-        // console.log({
-        //   applicationId,
-        //   content,
-        //   media: mediaIds,
-        // });
         await createComment({
           applicationId,
           content,
