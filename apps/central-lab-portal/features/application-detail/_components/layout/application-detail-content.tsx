@@ -36,6 +36,24 @@ interface ApplicationDetailContentProps {
 
 const DEFAULT_VALUE = '--';
 
+interface DetailListItem {
+  label: string;
+  value?: string | React.ReactNode;
+}
+
+function DetailList({ items }: { items: DetailListItem[] }) {
+  return (
+    <dl className='grid grid-cols-2 gap-x-4 gap-y-3'>
+      {items.map((item) => (
+        <div key={item.label}>
+          <dt className='text-sm text-muted-foreground'>{item.label}</dt>
+          <dd className='text-sm font-medium mt-0.5'>{item.value || DEFAULT_VALUE}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function ApplicationDetailContent({
   application,
   commentSection,
@@ -63,16 +81,16 @@ export function ApplicationDetailContent({
       {/* Left Column - 70% (Initially) */}
       <ResizablePanel
         defaultSize={isMobile ? 100 : 70}
-        minSize={isMobile ? 0 : 70}
+        minSize={isMobile ? 0 : 50}
         maxSize={isMobile ? 100 : 80}
         className={isMobile ? '' : 'pr-2'}
       >
         <div className='flex flex-col gap-4 h-full'>
           <Card size='sm'>
             <CardHeader className='flex flex-row items-center'>
-              <CardTitle className='text-2xl'>{application.number}</CardTitle>
-              <div className='inline-flex items-center ml-auto space-x-2'>
-                <Label htmlFor='view-mode' className='text-sm font-medium'>
+              <CardTitle className='text-lg'>{application.number}</CardTitle>
+              <div className='inline-flex items-center ml-auto gap-2'>
+                <Label htmlFor='view-mode' className='text-sm'>
                   {viewMode === 'wizard' ? 'Wizard View' : 'Print View'}
                 </Label>
                 <Switch
@@ -103,78 +121,53 @@ export function ApplicationDetailContent({
       {/* Right Column - 30% (Initially) */}
       <ResizablePanel
         defaultSize={isMobile ? 100 : 30}
-        minSize={isMobile ? 0 : 20}
-        maxSize={isMobile ? 100 : 30}
+        minSize={isMobile ? 0 : 30}
+        maxSize={isMobile ? 100 : 50}
         className={isMobile ? 'pt-6' : 'pl-2'}
       >
         <Card size='sm'>
-          <CardHeader>
-            <CardTitle className='text-xl'>Application Details</CardTitle>
+          <CardHeader className='pb-3'>
+            <CardTitle>Application Details</CardTitle>
           </CardHeader>
           <CardContent className='space-y-4'>
-            {/* Application ID */}
-            <div className='space-y-1'>
-              <p className='text-base text-muted-foreground'>Application ID</p>
-              <p className='text-base font-semibold'>
-                {application.number || DEFAULT_VALUE}
-              </p>
-            </div>
-
-            {/* Status */}
-            <div className='space-y-1'>
-              <p className='text-base text-muted-foreground'>Status</p>
-              <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>
-            </div>
-
-            {/* Payment ID */}
-            <div className='space-y-1'>
-              <p className='text-base text-muted-foreground'>Payment ID</p>
-              <p className='text-base font-semibold'>
-                {application.paymentId || DEFAULT_VALUE}
-              </p>
-            </div>
-
-            {/* Created By */}
-            <div className='space-y-1'>
-              <p className='text-base text-muted-foreground'>Created By</p>
-              <p className='text-base font-semibold'>
-                {application.userCreated?.firstName || DEFAULT_VALUE}
-              </p>
-            </div>
-
-            {/* Created Date */}
-            <div className='space-y-1'>
-              <p className='text-base text-muted-foreground'>Created Date</p>
-              <p className='text-base font-semibold'>
-                {formatDate(application.createdAt) || DEFAULT_VALUE}
-              </p>
-            </div>
+            <DetailList
+              items={[
+                { label: 'Application ID', value: application.number },
+                {
+                  label: 'Status',
+                  value: <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>,
+                },
+                { label: 'Payment ID', value: application.paymentId },
+                {
+                  label: 'Created By',
+                  value: application.userCreated?.firstName,
+                },
+                {
+                  label: 'Created Date',
+                  value: formatDate(application.createdAt),
+                },
+              ]}
+            />
 
             {/* Action Buttons */}
-            <div className='pt-4 space-y-3'>
-              <DownloadPdfButton />
-
-              <Button
-                onClick={handleSubmitTestResult}
-                className='w-full text-base'
-                variant='default'
-              >
-                <Send className='mr-2 h-5 w-5' />
-                Submit Test Result
+            <div className='flex gap-2 pt-2'>
+              <DownloadPdfButton className='flex-1' />
+              <Button onClick={handleSubmitTestResult} className='flex-1' size='sm'>
+                <Send className='h-4 w-4' />
+                Submit Result
               </Button>
             </div>
           </CardContent>
         </Card>
 
-        <Card size='sm' className='mt-6'>
-          <CardHeader>
-            <CardTitle className='text-xl'>Application Timeline</CardTitle>
-            <CardDescription className='text-lg text-card-foreground font-semibold'>
-              <span className='text-xl font-bold mr-1'>#</span>
-              {application.number}
+        <Card size='sm' className='mt-4'>
+          <CardHeader className='pb-3'>
+            <CardTitle>Application Timeline</CardTitle>
+            <CardDescription className='text-sm font-medium text-foreground'>
+              # {application.number}
             </CardDescription>
           </CardHeader>
-          <CardContent className='space-y-4'>
+          <CardContent>
             <ApplicationTimeline />
           </CardContent>
         </Card>

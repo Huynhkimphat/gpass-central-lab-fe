@@ -126,7 +126,7 @@ const applyHtml2CanvasFixes = (clonedDoc: Document) => {
   clonedDoc.head.appendChild(styleEl);
 };
 
-export default function DownloadPdfButton() {
+export default function DownloadPdfButton({ className }: { className?: string }) {
   const [isGenerating, setIsGenerating] = useState(false);
 
   const handleDownloadPdf = async () => {
@@ -196,8 +196,9 @@ export default function DownloadPdfButton() {
     <Button
       onClick={handleDownloadPdf}
       disabled={isGenerating}
-      className='w-full text-base'
+      className={cn('w-full', className)}
       variant='outline'
+      size='sm'
     >
       {isGenerating ? (
         <>

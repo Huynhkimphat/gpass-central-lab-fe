@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { preloadedDictionaries } from '@/lib/i18n-dictionaries';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
+import QueryClientProvider from '@/providers/query-client-provider';
 
 import './globals.css';
 
@@ -38,11 +39,13 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
             enableSystem
             disableTransitionOnChange
           >
-            <ConfigWrapper>
-              <LocaleWrapper dictionaries={preloadedDictionaries}>
-                {children}
-              </LocaleWrapper>
-            </ConfigWrapper>
+            <QueryClientProvider>
+              <ConfigWrapper>
+                <LocaleWrapper dictionaries={preloadedDictionaries}>
+                  {children}
+                </LocaleWrapper>
+              </ConfigWrapper>
+            </QueryClientProvider>
           </ThemeProvider>
         </Suspense>
       </body>

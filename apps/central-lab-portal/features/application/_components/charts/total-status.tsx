@@ -14,10 +14,13 @@ import {
 import {
   type ChartConfig,
   ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
 
+import { AppStatusConfig } from '../../config';
 import { ApplicationStatus } from '../../type';
 
 export interface StatusChartData {
@@ -25,36 +28,28 @@ export interface StatusChartData {
   count: number;
 }
 
-const STATUS_LABELS: Record<ApplicationStatus, string> = {
-  [ApplicationStatus.NEW]: 'New',
-  [ApplicationStatus.WAITING]: 'Waiting',
-  [ApplicationStatus.PROCESSING]: 'Processing',
-  [ApplicationStatus.COMPLETED]: 'Completed',
-  [ApplicationStatus.CANCELLED]: 'Cancelled',
-};
-
 const chartConfig = {
   count: {
     label: 'Applications',
   },
   [ApplicationStatus.NEW]: {
-    label: STATUS_LABELS[ApplicationStatus.NEW],
+    label: AppStatusConfig[ApplicationStatus.NEW],
     color: 'var(--chart-1)',
   },
-  [ApplicationStatus.WAITING]: {
-    label: STATUS_LABELS[ApplicationStatus.WAITING],
+  [ApplicationStatus.PENDING]: {
+    label: AppStatusConfig[ApplicationStatus.PENDING],
     color: 'var(--chart-2)',
   },
   [ApplicationStatus.PROCESSING]: {
-    label: STATUS_LABELS[ApplicationStatus.PROCESSING],
+    label: AppStatusConfig[ApplicationStatus.PROCESSING],
     color: 'var(--chart-3)',
   },
   [ApplicationStatus.COMPLETED]: {
-    label: STATUS_LABELS[ApplicationStatus.COMPLETED],
+    label: AppStatusConfig[ApplicationStatus.COMPLETED],
     color: 'var(--chart-4)',
   },
   [ApplicationStatus.CANCELLED]: {
-    label: STATUS_LABELS[ApplicationStatus.CANCELLED],
+    label: AppStatusConfig[ApplicationStatus.CANCELLED],
     color: 'var(--chart-5)',
   },
 } satisfies ChartConfig;
@@ -80,9 +75,9 @@ export function StatusChart({ data }: { data: StatusChartData[] }) {
       <CardContent className='flex-1 min-h-0 pt-0 pb-1'>
         <ChartContainer
           config={chartConfig}
-          className='mx-auto aspect-square h-full max-h-[150px]'
+          className='mx-auto aspect-square h-full max-h-[180px]'
         >
-          <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+          <PieChart>
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
             <Pie
               data={chartData}
@@ -122,6 +117,10 @@ export function StatusChart({ data }: { data: StatusChartData[] }) {
                 }}
               />
             </Pie>
+            <ChartLegend
+              content={<ChartLegendContent nameKey='status' payload={[]} verticalAlign='bottom' />}
+              className='-translate-y-2 flex-wrap gap-2 *:basis-1/4 *:justify-center'
+            />
           </PieChart>
         </ChartContainer>
       </CardContent>

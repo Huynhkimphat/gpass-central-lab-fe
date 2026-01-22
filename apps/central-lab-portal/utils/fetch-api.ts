@@ -140,9 +140,12 @@ export async function fetchApi<T>(
     url = queryString ? `${path}?${queryString}` : path;
   }
 
-  // Prepare headers
+  // Check if body is FormData (for file uploads)
+  const isFormData = body instanceof FormData;
+
+  // Prepare headers - don't set Content-Type for FormData (browser sets it with boundary)
   const headers: HeadersInit = {
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     Authorization: `Bearer ${accessToken}`,
     'X-app-language': locale,
     'X-source-channel': process.env.NEXT_PUBLIC_BASE_PATH || '',
@@ -166,7 +169,12 @@ export async function fetchApi<T>(
 
   // Transform and add body if present
   if (body) {
-    requestOptions.body = JSON.stringify(transformRequest ? toSnake(body) : body);
+    if (isFormData) {
+      // For FormData, pass directly without transformation
+      requestOptions.body = body as FormData;
+    } else {
+      requestOptions.body = JSON.stringify(transformRequest ? toSnake(body) : body);
+    }
   }
 
   // Log request start time

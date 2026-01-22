@@ -114,28 +114,26 @@ export async function revalidateComments(applicationId: string) {
  */
 export async function uploadCommentFile(formData: FormData): Promise<string> {
   // const ctx = await getCookieContext();
-  // const config = getConfig();
+  const config = getConfig();
+  // const url = `${config.assetDomain}/files`;
+
   const url = `https://egap.dt-dev.vnsilicon.cloud/files`;
 
-  const response = await fetch(url, {
+  console.log('formData', formData);
+  // custom
+  const response = await fetchApi<UploadFileApiResponse>(url, {
+    // ...ctx,
     method: 'POST',
-    // headers: {
-    //   Authorization: `Bearer ${ctx.accessToken}`,
-    //   'X-app-language': ctx.locale,
-    // },
     body: formData,
+    accessToken: config.token,
+    transformRequest: false, // Don't transform FormData
+    logLabel: 'UploadCommentFile',
   });
 
-  console.log('reponse', response);
-  if (!response.ok) {
-    throw new Error(`Failed to upload file: ${response.statusText}`);
-  }
-
-  const result: UploadFileApiResponse = await response.json();
-
-  if (!result.data?.id) {
+  console.log('response', response);
+  if (!response.data?.id) {
     throw new Error('Failed to get file ID from upload response');
   }
 
-  return result.data.id;
+  return response.data.id;
 }

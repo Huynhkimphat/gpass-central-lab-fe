@@ -65,6 +65,11 @@ export function CommentSectionClient({
           mediaIds = await Promise.all(uploadPromises);
         }
 
+        console.log({
+          applicationId,
+          content,
+          media: mediaIds,
+        });
         await createComment({
           applicationId,
           content,
@@ -80,9 +85,13 @@ export function CommentSectionClient({
   };
 
   return (
-    <>
-      <CommentList comments={optimisticComments} />
-      <CommentInput onSubmit={handleSubmitComment} isSubmitting={isPending} />
-    </>
+    <div className='flex h-full flex-col'>
+      <div className='min-h-0 flex-1'>
+        <CommentList comments={optimisticComments} />
+      </div>
+      <div className='shrink-0 pt-4'>
+        <CommentInput onSubmit={handleSubmitComment} isSubmitting={isPending} />
+      </div>
+    </div>
   );
 }

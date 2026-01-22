@@ -1,7 +1,5 @@
 import {
-  IconCalendar,
   IconCheck,
-  IconFileSpark,
   IconPackages,
   IconProgress,
   IconTir,
@@ -14,40 +12,43 @@ import { cn } from '@/lib/utils';
 const data = [
   {
     title: 'Waiting for payment',
-    date: '2025-03-01 at 10:15 AM',
+    date: '2025-03-01',
+    time: '10:15 AM',
     icon: IconWallet,
     completed: true,
   },
   {
     title: 'New',
-    date: '2025-03-01 at 02:14 PM',
-    icon: IconFileSpark,
+    date: '2025-03-01',
+    time: '02:14 PM',
+    icon: IconTir,
     completed: true,
   },
   {
     title: 'Processing',
-    date: '2025-04-01 at 09:58 AM',
+    date: '2025-04-01',
+    time: '09:58 AM',
     icon: IconProgress,
     completed: true,
   },
   {
     title: 'Waiting for sample',
-    date: '2025-04-01 at 09:58 AM',
+    date: '2025-04-01',
+    time: '09:58 AM',
     icon: IconTir,
     completed: true,
-    isSub: true,
   },
-
   {
     title: 'Sample received',
-    date: '2025-10-01 at 04:43 PM',
+    date: '2025-10-01',
+    time: '04:43 PM',
     icon: IconPackages,
     completed: false,
-    isSub: true,
   },
   {
     title: 'Completed',
-    date: '2025-15-01 at 05:12 PM',
+    date: '2025-15-01',
+    time: '05:12 PM',
     icon: IconCheck,
     completed: false,
   },
@@ -55,55 +56,50 @@ const data = [
 
 export function ApplicationTimeline() {
   return (
-    <div className='max-w-(--breakpoint-sm) mx-auto py-2 px-6'>
-      <div className='relative ml-4'>
-        {data.map(({ date, title, icon: Icon, completed, isSub }, index) => (
-          <div
-            key={index}
-            className={cn('relative pl-10 pb-8 last:pb-0', isSub && 'pb-8 ml-px')}
-          >
-            {/* Timeline line segment */}
-            {index < data.length - 1 && (
-              <div
-                className={cn(
-                  'absolute left-0 bottom-0 border-l-2 border-dashed',
-                  isSub ? 'top-6' : 'top-12',
-                  data[index + 1].completed ? 'border-primary' : 'border-muted'
-                )}
-              />
-            )}
-
-            {/* Timeline Icon */}
+    <div className='relative'>
+      {data.map(({ date, time, title, icon: Icon, completed }, index) => (
+        <div key={index} className='relative flex items-start gap-3 pb-6 last:pb-0'>
+          {/* Timeline line */}
+          {index < data.length - 1 && (
             <div
               className={cn(
-                'absolute left-px -translate-x-1/2 flex items-center justify-center rounded-full ring-8 ring-background',
-                isSub ? 'size-8' : 'size-12',
-                completed
-                  ? 'bg-primary/10 border-2 border-primary/80 text-primary hover:bg-primary/20'
-                  : 'bg-accent text-muted-foreground'
+                'absolute left-3.75 top-8 bottom-0 w-0.5 border-l-2 border-dashed',
+                data[index + 1].completed
+                  ? 'border-primary'
+                  : 'border-muted-foreground/30'
               )}
-            >
-              <Icon className={cn(isSub ? 'size-4' : 'size-6')} />
-            </div>
+            />
+          )}
 
-            {/* Content */}
-            <div className={cn('pt-2 sm:pt-1 space-y-3', isSub && 'pt-0.5 space-y-1')}>
+          {/* Icon */}
+          <div
+            className={cn(
+              'relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full',
+              completed
+                ? 'bg-primary/10 text-primary ring-2 ring-primary/50'
+                : 'bg-muted text-muted-foreground'
+            )}
+          >
+            <Icon className='size-4' />
+          </div>
+
+          {/* Content */}
+          <div className='flex flex-1 items-start justify-between pt-1'>
+            <div className='space-y-0.5'>
+              <p className='text-sm text-muted-foreground'>{date}</p>
               <p
                 className={cn(
-                  'font-semibold tracking-[-0.01em]',
-                  isSub ? 'text-base' : 'text-xl'
+                  'text-sm font-semibold',
+                  completed ? 'text-foreground' : 'text-muted-foreground'
                 )}
               >
                 {title}
               </p>
-              <div className='flex items-center gap-2 mt-2 text-base text-muted-foreground'>
-                <IconCalendar className='h-4 w-4' />
-                <span>{date}</span>
-              </div>
             </div>
+            <span className='text-sm text-muted-foreground'>{time}</span>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }

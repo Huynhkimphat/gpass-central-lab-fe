@@ -32,5 +32,6 @@ export function getConfig(): AppConfig {
       experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
     },
     isLocalDev: toBool(process.env.GPASS_IS_LOCAL_DEV),
+    token: String(process.env.DUMMY_ACCESS_TOKEN),
   };
 }

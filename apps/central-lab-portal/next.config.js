@@ -2,10 +2,10 @@ import path from 'node:path';
 
 // https://nextjs.org/docs/app/guides/content-security-policy#without-nonces
 const cspHeader = `
-    default-src 'self';
+    default-src 'self' https://api.github.com/emojis;
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data:;
+    img-src 'self' blob: data: https://github.githubassets.com;
     font-src 'self';
     object-src 'none';
     base-uri 'self';
@@ -43,6 +43,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'https://dt-dev.vnsilicon.cloud',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'github.githubassets.com',
+        pathname: '/images/**',
       },
     ],
     qualities: [50, 75, 100], // nextjs 16 by default set to 75 only
