@@ -4,7 +4,12 @@ export default function PrintViewHeader() {
   return (
     <div className='flex justify-between items-start border-b pb-4 mb-4'>
       <div className='flex gap-4'>
-        <Image src='/central-lab-logo.png' alt='Logo' width={92} height={92} />
+        <Image
+          src='/central-lab/central-lab-logo.png'
+          alt='Logo'
+          width={92}
+          height={92}
+        />
         <div className='leading-tight'>
           <h1 className='text-xl font-bold'>
             บริษัท ห้องปฏิบัติการกลาง (ประเทศไทย) จำกัด
