@@ -54,7 +54,7 @@ export async function loginAction(
       });
 
       // Redirect to central-lab home page
-      redirect('/central-lab/application');
+      redirect('/application');
     }
     // END dummy
 

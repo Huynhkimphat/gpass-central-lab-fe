@@ -1,12 +1,11 @@
-import Image from '@/components/image';
+import Image from 'next/image';
 
 export default function PrintViewHeader() {
   return (
     <div className='flex justify-between items-start border-b pb-4 mb-4'>
       <div className='flex gap-4'>
         <Image
-          internalAsset
-          src={`/assets/central-lab-logo.png`}
+          src='/central-lab/central-lab-logo.png'
           alt='Logo'
           width={92}
           height={92}

@@ -16,7 +16,7 @@ export const logout = async function () {
   await clearAuthCookies();
   // Revalidate user cache
   revalidateTag('user-me', { expire: 0 });
-  redirect('/central-lab');
+  redirect('/login');
 };
 
 /**
@@ -38,7 +38,7 @@ export const getCurrentUser = cache(async (): Promise<User> => {
   let user: User | null;
   if (!token) {
     console.debug('No auth token, redirecting to login');
-    redirect('/central-lab/login');
+    redirect('/login');
   }
 
   // For development: use dummy user
