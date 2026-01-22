@@ -8,9 +8,8 @@ export default function ApplicationDetailLayout({ children }: React.PropsWithChi
   const { setOpen } = useSidebar();
 
   useEffect(() => {
-    // Close sidebar by default on application detail page
     setOpen(false);
-  }, [setOpen]);
+  }, []);
 
   return <>{children}</>;
 }

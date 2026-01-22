@@ -200,7 +200,6 @@ export async function fetchApi<T>(
       throw new Error(`HTTP ${response.status}: ${response.statusText} - ${url}`);
     }
 
-    // Parse response
     const result = await response.json();
 
     // Transform response to camelCase if enabled
@@ -210,7 +209,6 @@ export async function fetchApi<T>(
 
     return result as T;
   } catch (error) {
-    // Log error
     if (logRequest) {
       const duration = Date.now() - startTime;
       logHttpRequest(

@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation';
-import React from 'react';
+import React, { Suspense } from 'react';
 
 import { getCurrentUser } from '@/app/actions/auth';
+import { MainContentFallback } from '@/components/app-loading';
 import { AppSidebar } from '@/components/app-sidebar';
 import { Notifications } from '@/components/notifications';
 import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
@@ -16,7 +17,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
 
   return (
     <SidebarProvider>
-      <AppSidebar user={user} />
+      <AppSidebar user={undefined} />
       <SidebarInset className='bg-accent'>
         <header className='sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border/50 bg-background/80 backdrop-blur-sm px-4'>
           <div className='flex items-center gap-3'>
@@ -28,7 +29,9 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
           </div>
         </header>
 
-        <main className='flex flex-1 flex-col gap-4 p-6 min-w-0'>{children}</main>
+        <Suspense fallback={<MainContentFallback />}>
+          <main className='flex flex-1 flex-col gap-4 p-6 min-w-0'>{children}</main>
+        </Suspense>
       </SidebarInset>
     </SidebarProvider>
   );
