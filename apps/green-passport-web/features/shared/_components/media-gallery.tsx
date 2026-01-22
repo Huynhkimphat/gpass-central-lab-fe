@@ -30,6 +30,10 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
           {media.map((item) => {
             const mediaUrl = getMediaUrl(item);
 
+            if (!mediaUrl) {
+              return null;
+            }
+
             return (
               <Button
                 key={item.id}
@@ -53,7 +57,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                   </video>
                 ) : isImage(item) ? (
                   <Image
-                    internalAsset
+                    noHost
                     src={mediaUrl}
                     alt={item.name || `Media ${media.indexOf(item) + 1}`}
                     width={400}
@@ -72,6 +76,10 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
           <div className='flex flex-wrap gap-2'>
             {media.map((item) => {
               const mediaUrl = getMediaUrl(item);
+
+              if (!mediaUrl) {
+                return null;
+              }
 
               return (
                 <Button
@@ -95,7 +103,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                     </video>
                   ) : isImage(item) ? (
                     <Image
-                      internalAsset
+                      noHost
                       src={mediaUrl}
                       alt={item.name || `Media ${media.indexOf(item) + 1}`}
                       width={400}
@@ -119,6 +127,10 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
               {media.map((item) => {
                 const mediaUrl = getMediaUrl(item);
 
+                if (!mediaUrl) {
+                  return null;
+                }
+
                 return (
                   <CarouselItem key={item.id} className='basis-[40%] pl-2'>
                     <Button
@@ -137,7 +149,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                         </video>
                       ) : isImage(item) ? (
                         <Image
-                          internalAsset
+                          noHost
                           src={mediaUrl}
                           alt={item.name || `Media ${media.indexOf(item) + 1}`}
                           width={400}

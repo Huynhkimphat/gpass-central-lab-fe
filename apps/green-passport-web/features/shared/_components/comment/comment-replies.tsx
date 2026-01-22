@@ -4,6 +4,7 @@ import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { Comment } from '../../types';
+import { formatCount } from '../../utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface CommentRepliesProps {
@@ -35,7 +36,7 @@ export function CommentReplies({ comment }: CommentRepliesProps) {
           className='h-4 w-4'
         />
         <span>
-          View all {replyCount} {replyCount === 1 ? 'reply' : 'replies'}
+          View all {formatCount(replyCount)} {replyCount === 1 ? 'reply' : 'replies'}
         </span>
       </Button>
     </div>

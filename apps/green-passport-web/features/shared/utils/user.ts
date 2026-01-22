@@ -8,10 +8,3 @@ export function getUserDisplayName(user: User): string {
     'Anonymous'
   );
 }
-
-export function getAvatarUrl(
-  avatar: string | null | undefined,
-  fallback = '/default-avatar.png'
-): string {
-  return avatar || fallback;
-}

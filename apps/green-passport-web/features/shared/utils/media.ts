@@ -1,6 +1,9 @@
 import { type Media } from '../types';
 
 export function getMediaUrl(media: Media): string {
+  if (!media.host || !media.path) {
+    return '';
+  }
   return `https://${media.host}/${media.path}`;
 }
 export function isVideo(media: Media): boolean {

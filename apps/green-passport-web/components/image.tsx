@@ -19,6 +19,9 @@ const Index: FC<Props> = ({
   ...props
 }) => {
   const [src, setSrc] = useState(() => {
+    if (!srcProp) {
+      return getInternalAssetUrl('/gpass-footer-logo.png');
+    }
     if (internalAsset) {
       return typeof srcProp === 'string' ? getInternalAssetUrl(srcProp) : srcProp;
     }

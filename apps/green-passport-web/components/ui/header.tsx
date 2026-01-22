@@ -20,8 +20,7 @@ export function Header({ className }: SharedHeaderProps) {
             src='/gpass-logo.png'
             alt='Green Passport Logo'
             width={120}
-            height={40}
-            className='h-10 w-auto'
+            height={48}
           />
         </div>
 

@@ -4,6 +4,7 @@ import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { Post } from '../../types';
+import { formatCount } from '../../utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface PostReactionsProps {
@@ -31,7 +32,7 @@ export function PostReactions({ post }: PostReactionsProps) {
           height={20}
           className='h-5 w-5'
         />
-        <span className='text-sm font-medium'>{likeCount || 0}</span>
+        <span className='text-sm font-medium'>{formatCount(likeCount)}</span>
       </Button>
 
       <Button
@@ -48,7 +49,7 @@ export function PostReactions({ post }: PostReactionsProps) {
           height={20}
           className='h-5 w-5'
         />
-        <span className='text-sm font-medium'>{commentCount || 0}</span>
+        <span className='text-sm font-medium'>{formatCount(commentCount)}</span>
       </Button>
 
       <Button

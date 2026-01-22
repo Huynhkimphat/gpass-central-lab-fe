@@ -2,8 +2,6 @@
 
 import { type ReactNode, createContext, useContext, useState } from 'react';
 
-import { useIsMobile } from '@/components/ui/use-mobile';
-
 import { DownloadAppDialog } from './download-app-dialog';
 import { MobileOpenAppDialog } from './mobile-open-app-dialog';
 
@@ -23,12 +21,14 @@ export function useDownloadAppDialog() {
 
 interface DownloadAppDialogProviderProps {
   children: ReactNode;
+  isMobile: boolean;
 }
 
-export function DownloadAppDialogProvider({ children }: DownloadAppDialogProviderProps) {
+export function DownloadAppDialogProvider({
+  children,
+  isMobile,
+}: DownloadAppDialogProviderProps) {
   const [isDownloadDialogOpen, setIsDownloadDialogOpen] = useState(false);
-
-  const isMobile = useIsMobile();
 
   const openDialog = () => {
     setIsDownloadDialogOpen(true);

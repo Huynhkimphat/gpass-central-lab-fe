@@ -1,3 +1,4 @@
 export { formatTimestamp } from './time';
-export { getUserDisplayName, getAvatarUrl } from './user';
+export { getUserDisplayName } from './user';
 export { getMediaUrl, isVideo, isImage, getFirstMediaUrl } from './media';
+export { formatCount } from './number';

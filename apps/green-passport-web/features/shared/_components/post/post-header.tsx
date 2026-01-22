@@ -6,7 +6,7 @@ import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { Post } from '../../types';
-import { formatTimestamp, getAvatarUrl, getUserDisplayName } from '../../utils';
+import { formatTimestamp, getUserDisplayName } from '../../utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface PostHeaderProps {
@@ -16,7 +16,7 @@ interface PostHeaderProps {
 export function PostHeader({ post }: PostHeaderProps) {
   const { openDialog } = useDownloadAppDialog();
   const displayName = getUserDisplayName(post.user);
-  const avatarUrl = getAvatarUrl(post.user.avatar);
+  const avatarUrl = post.user.avatar;
   const timestamp = formatTimestamp(post.createdAt);
   const isVerified = post.user.isKol;
 

@@ -11,7 +11,7 @@ export function PostFooter({ className }: SharedFooterProps) {
   return (
     <footer className={cn('w-full bg-white shadow-lg rounded-lg', className)}>
       <div className='container mx-auto px-4 py-6 md:px-6'>
-        <div className='flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8'>
+        <div className='flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 flex-wrap'>
           <div className='flex-shrink-0'>
             <Image
               internalAsset

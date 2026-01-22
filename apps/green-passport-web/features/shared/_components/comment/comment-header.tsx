@@ -6,7 +6,7 @@ import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { User } from '../../types';
-import { getAvatarUrl, getUserDisplayName } from '../../utils';
+import { getUserDisplayName } from '../../utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface CommentHeaderProps {
@@ -15,7 +15,7 @@ interface CommentHeaderProps {
 
 export function CommentHeader({ user }: CommentHeaderProps) {
   const displayName = getUserDisplayName(user);
-  const avatarUrl = getAvatarUrl(user.avatar);
+  const avatarUrl = user.avatar;
   const { openDialog } = useDownloadAppDialog();
   return (
     <div className='flex items-center justify-between'>

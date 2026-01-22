@@ -4,7 +4,7 @@ import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { Comment } from '../../types';
-import { formatTimestamp } from '../../utils';
+import { formatCount, formatTimestamp } from '../../utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface CommentReactionsProps {
@@ -52,7 +52,7 @@ export function CommentReactions({ comment }: CommentReactionsProps) {
           height={16}
           className='h-4 w-4 text-gray-500'
         />
-        <span className='text-xs text-gray-600'>{likeCount || 0}</span>
+        <span className='text-xs text-gray-600'>{formatCount(likeCount)}</span>
       </Button>
     </div>
   );
