@@ -32,7 +32,7 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
     <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
       <body className='antialiased'>
-        <Suspense fallback={<RootLoadingFallback />}>
+        <Suspense fallback={null}>
           <ThemeProvider
             attribute='class'
             defaultTheme='system'

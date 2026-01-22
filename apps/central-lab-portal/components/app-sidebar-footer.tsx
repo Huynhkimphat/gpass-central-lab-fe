@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
-import { logout } from '@/app/actions/auth';
+import { logout } from '@/app/central-lab/actions/auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,

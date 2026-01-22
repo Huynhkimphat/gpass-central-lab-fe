@@ -1,7 +1,5 @@
-import { redirect } from 'next/navigation';
 import React, { Suspense } from 'react';
 
-import { getCurrentUser } from '@/app/actions/auth';
 import { MainContentFallback } from '@/components/app-loading';
 import { AppSidebar } from '@/components/app-sidebar';
 import { Notifications } from '@/components/notifications';
@@ -10,11 +8,6 @@ import { SidebarToggle } from '@/components/sidebar-toggle';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 export default async function MainLayout({ children }: React.PropsWithChildren) {
-  const user = await getCurrentUser();
-  if (!user) {
-    redirect('/login');
-  }
-
   return (
     <SidebarProvider>
       <AppSidebar user={undefined} />

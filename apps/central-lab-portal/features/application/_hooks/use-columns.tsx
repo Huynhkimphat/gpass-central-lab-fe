@@ -22,7 +22,7 @@ export function useColumns() {
   const { navigate } = useNavigation();
 
   const handleViewClick = (application: ApplicationData) => {
-    navigate(`/application/${application.id}`);
+    navigate(`/central-lab/application/${application.id}`);
   };
 
   const columns = [
