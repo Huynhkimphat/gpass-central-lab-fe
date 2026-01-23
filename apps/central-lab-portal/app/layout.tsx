@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
+import { RootLoadingFallback } from '@/components/app-loading';
 import { ThemeProvider } from '@/components/theme-provider';
 import { preloadedDictionaries } from '@/lib/i18n-dictionaries';
 import ConfigWrapper from '@/providers/config-wrapper';
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
     <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
       <body className='antialiased'>
-        <Suspense fallback={null}>
+        <Suspense fallback={<RootLoadingFallback />}>
           <ThemeProvider
             attribute='class'
             defaultTheme='system'

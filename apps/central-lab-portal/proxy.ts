@@ -1,24 +1,20 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-import { TOKEN_COOKIE_NAME } from './lib/constants';
-
-const basePath = '/central-lab';
+import { getAuthToken } from './lib/auth';
+import { getConfig } from './lib/config';
 
 export async function proxy(request: NextRequest) {
-  const token = request.cookies.get(TOKEN_COOKIE_NAME)?.value;
+  const credentials = await getAuthToken();
   const { pathname } = request.nextUrl;
 
-  const isLoginPage = pathname === `${basePath}/login`;
-  const isProtectedRoute = pathname.startsWith(basePath) && !isLoginPage;
+  const { basePath } = getConfig();
 
-  // Redirect unauthenticated users to login
-  if (!token && isProtectedRoute) {
+  if (!credentials && pathname.startsWith(basePath)) {
     return NextResponse.redirect(new URL(`${basePath}/login`, request.url));
   }
 
-  // Redirect authenticated users away from login page
-  if (token && isLoginPage) {
+  if (credentials && pathname === `${basePath}/login`) {
     return NextResponse.redirect(new URL(basePath, request.url));
   }
 

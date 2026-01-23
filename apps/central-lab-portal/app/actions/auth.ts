@@ -1,6 +1,6 @@
 'use server';
 
-import { refresh, revalidateTag } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 
@@ -27,41 +27,10 @@ export const redirectToLogin = async function () {
 };
 
 /**
- * Get current authenticated user
- *
- * Wrapped with React cache() to deduplicate calls within a single request.
- * Even if called multiple times in layout + page, it only executes once.
- */
-export const getCurrentUser = cache(async (): Promise<User> => {
-  const token = await getAuthToken();
-
-  let user: User | null;
-  if (!token) {
-    console.debug('No auth token, redirecting to login');
-    redirect('/login');
-  }
-
-  // For development: use dummy user
-  // TODO: Replace with real API call in production
-  user = getDummyUser();
-  // END TODO
-
-  // user = await fetchMe();
-
-  // if (!user) {
-  //   // Token exists but user fetch failed - clear cookies and redirect
-  //   console.debug("Invalid auth token, redirecting to login");
-  //   redirect("/login" as any);
-  // }
-
-  return user;
-});
-
-/**
  * Get current user without redirecting
  * Returns null if not authenticated
  */
-export async function getCurrentUserOrNull(): Promise<User | null> {
+export const getCurrentUserOrNull = cache(async (): Promise<User | null> => {
   const token = await getAuthToken();
 
   if (!token) {
@@ -74,4 +43,4 @@ export async function getCurrentUserOrNull(): Promise<User | null> {
   }
 
   return await fetchMe();
-}
+});

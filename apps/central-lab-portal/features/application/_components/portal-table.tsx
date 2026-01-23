@@ -21,8 +21,8 @@ interface PortalTableProps {
 }
 
 export function PortalTable({ data, total, page, pageSize, query }: PortalTableProps) {
-  const { columns } = useColumns();
   const searchParams = useSearchParams();
+  const { columns } = useColumns();
   const { navigate } = useNavigation();
 
   const handleRowClick = (row: ApplicationData) => {

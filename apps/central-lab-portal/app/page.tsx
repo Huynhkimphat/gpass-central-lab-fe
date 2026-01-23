@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation';
 
-import { getCurrentUser } from './actions/auth';
+import { getCurrentUserOrNull } from './actions/auth';
 
 export default async function RootPage() {
-  const user = await getCurrentUser();
+  const user = await getCurrentUserOrNull();
   if (!user) {
     redirect('/login');
   }
