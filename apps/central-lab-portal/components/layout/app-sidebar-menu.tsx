@@ -96,7 +96,7 @@ export function AppSidebarMenu() {
   return (
     <SidebarContent className='overflow-x-hidden overflow-y-auto'>
       {/* New application submit */}
-      {/* <NewApplicationItem isCollapsed={isCollapsed} /> */}
+      <NewApplicationItem isCollapsed={isCollapsed} />
 
       {/* Navigation Items */}
       <SidebarGroup className='flex-1'>
@@ -159,7 +159,7 @@ export function AppSidebarMenu() {
                                 />
                               }
                             >
-                              <item.icon className='size-5' />
+                              <item.icon className='size-6' />
                             </TooltipTrigger>
                             <TooltipContent side='right'>{item.title}</TooltipContent>
                           </Tooltip>
@@ -198,7 +198,7 @@ export function AppSidebarMenu() {
                               isActive && activeNavClass
                             )}
                           >
-                            <item.icon className='size-5' />
+                            <item.icon className='size-6' />
                             <span>{item.title}</span>
                           </Button>
                           <CollapsibleTrigger
@@ -255,7 +255,7 @@ export function AppSidebarMenu() {
                           />
                         }
                       >
-                        <item.icon className='size-5' />
+                        <item.icon className='size-6' />
                       </TooltipTrigger>
                       <TooltipContent side='right'>{item.title}</TooltipContent>
                     </Tooltip>
@@ -279,7 +279,7 @@ export function AppSidebarMenu() {
                     }
                   }}
                 >
-                  <item.icon className='size-5' />
+                  <item.icon className='size-6' />
                   <span>{item.title}</span>
                   {item.badge && (
                     <Badge
@@ -303,6 +303,14 @@ function NewApplicationItem({ isCollapsed }: { isCollapsed: boolean }) {
   return (
     <>
       <SidebarGroup className='py-4'>
+        <SidebarGroupLabel
+          className={cn(
+            'text-xs text-muted-foreground uppercase tracking-wider',
+            isCollapsed && 'sr-only'
+          )}
+        >
+          Demo only
+        </SidebarGroupLabel>
         <SidebarGroupContent className='px-0'>
           {isCollapsed ? (
             <div className='flex justify-center py-2'>
@@ -313,7 +321,7 @@ function NewApplicationItem({ isCollapsed }: { isCollapsed: boolean }) {
                       variant='outline'
                       size='icon'
                       className='size-10 rounded-lg border-dashed hover:border-solid hover:bg-accent/50'
-                      render={<Link href={'/application-submit' as Route} />}
+                      render={<Link href={'/application/new' as Route} />}
                     />
                   }
                 >
@@ -326,7 +334,7 @@ function NewApplicationItem({ isCollapsed }: { isCollapsed: boolean }) {
             <Button
               variant='outline'
               className='w-full justify-start gap-2 border-dashed hover:border-solid hover:bg-accent/50'
-              render={<Link href={'/application-submit' as Route} />}
+              render={<Link href={'/application/new' as Route} />}
             >
               <MessageSquarePlus className='size-4' />
               <span>New Application</span>
