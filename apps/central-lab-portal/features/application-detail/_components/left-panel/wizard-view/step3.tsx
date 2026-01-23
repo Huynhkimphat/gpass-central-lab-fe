@@ -1,12 +1,14 @@
-import { Settings2, UserCheck } from 'lucide-react';
+'use client';
 
-import { Card, CardContent } from '@/components/ui/card';
+import { Settings2 } from 'lucide-react';
+
 import {
+  getDisplayNameFromOptions,
   paymentOptions,
   testMethodOptions,
-} from '@/features/application-submit-form/form-options';
-import { getDisplayNameFromOptions } from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
-import { Step3Option, Step4SummaryAndSubmit } from '@/types/application';
+} from '@/app/(form)/application/new/utils';
+import { Card, CardContent } from '@/components/ui/card';
+import { Step3Option } from '@/types/application';
 
 import { InfoItem } from './info-item';
 import { SectionHeader } from './section-header';

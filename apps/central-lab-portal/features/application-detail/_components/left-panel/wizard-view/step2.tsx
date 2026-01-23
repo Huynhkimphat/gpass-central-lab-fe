@@ -1,6 +1,5 @@
 import { ClipboardList, Package } from 'lucide-react';
 
-import { Card, CardContent } from '@/components/ui/card';
 import {
   containerAfterTestedOptions,
   getDisplayNameFromOptions,
@@ -9,7 +8,8 @@ import {
   sampleConditionOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
-} from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
+} from '@/app/(form)/application/new/utils';
+import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Step2Sample } from '@/types/application';
 

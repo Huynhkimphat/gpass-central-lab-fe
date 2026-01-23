@@ -1,12 +1,12 @@
 import { Building2, Info, ReceiptText, Truck, User } from 'lucide-react';
 
-import { Card, CardContent } from '@/components/ui/card';
 import {
   byPostOptions,
   formatRequiredReportIn,
   getDisplayNameFromOptions,
   trInformOptions,
-} from '@/features/application-submit-form/steps/step4-summary-and-submit/utils';
+} from '@/app/(form)/application/new/utils';
+import { Card, CardContent } from '@/components/ui/card';
 import { Step1LabTestInformation } from '@/types/application';
 
 import { InfoItem } from './info-item';
