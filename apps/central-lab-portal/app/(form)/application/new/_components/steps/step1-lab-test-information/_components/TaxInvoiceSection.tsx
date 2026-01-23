@@ -1,6 +1,6 @@
 import type { Control } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
+import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { InputController, MaskedInputController } from '@/components/form-controllers';
 import { FormGrid } from '@/components/form-grid';
 import { CollapsibleSection } from '@/components/ui/collapsible-section';

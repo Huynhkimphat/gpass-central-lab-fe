@@ -2,7 +2,7 @@
 
 import { useFormContext } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
+import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import {
   InputController,
   NumberFieldController,

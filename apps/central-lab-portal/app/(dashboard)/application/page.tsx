@@ -1,34 +1,27 @@
 import { Suspense } from 'react';
 
+import { getApplicationList } from '@/app/actions/application';
 import { Card, CardContent } from '@/components/ui/card';
-import { TotalBranchChart } from '@/features/application/_components/charts/branch';
-import { TotalApplication } from '@/features/application/_components/charts/total-application';
-import {
-  StatusChart,
-  type StatusChartData,
-} from '@/features/application/_components/charts/total-status';
-import { PortalFiltersDefault } from '@/features/application/_components/portal-filters';
-import PortalSummary from '@/features/application/_components/portal-summary';
-import { PortalTable } from '@/features/application/_components/portal-table';
-import { getApplicationPortal } from '@/features/application/actions/application';
-import {
-  ApplicationData,
-  ApplicationPageProps,
-  ApplicationStatus,
-} from '@/features/application/type';
-import {
-  getDefaultFromDate,
-  getDefaultToDate,
-  parseSearchParams,
-  toApiParams,
-} from '@/features/application/utils';
 
+import { ApplicationFiltersDefault } from './_components/application-filters';
 import {
   BranchChartSkeleton,
   StatusChartSkeleton,
   TableSkeleton,
   TotalApplicationSkeleton,
-} from '../../../features/application/_components/application-skeletons';
+} from './_components/application-skeletons';
+import ApplicationSummaryLayout from './_components/application-summary-layout';
+import { ApplicationTable } from './_components/application-table';
+import { TotalBranchChart } from './_components/charts/branch';
+import { TotalApplication } from './_components/charts/total-application';
+import { StatusChart, StatusChartData } from './_components/charts/total-status';
+import { ApplicationData, ApplicationPageProps, ApplicationStatus } from './_lib/type';
+import {
+  getDefaultFromDate,
+  getDefaultToDate,
+  parseSearchParams,
+  toApiParams,
+} from './_lib/utils';
 
 /**
  * Aggregate branch counts from application data
@@ -80,7 +73,7 @@ export default function ApplicationPage({ searchParams }: ApplicationPageProps) 
   return (
     <div className='flex flex-col gap-4 h-full overflow-hidden'>
       {/* Summary Charts - Each with independent Suspense boundary */}
-      <PortalSummary>
+      <ApplicationSummaryLayout>
         <Suspense fallback={<TotalApplicationSkeleton />}>
           <TotalApplicationAsync searchParams={searchParams} />
         </Suspense>
@@ -92,15 +85,15 @@ export default function ApplicationPage({ searchParams }: ApplicationPageProps) 
         <Suspense fallback={<BranchChartSkeleton />}>
           <BranchChartAsync searchParams={searchParams} />
         </Suspense>
-      </PortalSummary>
+      </ApplicationSummaryLayout>
 
       {/* Table Section */}
       <Card size='sm' className='flex-1 flex flex-col min-h-0'>
         <CardContent className='flex flex-col gap-2 flex-1 min-h-0'>
-          <PortalFiltersDefault />
+          <ApplicationFiltersDefault />
 
           <Suspense fallback={<TableSkeleton />}>
-            <PortalTableAsync searchParams={searchParams} />
+            <ApplicationTableAsync searchParams={searchParams} />
           </Suspense>
         </CardContent>
       </Card>
@@ -135,7 +128,7 @@ async function getApiParams(searchParams: ApplicationPageProps['searchParams']) 
  */
 async function TotalApplicationAsync({ searchParams }: AsyncComponentProps) {
   const { apiParams } = await getApiParams(searchParams);
-  const data = await getApplicationPortal(apiParams);
+  const data = await getApplicationList(apiParams);
   return <TotalApplication thisMonth={data.pagination?.total} lastMonth={0} />;
 }
 
@@ -144,7 +137,7 @@ async function TotalApplicationAsync({ searchParams }: AsyncComponentProps) {
  */
 async function StatusChartAsync({ searchParams }: AsyncComponentProps) {
   const { apiParams } = await getApiParams(searchParams);
-  const data = await getApplicationPortal(apiParams);
+  const data = await getApplicationList(apiParams);
   const statusData = getStatusCounts(data.data ?? []);
   return <StatusChart data={statusData} />;
 }
@@ -154,20 +147,20 @@ async function StatusChartAsync({ searchParams }: AsyncComponentProps) {
  */
 async function BranchChartAsync({ searchParams }: AsyncComponentProps) {
   const { apiParams } = await getApiParams(searchParams);
-  const data = await getApplicationPortal(apiParams);
+  const data = await getApplicationList(apiParams);
   const branchData = getBranchCounts(data.data ?? []);
   return <TotalBranchChart data={branchData} />;
 }
 
 /**
- * Async component that fetches and displays the portal table
+ * Async component that fetches and displays the Application table
  */
-async function PortalTableAsync({ searchParams }: AsyncComponentProps) {
+async function ApplicationTableAsync({ searchParams }: AsyncComponentProps) {
   const { query, apiParams } = await getApiParams(searchParams);
-  const data = await getApplicationPortal(apiParams);
+  const data = await getApplicationList(apiParams);
 
   return (
-    <PortalTable
+    <ApplicationTable
       data={data.data ?? []}
       query={query}
       total={data.pagination?.total}

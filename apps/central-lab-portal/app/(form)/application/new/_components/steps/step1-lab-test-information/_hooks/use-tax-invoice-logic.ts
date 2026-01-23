@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { useFormContext } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
+import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 
 export const TAX_FIELD_NAMES = [
   'step1LabTestInformation.taxCompanyName',

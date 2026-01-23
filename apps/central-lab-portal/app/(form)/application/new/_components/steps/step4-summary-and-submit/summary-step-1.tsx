@@ -6,7 +6,7 @@ import {
   formatRequiredReportIn,
   getDisplayNameFromOptions,
   trInformOptions,
-} from '@/app/(form)/application/new/utils';
+} from '@/app/(form)/application/new/_lib/utils';
 
 import { Step1LabTestInformationData } from '../step1-lab-test-information/schema';
 import { SummaryField } from './summary-field';

@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 
-import { ApplicationDetailContent } from '@/features/application-detail/_components/application-detail-content';
-import { CommentSection } from '@/features/application-detail/_components/comments';
-import { getApplicationById } from '@/features/application-detail/actions/detail';
+import { getApplicationById } from '@/app/actions/application-detail';
 
+import { ApplicationDetailContent } from './_components/application-detail-content';
+import { CommentSection } from './_components/comments/comment-section';
 import ApplicationDetailLoading from './loading';
 
 async function ApplicationDetailLoader({ id }: { id: string }) {

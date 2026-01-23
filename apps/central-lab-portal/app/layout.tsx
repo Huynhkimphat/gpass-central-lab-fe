@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
-import { RootLoadingFallback } from '@/components/app-loading';
+import { RootLoadingFallback } from '@/components/layout/app-loading';
 import { ThemeProvider } from '@/components/theme-provider';
 import { preloadedDictionaries } from '@/lib/i18n-dictionaries';
 import ConfigWrapper from '@/providers/config-wrapper';

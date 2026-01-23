@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Loader2, Plus } from 'lucide-react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
+import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { SampleListItem } from '@/components/central-lab-application-form/sample-list-item';
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
 import { RadioGroupController, TextareaController } from '@/components/form-controllers';
@@ -20,7 +20,7 @@ import {
   objectivesOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
-} from '../../../utils';
+} from '../../../_lib/utils';
 
 export const Step2Sample = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
