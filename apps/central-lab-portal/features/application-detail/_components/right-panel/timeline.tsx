@@ -1,5 +1,6 @@
 import {
   IconCheck,
+  IconFileSpark,
   IconPackages,
   IconProgress,
   IconTir,
@@ -29,7 +30,7 @@ const data = [
     title: 'New',
     date: '2025-03-01',
     time: '02:14 PM',
-    icon: IconTir,
+    icon: IconFileSpark,
     completed: true,
   },
   {
