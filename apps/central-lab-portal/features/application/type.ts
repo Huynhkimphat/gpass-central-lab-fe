@@ -8,10 +8,10 @@ export enum ApplicationType {
 }
 
 export enum ApplicationStatus {
-  PENDING = 'pending',
+  WAITING = 'waiting',
   PROCESSING = 'processing',
   COMPLETED = 'completed',
-  CANCELLED = 'cancelled',
+  CANCELED = 'canceled',
   NEW = 'new',
 }
 

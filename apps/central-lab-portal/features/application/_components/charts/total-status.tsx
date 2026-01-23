@@ -36,8 +36,8 @@ const chartConfig = {
     label: AppStatusConfig[ApplicationStatus.NEW],
     color: 'var(--chart-1)',
   },
-  [ApplicationStatus.PENDING]: {
-    label: AppStatusConfig[ApplicationStatus.PENDING],
+  [ApplicationStatus.WAITING]: {
+    label: AppStatusConfig[ApplicationStatus.WAITING],
     color: 'var(--chart-2)',
   },
   [ApplicationStatus.PROCESSING]: {
@@ -48,8 +48,8 @@ const chartConfig = {
     label: AppStatusConfig[ApplicationStatus.COMPLETED],
     color: 'var(--chart-4)',
   },
-  [ApplicationStatus.CANCELLED]: {
-    label: AppStatusConfig[ApplicationStatus.CANCELLED],
+  [ApplicationStatus.CANCELED]: {
+    label: AppStatusConfig[ApplicationStatus.CANCELED],
     color: 'var(--chart-5)',
   },
 } satisfies ChartConfig;
@@ -86,6 +86,8 @@ export function StatusChart({ data }: { data: StatusChartData[] }) {
               innerRadius={35}
               outerRadius={55}
               strokeWidth={2}
+              cx='50%'
+              cy='50%'
             >
               <Label
                 content={({ viewBox }) => {
@@ -100,13 +102,15 @@ export function StatusChart({ data }: { data: StatusChartData[] }) {
                         <tspan
                           x={viewBox.cx}
                           y={viewBox.cy}
+                          dy='-1.4em'
                           className='fill-foreground text-xl font-bold'
                         >
                           {total.toLocaleString()}
                         </tspan>
                         <tspan
                           x={viewBox.cx}
-                          y={(viewBox.cy || 0) + 16}
+                          y={viewBox.cy}
+                          dy='-1em'
                           className='fill-muted-foreground text-xs'
                         >
                           Total
@@ -118,8 +122,14 @@ export function StatusChart({ data }: { data: StatusChartData[] }) {
               />
             </Pie>
             <ChartLegend
-              content={<ChartLegendContent nameKey='status' payload={[]} verticalAlign='bottom' />}
-              className='-translate-y-2 flex-wrap gap-2 *:basis-1/4 *:justify-center'
+              content={
+                <ChartLegendContent
+                  nameKey='status'
+                  payload={[]}
+                  verticalAlign='bottom'
+                />
+              }
+              className='-translate-y-2 flex-wrap gap-2 *:justify-center'
             />
           </PieChart>
         </ChartContainer>

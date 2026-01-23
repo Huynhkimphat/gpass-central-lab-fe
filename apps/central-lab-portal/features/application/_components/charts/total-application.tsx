@@ -1,27 +1,82 @@
-import { FileText } from 'lucide-react';
+'use client';
+import { TrendingDown, TrendingUp } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, LabelList, XAxis } from 'recharts';
 
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+  type ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from '@/components/ui/chart';
+import { cn } from '@/lib/utils';
+import { formatNumber } from '@/utils/number';
 
-export function TotalApplication({ value }: { value: number }) {
-  const formatValue = new Intl.NumberFormat().format(value);
+const chartConfig = {
+  applications: {
+    label: 'Applications',
+    color: 'var(--chart-1)',
+  },
+} satisfies ChartConfig;
+
+export function TotalApplication({
+  thisMonth,
+  lastMonth,
+}: {
+  thisMonth: number;
+  lastMonth: number;
+}) {
+  const chartData = [
+    { month: 'Previous Month', applications: lastMonth },
+    { month: 'Current Month', applications: thisMonth },
+  ];
+
+  const isIncrease = thisMonth > lastMonth;
 
   return (
-    <Card size='sm' className='flex flex-col max-h-full overflow-hidden'>
-      <CardHeader className='shrink-0 pb-2'>
+    <Card>
+      <CardHeader className='flex  items-start justify-between'>
         <CardTitle>Total Applications</CardTitle>
-        <CardDescription>Total number of applications submitted.</CardDescription>
+        <span className='font-medium'>
+          <span
+            className={cn(
+              'text-xl font-bold flex items-center gap-2 justify-end',
+              isIncrease ? 'text-green-500' : 'text-red-500'
+            )}
+          >
+            {isIncrease ? (
+              <TrendingUp className='size-6' />
+            ) : (
+              <TrendingDown className='size-6' />
+            )}
+            {formatNumber(thisMonth)}
+          </span>
+          from last month
+        </span>
       </CardHeader>
-      <CardContent className='flex-1 flex items-center gap-3 pt-0'>
-        <div className='p-2 bg-primary/10 rounded-lg'>
-          <FileText className='h-6 w-6 text-primary' />
-        </div>
-        <p className='text-2xl font-bold'>{formatValue}</p>
+      <CardContent>
+        <ChartContainer config={chartConfig} className='mx-auto h-full max-h-[180px]'>
+          <BarChart
+            accessibilityLayer
+            data={chartData}
+            margin={{
+              top: 30,
+            }}
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey='month' tickLine={false} tickMargin={10} axisLine={false} />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+            <Bar dataKey='applications' fill='var(--color-applications)' radius={8}>
+              <LabelList
+                position='top'
+                offset={12}
+                className='fill-foreground'
+                fontSize={18}
+                fontWeight='bold'
+              />
+            </Bar>
+          </BarChart>
+        </ChartContainer>
       </CardContent>
     </Card>
   );
