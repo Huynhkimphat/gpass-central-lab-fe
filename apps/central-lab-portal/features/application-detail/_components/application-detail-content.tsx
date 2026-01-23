@@ -86,8 +86,10 @@ export function ApplicationDetailContent({
         maxSize={isMobile ? 100 : 50}
         className={isMobile ? 'pt-6' : 'pl-1'}
       >
-        <ApplicationDetailView application={application} />
-        <ApplicationTimeline application={application} />
+        <div className='flex flex-col sticky top-0 z-20'>
+          <ApplicationDetailView application={application} />
+          <ApplicationTimeline application={application} />
+        </div>
       </ResizablePanel>
     </ResizablePanelGroup>
   );

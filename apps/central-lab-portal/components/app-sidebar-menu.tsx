@@ -28,8 +28,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { NavigationItem, sidebarNavigationItems } from '@/lib/sidebar.config';
 import { cn } from '@/lib/utils';
 
-const baseNavClass = 'rounded-lg hover:bg-accent/50';
-const activeNavClass = 'bg-accent border-border';
+const baseNavClass = 'rounded-lg hover:bg-sidebar-accent';
+const activeNavClass = 'border-border bg-accent hover:bg-accent';
 
 export function AppSidebarMenu() {
   const pathname = usePathname();
@@ -102,7 +102,7 @@ export function AppSidebarMenu() {
       <SidebarGroup className='flex-1'>
         <SidebarGroupLabel
           className={cn(
-            'text-xs font-light text-muted-foreground uppercase tracking-wider',
+            'text-xs text-muted-foreground uppercase tracking-wider',
             isCollapsed && 'sr-only'
           )}
         >

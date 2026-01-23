@@ -29,17 +29,17 @@ const defaultOrganization: Organization = {
 
 export function AppSidebarHeader() {
   return (
-    <SidebarHeader className='p-2 pt-2'>
+    <SidebarHeader className='p-2 pt-3'>
       <div className='flex h-10 items-center justify-between gap-2 px-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0'>
         <Link
-          className='text-lg font-medium group-data-[collapsible=icon]:hidden'
+          className='text-primary text-xl md:text-2xl font-medium group-data-[collapsible=icon]:hidden'
           href={'/'}
           aria-label='Home'
           tabIndex={0}
         >
           Central lab
         </Link>
-        <SidebarToggle className='group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:rounded-lg' />
+        <SidebarToggle />
       </div>
     </SidebarHeader>
   );
