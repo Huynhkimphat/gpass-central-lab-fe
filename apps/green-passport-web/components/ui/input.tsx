@@ -1,22 +1,99 @@
-import * as React from 'react';
+'use client';
+import { forwardRef, useId, useMemo, useState } from 'react';
 
-import { Input as InputPrimitive } from '@base-ui/react/input';
+import { X } from 'lucide-react';
 
+import { useControlledState } from '@/hooks/use-controlled-state';
 import { cn } from '@/lib/utils';
 
-function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
-  return (
-    <InputPrimitive
-      type={type}
-      data-slot='input'
-      className={cn(
-        'h-12 w-full min-w-0 file:h-7 file:text-sm file:font-medium px-2.5 py-1 text-base',
-        'dark:bg-input/30 border-input bg-white focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border shadow-xs transition-[color,box-shadow]  focus-visible:ring-[3px] aria-invalid:ring-[3px] file:text-foreground placeholder:text-muted-foreground outline-none file:inline-flex file:border-0 file:bg-transparent disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
-        className
-      )}
-      {...props}
-    />
-  );
-}
+type ClassNames = Partial<{
+  root: string;
+  input: string;
+  xIcon: string;
+}>;
 
-export { Input };
+type InputProps = React.ComponentProps<'input'> & {
+  defaultValue?: string;
+  value?: string;
+  onClear?: () => void;
+  onValueChange?: (value: string) => void;
+  clearable?: boolean;
+  startContent?: React.ReactNode;
+  endContent?: React.ReactNode;
+  classNames?: ClassNames;
+};
+const Input = forwardRef<HTMLInputElement, InputProps>(function InputComponent(
+  {
+    startContent,
+    endContent,
+    clearable = true,
+    className,
+    classNames,
+    value: propsValue,
+    defaultValue,
+    onValueChange,
+    onClear,
+    ...props
+  },
+  ref
+) {
+  const autoId = useId();
+  const id = props.id || autoId;
+  const [value, onChange] = useControlledState<string>({
+    defaultValue: defaultValue,
+    value: propsValue,
+    onValueChange: onValueChange,
+  });
+  const [focused, setFocused] = useState(false);
+
+  const end = useMemo(() => {
+    if (clearable && value) {
+      return (
+        <X
+          className={cn('text-neutral-500 cursor-pointer', classNames?.xIcon)}
+          size={20}
+          onClick={() => {
+            onChange('');
+            onClear?.();
+          }}
+        />
+      );
+    }
+    return endContent;
+  }, [endContent, clearable, value, onChange, classNames?.xIcon, onClear]);
+
+  return (
+    <label
+      htmlFor={id}
+      className={cn(
+        'flex items-center rounded-lg border border-border p-3 m-auto gap-2',
+        focused && 'border-border-brand input-shadow-ring',
+        classNames?.root
+      )}
+    >
+      {startContent}
+      <input
+        {...props}
+        value={value || ''}
+        onChange={(e) => {
+          onChange(e.target.value);
+          props.onChange?.(e);
+        }}
+        id={id}
+        className={cn('h-full w-full outline-none', classNames?.input, className)}
+        onFocus={(e) => {
+          setFocused(true);
+          props.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          props.onBlur?.(e);
+        }}
+        ref={ref}
+      />
+      {end}
+    </label>
+  );
+});
+
+export default Input;
