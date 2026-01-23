@@ -1,8 +1,103 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-/* @import "shadcn/tailwind.css"; */
 
 @custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Background & Foreground */
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.28 0.01 30);
+
+  /* Card - Clean white with subtle warmth */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.01 30);
+
+  /* Popover */
+  --popover: oklch(0.995 0 0);
+  --popover-foreground: oklch(0.28 0.01 30);
+
+  --primary: oklch(0.5062 0.1136 158.64);
+  --primary-foreground: #ffffff;
+
+  --secondary: oklch(0.7321 0.1849 52.51);
+  --secondary-foreground: #ffffff;
+
+  --muted: oklch(0.95 0.005 90);
+  --muted-foreground: oklch(0.45 0.01 30);
+
+  --accent: oklch(0.7926 0.1747 123.73 / 0.1);
+  --accent-foreground: #6a6a6a;
+  --accent-dark: oklch(0.7926 0.1747 123.73);
+
+  /* Destructive */
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.95 0 0);
+
+  --border: oklch(0.88 0.01 128);
+  --input: oklch(0.92 0.01 128);
+  --ring: oklch(0.5062 0.1136 158.64);
+
+  --chart-1: oklch(0.5062 0.1136 158.64);
+  --chart-2: oklch(0.7321 0.1849 52.51);
+  --chart-3: #a5cd39;
+  --chart-4: #06b981;
+  --chart-5: #f59e0b;
+
+  --radius: 0.625rem;
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  /* Background: Lighter (0.28) for a "soft charcoal" feel */
+  --background: oklch(0.28 0.015 220);
+  --foreground: oklch(0.98 0.005 30);
+
+  /* Card & Popover: Elevated slightly further (0.32) */
+  --card: oklch(0.32 0.015 220);
+  --card-foreground: oklch(0.98 0.005 30);
+  --popover: oklch(0.31 0.015 220);
+  --popover-foreground: oklch(0.98 0.005 30);
+
+  /* Primary: Brightened slightly for contrast on the lighter background */
+  --primary: oklch(0.72 0.13 158.64);
+  --primary-foreground: oklch(0.22 0.015 220);
+
+  /* Muted: Subtle contrast for tabs or disabled states */
+  --muted: oklch(0.35 0.015 220);
+  --muted-foreground: oklch(0.78 0.01 30);
+
+  /* Accent: Specifically for bg-accent/10 usage */
+  --accent: oklch(0.38 0.04 123.73);
+  --accent-foreground: oklch(0.98 0.01 123.73);
+
+  /* Borders & Inputs: Crisp and visible (0.42) */
+  --border: oklch(0.42 0.015 220);
+  --input: oklch(0.42 0.015 220);
+  --ring: oklch(0.72 0.13 158.64);
+
+  /* Sidebar: Lighter than before but still provides hierarchy */
+  --sidebar: oklch(0.25 0.015 220);
+  --sidebar-foreground: oklch(0.98 0.005 30);
+  --sidebar-primary: oklch(0.72 0.13 158.64);
+  --sidebar-primary-foreground: oklch(0.22 0.015 220);
+  --sidebar-accent: oklch(0.32 0.015 220);
+  --sidebar-accent-foreground: oklch(0.98 0.015 220);
+  --sidebar-border: oklch(0.35 0.015 220);
+  --sidebar-ring: oklch(0.72 0.13 158.64);
+
+  /* Charts: Shifted lightness for better pop */
+  --chart-1: oklch(0.72 0.13 158.64);
+  --chart-2: oklch(0.65 0.15 52.51);
+  --chart-3: oklch(0.78 0.14 134.6);
+}
 
 @theme inline {
   --font-sans: var(--font-sans);
@@ -21,6 +116,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-dark: var(--accent-dark);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -31,6 +127,10 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -39,131 +139,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-}
-
-:root {
-  /* Background & Foreground */
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.28 0.01 30);
-
-  /* Card - Clean white with subtle warmth */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.28 0.01 30);
-
-  /* Popover */
-  --popover: oklch(0.995 0 0);
-  --popover-foreground: oklch(0.28 0.01 30);
-
-  /* Primary - Central Lab Olive Green #558E0A */
-  --primary: oklch(0.56 0.16 128);
-  --primary-foreground: oklch(0.99 0 0);
-
-  /* Secondary - Orange accent #FF800A for stunning contrast */
-  --secondary: oklch(0.72 0.18 55);
-  --secondary-foreground: oklch(0.99 0 0);
-
-  /* Muted - Soft gray with warmth */
-  --muted: oklch(0.95 0.005 90);
-  --muted-foreground: oklch(0.45 0.01 30);
-
-  /* Accent - Light sage green for backgrounds #F5F8F0 */
-  --accent: oklch(0.97 0.015 128);
-  --accent-foreground: oklch(0.28 0.01 30);
-
-  /* Destructive - Vivid red */
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
-
-  /* Border & Input - Subtle green tint */
-  --border: oklch(0.88 0.01 128);
-  --input: oklch(0.92 0.01 128);
-  --ring: oklch(0.56 0.16 128);
-
-  /* Chart colors - Vibrant Central Lab palette */
-  --chart-1: oklch(0.56 0.16 128);
-  --chart-2: oklch(0.65 0.14 128);
-  --chart-3: oklch(0.72 0.18 55);
-  --chart-4: oklch(0.55 0.12 200);
-  --chart-5: oklch(0.6 0.18 25);
-
-  /* Radius */
-  --radius: 0.625rem;
-
-  /* Sidebar - Light background with Dark Green brand text */
-  --sidebar: oklch(0.99 0.005 128); /* Near white with a hint of sage */
-  --sidebar-foreground: oklch(0.35 0.12 128); /* The "Central Lab" Dark Green */
-
-  --sidebar-primary: oklch(0.56 0.16 128); /* Central Lab Olive (for active icons/tabs) */
-  --sidebar-primary-foreground: oklch(1 0 0); /* Pure white text on active backgrounds */
-
-  --sidebar-accent: oklch(0.94 0.03 128); /* Soft green hover highlight */
-  --sidebar-accent-foreground: oklch(0.35 0.12 128); /* Keep text dark green on hover */
-
-  --sidebar-border: oklch(0.92 0.02 128); /* Very faint border to keep it clean */
-  --sidebar-ring: oklch(0.56 0.16 128);
-}
-
-.dark {
-  /* Background & Foreground */
-  --background: oklch(0.16 0.02 128);
-  --foreground: oklch(0.92 0.01 128);
-
-  /* Card - Dark with green undertone */
-  --card: oklch(0.2 0.02 128);
-  --card-foreground: oklch(0.92 0.01 128);
-
-  /* Popover */
-  --popover: oklch(0.22 0.02 128);
-  --popover-foreground: oklch(0.92 0.01 128);
-
-  /* Primary - Brighter green for dark mode */
-  --primary: oklch(0.62 0.16 128);
-  --primary-foreground: oklch(0.15 0.02 128);
-
-  /* Secondary - Vibrant orange */
-  --secondary: oklch(0.75 0.18 55);
-  --secondary-foreground: oklch(0.15 0.02 55);
-
-  /* Muted */
-  --muted: oklch(0.25 0.02 128);
-  --muted-foreground: oklch(0.65 0.01 128);
-
-  /* Accent */
-  --accent: oklch(0.28 0.04 128);
-  --accent-foreground: oklch(0.92 0.01 128);
-
-  /* Destructive */
-  --destructive: oklch(0.62 0.2 25);
-  --destructive-foreground: oklch(0.95 0 0);
-
-  /* Border & Input */
-  --border: oklch(0.35 0.03 128);
-  --input: oklch(0.3 0.03 128);
-  --ring: oklch(0.62 0.16 128);
-
-  /* Chart colors - Vibrant for dark mode */
-  --chart-1: oklch(0.62 0.16 128);
-  --chart-2: oklch(0.7 0.14 128);
-  --chart-3: oklch(0.75 0.18 55);
-  --chart-4: oklch(0.6 0.12 200);
-  --chart-5: oklch(0.65 0.18 25);
-
-  /* Sidebar - Deep green theme */
-  --sidebar: oklch(0.18 0.03 128);
-  --sidebar-foreground: oklch(0.92 0.01 128);
-  --sidebar-primary: oklch(0.75 0.18 55);
-  --sidebar-primary-foreground: oklch(0.15 0.02 128);
-  --sidebar-accent: oklch(0.25 0.04 128);
-  --sidebar-accent-foreground: oklch(0.92 0.01 128);
-  --sidebar-border: oklch(0.3 0.03 128);
-  --sidebar-ring: oklch(0.75 0.18 55);
 }
 
 @layer base {

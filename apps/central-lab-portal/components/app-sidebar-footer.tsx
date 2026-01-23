@@ -140,7 +140,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               {/* Profile & Settings */}
               <DropdownMenuItem
                 render={<Link href={'/profile' as Route} />}
-                className='cursor-pointer gap-2'
+                className='cursor-pointer gap-2 hover:bg-sidebar-accent'
               >
                 <UserIcon className='size-4' />
                 Profile

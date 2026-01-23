@@ -15,7 +15,16 @@ export function SidebarToggle({ className }: SidebarToggleProps) {
 
   return (
     <Tooltip>
-      <TooltipTrigger render={<SidebarTrigger className={cn(className)} />} />
+      <TooltipTrigger
+        render={
+          <SidebarTrigger
+            className={cn(
+              'group-data-[collapsible=icon]:size-10 group-data-[collapsible=icon]:rounded-lg text-secondary hover:text-secondary',
+              className
+            )}
+          />
+        }
+      />
       <TooltipContent side='right' className='**:data-[slot=tooltip-arrow]:hidden'>
         {isMobile ? 'Open sidebar' : isExpanded ? 'Close sidebar' : 'Open sidebar'}
       </TooltipContent>

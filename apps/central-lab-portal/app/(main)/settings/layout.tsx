@@ -58,8 +58,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                   className={cn(
                     'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
                     isActive
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                      ? 'bg-accent text-primary'
+                      : 'hover:bg-accent hover:text-accent-foreground'
                   )}
                 >
                   <Icon className='size-4' />
