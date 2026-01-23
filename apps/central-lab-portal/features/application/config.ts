@@ -7,10 +7,10 @@ export const AppTypeConfig = {
 
 export const AppStatusConfig = {
   [ApplicationStatus.NEW]: 'New',
-  [ApplicationStatus.PENDING]: 'Pending',
+  [ApplicationStatus.WAITING]: 'Waiting',
   [ApplicationStatus.PROCESSING]: 'Processing',
   [ApplicationStatus.COMPLETED]: 'Completed',
-  [ApplicationStatus.CANCELLED]: 'Cancelled',
+  [ApplicationStatus.CANCELED]: 'Canceled',
 } as const;
 
 type BadgeVariant =
@@ -47,8 +47,8 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     label: 'New',
     variant: 'secondary',
   },
-  [ApplicationStatus.PENDING]: {
-    label: 'Pending',
+  [ApplicationStatus.WAITING]: {
+    label: 'Waiting',
     variant: 'outline',
   },
   [ApplicationStatus.PROCESSING]: {
@@ -59,8 +59,8 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     label: 'Completed',
     variant: 'default',
   },
-  [ApplicationStatus.CANCELLED]: {
-    label: 'Cancelled',
+  [ApplicationStatus.CANCELED]: {
+    label: 'Canceled',
     variant: 'destructive',
   },
 };
@@ -71,6 +71,6 @@ export function getTypeConfig(type: ApplicationType): TypeConfig {
 
 export function getStatusConfig(status: ApplicationStatus): StatusConfig {
   return (
-    statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.PENDING]
+    statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.WAITING]
   );
 }

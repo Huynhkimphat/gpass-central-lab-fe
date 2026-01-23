@@ -136,7 +136,7 @@ async function getApiParams(searchParams: ApplicationPageProps['searchParams']) 
 async function TotalApplicationAsync({ searchParams }: AsyncComponentProps) {
   const { apiParams } = await getApiParams(searchParams);
   const data = await getApplicationPortal(apiParams);
-  return <TotalApplication value={data.pagination?.total} />;
+  return <TotalApplication thisMonth={data.pagination?.total} lastMonth={0} />;
 }
 
 /**
