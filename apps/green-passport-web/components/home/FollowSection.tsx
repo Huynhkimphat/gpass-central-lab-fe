@@ -95,7 +95,13 @@ const FollowSection = () => {
                   }
                 >
                   <div className='flex items-center gap-3 flex-1'>
-                    <Image src={item.iconSrc} alt={item.key} width={40} height={40} />
+                    <Image
+                      src={item.iconSrc}
+                      alt={item.key}
+                      width={40}
+                      height={40}
+                      internalAsset
+                    />
                     <div className='flex-1'>
                       <div className='text-sm font-semibold'>
                         {dict[item.key as keyof typeof dict]}

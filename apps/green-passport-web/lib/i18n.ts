@@ -2,9 +2,16 @@ import { cache } from 'react';
 
 import { getLocale } from './cookies';
 
+export const locales = ['en', 'th'] as const;
+
 // ============================================================================
 // Configuration
 // ============================================================================
+
+// Check if locale is valid
+export function isValidLocale(locale: string): locale is Locale {
+  return locales.includes(locale as Locale);
+}
 
 export const i18n = {
   defaultLocale: 'th',

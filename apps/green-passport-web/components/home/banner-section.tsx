@@ -20,6 +20,7 @@ const MobileBannerSection = () => {
       <div className='container px-(--section-px-mobile)'>
         <Link href={GAP_MAN_LINK} target='_blank' className='gap-man-link'>
           <Image
+            internalAsset
             src='/home/gap-man-banner-mb.png'
             alt='Gap Man Banner'
             width={362}
@@ -38,6 +39,7 @@ const PCBannerSection = () => {
       <div className='container px-(--section-px-pc)'>
         <Link href={GAP_MAN_LINK} target='_blank' className='gap-man-link'>
           <Image
+            internalAsset
             src='/home/gap-man-banner-pc.png'
             alt='Gap Man Banner'
             width={1198}

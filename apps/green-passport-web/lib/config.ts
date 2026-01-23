@@ -19,14 +19,12 @@ function toBool(value: string | undefined): boolean {
  */
 export function getConfig(): AppConfig {
   return {
-    basePath: '/green-passport',
+    basePath: '',
     appEnv: process.env.GPASS_WEBSITE_DEPLOYMENT_ENV || 'development',
     assetDomain: process.env.GPASS_WEBSITE_ASSET_DOMAIN || '',
     publicDomain: process.env.GPASS_WEBSITE_PUBLIC_DOMAIN || '',
     cspAllowedDomain: process.env.GPASS_WEBSITE_CSP_ALLOWED_DOMAIN || '',
-    apiUrl:
-      `${process.env.GPASS_WEBSITE_API_DOMAIN}/green-passport` ||
-      'http://localhost:3000/green-passport',
+    apiUrl: `${process.env.GPASS_WEBSITE_API_DOMAIN}` || 'http://localhost:3000/',
     featureFlags: {
       experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
     },

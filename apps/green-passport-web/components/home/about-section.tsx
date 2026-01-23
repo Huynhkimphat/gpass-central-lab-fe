@@ -58,6 +58,7 @@ const AboutSection = async () => {
           >
             <div className={clsx('flex-1 relative aspect-3/2', 'w-full h-auto ')}>
               <Image
+                internalAsset
                 src='/home/about-us/gpass-mission.png'
                 alt='Gpass Mission'
                 width={768}
@@ -106,6 +107,7 @@ const AboutSection = async () => {
               )}
             >
               <Image
+                internalAsset
                 src='/home/about-us/gpass-vision.png'
                 alt='Gpass Vision'
                 width={768}
@@ -209,6 +211,7 @@ const AboutSection = async () => {
 
           <div className={clsx('flex-1 relative aspect-3/2', 'w-full h-auto')}>
             <Image
+              internalAsset
               src='/home/about-us/gpass-values.png'
               alt='Gpass Values'
               width={768}

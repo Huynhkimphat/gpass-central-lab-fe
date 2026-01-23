@@ -17,7 +17,7 @@ export default function MissingShareIdPage() {
           </p>
           <div className='flex gap-4 justify-center'>
             <Button variant='default'>
-              <Link href='/'>Go to Home</Link>
+              <Link href={'/' as any}>Go to Home</Link>
             </Button>
           </div>
         </div>

@@ -55,6 +55,7 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
               className='relative cursor-pointer group overflow-hidden rounded-lg'
             >
               <Image
+                internalAsset
                 src='/home/gpass_teaser_thumbnail.png'
                 width={293}
                 height={270}
@@ -69,7 +70,13 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
             />
 
             <Button onClick={handleOpenVideo} className='mt-2 w-fit gpass-teaser-trigger'>
-              <Image src='/icons/icon-play.svg' width={24} height={24} alt='Play icon' />
+              <Image
+                internalAsset
+                src='/icons/icon-play.svg'
+                width={24}
+                height={24}
+                alt='Play icon'
+              />
               {dict['button-action']}
             </Button>
           </motion.div>

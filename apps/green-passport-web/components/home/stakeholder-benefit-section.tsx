@@ -166,6 +166,7 @@ const MobileStakeHolderBenefitSection = ({
                 {/* Image */}
                 <div className='w-full rounded-2xl overflow-hidden'>
                   <Image
+                    internalAsset
                     src={value.image}
                     alt={value.alt}
                     width={375}
@@ -178,6 +179,7 @@ const MobileStakeHolderBenefitSection = ({
                 <div className='flex justify-start items-center gap-4'>
                   <div className='w-8 h-8 flex items-center justify-center'>
                     <Image
+                      internalAsset
                       src={value.iconSrc}
                       alt={value.title}
                       width={32}
@@ -257,6 +259,7 @@ const PCStakeHolderBenefitSection = ({
                 <div className='flex-shrink-0'>
                   <div className='w-[554px] rounded-2xl overflow-hidden'>
                     <Image
+                      internalAsset
                       src={value.image}
                       alt={value.alt}
                       width={554}
@@ -298,6 +301,7 @@ const PCStakeHolderBenefitSection = ({
                   <div className='flex justify-start items-center gap-4 mb-6'>
                     <div className='w-8 h-8 flex items-center justify-center'>
                       <Image
+                        internalAsset
                         src={value.iconSrc}
                         alt={value.title}
                         width={32}

@@ -23,13 +23,16 @@ const nextConfig = {
   // images: {
   //   unoptimized: true,
   // },
-  assetPrefix: '/green-passport',
-  basePath: '/green-passport',
 
   cacheComponents: true,
   typedRoutes: true,
   images: {
     remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'directus-egap-asset.dt-dev.vnsilicon.cloud',
+        pathname: '/**',
+      },
       {
         protocol: 'https',
         hostname: 'directus-asset.dt-dev.vnsilicon.cloud',

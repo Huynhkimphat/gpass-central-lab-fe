@@ -79,7 +79,13 @@ export const PCHeader = () => {
           <div className='h-full container flex justify-between items-center'>
             <Link href={isHomePage ? '#hero' : ('/' as any)} prefetch>
               <div className='flex items-center gap-1 mb-7'>
-                <Image src='/logo.png' alt='Gpass Logo' width={37.24} height={39.28} />
+                <Image
+                  internalAsset
+                  src='/logo.png'
+                  alt='Gpass Logo'
+                  width={37.24}
+                  height={39.28}
+                />
                 <motion.div
                   animate={
                     hidden && !hovering
@@ -90,6 +96,7 @@ export const PCHeader = () => {
                   className='overflow-hidden flex items-center'
                 >
                   <Image
+                    internalAsset
                     src='/gpass.png'
                     alt='Gpass Logo'
                     width={88.71}
@@ -131,7 +138,13 @@ export const PCHeader = () => {
             </ol>
             <div className='flex items-center gap-2'>
               <Button variant='link' className='hover:text-none' onClick={toggleLocale}>
-                <Image src='/lang.svg' width={16} height={16} alt='Switch lang' />
+                <Image
+                  internalAsset
+                  src='/lang.svg'
+                  width={16}
+                  height={16}
+                  alt='Switch lang'
+                />
                 {localeConfig[locale].abbr}
               </Button>
               <Link

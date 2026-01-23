@@ -48,7 +48,7 @@ const SocialItems = () => {
               })
             }
           >
-            <motion.img
+            {/* <motion.img
               src={item.iconSrc}
               width={24}
               height={24}
@@ -56,7 +56,7 @@ const SocialItems = () => {
               className='w-[24px] h-[24px]'
               whileHover={{ scale: 1.4 }}
               transition={{ duration: 0.2 }}
-            />
+            /> */}
           </Link>
         </li>
       ))}

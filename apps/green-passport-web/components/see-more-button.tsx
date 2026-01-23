@@ -15,6 +15,7 @@ export const SeeMoreButton: FC<Props> = ({ title, link }) => {
       <Button variant='link' className='h-10 rounded-lg text-base font-bold'>
         {title}
         <Image
+          internalAsset
           src='/arrow-right.svg'
           width={22}
           height={22}

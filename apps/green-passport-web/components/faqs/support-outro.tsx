@@ -39,7 +39,14 @@ export const SupportOutro: FC = async () => {
             className='w-full max-w-sm p-4 rounded-lg flex relative bg-white hover:bg-blue-50'
           >
             <div className='flex items-center gap-3 flex-1'>
-              <Image src='/line.svg' width={40} height={40} alt='line' quality={100} />
+              <Image
+                internalAsset
+                src='/line.svg'
+                width={40}
+                height={40}
+                alt='line'
+                quality={100}
+              />
               <div className='flex-1'>
                 <div className='text-sm xl:text-base font-semibold'>{dict.lineTitle}</div>
                 <div className='text-sm xl:text-base text-neutral-500'>{line}</div>

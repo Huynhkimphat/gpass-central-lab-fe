@@ -101,6 +101,7 @@ export const MobileHeader: FC = () => {
         >
           <Link href={isHomePage ? '#hero' : ('/' as any)}>
             <Image
+              internalAsset
               src='/common/gpass-logo.png'
               width={127}
               height={66}
@@ -109,7 +110,7 @@ export const MobileHeader: FC = () => {
             />
           </Link>
           <button onClick={onOpen} className='bg-transparent outline-0 border-0'>
-            <Image src='/hamburger.svg' width={48} height={48} alt='Logo' />
+            <Image internalAsset src='/hamburger.svg' width={48} height={48} alt='Logo' />
           </button>
         </motion.nav>
       </header>
@@ -130,7 +131,7 @@ export const MobileHeader: FC = () => {
           >
             <div className='flex justify-end px-[var(--px-mobile)] py-3 relative z-10'>
               <button onClick={onClose} className='bg-transparent outline-0 border-0'>
-                <Image src='/close.svg' width={48} height={48} alt='Logo' />
+                <Image internalAsset src='/close.svg' width={48} height={48} alt='Logo' />
               </button>
             </div>
             <nav className='h-full relative z-10'>
