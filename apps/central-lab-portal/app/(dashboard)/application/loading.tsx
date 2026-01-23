@@ -1,11 +1,11 @@
-import { Card, CardContent } from '@/components/ui/card';
 import {
   BranchChartSkeleton,
   StatusChartSkeleton,
   TableSkeleton,
   TotalApplicationSkeleton,
-} from '@/features/application/_components/application-skeletons';
-import PortalSummary from '@/features/application/_components/portal-summary';
+} from '@/app/(dashboard)/application/_components/application-skeletons';
+import PortalSummary from '@/app/(dashboard)/application/_components/application-summary-layout';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function ApplicationLoading() {
   return (

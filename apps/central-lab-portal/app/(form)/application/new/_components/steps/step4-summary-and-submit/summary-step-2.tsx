@@ -8,7 +8,7 @@ import {
   sampleConditionOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
-} from '@/app/(form)/application/new/utils';
+} from '@/app/(form)/application/new/_lib/utils';
 
 import { Step2SampleData } from '../step2-sample/schema';
 import { SummaryField } from './summary-field';

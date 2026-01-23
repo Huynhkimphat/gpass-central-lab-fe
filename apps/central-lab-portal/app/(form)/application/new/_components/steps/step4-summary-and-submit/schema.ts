@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/utils';
+import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/_lib/utils';
 
 export const step4SummaryAndSubmitSchema = z.object({
   sendBy: z.string().trim().min(1, REQUIRED_MESSAGE),

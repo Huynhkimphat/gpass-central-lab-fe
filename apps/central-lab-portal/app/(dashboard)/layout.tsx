@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 
-import { MainContentFallback } from '@/components/app-loading';
-import { AppSidebar } from '@/components/app-sidebar';
+import { MainContentFallback } from '@/components/layout/app-loading';
+import { AppSidebar } from '@/components/layout/app-sidebar';
 import { Notifications } from '@/components/notifications';
 import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
 import { SidebarToggle } from '@/components/sidebar-toggle';

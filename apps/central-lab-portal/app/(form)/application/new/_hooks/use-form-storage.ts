@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
+import { CentralLabApplicationData } from '../_lib/schema';
 
 const STORAGE_KEY = 'central-lab-application-draft';
 const DEBOUNCE_DELAY = 500;

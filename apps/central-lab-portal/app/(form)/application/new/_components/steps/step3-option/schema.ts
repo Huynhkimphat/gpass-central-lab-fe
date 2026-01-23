@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/utils';
+import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/_lib/utils';
 import { PaymentMethod, TestMethod } from '@/types/central-lab-form';
 
 export const step3OptionSchema = z.object({

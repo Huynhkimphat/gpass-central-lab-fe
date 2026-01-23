@@ -1,7 +1,7 @@
 import { useFormContext } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
-import { centralLabBranchOptions } from '@/app/(form)/application/new/utils';
+import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
+import { centralLabBranchOptions } from '@/app/(form)/application/new/_lib/utils';
 import { RadioGroupController } from '@/components/form-controllers';
 import { CollapsibleSection } from '@/components/ui/collapsible-section';
 import { FieldLabel } from '@/components/ui/field';

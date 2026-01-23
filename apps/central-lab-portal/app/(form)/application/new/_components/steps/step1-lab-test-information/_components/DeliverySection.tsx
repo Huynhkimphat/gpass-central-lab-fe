@@ -1,11 +1,11 @@
 import { useFormContext } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
+import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import {
   byPostOptions,
   requiredReportInOptions,
   trInformOptions,
-} from '@/app/(form)/application/new/utils';
+} from '@/app/(form)/application/new/_lib/utils';
 import {
   CheckboxGroupController,
   InputController,

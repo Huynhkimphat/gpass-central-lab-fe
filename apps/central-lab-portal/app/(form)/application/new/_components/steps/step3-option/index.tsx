@@ -2,13 +2,13 @@
 
 import { useFormContext } from 'react-hook-form';
 
-import type { CentralLabApplicationData } from '@/app/(form)/application/new/schema';
+import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
 import { RadioGroupController, TextareaController } from '@/components/form-controllers';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
 
-import { paymentOptions, testMethodOptions } from '../../../utils';
+import { paymentOptions, testMethodOptions } from '../../../_lib/utils';
 
 export const Step3Option = () => {
   const { control } = useFormContext<CentralLabApplicationData>();

@@ -1,5 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton';
-import CommentListSkeleton from '@/features/application-detail/_components/comments/comment-list-skeleton';
+
+import CommentListSkeleton from './_components/comments/comment-list-skeleton';
 
 export default function ApplicationDetailLoading() {
   return (

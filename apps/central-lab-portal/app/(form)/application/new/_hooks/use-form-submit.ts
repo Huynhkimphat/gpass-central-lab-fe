@@ -4,14 +4,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
+import { submitCentralLabApplication } from '@/app/actions/application-new';
 import { useConfig } from '@/providers/config-context';
 
-import { submitCentralLabApplication } from '../action';
 import {
   type CentralLabApplicationData,
   centralLabApplicationDefaultValues,
   centralLabApplicationSchema,
-} from '../schema';
+} from '../_lib/schema';
 import { useFormStep } from './use-form-step';
 import { useFormStorage } from './use-form-storage';
 
