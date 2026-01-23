@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "question": "If I want to create a user account, what should I do?",
+    "answer": "<p>Users cannot create an account by themselves. To create an account, please contact the support team via LINE: <a href=\"https://line.me/R/ti/p/%40469qqghi\" target=\"_blank\" rel=\"noopener noreferrer\">@propass-support</a> so they can create the account for you. The support team will request certain information from you for account registration.</p><br><p>Information required for account registration:</p><ol><li>User's full name<span class=\"text-destructive\">*</span></li><li>User's nickname</li><li>User's phone number<span class=\"text-destructive\">*</span></li><li>User's durian farm<span class=\"text-destructive\">*</span></li></ol><br><p>Note: Information marked with a red asterisk (<span class=\"text-destructive\">*</span>) is mandatory. Information without an asterisk is optional and can be provided at your discretion.</p>",
+    "role": "farmer",
+    "tag": "account-management"
+  },
+  {
+    "id": 3,
+    "question": "How can I log in?",
+    "answer": "<p>If you wish to log in to the GPass system, you can access it via the website <a href=\"https://gpass.bks.com/m/main\" target=\"_blank\" rel=\"noopener noreferrer\">https://gpass.bks.com/m/main</a> and follow the steps below:</p><ol><li>Enter the phone number you registered with the support team, then click \"Log In\".</li><li>Enter your 6-digit PIN to access the system.</li></ol><br><p>Note: For first-time login, after entering your phone number and clicking \"Log In\", please follow these steps:</p><ol><li>The system will send an OTP to your phone number. Enter the OTP within the specified time limit.</li><li>Once the OTP is verified, you will be prompted to create a 6-digit PIN for future logins.</li><li>Re-enter the PIN to confirm.</li><li>The system will display the PDPA (Personal Data Protection Act) page for you to review. Scroll down to the bottom, check the box to confirm you have read the information, and click \"Accept\" to start using the system.</li></ol>",
+    "role": "farmer",
+    "tag": "account-management"
+  },
+  {
+    "id": 5,
+    "question": "I can't log in. What should I do?",
+    "answer": "<p>If you are unable to log in, please check the possible causes below:</p><br><strong class=\"font-semibold\">Phone number not found</strong><p>Make sure you have entered the correct phone number to log in. If it is correct, the issue may be that you have not yet registered for a user account.</p><br><strong class=\"font-semibold\">Invalid phone number</strong><p>This occurs when the phone number is entered in the wrong format. Please re-enter your phone number — it must be 10 digits, starting with 0, with no spaces, hyphens, or any special characters such as *, -, (), etc.</p>",
+    "role": "general",
+    "tag": "account-management"
+  },
+  {
+    "id": 6,
+    "question": "What should I do if I forget my PIN?",
+    "answer": "<p>If you forget your PIN for logging in, please follow the steps below:</p><ol><li>Go to the login page and enter your phone number.</li><li>When the PIN entry screen appears, click \"I forgot my PIN\"</li><li>The system will send an OTP to your phone number. Please enter the OTP within the specified time.</li><li>Once the OTP is successfully verified, you can set a new 6-digit PIN and log in immediately.</li></ol>",
+    "role": "farmer",
+    "tag": "account-management"
+  },
+  {
+    "id": 8,
+    "question": "How can I edit the information I previously registered?",
+    "answer": "<p>If you wish to update any information previously registered in the system, such as your name, address, or other details, please contact the support team via LINE: <a href=\"https://line.me/R/ti/p/%40469qqghi\" target=\"_blank\" rel=\"noopener noreferrer\">@propass-support</a> and provide the details you want to update. The support team will make the changes in the system according to the information you provide.</p>",
+    "role": "general",
+    "tag": "account-management"
+  },
+  {
+    "id": 9,
+    "question": "What should I do if I change my mobile phone number?",
+    "answer": "<p>If you wish to change your mobile phone number, please contact the support team via LINE: <a href=\"https://line.me/R/ti/p/%40469qqghi\" target=\"_blank\" rel=\"noopener noreferrer\">@propass-support</a>, inform them that you want to change your phone number, and provide the new phone number.</p><br><p>Note: Currently, it is not possible to change the phone number on an existing account. The support team will create a new user account using the new phone number you provide instead.</p>",
+    "role": "farmer",
+    "tag": "account-management"
+  },
+  {
+    "id": 10,
+    "question": "How can I log out?",
+    "answer": "<ol><li>Tap the \"three-line menu icon\" located at the top left corner of the screen.</li><li>The system will display the option to log out. Select \"Log out.\"</li><li>Once you have successfully logged out, the system will return you to the login page.</li></ol>",
+    "role": "farmer",
+    "tag": "account-management"
+  },
+  {
+    "id": 12,
+    "question": "How can I record fertilizer usage activity in the system?",
+    "answer": "<p>After the user has successfully logged in to GPass via the website <a href=\"https://gpass.bks.com/m/main\" target=\"_blank\" rel=\"noopener noreferrer\">https://gpass.bks.com/m/main</a>, the user can record the agricultural activity of fertilizer usage by following these steps:</p><ol><li>Click the blue \"Start\" button to begin recording the fertilizer usage activity.</li><li>The AI will ask and display options for the type of agricultural activity the user wishes to record, such as fertilizer usage, harvesting, or others. The user can either say \"fertilizer usage\" or click the \"Fertilizer\" button to proceed. button to proceed.</li><li>The AI will ask for details related to fertilizer usage, including production factor, fertilizer type name, date of use, date of purchase, source of purchase, rate of use, and operator name. The user may provide details verbally for automatic recording, or if speaking is not convenient, the user can click the pencil icon at the top right corner of the screen to enter the information manually.</li><li>If supporting images are available, the user can upload up to five (5) photos. If not, this step can be skipped.</li><li>Once all required information has been provided, the system will display the details for review. If any corrections are needed, the user may update only the relevant fields immediately.</li><li>After verifying that all information is complete and accurate, click the \"Confirm\" button to save the fertilizer application record. The system button to save the fertilizer application record. The system will then display a Thank You page confirming that the data has been successfully saved.</li></ol><br><p>Note: Please ensure that all information is correct and complete before pressing \"Confirm\", as records cannot be edited after confirmation.</p>",
+    "role": "farmer",
+    "tag": "fertilizer-usage"
+  },
+  {
+    "id": 13,
+    "question": "What information is required to record fertilizer usage activity?",
+    "answer": "<p>The information required by the system for recording the agricultural activity of fertilizer usage includes the following:</p><ol><li>Supporting images of the fertilizer usage activity</li><li>Production factor<span class=\"text-destructive\">*</span></li><li>Fertilizer type/formula/substance name<span class=\"text-destructive\">*</span></li><li>Date of purchase</li><li>Source of purchase<span class=\"text-destructive\">*</span></li><li>Rate of use (kg/rai)<span class=\"text-destructive\">*</span></li><li>Name of the operator<span class=\"text-destructive\">*</span></li></ol><br><p>Note: Items marked with an asterisk (<span class=\"text-destructive\">*</span>) are mandatory fields required for recording fertilizer usage activities. Fields without an asterisk are considered optional and may be provided at the user's discretion.</p>",
+    "role": "farmer",
+    "tag": "fertilizer-usage"
+  },
+  {
+    "id": 14,
+    "question": "How can I record a harvesting activity in the system?",
+    "answer": "<p>After the user has successfully logged in to GPass via the website <a href=\"https://gpass.bks.com/m/main\" target=\"_blank\" rel=\"noopener noreferrer\">https://gpass.bks.com/m/main</a>, the user can record the agricultural activity of harvesting by following these steps:</p><ol><li>Click the blue \"Start\" button to begin recording the harvesting activity.</li><li>The AI will ask and display options for the type of agricultural activity the user wishes to record, such as fertilizer usage, harvesting, or others. The user can either say \"Harvesting\" or click the \"Harvesting\" button to proceed.</li><li>The AI will then request details related to harvesting, including harvester (self-harvest, harvested by buyer, or hired labor), harvest date, yield (kg), buyer’s name, transportation vehicle, and selling price. The user may provide these details verbally for automatic recording. If speaking is not convenient, the user can click the pencil icon at the top right corner of the screen to enter the information manually.</li><li>If supporting images are available, the user can upload up to five (5) photos. If not, this step can be skipped.</li><li>Once all required information has been provided, the system will display the details for review. If any corrections are needed, the user may update only the relevant fields immediately.</li><li>After verifying that all information is complete and accurate, click the \"Confirm\" button to save the harvesting record. The system will then button to save the harvesting record. The system will then display a Thank You page confirming that the data has been successfully saved.</li></ol><br><p>Note: Please ensure that all information is correct and complete before pressing \"Confirm\", as records cannot be edited after confirmation.</p>",
+    "role": "farmer",
+    "tag": "harvest"
+  },
+  {
+    "id": 15,
+    "question": "What information is required to record a harvesting activity?",
+    "answer": "<p>The information required by the system for recording the agricultural activity of harvesting includes the following:</p><ol><li>Supporting images of the harvesting activity</li><li>Harvester<span class=\"text-destructive\">*</span></li><li>Harvest date<span class=\"text-destructive\">*</span></li><li>Yield (kg)<span class=\"text-destructive\">*</span></li><li>Buyer/selling source<span class=\"text-destructive\">*</span></li><li>Transportation vehicle<span class=\"text-destructive\">*</span></li><li>Selling price<span class=\"text-destructive\">*</span></li></ol><br><p>Note: Items marked with an asterisk (<span class=\"text-destructive\">*</span>) are mandatory fields required for recording harvesting activities. Fields without an asterisk are considered optional and may be provided at the user’s discretion.</p>",
+    "role": "farmer",
+    "tag": "harvest"
+  },
+  {
+    "id": 16,
+    "question": "How can I view my record history?",
+    "answer": "<p>The user can view the history of previously recorded agricultural activities by following these steps:</p><ol><li>Tap the \"three-line menu icon\" located at the top left corner of the screen.</li><li>The system will display the \"Record History\" menu. Tap this menu to proceed.</li><li>The system will display all agricultural activities that the user has previously recorded. The user can tap any activity to view its detailed information.</li></ol><br><p>Note: The user can filter the displayed data to show only the desired activity records by using the filter function located at the top right corner of the screen.</p>",
+    "role": "farmer",
+    "tag": "record"
+  },
+  {
+    "id": 17,
+    "question": "How can I filter my record history?",
+    "answer": "<p>When the user is on the Record History menu, they can filter the history of previously recorded agricultural activities by following these steps:</p><ol><li>Tap the \"Filter\" function located at the top right corner of the screen.</li><li>The system will display the filter menu for the user to select. The user can choose to filter by date range of the recorded activities, or by agricultural activity type (such as land preparation, seeding, watering, pest management, fertilizer usage, and harvesting).</li><li>After selecting the desired filters, tap \"Apply Filter\". The system will then display only the activity history records that match the selected filter criteria.</li></ol><br><p>Note: To clear the filters, tap the Filter function again and select \"Clear Filter\". The system will return to displaying all previously recorded agricultural activity history.</p>",
+    "role": "farmer",
+    "tag": "record"
+  },
+  {
+    "id": 18,
+    "question": "What information is displayed in the fertilizer usage activity record?",
+    "answer": "<p>The system will display the history of fertilizer usage activities previously recorded by the user as follows:</p><ol><li>Supporting images of the fertilizer usage activity</li><li>Production factor</li><li>Fertilizer type/formula/substance name</li><li>Date of purchase</li><li>Source of purchase</li><li>Rate of use (kg/rai)</li><li>Name of the operator</li></ol><br><p>Note: The system will display only the information provided by the user. If no information was entered for a particular field, the symbol \"--\" will appear in its place.</p>",
+    "role": "farmer",
+    "tag": "record"
+  },
+  {
+    "id": 19,
+    "question": "What information is displayed in the harvesting activity record?",
+    "answer": "<p>The system will display the history of harvesting activities previously recorded by the user as follows:</p><ol><li>Supporting images of the harvesting activity</li><li>Harvester</li><li>Harvest date</li><li>Yield (kg)</li><li>Buyer/selling source</li><li>Transportation vehicle</li><li>Selling price</li></ol><br><p>Note: The system will display only the information provided by the user. If no information was entered for a particular field, the symbol \"--\" will appear in its place.</p>",
+    "role": "farmer",
+    "tag": "record"
+  },
+  {
+    "id": 20,
+    "question": "I cannot find my record history. What should I do?",
+    "answer": "<p>If the user carefully checks but does not find any previously recorded agricultural activity history, it may be because the user did not click the \"Confirm\" button to save the activity into the system. The user should start recording the agricultural activity again and ensure that the record is confirmed. A \"Thank You\" page will appear to confirm that the data has been successfully saved. If the activity history is still not found after confirmation, the user should contact the support team via LINE: <a href=\"https://line.me/R/ti/p/%40469qqghi\" target=\"_blank\" rel=\"noopener noreferrer\">@propass-support</a> so that the issue can be reported and resolved.</p>",
+    "role": "farmer",
+    "tag": "record"
+  },
+  {
+    "id": 21,
+    "question": "The AI is not responding after I clicked start. What can I do?",
+    "answer": "<p>This issue may be caused by an unstable internet connection. The user should check their internet connection and try again by clicking the X button and then restarting. If the AI still does not respond after following these steps, the user should contact the support team via LINE: <a href=\"https://line.me/R/ti/p/%40469qqghi\" target=\"_blank\" rel=\"noopener noreferrer\">@propass-support</a> so that the issue can be reported and resolved.</p>",
+    "role": "farmer",
+    "tag": "ai"
+  },
+  {
+    "id": 22,
+    "question": "The AI did not respond when I spoke. What can I do?",
+    "answer": "<p>The user can check in the message box by clicking the message icon at the bottom right corner of the screen to see whether their spoken message appears. If the message appears but there is still no response, it may be due to an unstable internet connection. In this case, the user should try again by clicking the X button and then starting again.</p><p>If no message appears at all, the user should check whether the microphone is turned on by looking at the microphone icon at the bottom left corner. If a strikethrough appears, it means the microphone is off. Click to turn it on again and try speaking once more.</p><p>If, after following all of these steps, there is still no response from the AI, the user should contact the support team via LINE: <a href=\"https://line.me/R/ti/p/%40469qqghi\" target=\"_blank\" rel=\"noopener noreferrer\">@propass-support</a> so that the issue can be reported and resolved.</p>",
+    "role": "farmer",
+    "tag": "ai"
+  },
+  {
+    "id": 23,
+    "question": "The AI did not recognize my words correctly. What can I do?",
+    "answer": "<p>If the AI misrecognizes words, the user should inform the AI that they want to correct the information and then repeat the words more slowly and clearly. If the user has already spoken more slowly and clearly but the AI still misrecognizes the words, please contact the support team via LINE: <a href=\"https://line.me/R/ti/p/%40469qqghi\" target=\"_blank\" rel=\"noopener noreferrer\">@propass-support</a> and provide the words that the AI could not recognize, so that the team is aware of the issue and can improve the system further.</p>",
+    "role": "farmer",
+    "tag": "ai"
+  }
+]
