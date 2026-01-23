@@ -36,7 +36,7 @@ export function TotalApplication({
   return (
     <Card>
       <CardHeader className='flex  items-start justify-between'>
-        <CardTitle>Total Applications</CardTitle>
+        <CardTitle className='text-xl'>Total Applications</CardTitle>
         <span className='font-medium'>
           <span
             className={cn(

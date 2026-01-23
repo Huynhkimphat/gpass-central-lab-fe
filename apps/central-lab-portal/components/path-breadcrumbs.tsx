@@ -54,7 +54,7 @@ export function PathBreadcrumbs() {
           <BreadcrumbLink
             render={<Link href={`/application?${searchParams.toString()}`} />}
           >
-            <Home className='h-4 w-4' />
+            <Home className='size-5' />
           </BreadcrumbLink>
         </BreadcrumbItem>
 

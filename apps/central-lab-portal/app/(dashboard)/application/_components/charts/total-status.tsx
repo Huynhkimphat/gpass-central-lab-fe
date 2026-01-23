@@ -69,7 +69,7 @@ export function StatusChart({ data }: { data: StatusChartData[] }) {
   return (
     <Card size='sm' className='flex flex-col max-h-full overflow-hidden'>
       <CardHeader className='shrink-0 pb-1'>
-        <CardTitle>Status Distribution</CardTitle>
+        <CardTitle className='text-xl'>Status Distribution</CardTitle>
         <CardDescription>Applications by status</CardDescription>
       </CardHeader>
       <CardContent className='flex-1 min-h-0 pt-0 pb-1'>
