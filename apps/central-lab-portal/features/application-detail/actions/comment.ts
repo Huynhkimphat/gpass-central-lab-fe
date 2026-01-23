@@ -82,8 +82,6 @@ export async function createComment(payload: CreateCommentPayload) {
     logLabel: 'CreateComment',
   });
 
-  console.log('createComment', payload);
-  console.log('reponse', response);
   if (!response) {
     throw new Error('Failed to create comment');
   }
@@ -115,18 +113,14 @@ export async function revalidateComments(applicationId: string) {
 export async function uploadCommentFile(formData: FormData): Promise<string> {
   // const ctx = await getCookieContext();
   const config = getConfig();
-  // const url = `${config.assetDomain}/files`;
+  const url = `${config.publicDomain}/files`;
 
-  const url = `https://dt-dev.vnsilicon.cloud/api/s3-proxy/files`;
-
-  console.log('formData', formData);
-  // custom
   const response = await fetchApi<UploadFileApiResponse>(url, {
     // ...ctx,
     method: 'POST',
     body: formData,
-    accessToken: config.token,
-    transformRequest: false, // Don't transform FormData
+    accessToken: config.token, // dummy token
+    transformRequest: false,
     logLabel: 'UploadCommentFile',
   });
 

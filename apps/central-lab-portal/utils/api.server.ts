@@ -72,7 +72,7 @@ export const fetchMe = cache(async (): Promise<User | null> => {
  * Get dummy user for development
  * TODO: Remove this and use fetchMe in production
  */
-export const getDummyUser = (): Partial<User> => {
+export const getDummyUser = (): User => {
   return {
     id: 'dummy-user-id',
     email: 'admin-user@example.com',
@@ -81,5 +81,9 @@ export const getDummyUser = (): Partial<User> => {
     name: 'Admin User',
     avatar: '',
     role: 'admin',
+    roleLabel: { en: 'admin', th: 'admin' },
+    profile: {
+      nickname: 'VP',
+    },
   };
 };

@@ -68,7 +68,7 @@ export function CommentSectionClient({
         await createComment({
           applicationId,
           content,
-          media: ['93b53db5-37bb-43fa-9819-2dc03ab4b89b'],
+          media: mediaIds,
         });
 
         toast.success('Comment added');

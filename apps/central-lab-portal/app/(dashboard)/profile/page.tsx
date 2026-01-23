@@ -1,4 +1,6 @@
-import { getCurrentUser } from '@/app/actions/auth';
+import { redirect } from 'next/navigation';
+
+import { getCurrentUserOrNull } from '@/app/actions/auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -11,7 +13,11 @@ import {
 import { Separator } from '@/components/ui/separator';
 
 export default async function ProfilePage() {
-  const user = await getCurrentUser();
+  const user = await getCurrentUserOrNull();
+
+  if (!user) {
+    redirect('/login');
+  }
 
   const getInitials = (name?: string) => {
     if (!name) return 'U';
@@ -41,10 +47,7 @@ export default async function ProfilePage() {
           <CardContent className='space-y-6'>
             <div className='flex items-center gap-4'>
               <Avatar className='h-20 w-20'>
-                <AvatarImage
-                  src={user.avatar || user.image}
-                  alt={user.name || user.email}
-                />
+                <AvatarImage src={user.avatar} alt={user.name || user.email} />
                 <AvatarFallback className='text-lg'>
                   {getInitials(user.name || `${user.firstName} ${user.lastName}`)}
                 </AvatarFallback>
@@ -70,14 +73,14 @@ export default async function ProfilePage() {
                 <p className='text-sm'>{user.email}</p>
               </div>
 
-              {user.phoneNumber && (
+              {/* {user?.phoneNumber && (
                 <div>
                   <label className='text-sm font-medium text-muted-foreground'>
                     Phone
                   </label>
                   <p className='text-sm'>{user.phoneNumber}</p>
                 </div>
-              )}
+              )} */}
 
               {user.firstName && (
                 <div>
@@ -118,22 +121,18 @@ export default async function ProfilePage() {
               </div>
             )}
 
-            {user.permissions && user.permissions.length > 0 && (
+            {user.role && (
               <div>
                 <label className='text-sm font-medium text-muted-foreground'>
                   Permissions
                 </label>
                 <div className='flex flex-wrap gap-2 mt-2'>
-                  {user.permissions.map((permission) => (
-                    <Badge key={permission} variant='outline'>
-                      {permission}
-                    </Badge>
-                  ))}
+                  <Badge variant='outline'>{user.role}</Badge>
                 </div>
               </div>
             )}
 
-            {user.createdAt && (
+            {/* {user.createdAt && (
               <div>
                 <label className='text-sm font-medium text-muted-foreground'>
                   Member Since
@@ -146,7 +145,7 @@ export default async function ProfilePage() {
                   })}
                 </p>
               </div>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </div>

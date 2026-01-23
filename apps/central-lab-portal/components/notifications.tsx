@@ -15,6 +15,7 @@ import {
 
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 
 // Notification types
@@ -115,6 +116,8 @@ const notificationColors: Record<NotificationType, string> = {
 };
 
 export function Notifications() {
+  const { navigate } = useNavigation();
+
   const [notifications, setNotifications] =
     useState<Notification[]>(initialNotifications);
   const [isOpen, setIsOpen] = useState(false);
@@ -223,7 +226,10 @@ export function Notifications() {
             <Button
               variant='ghost'
               className='w-full text-sm text-muted-foreground hover:text-foreground'
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+                navigate('/settings/notification');
+              }}
             >
               View all notifications
             </Button>

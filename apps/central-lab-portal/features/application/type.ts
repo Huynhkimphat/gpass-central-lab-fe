@@ -64,3 +64,7 @@ export interface ApplicationApiRequestParam {
 export interface ApplicationPageProps extends PageProps<'/application'> {
   searchParams: Promise<Partial<SearchParamsAsString<ApplicationSearchParams>>>;
 }
+
+export interface RootPageProps extends PageProps<'/'> {
+  searchParams: Promise<Partial<SearchParamsAsString<ApplicationSearchParams>>>;
+}
