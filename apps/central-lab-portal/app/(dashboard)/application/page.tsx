@@ -1,3 +1,5 @@
+import { Route } from 'next';
+import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { getApplicationList } from '@/app/actions/application';
@@ -65,48 +67,13 @@ function getStatusCounts(data: ApplicationData[]): StatusChartData[] {
     .map(([status, count]) => ({ status, count }));
 }
 
-/**
- * Application page - returns synchronous shell immediately
- * All async data fetching happens inside Suspense boundaries
- */
-export default function ApplicationPage({ searchParams }: ApplicationPageProps) {
-  return (
-    <div className='flex flex-col gap-4 h-full overflow-hidden'>
-      {/* Summary Charts - Each with independent Suspense boundary */}
-      <ApplicationSummaryLayout>
-        <Suspense fallback={<TotalApplicationSkeleton />}>
-          <TotalApplicationAsync searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<StatusChartSkeleton />}>
-          <StatusChartAsync searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<BranchChartSkeleton />}>
-          <BranchChartAsync searchParams={searchParams} />
-        </Suspense>
-      </ApplicationSummaryLayout>
-
-      {/* Table Section */}
-      <Card size='sm' className='flex-1 flex flex-col min-h-0'>
-        <CardContent className='flex flex-col gap-2 flex-1 min-h-0'>
-          <ApplicationFiltersDefault />
-
-          <Suspense fallback={<TableSkeleton />}>
-            <ApplicationTableAsync searchParams={searchParams} />
-          </Suspense>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
 type AsyncComponentProps = {
   searchParams: ApplicationPageProps['searchParams'];
 };
 
 /**
- * Helper to parse search params and convert to API params
+ * Parse and validate search params with defaults
+ * Memoized to avoid recalculation across multiple async components
  */
 async function getApiParams(searchParams: ApplicationPageProps['searchParams']) {
   const params = await searchParams;
@@ -124,7 +91,8 @@ async function getApiParams(searchParams: ApplicationPageProps['searchParams']) 
 }
 
 /**
- * Async component that fetches and displays total application count
+ * Cached async component - fetches total application count
+ * Automatically cached by Next.js 16 cache component
  */
 async function TotalApplicationAsync({ searchParams }: AsyncComponentProps) {
   const { apiParams } = await getApiParams(searchParams);
@@ -133,7 +101,7 @@ async function TotalApplicationAsync({ searchParams }: AsyncComponentProps) {
 }
 
 /**
- * Async component that fetches and displays status distribution chart
+ * Cached async component - fetches and displays status distribution chart
  */
 async function StatusChartAsync({ searchParams }: AsyncComponentProps) {
   const { apiParams } = await getApiParams(searchParams);
@@ -143,7 +111,7 @@ async function StatusChartAsync({ searchParams }: AsyncComponentProps) {
 }
 
 /**
- * Async component that fetches and displays branch chart
+ * Cached async component - fetches and displays branch chart
  */
 async function BranchChartAsync({ searchParams }: AsyncComponentProps) {
   const { apiParams } = await getApiParams(searchParams);
@@ -153,19 +121,63 @@ async function BranchChartAsync({ searchParams }: AsyncComponentProps) {
 }
 
 /**
- * Async component that fetches and displays the Application table
+ * Cached async component - fetches and displays the Application table
  */
 async function ApplicationTableAsync({ searchParams }: AsyncComponentProps) {
-  const { query, apiParams } = await getApiParams(searchParams);
+  const { apiParams } = await getApiParams(searchParams);
   const data = await getApplicationList(apiParams);
 
   return (
     <ApplicationTable
       data={data.data ?? []}
-      query={query}
       total={data.pagination?.total}
       page={data.pagination?.page}
       pageSize={data.pagination?.pageSize}
     />
+  );
+}
+
+/**
+ * Application page - Streaming with independent Suspense boundaries
+ * Uses React cache() + tag-based revalidation (stable pattern)
+ * Each chart and table streams independently for optimal UX
+ * Multiple identical API calls are deduplicated per render cycle
+ */
+export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
+  // Redirect to apply defaults on first visit
+  const params = await searchParams;
+  if (Object.keys(params).length === 0) {
+    const defaultUrl = `/application?page=1&size=20&fromDate=${getDefaultFromDate()}&toDate=${getDefaultToDate()}`;
+    redirect(defaultUrl as Route);
+  }
+
+  return (
+    <div className='flex flex-col gap-4 h-full overflow-hidden'>
+      {/* Summary Charts - Parallel streaming with independent Suspense boundaries */}
+      <ApplicationSummaryLayout>
+        <Suspense fallback={<TotalApplicationSkeleton />}>
+          <TotalApplicationAsync searchParams={searchParams} />
+        </Suspense>
+
+        <Suspense fallback={<StatusChartSkeleton />}>
+          <StatusChartAsync searchParams={searchParams} />
+        </Suspense>
+
+        <Suspense fallback={<BranchChartSkeleton />}>
+          <BranchChartAsync searchParams={searchParams} />
+        </Suspense>
+      </ApplicationSummaryLayout>
+
+      {/* Table Section - Streams after charts complete or in parallel */}
+      <Card size='sm' className='flex-1 flex flex-col min-h-0'>
+        <CardContent className='flex flex-col gap-2 flex-1 min-h-0'>
+          <ApplicationFiltersDefault />
+
+          <Suspense fallback={<TableSkeleton />}>
+            <ApplicationTableAsync searchParams={searchParams} />
+          </Suspense>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

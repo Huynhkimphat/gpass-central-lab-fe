@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 
 import { getAuthToken } from './lib/auth';
 import { getConfig } from './lib/config';
@@ -10,12 +10,14 @@ export async function proxy(request: NextRequest) {
 
   const { basePath } = getConfig();
 
-  if (!credentials && pathname.startsWith(basePath)) {
+  // If not authenticated and trying to access protected routes, redirect to login
+  if (!credentials && pathname !== '/login') {
     return NextResponse.redirect(new URL(`${basePath}/login`, request.url));
   }
 
-  if (credentials && pathname === `${basePath}/login`) {
-    return NextResponse.redirect(new URL(basePath, request.url));
+  // If authenticated and trying to access login, redirect to dashboard
+  if (credentials && pathname === '/login') {
+    return NextResponse.redirect(new URL(`${basePath}/application`, request.url));
   }
 
   return NextResponse.next();
