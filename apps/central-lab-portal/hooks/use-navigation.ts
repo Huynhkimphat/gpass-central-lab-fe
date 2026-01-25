@@ -13,7 +13,7 @@ export function useNavigation() {
   const navigate = (
     url: Route | string,
     options?: { scroll?: boolean },
-    isPush?: true
+    isPush = true
   ) => {
     if (!isPush) {
       return startTransition(() => {

@@ -1,7 +1,6 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
 
 import { SortingState } from '@tanstack/react-table';
 
@@ -9,24 +8,16 @@ import { DataTable } from '@/components/data-table/data-table';
 import { useNavigation } from '@/hooks/use-navigation';
 
 import { useColumns } from '../_hooks/use-columns';
-import { ApplicationData, ApplicationSearchParams } from '../_lib/type';
-import { queryToUrlString } from '../_lib/utils';
+import { ApplicationData } from '../_lib/type';
 
 interface ApplicationTableProps {
   data: ApplicationData[];
-  query: Partial<ApplicationSearchParams>;
   total: number;
   page: number;
   pageSize: number;
 }
 
-export function ApplicationTable({
-  data,
-  total,
-  page,
-  pageSize,
-  query,
-}: ApplicationTableProps) {
+export function ApplicationTable({ data, total, page, pageSize }: ApplicationTableProps) {
   const searchParams = useSearchParams();
   const { columns } = useColumns();
   const { navigate } = useNavigation();
@@ -59,13 +50,6 @@ export function ApplicationTable({
     params.set('page', '1'); // Reset to first page on sort
     navigate(`?${params.toString()}`, { scroll: false });
   };
-
-  useEffect(() => {
-    const hasParams = searchParams.toString().length > 0;
-    if (!hasParams) {
-      navigate(`?${queryToUrlString(query)}`, { scroll: false });
-    }
-  }, []);
 
   return (
     <DataTable

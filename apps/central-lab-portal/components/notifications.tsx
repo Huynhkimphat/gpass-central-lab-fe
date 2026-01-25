@@ -151,7 +151,7 @@ export function Notifications() {
         )}
         <span className='sr-only'>Notifications</span>
       </PopoverTrigger>
-      <PopoverContent className='w-[380px] p-0' align='end'>
+      <PopoverContent className='w-[380px] border p-0' align='end'>
         <div className='flex items-center justify-between border-b px-4 py-3'>
           <h3 className='font-semibold text-base'>Notifications</h3>
           {unreadCount > 0 && (
@@ -228,7 +228,7 @@ export function Notifications() {
               className='w-full text-sm text-muted-foreground hover:text-foreground'
               onClick={() => {
                 setIsOpen(false);
-                navigate('/settings/notification');
+                navigate('/settings/notifications');
               }}
             >
               View all notifications

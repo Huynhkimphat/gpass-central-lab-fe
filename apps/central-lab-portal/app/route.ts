@@ -1,12 +1,12 @@
+import { Route } from 'next';
 import { redirect } from 'next/navigation';
 
 import { getCurrentUserOrNull } from './actions/auth';
 
-export default async function RootPage() {
+export async function GET() {
   const user = await getCurrentUserOrNull();
   if (!user) {
-    redirect('/login');
+    redirect(`/central-lab/login` as Route);
   }
-
-  redirect('/application');
+  redirect(`/central-lab/application` as Route);
 }

@@ -12,8 +12,10 @@ import { fetchMe, getDummyUser } from '@/utils/api.server';
  * Clear auth cookies and redirect to login
  */
 export const logout = async function () {
-  'use server';
   await clearAuthCookies();
+
+  await new Promise((resolve) => setTimeout(resolve, 500));
+
   // Revalidate user cache
   revalidateTag('user-me', { expire: 0 });
   redirect('/login');

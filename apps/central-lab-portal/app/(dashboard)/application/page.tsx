@@ -1,3 +1,5 @@
+import { Route } from 'next';
+import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { getApplicationList } from '@/app/actions/application';
@@ -66,47 +68,7 @@ function getStatusCounts(data: ApplicationData[]): StatusChartData[] {
 }
 
 /**
- * Application page - returns synchronous shell immediately
- * All async data fetching happens inside Suspense boundaries
- */
-export default function ApplicationPage({ searchParams }: ApplicationPageProps) {
-  return (
-    <div className='flex flex-col gap-4 h-full overflow-hidden'>
-      {/* Summary Charts - Each with independent Suspense boundary */}
-      <ApplicationSummaryLayout>
-        <Suspense fallback={<TotalApplicationSkeleton />}>
-          <TotalApplicationAsync searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<StatusChartSkeleton />}>
-          <StatusChartAsync searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<BranchChartSkeleton />}>
-          <BranchChartAsync searchParams={searchParams} />
-        </Suspense>
-      </ApplicationSummaryLayout>
-
-      {/* Table Section */}
-      <Card size='sm' className='flex-1 flex flex-col min-h-0'>
-        <CardContent className='flex flex-col gap-2 flex-1 min-h-0'>
-          <ApplicationFiltersDefault />
-
-          <Suspense fallback={<TableSkeleton />}>
-            <ApplicationTableAsync searchParams={searchParams} />
-          </Suspense>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
-type AsyncComponentProps = {
-  searchParams: ApplicationPageProps['searchParams'];
-};
-
-/**
- * Helper to parse search params and convert to API params
+ * Parse and validate search params with defaults
  */
 async function getApiParams(searchParams: ApplicationPageProps['searchParams']) {
   const params = await searchParams;
@@ -114,58 +76,63 @@ async function getApiParams(searchParams: ApplicationPageProps['searchParams']) 
   // Only apply defaults if NO params exist at all (first visit)
   const isFirstVisit = Object.keys(params).length === 0;
   const finalParams = isFirstVisit
-    ? { ...params, fromDate: getDefaultFromDate(), toDate: getDefaultToDate() }
+    ? {
+        ...params,
+        page: '1',
+        size: '20',
+        fromDate: getDefaultFromDate(),
+        toDate: getDefaultToDate(),
+      }
     : params;
 
   const query = parseSearchParams(finalParams);
   const apiParams = toApiParams(query);
 
-  return { query, apiParams };
+  const defaultUrl = `/application?page=${query.page}&size=${query.size}&fromDate=${query.fromDate}&toDate=${query.toDate}`;
+
+  return { query, apiParams, defaultUrl };
 }
 
-/**
- * Async component that fetches and displays total application count
- */
-async function TotalApplicationAsync({ searchParams }: AsyncComponentProps) {
-  const { apiParams } = await getApiParams(searchParams);
+export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
+  // Redirect to apply defaults on first visit
+  const params = await searchParams;
+  const { apiParams, defaultUrl } = await getApiParams(searchParams);
   const data = await getApplicationList(apiParams);
-  return <TotalApplication thisMonth={data.pagination?.total} lastMonth={0} />;
-}
 
-/**
- * Async component that fetches and displays status distribution chart
- */
-async function StatusChartAsync({ searchParams }: AsyncComponentProps) {
-  const { apiParams } = await getApiParams(searchParams);
-  const data = await getApplicationList(apiParams);
-  const statusData = getStatusCounts(data.data ?? []);
-  return <StatusChart data={statusData} />;
-}
-
-/**
- * Async component that fetches and displays branch chart
- */
-async function BranchChartAsync({ searchParams }: AsyncComponentProps) {
-  const { apiParams } = await getApiParams(searchParams);
-  const data = await getApplicationList(apiParams);
-  const branchData = getBranchCounts(data.data ?? []);
-  return <TotalBranchChart data={branchData} />;
-}
-
-/**
- * Async component that fetches and displays the Application table
- */
-async function ApplicationTableAsync({ searchParams }: AsyncComponentProps) {
-  const { query, apiParams } = await getApiParams(searchParams);
-  const data = await getApplicationList(apiParams);
+  if (Object.keys(params).length === 0) {
+    redirect(defaultUrl as Route);
+  }
 
   return (
-    <ApplicationTable
-      data={data.data ?? []}
-      query={query}
-      total={data.pagination?.total}
-      page={data.pagination?.page}
-      pageSize={data.pagination?.pageSize}
-    />
+    <div className='flex flex-col gap-4 h-full overflow-hidden'>
+      <ApplicationSummaryLayout>
+        <Suspense fallback={<TotalApplicationSkeleton />}>
+          <TotalApplication thisMonth={data.pagination?.total} lastMonth={0} />
+        </Suspense>
+
+        <Suspense fallback={<StatusChartSkeleton />}>
+          <StatusChart data={getStatusCounts(data.data ?? [])} />
+        </Suspense>
+
+        <Suspense fallback={<BranchChartSkeleton />}>
+          <TotalBranchChart data={getBranchCounts(data.data ?? [])} />
+        </Suspense>
+      </ApplicationSummaryLayout>
+
+      <Card size='sm' className='flex-1 flex flex-col min-h-0'>
+        <CardContent className='flex flex-col gap-2 flex-1 min-h-0'>
+          <ApplicationFiltersDefault />
+
+          <Suspense fallback={<TableSkeleton />}>
+            <ApplicationTable
+              data={data.data ?? []}
+              total={data.pagination?.total}
+              page={data.pagination?.page}
+              pageSize={data.pagination?.pageSize}
+            />
+          </Suspense>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

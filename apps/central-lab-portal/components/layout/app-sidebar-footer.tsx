@@ -42,6 +42,7 @@ import {
 import { setLocale } from '@/lib/cookies';
 import { type Locale, i18n, localeConfig } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+import { useAuthTransition } from '@/providers/auth-transition-context';
 import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
 
@@ -54,10 +55,13 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   const { locale } = useTranslation();
   const { setTheme, resolvedTheme, theme } = useTheme();
   const [isPending, startTransition] = useTransition();
+  const { startAuthTransition } = useAuthTransition();
   const isCollapsed = state === 'collapsed';
 
-  const handleLogout = async () => {
-    await logout();
+  const handleLogout = () => {
+    startAuthTransition(async () => {
+      await logout();
+    }, 'Logging out');
   };
 
   const handleLocaleChange = (newLocale: Locale) => {
@@ -110,7 +114,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              className='w-[--radix-dropdown-menu-trigger-width] min-w-64 rounded-lg'
+              className='w-[--radix-dropdown-menu-trigger-width] border min-w-64 rounded-lg'
               side={isCollapsed ? 'right' : 'top'}
               align={isCollapsed ? 'end' : 'start'}
               sideOffset={4}

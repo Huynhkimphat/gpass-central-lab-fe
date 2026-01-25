@@ -1,7 +1,9 @@
 'use server';
 
-import { cacheLife, revalidateTag } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { cache } from 'react';
+
+import { cacheLife } from 'next/dist/server/use-cache/cache-life';
 
 import { QueryParamsFilter } from '@/types/common';
 import { apiCentralLab } from '@/utils/api.config';
@@ -24,28 +26,35 @@ const EMPTY_RESPONSE: ApplicationTableResponse = {
   },
 };
 
+/** Cache tag for application list data */
+const APPLICATION_LIST_CACHE_TAG = 'application-list';
+
+/**
+ * Request-level deduplication via React cache()
+ * Multiple identical requests in the same render cycle only fetch once
+ * Uses fetchApi's HTTP cache headers for client-side caching
+ */
 export const getApplicationList = cache(
   async (reqParams?: Partial<ApplicationApiRequestParam>) => {
-    // const ctx = await getCookieContext();
     return getApplicationListCached(reqParams);
   }
 );
 
-async function getApplicationListCached(
-  // ctx: CookieContext,
-  params?: Partial<ApplicationApiRequestParam>
-) {
+/**
+ * Data fetch with tag-based revalidation
+ * Uses fetchApi which handles HTTP caching headers
+ * Tag-based invalidation: Call revalidateApplicationList() to refresh
+ */
+async function getApplicationListCached(params?: Partial<ApplicationApiRequestParam>) {
   'use cache';
-  cacheLife('seconds');
-
+  cacheLife('minutes');
   const url = apiCentralLab('/applications', 'v1');
 
   try {
     const response = await fetchApi<ApplicationTableResponse>(url, {
-      // ...ctx,
       method: 'GET',
       params: params as unknown as QueryParamsFilter,
-      cacheTags: ['application-list'],
+      cacheTags: [APPLICATION_LIST_CACHE_TAG],
       logLabel: 'ApplicationList',
     });
 
@@ -61,7 +70,12 @@ async function getApplicationListCached(
   }
 }
 
+/**
+ * Revalidate application list cache
+ * Triggers a fresh fetch and updates all cached pages using this data
+ * expire: 10 seconds until stale data is revalidated
+ */
 export const revalidateApplicationList = async () => {
   'use server';
-  revalidateTag('application-list', { expire: 10 });
+  revalidateTag(APPLICATION_LIST_CACHE_TAG, { expire: 10 });
 };

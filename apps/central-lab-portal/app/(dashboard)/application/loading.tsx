@@ -7,7 +7,7 @@ import {
 import PortalSummary from '@/app/(dashboard)/application/_components/application-summary-layout';
 import { Card, CardContent } from '@/components/ui/card';
 
-export default function ApplicationLoading() {
+export default function Loading() {
   return (
     <div className='flex flex-col gap-4 h-full overflow-hidden'>
       {/* Summary Charts Skeleton */}

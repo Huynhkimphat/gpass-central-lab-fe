@@ -1,6 +1,5 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 
-import { MainContentFallback } from '@/components/layout/app-loading';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { Notifications } from '@/components/notifications';
 import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
@@ -22,11 +21,9 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
           </div>
         </header>
 
-        <Suspense fallback={<MainContentFallback />}>
-          <main className=' bg-neutral-100 dark:bg-neutral-800 flex flex-1 flex-col gap-4 p-4 pb-6 min-w-0'>
-            {children}
-          </main>
-        </Suspense>
+        <main className=' bg-neutral-100 dark:bg-neutral-800 flex flex-1 flex-col gap-4 p-4 pb-6 min-w-0'>
+          {children}
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );

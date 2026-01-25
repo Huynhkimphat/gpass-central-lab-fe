@@ -1,23 +1,6 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
 
-import { getAuthToken } from './lib/auth';
-import { getConfig } from './lib/config';
-
-export async function proxy(request: NextRequest) {
-  const credentials = await getAuthToken();
-  const { pathname } = request.nextUrl;
-
-  const { basePath } = getConfig();
-
-  if (!credentials && pathname.startsWith(basePath)) {
-    return NextResponse.redirect(new URL(`${basePath}/login`, request.url));
-  }
-
-  if (credentials && pathname === `${basePath}/login`) {
-    return NextResponse.redirect(new URL(basePath, request.url));
-  }
-
+export async function proxy() {
   return NextResponse.next();
 }
 
