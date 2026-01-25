@@ -2,12 +2,10 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
-import { RootLoadingFallback } from '@/components/layout/app-loading';
 import { ThemeProvider } from '@/components/theme-provider';
 import { preloadedDictionaries } from '@/lib/i18n-dictionaries';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
-import QueryClientProvider from '@/providers/query-client-provider';
 
 import './globals.css';
 
@@ -32,23 +30,29 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
     <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
       <body className='antialiased'>
-        <Suspense fallback={<RootLoadingFallback />}>
-          <ThemeProvider
-            attribute='class'
-            defaultTheme='system'
-            enableSystem
-            disableTransitionOnChange
-          >
-            <QueryClientProvider>
-              <ConfigWrapper>
-                <LocaleWrapper dictionaries={preloadedDictionaries}>
-                  {children}
-                </LocaleWrapper>
-              </ConfigWrapper>
-            </QueryClientProvider>
-          </ThemeProvider>
-        </Suspense>
+        <ThemeProvider
+          attribute='class'
+          defaultTheme='system'
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Suspense fallback={<RootLoadingFallback />}>
+            <ConfigWrapper>
+              <LocaleWrapper dictionaries={preloadedDictionaries}>
+                {children}
+              </LocaleWrapper>
+            </ConfigWrapper>
+          </Suspense>
+        </ThemeProvider>
       </body>
     </html>
+  );
+}
+
+function RootLoadingFallback() {
+  return (
+    <div className='flex items-center justify-center min-h-screen'>
+      <p className='text-muted-foreground'>Redirecting...</p>
+    </div>
   );
 }
