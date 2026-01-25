@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { cache } from 'react';
 
 import { clearAuthCookies, getAuthToken } from '@/lib/auth';
+import { getConfig } from '@/lib/config';
 import { User } from '@/types/user';
 import { fetchMe, getDummyUser } from '@/utils/api.server';
 
@@ -40,7 +41,8 @@ export const getCurrentUserOrNull = cache(async (): Promise<User | null> => {
   }
 
   // For development: use dummy user
-  if (process.env.NODE_ENV === 'development') {
+  const config = getConfig();
+  if (config.appEnv === 'development') {
     return getDummyUser();
   }
 

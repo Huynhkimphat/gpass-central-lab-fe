@@ -14,9 +14,8 @@ import { Separator } from '@/components/ui/separator';
 
 export default async function ProfilePage() {
   const user = await getCurrentUserOrNull();
-
   if (!user) {
-    redirect('/login');
+    return null;
   }
 
   const getInitials = (name?: string) => {
