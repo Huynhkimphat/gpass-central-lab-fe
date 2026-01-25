@@ -1,4 +1,6 @@
 import {
+  IconChartBar,
+  IconFileText,
   // IconFileText,
   // IconChartBar,
   IconPackage,
@@ -27,29 +29,29 @@ export const sidebarNavigationItems: NavigationItem[] = [
     href: '/application',
     icon: IconPackage,
   },
-  // {
-  //   title: "Products",
-  //   href: "/products",
-  //   icon: IconPackage,
-  //   badge: 12,
-  //   children: [
-  //     {
-  //       title: "All Products",
-  //       href: "/products",
-  //       icon: IconPackage,
-  //     },
-  //     {
-  //       title: "Categories",
-  //       href: "/products/categories",
-  //       icon: IconFileText,
-  //     },
-  //     {
-  //       title: "Inventory",
-  //       href: "/products/inventory",
-  //       icon: IconChartBar,
-  //     },
-  //   ],
-  // },
+  {
+    title: 'Labs',
+    href: '/labs',
+    icon: IconPackage,
+    badge: 12,
+    children: [
+      {
+        title: 'Tests',
+        href: '/tests',
+        icon: IconPackage,
+      },
+      {
+        title: 'Reviews',
+        href: '/reviews',
+        icon: IconFileText,
+      },
+      {
+        title: 'Forms',
+        href: '/forms',
+        icon: IconChartBar,
+      },
+    ],
+  },
   // {
   //   title: "Orders",
   //   href: "/orders",
