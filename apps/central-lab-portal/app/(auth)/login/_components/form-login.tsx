@@ -14,12 +14,14 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useAuthTransition } from '@/providers/auth-transition-context';
 import { useTranslation } from '@/providers/locale-context';
 
 export default function FormLogin() {
   const { t } = useTranslation();
+  const { startAuthTransition, isPending } = useAuthTransition();
 
-  const [state, formAction, isPending] = useActionState<LoginState | null, FormData>(
+  const [state, formAction] = useActionState<LoginState | null, FormData>(
     loginAction,
     null
   );
@@ -36,7 +38,14 @@ export default function FormLogin() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form action={formAction} className='space-y-4'>
+          <form
+            action={async (formData) => {
+              startAuthTransition(async () => {
+                formAction(formData);
+              }, '');
+            }}
+            className='space-y-4'
+          >
             {/* Show error alert if there's a general error */}
             {state?.error && !state?.fieldErrors && (
               <Alert variant='destructive'>
@@ -78,7 +87,7 @@ export default function FormLogin() {
               )}
             </div>
 
-            <Button type='submit' className='w-full' disabled={isPending}>
+            <Button type='submit' size='lg' className='w-full' disabled={isPending}>
               {isPending ? t('login.signing-in') : t('login.sign-in-button')}
             </Button>
           </form>
