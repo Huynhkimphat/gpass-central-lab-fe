@@ -35,5 +35,5 @@ export const apiCentralLab = (path: string, version: ApiVersion): string => {
 
 export const apiCommunity = (path: string): string => {
   const cleanPath = path.replace(/^\//, '');
-  return `${process.env.API_COMMUNITY_DOMAIN}/${cleanPath}`;
+  return `${process.env.NEXT_PUBLIC_API_COMMUNITY_DOMAIN}/${cleanPath}`;
 };

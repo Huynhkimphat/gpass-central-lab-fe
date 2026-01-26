@@ -28,7 +28,7 @@ export const NotFound = async () => {
               className='rounded-lg border-blue-500 text-blue-500'
             >
               {dict.backToHome}
-              <Image src='/home.svg' width={22} height={22} alt='Home' />
+              <Image src='/thumbnail.png' width={22} height={22} alt='Home' />
             </Button>
           </Link>
         </div>
