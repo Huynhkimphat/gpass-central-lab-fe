@@ -239,6 +239,109 @@ export function ApplicationFilterPopover({ className }: FilterPopoverProps) {
   );
 }
 
+export function ApplicationFilters() {
+  const { filters, actions } = useApplicationFilter();
+  const { t } = useTranslation();
+
+  const [localFilters, setLocalFilters] = useState<LocalFilters>({});
+
+  useEffect(() => {
+    setLocalFilters({
+      fromDate: filters.fromDate
+        ? parse(filters.fromDate, 'yyyy-MM-dd', new Date())
+        : undefined,
+      toDate: filters.toDate
+        ? parse(filters.toDate, 'yyyy-MM-dd', new Date())
+        : undefined,
+      type: filters.type,
+      status: filters.status,
+    });
+  }, [filters.fromDate, filters.toDate, filters.type, filters.status]);
+
+  const handleLocalFilterChange = (
+    key: keyof LocalFilters,
+    value: Date | string | null | undefined
+  ) => {
+    const normalizedValue = value === 'all' || value === null ? undefined : value;
+
+    const updatedFilters = {
+      ...localFilters,
+      [key]: normalizedValue,
+    };
+    setLocalFilters(updatedFilters);
+
+    actions.updateSearchParams({
+      fromDate: updatedFilters.fromDate
+        ? format(updatedFilters.fromDate, 'yyyy-MM-dd')
+        : null,
+      toDate: updatedFilters.toDate ? format(updatedFilters.toDate, 'yyyy-MM-dd') : null,
+      type: updatedFilters.type || null,
+      status: updatedFilters.status || null,
+    });
+  };
+
+  return (
+    <div className='flex items-center justify-between gap-2'>
+      {/* <div className='font-medium'>Filter Options</div> */}
+
+      <div className='space-y-2'>
+        <div className='grid grid-cols-2 gap-2 min-w-[300px]'>
+          <DatePickerField
+            date={localFilters.fromDate}
+            onDateChange={(date) => handleLocalFilterChange('fromDate', date)}
+            placeholder='From date'
+            maxDate={localFilters.toDate}
+          />
+          <DatePickerField
+            date={localFilters.toDate}
+            onDateChange={(date) => handleLocalFilterChange('toDate', date)}
+            placeholder='To date'
+            minDate={localFilters.fromDate}
+          />
+        </div>
+      </div>
+
+      <div className='flex gap-2 min-w-[300px]'>
+        <Select
+          value={AppTypeConfig[localFilters.type] ?? t('features.application.all_type')}
+          onValueChange={(value) => handleLocalFilterChange('type', value)}
+        >
+          <SelectTrigger className='rounded-md w-full'>
+            <SelectValue placeholder='Select type' />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value='all'>{t('features.application.all_type')}</SelectItem>
+            {Object.entries(AppTypeConfig).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select
+          multiple
+          value={
+            AppStatusConfig[localFilters.status] ?? t('features.application.all_status')
+          }
+          onValueChange={(value) => handleLocalFilterChange('status', value)}
+        >
+          <SelectTrigger className='rounded-md w-full'>
+            <SelectValue placeholder='Select status' />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value='all'>{t('features.application.all_status')}</SelectItem>
+            {Object.entries(AppStatusConfig).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
+  );
+}
+
 // ============================================================================
 // Date Picker Field
 // ============================================================================
@@ -265,14 +368,14 @@ function DatePickerField({
           <Button
             variant='outline'
             className={cn(
-              'w-full justify-start text-left font-normal text-sm',
+              'w-full justify-start text-left font-normal',
               !date && 'text-muted-foreground'
             )}
           />
         }
       >
         <IconCalendar className='mr-2 size-4' />
-        {date ? format(date, 'MMM dd') : <span>{placeholder}</span>}
+        {date ? format(date, 'MMM dd yyyy') : <span>{placeholder}</span>}
       </PopoverTrigger>
       <PopoverContent className='w-auto p-0' align='start'>
         <Calendar
@@ -369,8 +472,11 @@ export function ApplicationFiltersDefault() {
   return (
     <ApplicationFiltersContainer>
       <ApplicationSearch placeholder='Search by...' />
-      <ApplicationFilterPopover />
-      <ApplicationRefreshButton />
+      {/* <ApplicationFilterPopover /> */}
+      <div className='ml-auto'>
+        <ApplicationFilters />
+      </div>
+      {/* <ApplicationRefreshButton /> */}
     </ApplicationFiltersContainer>
   );
 }

@@ -5,7 +5,10 @@ import { Suspense } from 'react';
 import { getApplicationList } from '@/app/actions/application';
 import { Card, CardContent } from '@/components/ui/card';
 
-import { ApplicationFiltersDefault } from './_components/application-filters';
+import {
+  ApplicationFiltersDefault,
+  ApplicationRefreshButton,
+} from './_components/application-filters';
 import {
   BranchChartSkeleton,
   StatusChartSkeleton,
@@ -105,6 +108,9 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
 
   return (
     <div className='flex flex-col gap-4 h-full overflow-hidden'>
+      <div className='flex items-center ml-auto'>
+        <ApplicationRefreshButton />
+      </div>
       <ApplicationSummaryLayout>
         <Suspense fallback={<TotalApplicationSkeleton />}>
           <TotalApplication thisMonth={data.pagination?.total} lastMonth={0} />

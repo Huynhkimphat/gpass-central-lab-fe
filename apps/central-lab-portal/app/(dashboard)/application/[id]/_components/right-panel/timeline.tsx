@@ -65,17 +65,17 @@ const data = [
 
 export function ApplicationTimeline({ application }: { application: ApplicationData }) {
   return (
-    <Card size='sm' className='mt-4'>
-      <CardHeader className='pb-3'>
-        <CardTitle>Application Timeline</CardTitle>
-        <CardDescription className='text-sm font-medium text-foreground'>
+    <Card size='sm'>
+      <CardHeader>
+        <CardTitle className='text-xl'>Application Timeline</CardTitle>
+        <CardDescription className='text-lg font-medium text-foreground'>
           # {application?.number}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <div className='relative'>
           {data.map(({ date, time, title, icon: Icon, completed }, index) => (
-            <div key={index} className='relative flex items-start gap-3 pb-6 last:pb-0'>
+            <div key={index} className='relative flex items-start gap-3 pb-4 last:pb-0'>
               {/* Timeline line */}
               {index < data.length - 1 && (
                 <div

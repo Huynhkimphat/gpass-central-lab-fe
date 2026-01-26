@@ -21,7 +21,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
           </div>
         </header>
 
-        <main className=' bg-neutral-100 dark:bg-neutral-800 flex flex-1 flex-col gap-4 p-4 pb-6 min-w-0'>
+        <main className='bg-sidebar-accent flex flex-1 flex-col gap-4 p-4 pb-6 min-w-0'>
           {children}
         </main>
       </SidebarInset>
