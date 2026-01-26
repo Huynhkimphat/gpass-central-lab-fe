@@ -10,12 +10,25 @@ import {
   IconSearch,
   IconX,
 } from '@tabler/icons-react';
-import { format, parse } from 'date-fns';
+import { addDays, format, parse } from 'date-fns';
+import { CalendarIcon } from 'lucide-react';
+import { DateRange, isDateRange } from 'react-day-picker';
 import { useDebouncedCallback } from 'use-debounce';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
+import { CommandShortcut } from '@/components/ui/command';
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -44,24 +57,58 @@ interface SearchProps {
 
 export function ApplicationSearch({ placeholder = 'Search...', className }: SearchProps) {
   const { isPending, filters, actions } = useApplicationFilter();
+  const [searchValue, setSearchValue] = useState(filters.q ?? '');
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
     actions.updateSearchParams({ q: value || null });
   }, 200);
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchValue(value);
+    debouncedSearch(value);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Escape') {
+      setSearchValue('');
+      debouncedSearch('');
+    }
+  };
+
+  const handleClear = () => {
+    setSearchValue('');
+    debouncedSearch('');
+  };
+
+  useEffect(() => {
+    setSearchValue(filters.q ?? '');
+  }, [filters.q]);
+
   return (
-    <div className={cn('relative w-64', className)}>
+    <div className={cn('relative w-full md:w-64', className)}>
       {isPending ? (
         <IconLoader2 className='absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground animate-spin' />
       ) : (
         <IconSearch className='absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
       )}
       <Input
-        defaultValue={filters.q ?? ''}
-        onChange={(e) => debouncedSearch(e.target.value)}
+        value={searchValue}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className='h-9 pl-9'
+        className='h-9 pl-9 pr-9'
       />
+      {searchValue && (
+        <Button
+          variant='ghost'
+          onClick={handleClear}
+          className='absolute right-2 top-1/2 -translate-y-1/2'
+          aria-label='Clear search'
+        >
+          <CommandShortcut>Esc</CommandShortcut>
+        </Button>
+      )}
     </div>
   );
 }
@@ -77,8 +124,9 @@ interface FilterPopoverProps {
 interface LocalFilters {
   fromDate?: Date;
   toDate?: Date;
+  dateRange?: DateRange;
   type?: string;
-  status?: string;
+  status?: string | string[];
 }
 
 export function ApplicationFilterPopover({ className }: FilterPopoverProps) {
@@ -254,13 +302,13 @@ export function ApplicationFilters() {
         ? parse(filters.toDate, 'yyyy-MM-dd', new Date())
         : undefined,
       type: filters.type,
-      status: filters.status,
+      status: filters.status ? filters.status.split(',') : [],
     });
   }, [filters.fromDate, filters.toDate, filters.type, filters.status]);
 
   const handleLocalFilterChange = (
     key: keyof LocalFilters,
-    value: Date | string | null | undefined
+    value: Date | DateRange | string | string[] | null | undefined
   ) => {
     const normalizedValue = value === 'all' || value === null ? undefined : value;
 
@@ -270,75 +318,221 @@ export function ApplicationFilters() {
     };
     setLocalFilters(updatedFilters);
 
+    if (key === 'dateRange' && value && isDateRange(value)) {
+      updatedFilters.fromDate = value?.from;
+      updatedFilters.toDate = value?.to;
+    }
+
     actions.updateSearchParams({
       fromDate: updatedFilters.fromDate
         ? format(updatedFilters.fromDate, 'yyyy-MM-dd')
         : null,
       toDate: updatedFilters.toDate ? format(updatedFilters.toDate, 'yyyy-MM-dd') : null,
       type: updatedFilters.type || null,
-      status: updatedFilters.status || null,
+      status: Array.isArray(updatedFilters.status)
+        ? updatedFilters.status.join(',') || null
+        : updatedFilters.status || null,
     });
   };
 
+  const handleStatusToggle = (statusValue: string) => {
+    const currentStatuses = Array.isArray(localFilters.status) ? localFilters.status : [];
+    const newStatuses = currentStatuses.includes(statusValue)
+      ? currentStatuses.filter((s) => s !== statusValue)
+      : [...currentStatuses, statusValue];
+
+    handleLocalFilterChange('status', newStatuses.length > 0 ? newStatuses : null);
+  };
+
+  const selectedStatuses = Array.isArray(localFilters.status) ? localFilters.status : [];
+
+  const getTypeLabel = () => {
+    if (!localFilters.type) return t('features.application.all_type');
+    return AppTypeConfig[localFilters.type] || t('features.application.all_type');
+  };
+
+  const getStatusLabel = () => {
+    if (selectedStatuses.length === 0) return t('features.application.all_status');
+    if (selectedStatuses.length === 1) return AppStatusConfig[selectedStatuses[0]];
+    return `${selectedStatuses.length} selected`;
+  };
+
   return (
-    <div className='flex items-center justify-between gap-2'>
-      {/* <div className='font-medium'>Filter Options</div> */}
+    <div className='flex flex-col w-full md:w-auto'>
+      <div className='grid md:grid-cols-3 gap-2 md:min-w-[300px]'>
+        {/* <DatePickerField
+          date={localFilters.fromDate}
+          onDateChange={(date) => handleLocalFilterChange('fromDate', date)}
+          placeholder='From date'
+          maxDate={localFilters.toDate}
+        />
+        <DatePickerField
+          date={localFilters.toDate}
+          onDateChange={(date) => handleLocalFilterChange('toDate', date)}
+          placeholder='To date'
+          minDate={localFilters.fromDate}
+        /> */}
 
-      <div className='space-y-2'>
-        <div className='grid grid-cols-2 gap-2 min-w-[300px]'>
-          <DatePickerField
-            date={localFilters.fromDate}
-            onDateChange={(date) => handleLocalFilterChange('fromDate', date)}
-            placeholder='From date'
-            maxDate={localFilters.toDate}
-          />
-          <DatePickerField
-            date={localFilters.toDate}
-            onDateChange={(date) => handleLocalFilterChange('toDate', date)}
-            placeholder='To date'
-            minDate={localFilters.fromDate}
-          />
-        </div>
-      </div>
+        <DatePickerWithRange
+          minDate={localFilters.fromDate}
+          maxDate={localFilters.toDate}
+          onDateChange={(dateRange) => {
+            handleLocalFilterChange('dateRange', dateRange);
+          }}
+        />
 
-      <div className='flex gap-2 min-w-[300px]'>
-        <Select
-          value={AppTypeConfig[localFilters.type] ?? t('features.application.all_type')}
-          onValueChange={(value) => handleLocalFilterChange('type', value)}
-        >
-          <SelectTrigger className='rounded-md w-full'>
-            <SelectValue placeholder='Select type' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value='all'>{t('features.application.all_type')}</SelectItem>
-            {Object.entries(AppTypeConfig).map(([value, label]) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select
-          multiple
-          value={
-            AppStatusConfig[localFilters.status] ?? t('features.application.all_status')
-          }
-          onValueChange={(value) => handleLocalFilterChange('status', value)}
-        >
-          <SelectTrigger className='rounded-md w-full'>
-            <SelectValue placeholder='Select status' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value='all'>{t('features.application.all_status')}</SelectItem>
+        {/* Type Dropdown */}
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button variant='outline' className='justify-between w-full font-normal' />
+            }
+          >
+            <span className='truncate'>{getTypeLabel()}</span>
+            <IconFilter className='ml-2 size-4 shrink-0 opacity-50' />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className='w-56'>
+            <DropdownMenuRadioGroup
+              value={localFilters.type || 'all'}
+              onValueChange={(value) => handleLocalFilterChange('type', value)}
+            >
+              <DropdownMenuRadioItem value='all'>
+                {t('features.application.all_type')}
+              </DropdownMenuRadioItem>
+              <DropdownMenuSeparator />
+              {Object.entries(AppTypeConfig).map(([value, label]) => (
+                <DropdownMenuRadioItem key={value} value={value}>
+                  {label}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        {/* Status Dropdown (Multiple Select) */}
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button variant='outline' className='justify-between w-full font-normal' />
+            }
+          >
+            <span className='truncate'>{getStatusLabel()}</span>
+            <IconFilter className='ml-2 size-4 shrink-0 opacity-50' />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className='w-56'>
             {Object.entries(AppStatusConfig).map(([value, label]) => (
-              <SelectItem key={value} value={value}>
+              <DropdownMenuCheckboxItem
+                key={value}
+                checked={selectedStatuses.includes(value)}
+                onCheckedChange={() => handleStatusToggle(value)}
+              >
                 {label}
-              </SelectItem>
+              </DropdownMenuCheckboxItem>
             ))}
-          </SelectContent>
-        </Select>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </div>
+  );
+}
+
+export function DatePickerWithRange({
+  minDate,
+  maxDate,
+  onDateChange,
+}: DatePickerFieldProps) {
+  const [date, setDate] = useState<DateRange | undefined>({
+    from: minDate,
+    to: maxDate,
+  });
+  const [tempDate, setTempDate] = useState<DateRange | undefined>({
+    from: minDate,
+    to: maxDate,
+  });
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      const newDate = {
+        from: minDate,
+        to: maxDate,
+      };
+      setDate(newDate);
+      setTempDate(newDate);
+    }
+  }, [minDate, maxDate, isOpen]);
+
+  // Sync temp date when popover opens
+  const handleOpenChange = (open: boolean) => {
+    if (open) {
+      setTempDate(date);
+    }
+    setIsOpen(open);
+  };
+
+  const handleApply = () => {
+    if (tempDate?.from && tempDate?.to) {
+      setDate(tempDate);
+      onDateChange(tempDate);
+      setIsOpen(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setTempDate(date);
+    setIsOpen(false);
+  };
+
+  return (
+    <Field className='mx-auto'>
+      <Popover open={isOpen} onOpenChange={handleOpenChange}>
+        <PopoverTrigger
+          render={
+            <Button
+              variant='outline'
+              id='date-picker-range'
+              className='justify-start px-2.5 font-normal'
+            >
+              <CalendarIcon />
+              {date?.from ? (
+                date.to ? (
+                  <>
+                    {format(date.from, 'LLL dd, y')} - {format(date.to, 'LLL dd, y')}
+                  </>
+                ) : (
+                  format(date.from, 'LLL dd, y')
+                )
+              ) : (
+                <span>Pick a date</span>
+              )}
+            </Button>
+          }
+        ></PopoverTrigger>
+        <PopoverContent className='w-auto p-0' align='start'>
+          <div className='flex flex-col'>
+            <Calendar
+              mode='range'
+              defaultMonth={tempDate?.from}
+              selected={tempDate}
+              onSelect={setTempDate}
+              numberOfMonths={2}
+            />
+            <div className='flex justify-between p-3 border-t'>
+              <Button variant='ghost' size='sm' onClick={handleCancel}>
+                Cancel
+              </Button>
+              <Button
+                size='sm'
+                onClick={handleApply}
+                disabled={!tempDate?.from || !tempDate?.to}
+              >
+                Apply
+              </Button>
+            </div>
+          </div>
+        </PopoverContent>
+      </Popover>
+    </Field>
   );
 }
 
@@ -348,7 +542,7 @@ export function ApplicationFilters() {
 
 interface DatePickerFieldProps {
   date?: Date;
-  onDateChange: (date: Date | undefined) => void;
+  onDateChange: (date: Date | DateRange | undefined) => void;
   placeholder?: string;
   minDate?: Date;
   maxDate?: Date;
@@ -471,11 +665,10 @@ export function ApplicationFiltersContainer({
 export function ApplicationFiltersDefault() {
   return (
     <ApplicationFiltersContainer>
-      <ApplicationSearch placeholder='Search by...' />
+      <ApplicationSearch placeholder='Search by...' className='mr-auto' />
       {/* <ApplicationFilterPopover /> */}
-      <div className='ml-auto'>
-        <ApplicationFilters />
-      </div>
+      <ApplicationFilters />
+
       {/* <ApplicationRefreshButton /> */}
     </ApplicationFiltersContainer>
   );
