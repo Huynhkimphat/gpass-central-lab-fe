@@ -48,7 +48,7 @@ export function ApplicationDetailContent({
               {application.status === ApplicationStatus.CANCELED && 'Failed Test'}
             </Button>
           </div>
-          <DownloadPdfButton className='flex-1' />
+          <DownloadPdfButton />
           <Button className='flex-1'>
             <Send className='size-5' />
             Submit Result
