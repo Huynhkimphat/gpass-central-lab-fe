@@ -10,15 +10,13 @@ import {
   IconSearch,
   IconX,
 } from '@tabler/icons-react';
-import { addDays, format, parse } from 'date-fns';
+import { format, parse } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import { DateRange, isDateRange } from 'react-day-picker';
 import { useDebouncedCallback } from 'use-debounce';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
-import { CommandShortcut } from '@/components/ui/command';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -28,17 +26,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
@@ -103,10 +93,12 @@ export function ApplicationSearch({ placeholder = 'Search...', className }: Sear
         <Button
           variant='ghost'
           onClick={handleClear}
-          className='absolute right-2 top-1/2 -translate-y-1/2'
+          className='absolute right-2 top-1/2 -translate-y-1/2 hover:bg-transparent p-0'
           aria-label='Clear search'
         >
-          <CommandShortcut>Esc</CommandShortcut>
+          <kbd className='px-1.5 py-0.5 text-xs font-semibold text-heading bg-neutral-tertiary border border-default-medium rounded-lg'>
+            Esc
+          </kbd>{' '}
         </Button>
       )}
     </div>
@@ -129,163 +121,163 @@ interface LocalFilters {
   status?: string | string[];
 }
 
-export function ApplicationFilterPopover({ className }: FilterPopoverProps) {
-  const { isPending, filters, activeFilterCount, actions } = useApplicationFilter();
-  const { t } = useTranslation();
+// export function ApplicationFilterPopover({ className }: FilterPopoverProps) {
+//   const { isPending, filters, activeFilterCount, actions } = useApplicationFilter();
+//   const { t } = useTranslation();
 
-  const [isOpen, setIsOpen] = useState(false);
+//   const [isOpen, setIsOpen] = useState(false);
 
-  const [localFilters, setLocalFilters] = useState<LocalFilters>({});
+//   const [localFilters, setLocalFilters] = useState<LocalFilters>({});
 
-  useEffect(() => {
-    if (isOpen) {
-      setLocalFilters({
-        fromDate: filters.fromDate
-          ? parse(filters.fromDate, 'yyyy-MM-dd', new Date())
-          : undefined,
-        toDate: filters.toDate
-          ? parse(filters.toDate, 'yyyy-MM-dd', new Date())
-          : undefined,
-        type: filters.type,
-        status: filters.status,
-      });
-    }
-  }, [isOpen, filters.fromDate, filters.toDate, filters.type, filters.status]);
+//   useEffect(() => {
+//     if (isOpen) {
+//       setLocalFilters({
+//         fromDate: filters.fromDate
+//           ? parse(filters.fromDate, 'yyyy-MM-dd', new Date())
+//           : undefined,
+//         toDate: filters.toDate
+//           ? parse(filters.toDate, 'yyyy-MM-dd', new Date())
+//           : undefined,
+//         type: filters.type,
+//         status: filters.status,
+//       });
+//     }
+//   }, [isOpen, filters.fromDate, filters.toDate, filters.type, filters.status]);
 
-  const handleLocalFilterChange = (
-    key: keyof LocalFilters,
-    value: Date | string | null | undefined
-  ) => {
-    setLocalFilters((prev) => ({
-      ...prev,
-      [key]: value === 'all' || value === null ? undefined : value,
-    }));
-  };
+//   const handleLocalFilterChange = (
+//     key: keyof LocalFilters,
+//     value: Date | string | null | undefined
+//   ) => {
+//     setLocalFilters((prev) => ({
+//       ...prev,
+//       [key]: value === 'all' || value === null ? undefined : value,
+//     }));
+//   };
 
-  const handleApply = () => {
-    actions.updateSearchParams({
-      fromDate: localFilters.fromDate
-        ? format(localFilters.fromDate, 'yyyy-MM-dd')
-        : null,
-      toDate: localFilters.toDate ? format(localFilters.toDate, 'yyyy-MM-dd') : null,
-      type: localFilters.type || null,
-      status: localFilters.status || null,
-    });
-    setIsOpen(false);
-  };
+//   const handleApply = () => {
+//     actions.updateSearchParams({
+//       fromDate: localFilters.fromDate
+//         ? format(localFilters.fromDate, 'yyyy-MM-dd')
+//         : null,
+//       toDate: localFilters.toDate ? format(localFilters.toDate, 'yyyy-MM-dd') : null,
+//       type: localFilters.type || null,
+//       status: localFilters.status || null,
+//     });
+//     setIsOpen(false);
+//   };
 
-  const handleReset = () => {
-    setLocalFilters({
-      fromDate: undefined,
-      toDate: undefined,
-      type: undefined,
-      status: undefined,
-    });
-  };
+//   const handleReset = () => {
+//     setLocalFilters({
+//       fromDate: undefined,
+//       toDate: undefined,
+//       type: undefined,
+//       status: undefined,
+//     });
+//   };
 
-  return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger
-        render={
-          <Button
-            variant='outline'
-            disabled={isPending}
-            className={cn('gap-2', className)}
-          />
-        }
-      >
-        <IconFilter className='size-4' />
-        <span>{t('common.filters')}</span>
-        {activeFilterCount > 0 && (
-          <Badge variant='secondary' className='size-5 p-0 justify-center'>
-            {activeFilterCount}
-          </Badge>
-        )}
-      </PopoverTrigger>
-      <PopoverContent className='w-80' align='end'>
-        <div className='space-y-4'>
-          {/* <div className='font-medium'>Filter Options</div> */}
+//   return (
+//     <Popover open={isOpen} onOpenChange={setIsOpen}>
+//       <PopoverTrigger
+//         render={
+//           <Button
+//             variant='outline'
+//             disabled={isPending}
+//             className={cn('gap-2', className)}
+//           />
+//         }
+//       >
+//         <IconFilter className='size-4' />
+//         <span>{t('common.filters')}</span>
+//         {activeFilterCount > 0 && (
+//           <Badge variant='secondary' className='size-5 p-0 justify-center'>
+//             {activeFilterCount}
+//           </Badge>
+//         )}
+//       </PopoverTrigger>
+//       <PopoverContent className='w-80' align='end'>
+//         <div className='space-y-4'>
+//           {/* <div className='font-medium'>Filter Options</div> */}
 
-          {/* Date Range */}
-          <div className='space-y-2'>
-            <Label className='text-sm text-muted-foreground'>
-              {t('common.date_range')}
-            </Label>
-            <div className='grid grid-cols-2 gap-2'>
-              <DatePickerField
-                date={localFilters.fromDate}
-                onDateChange={(date) => handleLocalFilterChange('fromDate', date)}
-                placeholder='From date'
-                maxDate={localFilters.toDate}
-              />
-              <DatePickerField
-                date={localFilters.toDate}
-                onDateChange={(date) => handleLocalFilterChange('toDate', date)}
-                placeholder='To date'
-                minDate={localFilters.fromDate}
-              />
-            </div>
-          </div>
+//           {/* Date Range */}
+//           <div className='space-y-2'>
+//             <Label className='text-sm text-muted-foreground'>
+//               {t('common.date_range')}
+//             </Label>
+//             <div className='grid grid-cols-2 gap-2'>
+//               <DatePickerField
+//                 date={localFilters.fromDate}
+//                 onDateChange={(date) => handleLocalFilterChange('fromDate', date)}
+//                 placeholder='From date'
+//                 maxDate={localFilters.toDate}
+//               />
+//               <DatePickerField
+//                 date={localFilters.toDate}
+//                 onDateChange={(date) => handleLocalFilterChange('toDate', date)}
+//                 placeholder='To date'
+//                 minDate={localFilters.fromDate}
+//               />
+//             </div>
+//           </div>
 
-          {/* Type Filter */}
-          <div className='space-y-2'>
-            <Label className='text-sm text-muted-foreground'>{t('common.type')}</Label>
-            <Select
-              value={AppTypeConfig[localFilters.type] ?? t('common.all')}
-              onValueChange={(value) => handleLocalFilterChange('type', value)}
-            >
-              <SelectTrigger className='w-full'>
-                <SelectValue placeholder='Select type' />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value='all'>{t('features.application.all_type')}</SelectItem>
-                {Object.entries(AppTypeConfig).map(([value, label]) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+//           {/* Type Filter */}
+//           <div className='space-y-2'>
+//             <Label className='text-sm text-muted-foreground'>{t('common.type')}</Label>
+//             <Select
+//               value={AppTypeConfig[localFilters.type] ?? t('common.all')}
+//               onValueChange={(value) => handleLocalFilterChange('type', value)}
+//             >
+//               <SelectTrigger className='w-full'>
+//                 <SelectValue placeholder='Select type' />
+//               </SelectTrigger>
+//               <SelectContent>
+//                 <SelectItem value='all'>{t('features.application.all_type')}</SelectItem>
+//                 {Object.entries(AppTypeConfig).map(([value, label]) => (
+//                   <SelectItem key={value} value={value}>
+//                     {label}
+//                   </SelectItem>
+//                 ))}
+//               </SelectContent>
+//             </Select>
+//           </div>
 
-          {/* Status Filter */}
-          <div className='space-y-2'>
-            <Label className='text-sm text-muted-foreground'>{t('common.status')}</Label>
-            <Select
-              multiple
-              value={AppStatusConfig[localFilters.status] ?? t('common.all')}
-              onValueChange={(value) => handleLocalFilterChange('status', value)}
-            >
-              <SelectTrigger className='w-full'>
-                <SelectValue placeholder='Select status' />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value='all'>
-                  {t('features.application.all_status')}
-                </SelectItem>
-                {Object.entries(AppStatusConfig).map(([value, label]) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+//           {/* Status Filter */}
+//           <div className='space-y-2'>
+//             <Label className='text-sm text-muted-foreground'>{t('common.status')}</Label>
+//             <Select
+//               multiple
+//               value={AppStatusConfig[localFilters.status] ?? t('common.all')}
+//               onValueChange={(value) => handleLocalFilterChange('status', value)}
+//             >
+//               <SelectTrigger className='w-full'>
+//                 <SelectValue placeholder='Select status' />
+//               </SelectTrigger>
+//               <SelectContent>
+//                 <SelectItem value='all'>
+//                   {t('features.application.all_status')}
+//                 </SelectItem>
+//                 {Object.entries(AppStatusConfig).map(([value, label]) => (
+//                   <SelectItem key={value} value={value}>
+//                     {label}
+//                   </SelectItem>
+//                 ))}
+//               </SelectContent>
+//             </Select>
+//           </div>
 
-          {/* Action Buttons */}
-          <div className='flex justify-between pt-2'>
-            <Button variant='ghost' size='sm' onClick={handleReset}>
-              Reset
-            </Button>
-            <Button size='sm' onClick={handleApply}>
-              Apply Filters
-            </Button>
-          </div>
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-}
+//           {/* Action Buttons */}
+//           <div className='flex justify-between pt-2'>
+//             <Button variant='ghost' size='sm' onClick={handleReset}>
+//               Reset
+//             </Button>
+//             <Button size='sm' onClick={handleApply}>
+//               Apply Filters
+//             </Button>
+//           </div>
+//         </div>
+//       </PopoverContent>
+//     </Popover>
+//   );
+// }
 
 export function ApplicationFilters() {
   const { filters, actions } = useApplicationFilter();
@@ -360,19 +352,6 @@ export function ApplicationFilters() {
   return (
     <div className='flex flex-col w-full md:w-auto'>
       <div className='grid md:grid-cols-3 gap-2 md:min-w-[300px]'>
-        {/* <DatePickerField
-          date={localFilters.fromDate}
-          onDateChange={(date) => handleLocalFilterChange('fromDate', date)}
-          placeholder='From date'
-          maxDate={localFilters.toDate}
-        />
-        <DatePickerField
-          date={localFilters.toDate}
-          onDateChange={(date) => handleLocalFilterChange('toDate', date)}
-          placeholder='To date'
-          minDate={localFilters.fromDate}
-        /> */}
-
         <DatePickerWithRange
           minDate={localFilters.fromDate}
           maxDate={localFilters.toDate}
