@@ -1,5 +1,6 @@
 import {
   IconChartBar,
+  IconCurrencyDollar,
   IconFileText,
   // IconFileText,
   // IconChartBar,
@@ -79,6 +80,11 @@ export const sidebarNavigationItems: NavigationItem[] = [
     title: 'Users',
     href: '/profile',
     icon: IconUsers,
+  },
+  {
+    title: 'Pricing',
+    href: '/pricing',
+    icon: IconCurrencyDollar,
   },
   {
     title: 'Settings',
