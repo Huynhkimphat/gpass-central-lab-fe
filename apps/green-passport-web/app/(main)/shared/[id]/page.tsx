@@ -7,7 +7,6 @@ import { Comments } from '@/features/shared/_components/comments';
 import { DownloadAppDialogProvider } from '@/features/shared/_components/download-app-dialog-provider';
 import { PostFooter } from '@/features/shared/_components/post/post-footer';
 import { Post } from '@/features/shared/_components/post/post-layout';
-import { PostSkeleton } from '@/features/shared/_components/post/post-skeleton';
 import { Comment, Post as PostType } from '@/features/shared/types';
 import { isMobileDevice } from '@/lib/device-detection';
 
@@ -18,23 +17,6 @@ interface SharedPageProps {
   params: Promise<{
     id: string;
   }>;
-}
-
-async function PostContent({ postPromise }: { postPromise: Promise<PostType> }) {
-  let post: PostType;
-
-  try {
-    post = await postPromise;
-  } catch (error) {
-    console.error('Error fetching post:', error);
-    notFound();
-  }
-
-  if (!post) {
-    notFound();
-  }
-
-  return <Post post={post} />;
 }
 
 async function CommentsContent({
@@ -57,9 +39,19 @@ async function CommentsContent({
 export default async function SharedPage({ params }: SharedPageProps) {
   const { id } = await params;
 
-  const isMobile = await isMobileDevice();
+  let post: PostType;
+  try {
+    post = await getPostContentById(id);
+  } catch (error) {
+    console.error('Error fetching post:', error);
+    notFound();
+  }
 
-  const postPromise = getPostContentById(id);
+  if (!post) {
+    notFound();
+  }
+
+  const isMobile = await isMobileDevice();
   const commentsPromise = getCommentsByPostId(id);
 
   return (
@@ -69,9 +61,7 @@ export default async function SharedPage({ params }: SharedPageProps) {
           <div className='grid grid-cols-1 gap-6 md:grid-cols-12'>
             <div className='md:col-span-8 space-y-4'>
               <div className='bg-white rounded-lg'>
-                <Suspense fallback={<PostSkeleton />}>
-                  <PostContent postPromise={postPromise} />
-                </Suspense>
+                <Post post={post} />
 
                 <Suspense fallback={<CommentsSkeleton />}>
                   <CommentsContent commentsPromise={commentsPromise} />
