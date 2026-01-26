@@ -147,39 +147,40 @@ function TimelineNode({
         </div>
 
         {/* Content */}
-        <div className='flex flex-1 items-start justify-between pt-1'>
-          <div className='space-y-0.5'>
-            <p className='text-sm text-muted-foreground'>{date}</p>
-            <p
-              className={cn(
-                'text-sm font-semibold',
-                completed ? 'text-foreground' : 'text-muted-foreground'
-              )}
-            >
-              {title}
-            </p>
-          </div>
-          <div className='flex items-center gap-2'>
-            {hasDetails && completed && (
-              <Collapsible open={open} onOpenChange={setOpen}>
-                <CollapsibleTrigger
-                  className='flex items-center justify-center p-1 hover:bg-muted rounded transition-colors'
-                  aria-label={open ? 'Hide details' : 'Show details'}
-                >
-                  <span className='text-sm text-muted-foreground mr-2 italic'>
-                    {`Click here to ${open ? 'hide' : 'view'} details`}
-                  </span>
-                  <IconChevronDown
-                    className={cn(
-                      'size-4 text-muted-foreground transition-transform duration-300',
-                      open && 'rotate-180'
-                    )}
-                  />
-                </CollapsibleTrigger>
-              </Collapsible>
-            )}
+        <div className='flex flex-1 flex-col pt-1'>
+          <div className='flex items-start justify-between'>
+            <div className='space-y-0.5'>
+              <p className='text-sm text-muted-foreground'>{date}</p>
+              <p
+                className={cn(
+                  'text-sm font-semibold',
+                  completed ? 'text-foreground' : 'text-muted-foreground'
+                )}
+              >
+                {title}
+              </p>
+            </div>
             <span className='text-sm text-muted-foreground'>{time}</span>
           </div>
+
+          {hasDetails && completed && (
+            <Collapsible open={open} onOpenChange={setOpen}>
+              <CollapsibleTrigger
+                className='mt-2 flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors group'
+                aria-label={open ? 'Hide details' : 'Show details'}
+              >
+                <span className='font-medium underline-offset-4 group-hover:underline'>
+                  {open ? 'Hide details' : 'Click here to view details'}
+                </span>
+                <IconChevronDown
+                  className={cn(
+                    'size-4 transition-transform duration-300',
+                    open && 'rotate-180'
+                  )}
+                />
+              </CollapsibleTrigger>
+            </Collapsible>
+          )}
         </div>
       </div>
 
