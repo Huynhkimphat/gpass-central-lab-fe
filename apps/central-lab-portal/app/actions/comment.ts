@@ -124,7 +124,6 @@ export async function uploadCommentFile(formData: FormData): Promise<string> {
     logLabel: 'UploadCommentFile',
   });
 
-  console.log('response', response);
   if (!response.data?.id) {
     throw new Error('Failed to get file ID from upload response');
   }
