@@ -1,10 +1,6 @@
-import { Send } from 'lucide-react';
-
 import { getStatusConfig } from '@/app/(dashboard)/application/_lib/config';
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
-import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import useFormatDate from '@/hooks/use-format-date';
 
@@ -44,8 +40,8 @@ export default function ApplicationDetailView({
 
   return (
     <Card size='sm'>
-      <CardHeader className='pb-3'>
-        <CardTitle>Application Details</CardTitle>
+      <CardHeader>
+        <CardTitle className='text-xl'>Application Details</CardTitle>
       </CardHeader>
       <CardContent className='space-y-4'>
         <DetailList
@@ -66,15 +62,6 @@ export default function ApplicationDetailView({
             },
           ]}
         />
-
-        {/* Action Buttons */}
-        <div className='flex gap-2 pt-2'>
-          <DownloadPdfButton className='flex-1' />
-          <Button onClick={handleSubmitTestResult} className='flex-1' size='sm'>
-            <Send className='h-4 w-4' />
-            Submit Result
-          </Button>
-        </div>
       </CardContent>
     </Card>
   );
