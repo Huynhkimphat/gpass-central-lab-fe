@@ -1,9 +1,8 @@
-import Image from 'next/image';
-
 import clsx from 'clsx';
 
 import { Check } from '@/components/icons';
 import { BookmarkStar, Cup, Flag } from '@/components/icons/blued';
+import Image from '@/components/image';
 import { serverTranslation } from '@/lib/i18n.server';
 
 const AboutSection = async () => {

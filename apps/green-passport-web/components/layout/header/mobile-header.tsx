@@ -162,6 +162,7 @@ export const MobileHeader: FC = () => {
                       onClick={() => handleChangeLocale(item.key)}
                     >
                       <Image
+                        internalAsset
                         src={item.iconSrc}
                         width={36}
                         height={22}

@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import React from 'react';
 
 import clsx from 'clsx';
@@ -7,6 +6,7 @@ import {
   AnimatedDescription,
   AnimatedSectionTitle,
 } from '@/components/home/animated/typography.animated';
+import Image from '@/components/image';
 import { SectionMarker } from '@/components/section-marker';
 import { serverTranslation } from '@/lib/i18n.server';
 import { cn } from '@/lib/utils';

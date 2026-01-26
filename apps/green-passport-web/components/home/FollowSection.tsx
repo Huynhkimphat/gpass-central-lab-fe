@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import Link from 'next/link';
 import React, { Fragment } from 'react';
 
@@ -7,6 +6,7 @@ import { sendGTMEvent } from '@next/third-parties/google';
 import clsx from 'clsx';
 import { ArrowUpRight } from 'lucide-react';
 
+import Image from '@/components/image';
 import { SectionMarker } from '@/components/section-marker';
 import { GA_EVENT } from '@/constants/ga-event';
 import { useI18n } from '@/providers/locale-context';
@@ -129,7 +129,13 @@ const FollowSection = () => {
                   }
                 >
                   <div className='flex items-center justify-between gap-3'>
-                    <Image src={item.iconSrc} alt={item.key} width={40} height={40} />
+                    <Image
+                      src={item.iconSrc}
+                      alt={item.key}
+                      width={40}
+                      height={40}
+                      internalAsset
+                    />
                     <ArrowUpRight size={24} />
                   </div>
 
