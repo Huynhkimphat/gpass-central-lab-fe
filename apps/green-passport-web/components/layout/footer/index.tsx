@@ -1,12 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FC } from 'react';
 
 import { useI18n } from '@/providers/locale-context';
 
-import Image from '../../image';
 import SocialItems from './social-items';
 
 export const quickLinkItems = [
@@ -50,7 +50,6 @@ export const Footer: FC = () => {
           <Link href={'/' as any}>
             <Image
               priority
-              internalAsset
               unoptimized
               width={127}
               height={73}
@@ -118,7 +117,6 @@ export const Footer: FC = () => {
             </h6>
             <li className='flex items-center gap-4'>
               <Image
-                internalAsset
                 src='/line.svg'
                 width={24}
                 height={24}
@@ -153,7 +151,6 @@ export const Footer: FC = () => {
           <div className='flex items-center gap-4'>
             <small className='text-neutral-500 pr-2'>{footerDict.poweredBy}</small>
             <Image
-              internalAsset
               src='/common/logo-bks.png'
               width={85}
               height={23}

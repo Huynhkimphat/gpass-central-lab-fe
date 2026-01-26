@@ -1,10 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 
 import { X } from 'lucide-react';
 
-import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -40,7 +40,6 @@ export function MobileOpenAppDialog() {
 
             <div className='absolute bottom-[-48px] left-6 h-[250px] w-[200px]'>
               <Image
-                internalAsset
                 src='/dialog-mobile-logo.png'
                 alt='Green Passport Logo'
                 width={200}

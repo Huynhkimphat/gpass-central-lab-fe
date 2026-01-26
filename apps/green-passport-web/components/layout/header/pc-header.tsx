@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { startTransition, useEffect, useState } from 'react';
@@ -8,7 +9,6 @@ import { sendGTMEvent } from '@next/third-parties/google';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 import { appConfigs } from '@/configs/app-config';
 import { GA_EVENT } from '@/constants/ga-event';
@@ -79,13 +79,7 @@ export const PCHeader = () => {
           <div className='h-full container flex justify-between items-center'>
             <Link href={isHomePage ? '#hero' : ('/' as any)} prefetch>
               <div className='flex items-center gap-1 mb-7'>
-                <Image
-                  internalAsset
-                  src='/logo.png'
-                  alt='Gpass Logo'
-                  width={37.24}
-                  height={39.28}
-                />
+                <Image src='/logo.png' alt='Gpass Logo' width={37.24} height={39.28} />
                 <motion.div
                   animate={
                     hidden && !hovering
@@ -96,7 +90,6 @@ export const PCHeader = () => {
                   className='overflow-hidden flex items-center'
                 >
                   <Image
-                    internalAsset
                     src='/gpass.png'
                     alt='Gpass Logo'
                     width={88.71}
@@ -138,13 +131,7 @@ export const PCHeader = () => {
             </ol>
             <div className='flex items-center gap-2'>
               <Button variant='link' className='hover:text-none' onClick={toggleLocale}>
-                <Image
-                  internalAsset
-                  src='/lang.svg'
-                  width={16}
-                  height={16}
-                  alt='Switch lang'
-                />
+                <Image src='/lang.svg' width={16} height={16} alt='Switch lang' />
                 {localeConfig[locale].abbr}
               </Button>
               <Link

@@ -1,7 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
 
-import Image from './image';
 import { Button } from './ui/button';
 
 const link = '#';
@@ -16,7 +16,6 @@ export const GetStartedButton: FC<Props> = async ({ title }) => {
       <Button className='h-12 rounded-4xl pl-6 py-1 pr-1 gap-3 text-base font-normal'>
         {title}
         <Image
-          internalAsset
           src='/arrow-right-circle.svg'
           width={40}
           height={40}

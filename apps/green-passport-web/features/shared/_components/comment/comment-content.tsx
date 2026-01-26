@@ -1,6 +1,7 @@
 'use client';
 
-import Image from '@/components/image';
+import Image from 'next/image';
+
 import { Button } from '@/components/ui/button';
 
 import { Comment } from '../../types';
@@ -25,7 +26,6 @@ export function CommentContent({ comment }: CommentContentProps) {
           <div className='relative w-full max-w-md overflow-hidden rounded-lg'>
             <Button onClick={openDialog} className='w-full'>
               <Image
-                noHost
                 src={firstMediaUrl}
                 alt='Comment attachment'
                 width={400}

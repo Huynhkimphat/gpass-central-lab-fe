@@ -1,6 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
-import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -16,7 +16,6 @@ export function Header({ className }: SharedHeaderProps) {
       <div className='container mx-auto flex h-16 items-center justify-between px-4 md:px-6'>
         <div className='flex items-center'>
           <Image
-            internalAsset
             src='/gpass-logo.png'
             alt='Green Passport Logo'
             width={120}

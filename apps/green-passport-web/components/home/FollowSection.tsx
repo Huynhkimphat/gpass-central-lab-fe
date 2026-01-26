@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import React, { Fragment } from 'react';
 
@@ -6,7 +7,6 @@ import { sendGTMEvent } from '@next/third-parties/google';
 import clsx from 'clsx';
 import { ArrowUpRight } from 'lucide-react';
 
-import Image from '@/components/image';
 import { SectionMarker } from '@/components/section-marker';
 import { GA_EVENT } from '@/constants/ga-event';
 import { useI18n } from '@/providers/locale-context';
@@ -95,13 +95,7 @@ const FollowSection = () => {
                   }
                 >
                   <div className='flex items-center gap-3 flex-1'>
-                    <Image
-                      src={item.iconSrc}
-                      alt={item.key}
-                      width={40}
-                      height={40}
-                      internalAsset
-                    />
+                    <Image src={item.iconSrc} alt={item.key} width={40} height={40} />
                     <div className='flex-1'>
                       <div className='text-sm font-semibold'>
                         {dict[item.key as keyof typeof dict]}
@@ -129,13 +123,7 @@ const FollowSection = () => {
                   }
                 >
                   <div className='flex items-center justify-between gap-3'>
-                    <Image
-                      src={item.iconSrc}
-                      alt={item.key}
-                      width={40}
-                      height={40}
-                      internalAsset
-                    />
+                    <Image src={item.iconSrc} alt={item.key} width={40} height={40} />
                     <ArrowUpRight size={24} />
                   </div>
 

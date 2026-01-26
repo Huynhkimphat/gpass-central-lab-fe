@@ -1,12 +1,12 @@
 'use client';
 
+import Image from 'next/image';
+
 import { withSlideFromLeftAnimation } from '@/animations/withSlideFromLeftAnimation';
-import Image from '@/components/image';
 
 export const AnimatedMobileFruitMarker = withSlideFromLeftAnimation(
   () => (
     <Image
-      internalAsset
       src='/home/intro-fruit-marker-en.png'
       width={200}
       height={90}
@@ -20,7 +20,6 @@ export const AnimatedMobileFruitMarker = withSlideFromLeftAnimation(
 export const AnimatedPCFruitMarker = withSlideFromLeftAnimation(
   () => (
     <Image
-      internalAsset
       src='/home/intro-fruit-marker-en.png'
       width={283}
       height={143}

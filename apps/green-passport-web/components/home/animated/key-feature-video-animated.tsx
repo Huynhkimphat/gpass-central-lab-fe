@@ -1,11 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef } from 'react';
 
 import clsx from 'clsx';
 import { motion } from 'framer-motion';
 
-import Image from '@/components/image';
 import { useI18n } from '@/providers/locale-context';
 
 const AnimatedKeyFeatureVideo = () => {
@@ -40,7 +40,6 @@ const AnimatedKeyFeatureVideo = () => {
         )}
       >
         <Image
-          internalAsset
           src='/home/key-features/globe.png'
           alt='AI Globe'
           width={60}

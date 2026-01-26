@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React from 'react';
 
 import clsx from 'clsx';
@@ -6,7 +7,6 @@ import {
   AnimatedDescription,
   AnimatedSectionTitle,
 } from '@/components/home/animated/typography.animated';
-import Image from '@/components/image';
 import { SectionMarker } from '@/components/section-marker';
 import { serverTranslation } from '@/lib/i18n.server';
 import { cn } from '@/lib/utils';
@@ -44,7 +44,6 @@ export const MissionSection = async () => {
             >
               <h3 className='text-center text-2xl font-semibold'>{dict.mission}</h3>
               <Image
-                internalAsset
                 src='/common/gpass-small.png'
                 alt='gpass_logo'
                 width={127}
@@ -71,7 +70,6 @@ export const MissionSection = async () => {
                   {dict.mission}
                 </h3>
                 <Image
-                  internalAsset
                   src='/common/gpass-small.png'
                   alt='gpass_logo'
                   width={95}
@@ -115,7 +113,6 @@ export const MissionSection = async () => {
               )}
             >
               <Image
-                internalAsset
                 src='/home/about-us/gpass-app.png'
                 alt='Gpass App'
                 width={768}

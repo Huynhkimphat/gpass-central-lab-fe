@@ -1,8 +1,9 @@
+import Image from 'next/image';
+
 import clsx from 'clsx';
 
 import { Check } from '@/components/icons';
 import { BookmarkStar, Cup, Flag } from '@/components/icons/blued';
-import Image from '@/components/image';
 import { serverTranslation } from '@/lib/i18n.server';
 
 const AboutSection = async () => {
@@ -57,7 +58,6 @@ const AboutSection = async () => {
           >
             <div className={clsx('flex-1 relative aspect-3/2', 'w-full h-auto ')}>
               <Image
-                internalAsset
                 src='/home/about-us/gpass-mission.png'
                 alt='Gpass Mission'
                 width={768}
@@ -106,7 +106,6 @@ const AboutSection = async () => {
               )}
             >
               <Image
-                internalAsset
                 src='/home/about-us/gpass-vision.png'
                 alt='Gpass Vision'
                 width={768}
@@ -210,7 +209,6 @@ const AboutSection = async () => {
 
           <div className={clsx('flex-1 relative aspect-3/2', 'w-full h-auto')}>
             <Image
-              internalAsset
               src='/home/about-us/gpass-values.png'
               alt='Gpass Values'
               width={768}

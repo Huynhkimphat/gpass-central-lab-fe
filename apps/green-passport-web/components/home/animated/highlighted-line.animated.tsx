@@ -1,12 +1,12 @@
 'use client';
 
+import Image from 'next/image';
+
 import { withBrushPaintingAnimation } from '@/animations/withBrushPaintingAnimation';
-import Image from '@/components/image';
 
 export const AnimatedHighlightedLine = withBrushPaintingAnimation(
   () => (
     <Image
-      internalAsset
       src='/home/highlighted-line.svg'
       width={328}
       height={11}
@@ -20,7 +20,6 @@ export const AnimatedHighlightedLine = withBrushPaintingAnimation(
 export const AnimatedPCHighlightedLine = withBrushPaintingAnimation(
   () => (
     <Image
-      internalAsset
       src='/home/highlighted-line-pc.png'
       width={888}
       height={11}

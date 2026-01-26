@@ -1,6 +1,7 @@
 'use client';
 
-import Image from '@/components/image';
+import Image from 'next/image';
+
 import { Button } from '@/components/ui/button';
 
 import { Post } from '../../types';
@@ -25,7 +26,6 @@ export function PostReactions({ post }: PostReactionsProps) {
         onClick={openDialog}
       >
         <Image
-          internalAsset
           src='/icons/like.svg'
           alt='Like'
           width={20}
@@ -42,7 +42,6 @@ export function PostReactions({ post }: PostReactionsProps) {
         onClick={openDialog}
       >
         <Image
-          internalAsset
           src='/icons/comment.svg'
           alt='Comment'
           width={20}
@@ -59,7 +58,6 @@ export function PostReactions({ post }: PostReactionsProps) {
         onClick={openDialog}
       >
         <Image
-          internalAsset
           src='/icons/share.svg'
           alt='Share'
           width={20}

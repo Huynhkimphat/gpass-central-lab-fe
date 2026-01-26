@@ -1,6 +1,7 @@
 'use client';
 
-import Image from '@/components/image';
+import Image from 'next/image';
+
 import { Button } from '@/components/ui/button';
 
 import { Comment } from '../../types';
@@ -28,7 +29,6 @@ export function CommentReplies({ comment }: CommentRepliesProps) {
         variant='ghost'
       >
         <Image
-          internalAsset
           src='/icons/comment.svg'
           alt='Comment'
           width={16}

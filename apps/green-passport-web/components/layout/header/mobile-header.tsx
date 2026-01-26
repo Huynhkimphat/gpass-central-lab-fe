@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FC, startTransition, useEffect, useState } from 'react';
@@ -8,7 +9,6 @@ import { sendGTMEvent } from '@next/third-parties/google';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 import { appConfigs } from '@/configs/app-config';
 import { GA_EVENT } from '@/constants/ga-event';
@@ -101,7 +101,6 @@ export const MobileHeader: FC = () => {
         >
           <Link href={isHomePage ? '#hero' : ('/' as any)}>
             <Image
-              internalAsset
               src='/common/gpass-logo.png'
               width={127}
               height={66}
@@ -110,7 +109,7 @@ export const MobileHeader: FC = () => {
             />
           </Link>
           <button onClick={onOpen} className='bg-transparent outline-0 border-0'>
-            <Image internalAsset src='/hamburger.svg' width={48} height={48} alt='Logo' />
+            <Image src='/hamburger.svg' width={48} height={48} alt='Logo' />
           </button>
         </motion.nav>
       </header>
@@ -131,7 +130,7 @@ export const MobileHeader: FC = () => {
           >
             <div className='flex justify-end px-[var(--px-mobile)] py-3 relative z-10'>
               <button onClick={onClose} className='bg-transparent outline-0 border-0'>
-                <Image internalAsset src='/close.svg' width={48} height={48} alt='Logo' />
+                <Image src='/close.svg' width={48} height={48} alt='Logo' />
               </button>
             </div>
             <nav className='h-full relative z-10'>
@@ -162,7 +161,6 @@ export const MobileHeader: FC = () => {
                       onClick={() => handleChangeLocale(item.key)}
                     >
                       <Image
-                        internalAsset
                         src={item.iconSrc}
                         width={36}
                         height={22}

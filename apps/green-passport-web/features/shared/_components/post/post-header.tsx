@@ -1,8 +1,9 @@
 'use client';
 
+import Image from 'next/image';
+
 import { MoreHorizontal } from 'lucide-react';
 
-import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { Post } from '../../types';
@@ -16,7 +17,7 @@ interface PostHeaderProps {
 export function PostHeader({ post }: PostHeaderProps) {
   const { openDialog } = useDownloadAppDialog();
   const displayName = getUserDisplayName(post.user);
-  const avatarUrl = post.user.avatar;
+  const avatarUrl = post.user.avatar || '/gpass-footer-logo.png';
   const timestamp = formatTimestamp(post.createdAt);
   const isVerified = post.user.isKol;
 
@@ -30,7 +31,6 @@ export function PostHeader({ post }: PostHeaderProps) {
           size='icon'
         >
           <Image
-            noHost
             src={avatarUrl}
             alt={displayName}
             width={40}
@@ -44,7 +44,6 @@ export function PostHeader({ post }: PostHeaderProps) {
             <span className='text-base font-semibold text-gray-900'>{displayName}</span>
             {isVerified && (
               <Image
-                internalAsset
                 src='/icons/verified.svg'
                 alt='Verified'
                 width={20}

@@ -1,6 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
-import Image from '@/components/image';
 import { Description, Title } from '@/components/typography';
 import { Button } from '@/components/ui/button';
 import { serverTranslation } from '@/lib/i18n.server';
@@ -14,7 +14,6 @@ export const NotFound = async () => {
       <div className='w-full flex-1 lg:py-24 lg:px-8 flex justify-center items-center'>
         <div className='max-w-[528px] relative scale-90 lg:scale-100'>
           <Image
-            internalAsset
             src='/404-bg-overlay.png'
             width={768}
             height={768}
@@ -29,14 +28,13 @@ export const NotFound = async () => {
               className='rounded-lg border-blue-500 text-blue-500'
             >
               {dict.backToHome}
-              <Image internalAsset src='/home.svg' width={22} height={22} alt='Home' />
+              <Image src='/home.svg' width={22} height={22} alt='Home' />
             </Button>
           </Link>
         </div>
       </div>
       <div className='w-full flex-1 p-5 lg:p-8 mt-16 lg:mt-0'>
         <Image
-          internalAsset
           src='/404-image-mobile.png'
           width={361}
           height={240}
@@ -44,7 +42,6 @@ export const NotFound = async () => {
           className='w-full h-auto aspect-[361/240] max-w-[528px] mx-auto object-cover rounded-2xl lg:hidden'
         />
         <Image
-          internalAsset
           src='/404-image-pc.png'
           width={688}
           height={912}

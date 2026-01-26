@@ -1,6 +1,5 @@
+import Image from 'next/image';
 import Link from 'next/link';
-
-import Image from '@/components/image';
 
 const GAP_MAN_LINK =
   'https://forms.office.com/Pages/ResponsePage.aspx?id=DUZv56KktEeyZbAcdStJ8gn73JIDhrdNgt71vIpohMpUMlI0QUlFMzhNRUJMSUhNMDQyN1FZUU1KSy4u&lang=th';
@@ -20,7 +19,6 @@ const MobileBannerSection = () => {
       <div className='container px-(--section-px-mobile)'>
         <Link href={GAP_MAN_LINK} target='_blank' className='gap-man-link'>
           <Image
-            internalAsset
             src='/home/gap-man-banner-mb.png'
             alt='Gap Man Banner'
             width={362}
@@ -39,7 +37,6 @@ const PCBannerSection = () => {
       <div className='container px-(--section-px-pc)'>
         <Link href={GAP_MAN_LINK} target='_blank' className='gap-man-link'>
           <Image
-            internalAsset
             src='/home/gap-man-banner-pc.png'
             alt='Gap Man Banner'
             width={1198}
