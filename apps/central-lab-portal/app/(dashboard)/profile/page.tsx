@@ -1,5 +1,3 @@
-import { redirect } from 'next/navigation';
-
 import { getCurrentUserOrNull } from '@/app/actions/auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -11,6 +9,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+
+import InviteMemberButton from './_components/invite-member-button';
 
 export default async function ProfilePage() {
   const user = await getCurrentUserOrNull();
@@ -30,9 +30,12 @@ export default async function ProfilePage() {
 
   return (
     <div className='space-y-6'>
-      <div>
-        <h1 className='text-3xl font-bold tracking-tight'>Profile</h1>
-        <p className='text-muted-foreground'>Manage your account information</p>
+      <div className='flex items-center justify-between'>
+        <div>
+          <h1 className='text-3xl font-bold tracking-tight'>Profile</h1>
+          <p className='text-muted-foreground'>Manage your account information</p>
+        </div>
+        <InviteMemberButton />
       </div>
 
       <div className='grid gap-6 md:grid-cols-2'>
