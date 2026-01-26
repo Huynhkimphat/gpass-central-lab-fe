@@ -5,7 +5,7 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
-    img-src 'self';
+    img-src 'self' blob: data:;
     font-src 'self';
     object-src 'none';
     base-uri 'self';
@@ -23,8 +23,8 @@ const nextConfig = {
   // images: {
   //   unoptimized: true,
   // },
-  // assetPrefix: '/central-lab',
-  // basePath: '/central-lab',
+  assetPrefix: '/central-lab',
+  basePath: '/central-lab',
   cacheComponents: true,
   typedRoutes: true,
   images: {
@@ -47,23 +47,6 @@ const nextConfig = {
     ],
     qualities: [50, 75, 100], // nextjs 16 by default set to 75 only
   },
-  // async rewrites() {
-  //   return {
-  //     beforeFiles: [
-  //       {
-  //         source: '/central-lab',
-  //         destination: '/404',
-  //       },
-  //     ],
-  //     afterFiles: [
-  //       {
-  //         source: '/',
-  //         destination: '/central-lab',
-  //       },
-  //     ],
-  //     fallback: [],
-  //   };
-  // },
   async headers() {
     return [
       {

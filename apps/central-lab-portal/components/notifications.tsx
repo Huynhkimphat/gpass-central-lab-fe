@@ -15,6 +15,7 @@ import {
 
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 
 // Notification types
@@ -115,6 +116,8 @@ const notificationColors: Record<NotificationType, string> = {
 };
 
 export function Notifications() {
+  const { navigate } = useNavigation();
+
   const [notifications, setNotifications] =
     useState<Notification[]>(initialNotifications);
   const [isOpen, setIsOpen] = useState(false);
@@ -140,7 +143,7 @@ export function Notifications() {
       <PopoverTrigger
         render={<Button variant='ghost' size='icon' className='relative' />}
       >
-        <Bell className='h-5 w-5' />
+        <Bell className='size-6' />
         {unreadCount > 0 && (
           <span className='absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground'>
             {unreadCount > 9 ? '9+' : unreadCount}
@@ -148,7 +151,7 @@ export function Notifications() {
         )}
         <span className='sr-only'>Notifications</span>
       </PopoverTrigger>
-      <PopoverContent className='w-[380px] p-0' align='end'>
+      <PopoverContent className='w-[380px] border p-0' align='end'>
         <div className='flex items-center justify-between border-b px-4 py-3'>
           <h3 className='font-semibold text-base'>Notifications</h3>
           {unreadCount > 0 && (
@@ -223,7 +226,10 @@ export function Notifications() {
             <Button
               variant='ghost'
               className='w-full text-sm text-muted-foreground hover:text-foreground'
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+                navigate('/settings/notifications');
+              }}
             >
               View all notifications
             </Button>

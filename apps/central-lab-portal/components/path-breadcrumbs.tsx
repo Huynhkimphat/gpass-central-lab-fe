@@ -2,7 +2,7 @@
 
 import { Route } from 'next';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { Fragment } from 'react';
 
 import { Home } from 'lucide-react';
@@ -30,6 +30,7 @@ const routeLabels: Record<string, string> = {
 
 export function PathBreadcrumbs() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   // Split pathname into segments, filter empty strings
   const segments = pathname.split('/').filter(Boolean);
@@ -50,8 +51,10 @@ export function PathBreadcrumbs() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<Link href='/' />}>
-            <Home className='h-4 w-4' />
+          <BreadcrumbLink
+            render={<Link href={`/application?${searchParams.toString()}`} />}
+          >
+            <Home className='size-5' />
           </BreadcrumbLink>
         </BreadcrumbItem>
 
