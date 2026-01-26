@@ -107,7 +107,7 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
   }
 
   return (
-    <div className='flex flex-col gap-4 h-full overflow-hidden'>
+    <div className='flex flex-col h-full gap-4 overflow-hidden'>
       <div className='flex items-center ml-auto'>
         <ApplicationRefreshButton />
       </div>

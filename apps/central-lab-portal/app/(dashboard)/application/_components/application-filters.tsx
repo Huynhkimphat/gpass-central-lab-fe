@@ -436,12 +436,12 @@ export function ApplicationRefreshButton({ className }: RefreshProps) {
   return (
     <Button
       variant='outline'
-      size='icon'
       onClick={refresh}
       disabled={isPending}
       className={className}
     >
-      <IconRefresh className={cn('size-4', isPending && 'animate-spin')} />
+      <IconRefresh className={cn('size-5', isPending && 'animate-spin')} />
+      Refresh
     </Button>
   );
 }

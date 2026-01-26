@@ -6,7 +6,6 @@ import { jsPDF } from 'jspdf';
 import { Download, Loader2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
 /**
  * Applies CSS fixes to the cloned document for html2canvas compatibility.
@@ -193,12 +192,7 @@ export default function DownloadPdfButton() {
   };
 
   return (
-    <Button
-      onClick={handleDownloadPdf}
-      disabled={isGenerating}
-      className='w-full text-base'
-      variant='outline'
-    >
+    <Button onClick={handleDownloadPdf} disabled={isGenerating} variant='outline'>
       {isGenerating ? (
         <>
           <Loader2 className='size-5 animate-spin' />
