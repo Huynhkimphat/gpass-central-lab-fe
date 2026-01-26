@@ -1,7 +1,5 @@
 'use client';
 
-import { useState } from 'react';
-
 import { LinkIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -21,8 +19,10 @@ export default function InviteMemberButton() {
             </Button>
           }
         />
-        <DialogContent className='max-w-4xl sm:min-w-[500px]'>
-          <InviteProfile />
+        <DialogContent className='max-w-7xl max-h-[90vh] overflow-hidden flex flex-col'>
+          <div className='overflow-y-auto flex-1 -mx-6 px-6'>
+            <InviteProfile />
+          </div>
         </DialogContent>
       </Dialog>
     </>

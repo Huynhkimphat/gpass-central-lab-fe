@@ -1,13 +1,12 @@
 import {
-  IconChartBar,
   IconCurrencyDollar,
   IconFileText,
-  // IconFileText,
-  // IconChartBar,
+  IconFlask,
+  IconMicroscope,
   IconPackage,
-  // IconShoppingCart,
+  IconReportAnalytics,
   IconSettings,
-  // IconDashboard,
+  IconTestPipe,
   IconUsers,
 } from '@tabler/icons-react';
 
@@ -19,63 +18,17 @@ export interface NavigationItem {
   children?: NavigationItem[];
 }
 
+export interface NavigationSection {
+  label: string;
+  items: NavigationItem[];
+}
+
 export const sidebarNavigationItems: NavigationItem[] = [
-  // {
-  //   title: "Dashboard",
-  //   href: "/dashboard",
-  //   icon: IconDashboard,
-  // },
   {
     title: 'Applications',
     href: '/application',
     icon: IconPackage,
   },
-  {
-    title: 'Labs',
-    href: '/labs',
-    icon: IconPackage,
-    badge: 12,
-    children: [
-      {
-        title: 'Tests',
-        href: '/tests',
-        icon: IconPackage,
-      },
-      {
-        title: 'Reviews',
-        href: '/reviews',
-        icon: IconFileText,
-      },
-      {
-        title: 'Forms',
-        href: '/forms',
-        icon: IconChartBar,
-      },
-    ],
-  },
-  // {
-  //   title: "Orders",
-  //   href: "/orders",
-  //   icon: IconShoppingCart,
-  //   children: [
-  //     {
-  //       title: "All Orders",
-  //       href: "/orders",
-  //       icon: IconShoppingCart,
-  //     },
-  //     {
-  //       title: "Pending",
-  //       href: "/orders/pending",
-  //       icon: IconFileText,
-  //       badge: 5,
-  //     },
-  //     {
-  //       title: "Completed",
-  //       href: "/orders/completed",
-  //       icon: IconFileText,
-  //     },
-  //   ],
-  // },
   {
     title: 'Users',
     href: '/profile',
@@ -86,25 +39,64 @@ export const sidebarNavigationItems: NavigationItem[] = [
     href: '/pricing',
     icon: IconCurrencyDollar,
   },
+];
+
+export const labNavigationItems: NavigationItem[] = [
   {
-    title: 'Settings',
-    href: '/settings',
-    icon: IconSettings,
-    children: [
+    title: 'Tests',
+    href: '/tests',
+    icon: IconTestPipe,
+  },
+  {
+    title: 'Reviews',
+    href: '/reviews',
+    icon: IconReportAnalytics,
+  },
+  {
+    title: 'Forms',
+    href: '/forms',
+    icon: IconFileText,
+  },
+  {
+    title: 'Sample Analysis',
+    href: '/sample-analysis',
+    icon: IconMicroscope,
+  },
+];
+
+export const sidebarNavigationSections: NavigationSection[] = [
+  {
+    label: 'Navigation',
+    items: sidebarNavigationItems,
+  },
+  {
+    label: 'Lab',
+    items: labNavigationItems,
+  },
+  {
+    label: 'Settings',
+    items: [
       {
-        title: 'General',
-        href: '/settings/general',
+        title: 'Settings',
+        href: '/settings',
         icon: IconSettings,
-      },
-      {
-        title: 'Security',
-        href: '/settings/security',
-        icon: IconSettings,
-      },
-      {
-        title: 'Notifications',
-        href: '/settings/notifications',
-        icon: IconSettings,
+        children: [
+          {
+            title: 'General',
+            href: '/settings/general',
+            icon: IconSettings,
+          },
+          {
+            title: 'Security',
+            href: '/settings/security',
+            icon: IconSettings,
+          },
+          {
+            title: 'Notifications',
+            href: '/settings/notifications',
+            icon: IconSettings,
+          },
+        ],
       },
     ],
   },
