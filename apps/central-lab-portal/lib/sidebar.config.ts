@@ -43,25 +43,25 @@ export const sidebarNavigationItems: NavigationItem[] = [
 
 export const labNavigationItems: NavigationItem[] = [
   {
-    title: 'Tests',
-    href: '/tests',
-    icon: IconTestPipe,
-  },
-  {
-    title: 'Reviews',
-    href: '/reviews',
+    title: 'Summary',
+    href: '/summary',
     icon: IconReportAnalytics,
   },
-  {
-    title: 'Forms',
-    href: '/forms',
-    icon: IconFileText,
-  },
-  {
-    title: 'Sample Analysis',
-    href: '/sample-analysis',
-    icon: IconMicroscope,
-  },
+  // {
+  //   title: 'Reviews',
+  //   href: '/reviews',
+  //   icon: IconReportAnalytics,
+  // },
+  // {
+  //   title: 'Forms',
+  //   href: '/forms',
+  //   icon: IconFileText,
+  // },
+  // {
+  //   title: 'Sample Analysis',
+  //   href: '/sample-analysis',
+  //   icon: IconMicroscope,
+  // },
 ];
 
 export const sidebarNavigationSections: NavigationSection[] = [
