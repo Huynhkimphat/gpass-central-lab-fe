@@ -2,8 +2,11 @@
 
 import { FC, useEffect, useRef, useState } from 'react';
 
-import { AnimatePresence, motion } from 'framer-motion';
-
+import {
+  AnimatePresence,
+  MotionDiv,
+  usePrefersReducedMotion,
+} from '@/components/motion/dynamic-motion';
 import { useElePassedOnScroll } from '@/hooks/use-ele-passed-on-scroll';
 import { cn } from '@/lib/utils';
 
@@ -35,6 +38,7 @@ type Props = {
 export const MobileStickyFAQsNav: FC<Props> = ({ tags, tagIndex, onChangeTagIndex }) => {
   const ref = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const [showLeftBlur, setShowLeftBlur] = useState(false);
   const [showRightBlur, setShowRightBlur] = useState(false);
@@ -43,6 +47,16 @@ export const MobileStickyFAQsNav: FC<Props> = ({ tags, tagIndex, onChangeTagInde
   const [lastScrollY, setLastScrollY] = useState(0);
 
   const hasPassed = useElePassedOnScroll(ref);
+
+  // Animation config - disabled if user prefers reduced motion
+  const stickyNavAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: -20 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -20 },
+        transition: { duration: 0.3 },
+      };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,8 +67,8 @@ export const MobileStickyFAQsNav: FC<Props> = ({ tags, tagIndex, onChangeTagInde
     };
     handleScroll();
     const el = scrollRef.current;
-    el?.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', handleScroll);
+    el?.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     return () => {
       el?.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
@@ -72,7 +86,7 @@ export const MobileStickyFAQsNav: FC<Props> = ({ tags, tagIndex, onChangeTagInde
       setLastScrollY(currentScrollY);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
@@ -129,20 +143,17 @@ export const MobileStickyFAQsNav: FC<Props> = ({ tags, tagIndex, onChangeTagInde
       {/* sticky nav */}
       <AnimatePresence>
         {hasPassed && (
-          <motion.div
+          <MotionDiv
+            {...stickyNavAnimation}
             className='bg-neutral-50 border-1 border-gray-100 overflow-hidden w-full fixed left-0 z-2000'
             style={{
               boxShadow:
                 '0 4px 6px -4px rgba(0, 0, 0, 0.10), 0 10px 15px -3px rgba(0, 0, 0, 0.10)',
-            }}
-            initial={{ top: 0 }}
-            animate={{
               top: headerHidden ? 0 : 72,
             }}
-            transition={{ duration: 0.3 }}
           >
             {renderHorizontalTabs()}
-          </motion.div>
+          </MotionDiv>
         )}
       </AnimatePresence>
     </>

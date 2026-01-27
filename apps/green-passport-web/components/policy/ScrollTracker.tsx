@@ -27,7 +27,7 @@ export function ScrollTracker({ onReachBottom, threshold = 100 }: ScrollTrackerP
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     // Check on mount in case already at bottom
     handleScroll();
 

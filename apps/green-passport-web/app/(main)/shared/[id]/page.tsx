@@ -37,21 +37,29 @@ async function CommentsContent({
 }
 
 export default async function SharedPage({ params }: SharedPageProps) {
-  const { id } = await params;
+  const paramsPromise = params;
+  const isMobilePromise = isMobileDevice();
+
+  const { id } = await paramsPromise;
+
+  const [postResult, isMobileResult] = await Promise.allSettled([
+    getPostContentById(id),
+    isMobilePromise,
+  ]);
 
   let post: PostType;
-  try {
-    post = await getPostContentById(id);
-  } catch (error) {
-    console.error('Error fetching post:', error);
+  if (postResult.status === 'rejected') {
+    console.error('Error fetching post:', postResult.reason);
     notFound();
   }
 
+  post = postResult.value;
   if (!post) {
     notFound();
   }
 
-  const isMobile = await isMobileDevice();
+  const isMobile = isMobileResult.status === 'fulfilled' ? isMobileResult.value : false;
+
   const commentsPromise = getCommentsByPostId(id);
 
   return (

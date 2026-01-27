@@ -2,12 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { useInView } from 'framer-motion';
 
 import {
   AnimatedDescription,
   AnimatedSectionTitle,
 } from '@/components/home/animated/typography.animated';
+import {
+  AnimatePresence,
+  MotionDiv,
+  usePrefersReducedMotion,
+} from '@/components/motion/dynamic-motion';
 import { SectionMarker } from '@/components/section-marker';
 import { useI18n } from '@/providers/locale-context';
 
@@ -23,11 +28,31 @@ export const AllInOneBenefitSection = () => {
 const MobileAllInOneBenefitSection = () => {
   const { messages, locale } = useI18n();
   const dict = messages.homePage['allinone-benefit'];
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { amount: 0.3 });
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Animation configs - disabled if user prefers reduced motion
+  const containerAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { height: 0, opacity: 0 },
+        animate: { height: 'auto', opacity: 1 },
+        exit: { height: 0, opacity: 0 },
+        transition: { duration: 0.6, ease: 'easeInOut' as const },
+      };
+
+  const imageAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 40 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -40 },
+        transition: { duration: 0.6, ease: 'easeInOut' as const },
+      };
 
   // start / stop helpers
   const startAutoRotate = () => {
@@ -76,26 +101,21 @@ const MobileAllInOneBenefitSection = () => {
               {/* Animated Image Container */}
               <AnimatePresence mode='wait'>
                 {activeIndex === index && (
-                  <motion.div
+                  <MotionDiv
                     key={index}
                     className='relative w-full flex justify-center overflow-hidden'
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.6, ease: 'easeInOut' }}
+                    {...containerAnimation}
                   >
-                    <motion.img
-                      src={`/home/benefit/benefit-${index + 1}-mobile-${locale}.png`}
-                      alt={benefit.title}
-                      width={375}
-                      height={400}
-                      className='w-full max-w-[375px] h-auto object-contain'
-                      initial={{ opacity: 0, y: 40 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -40 }}
-                      transition={{ duration: 0.6, ease: 'easeInOut' }}
-                    />
-                  </motion.div>
+                    <MotionDiv {...imageAnimation}>
+                      <img
+                        src={`/home/benefit/benefit-${index + 1}-mobile-${locale}.png`}
+                        alt={benefit.title}
+                        width={375}
+                        height={400}
+                        className='w-full max-w-[375px] h-auto object-contain'
+                      />
+                    </MotionDiv>
+                  </MotionDiv>
                 )}
               </AnimatePresence>
 
@@ -127,12 +147,23 @@ const MobileAllInOneBenefitSection = () => {
 const PCAllInOneBenefitSection = () => {
   const { messages, locale } = useI18n();
   const dict = messages.homePage['allinone-benefit'];
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { amount: 0.3 });
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Animation configs - disabled if user prefers reduced motion
+  const imageAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 50 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -50 },
+        transition: { duration: 0.6, ease: 'easeInOut' as const },
+      };
 
   // Function to start auto-rotation
   const startAutoRotate = () => {
@@ -172,16 +203,13 @@ const PCAllInOneBenefitSection = () => {
         {/* Phone Mockup Image - Animate when active item changes */}
         <div className='w-full flex justify-center mb-16 relative overflow-hidden h-[512px] max-w-[1216px]'>
           <AnimatePresence mode='wait'>
-            <motion.img
-              key={activeIndex}
-              src={`/home/benefit/benefit-${activeIndex + 1}-pc-${locale}.png`}
-              alt={dict.benefits[activeIndex].title}
-              className='w-full h-auto object-contain absolute top-0 left-0'
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -50 }}
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
-            />
+            <MotionDiv key={activeIndex} {...imageAnimation}>
+              <img
+                src={`/home/benefit/benefit-${activeIndex + 1}-pc-${locale}.png`}
+                alt={dict.benefits[activeIndex].title}
+                className='w-full h-auto object-contain absolute top-0 left-0'
+              />
+            </MotionDiv>
           </AnimatePresence>
         </div>
 
@@ -192,8 +220,8 @@ const PCAllInOneBenefitSection = () => {
             <div className='grid grid-cols-3'>
               {dict.benefits.map((_, index) => (
                 <div key={index} className='flex justify-center'>
-                  <motion.div
-                    layout
+                  <MotionDiv
+                    layout={!prefersReducedMotion}
                     className={`h-1 w-full rounded-full transition-colors duration-300 ${
                       index === activeIndex ? 'bg-blue-600' : 'bg-gray-300'
                     }`}

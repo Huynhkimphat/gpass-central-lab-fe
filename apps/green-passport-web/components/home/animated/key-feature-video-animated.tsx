@@ -4,14 +4,34 @@ import Image from 'next/image';
 import { useRef } from 'react';
 
 import clsx from 'clsx';
-import { motion } from 'framer-motion';
 
+import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
 import { useI18n } from '@/providers/locale-context';
 
 const AnimatedKeyFeatureVideo = () => {
   const { messages } = useI18n();
   const dict = messages.homePage.keyFeatures;
   const ref = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  // Animation configs - disabled if user prefers reduced motion
+  const globeAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, x: '100%' },
+        whileInView: { opacity: 1, x: 0 },
+        viewport: { once: true, amount: 0.4 },
+        transition: { duration: 0.6, delay: 0.4, ease: 'easeInOut' as const },
+      };
+
+  const successRateAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, x: '-100%' },
+        viewport: { once: true, amount: 0.4 },
+        whileInView: { opacity: 1, x: 0 },
+        transition: { duration: 0.6, delay: 1, ease: 'easeInOut' as const },
+      };
 
   return (
     <div ref={ref} className='relative w-full max-w-[250px] lg:max-w-[400px] '>
@@ -27,11 +47,8 @@ const AnimatedKeyFeatureVideo = () => {
       </video>
 
       {/* Floating Globe Element - Top Left */}
-      <motion.div
-        initial={{ opacity: 0, x: '100%' }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.6, delay: 0.4, ease: 'easeInOut' }}
+      <MotionDiv
+        {...globeAnimation}
         className={clsx(
           'absolute -top-10 lg:-top-24 left-0 -translate-x-1/2',
           'flex flex-col items-center gap-3',
@@ -56,14 +73,11 @@ const AnimatedKeyFeatureVideo = () => {
             dangerouslySetInnerHTML={{ __html: dict.ourAI }}
           />
         </div>
-      </motion.div>
+      </MotionDiv>
 
       {/* Floating Success Rate Element - Right Side */}
-      <motion.div
-        initial={{ opacity: 0, x: '-100%' }}
-        viewport={{ once: true, amount: 0.4 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 1, ease: 'easeInOut' }}
+      <MotionDiv
+        {...successRateAnimation}
         className={clsx(
           'absolute top-1/3 left-full -translate-x-1/2 lg:translate-x-0 lg:left-auto lg:right-0',
           'md:-right-8 w-29 md:w-39',
@@ -78,7 +92,7 @@ const AnimatedKeyFeatureVideo = () => {
             {dict.successRate}
           </p>
         </div>
-      </motion.div>
+      </MotionDiv>
     </div>
   );
 };

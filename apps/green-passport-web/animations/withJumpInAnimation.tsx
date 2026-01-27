@@ -1,7 +1,8 @@
-"use client";
+'use client';
 
-import { ComponentType } from "react";
-import { motion } from "framer-motion";
+import { ComponentType } from 'react';
+
+import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
 
 const DEFAULT_INITIAL_Y = 20;
 const DEFAULT_Y = 0;
@@ -18,16 +19,21 @@ export const withJumpInAnimation = <P extends object>(
   config?: Partial<AnimationConfig>
 ) => {
   const Component = (props: P) => {
+    const prefersReducedMotion = usePrefersReducedMotion();
+
+    const animationProps = prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: config?.initialY ?? DEFAULT_INITIAL_Y },
+          whileInView: { opacity: 1, y: config?.y ?? DEFAULT_Y },
+          viewport: { once: true },
+          transition: { duration: 0.6, delay: config?.delay },
+        };
+
     return (
-      <motion.div
-        initial={{ opacity: 0, y: config?.initialY ?? DEFAULT_INITIAL_Y }}
-        whileInView={{ opacity: 1, y: config?.y ?? DEFAULT_Y }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: config?.delay }}
-        className={config?.className}
-      >
+      <MotionDiv {...animationProps} className={config?.className}>
         <StaticComponent {...props} />
-      </motion.div>
+      </MotionDiv>
     );
   };
   return Component;

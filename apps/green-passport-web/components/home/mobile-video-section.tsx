@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { sendGTMEvent } from '@next/third-parties/google';
-import { motion } from 'framer-motion';
 
 import { AnimatedTitle } from '@/components/home/animated/typography.animated';
+import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
 import { GA_EVENT } from '@/constants/ga-event';
 
 interface MobileVideoSectionProps {
@@ -20,6 +20,16 @@ export const MobileVideoSection = ({
   // const videoRef = useRef<HTMLIFrameElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  // Animation config - disabled if user prefers reduced motion
+  const videoAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 20 },
+        animate: isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+        transition: { duration: 0.6, ease: 'easeOut' as const },
+      };
 
   // Extract YouTube video ID from URL
   // const getYouTubeEmbedUrl = (url: string) => {
@@ -136,18 +146,16 @@ export const MobileVideoSection = ({
       className='w-full md:hidden mb-5 px-(--section-px-mobile) py-12 bg-white'
     >
       {/* Title */}
-      {title && (
+      {title ? (
         <AnimatedTitle
           content={title}
           className='text-base text-gray-600 mb-2 font-semibold'
         />
-      )}
+      ) : null}
 
       {/* Video Container */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+      <MotionDiv
+        {...videoAnimation}
         className='relative w-full rounded-lg overflow-hidden shadow-xl bg-black'
       >
         {/* 16:9 Aspect Ratio Container */}
@@ -176,7 +184,7 @@ export const MobileVideoSection = ({
             </video>
           )}
         </div>
-      </motion.div>
+      </MotionDiv>
     </section>
   );
 };
