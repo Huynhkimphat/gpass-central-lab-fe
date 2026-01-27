@@ -19,7 +19,9 @@ type BadgeVariant =
   | 'destructive'
   | 'outline'
   | 'ghost'
-  | 'link';
+  | 'link'
+  | 'success'
+  | 'warning';
 
 interface TypeConfig {
   label: string;
@@ -53,11 +55,11 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
   },
   [ApplicationStatus.PROCESSING]: {
     label: 'Processing',
-    variant: 'default',
+    variant: 'warning',
   },
   [ApplicationStatus.COMPLETED]: {
     label: 'Completed',
-    variant: 'default',
+    variant: 'success',
   },
   [ApplicationStatus.CANCELED]: {
     label: 'Canceled',

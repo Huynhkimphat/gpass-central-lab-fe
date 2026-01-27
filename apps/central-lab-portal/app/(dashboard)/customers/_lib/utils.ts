@@ -88,9 +88,9 @@ export function getCustomerTypeLabel(type: string): string {
  */
 export function getCustomerTypeVariant(type: string): BadgeProps['variant'] {
   const variants: Record<string, BadgeProps['variant']> = {
-    individual: 'default',
+    individual: 'success',
     cooperative: 'secondary',
-    enterprise: 'outline',
+    enterprise: 'warning',
   };
   return variants[type.toLowerCase()] || 'default';
 }

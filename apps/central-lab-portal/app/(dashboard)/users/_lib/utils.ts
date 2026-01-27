@@ -65,9 +65,9 @@ export function getUserStatusLabel(status: string): string {
  */
 export function getUserStatusVariant(
   status: string
-): 'default' | 'secondary' | 'destructive' | 'outline' {
-  const variants: Record<string, 'default' | 'secondary' | 'destructive' | 'outline'> = {
-    active: 'default',
+): 'success' | 'secondary' | 'destructive' | 'outline' {
+  const variants: Record<string, 'success' | 'secondary' | 'destructive' | 'outline'> = {
+    active: 'success',
     inactive: 'secondary',
     pending: 'outline',
     suspended: 'destructive',
@@ -80,10 +80,10 @@ export function getUserStatusVariant(
  */
 export function getUserRoleVariant(
   role: string
-): 'default' | 'secondary' | 'destructive' | 'outline' {
-  const variants: Record<string, 'default' | 'secondary' | 'destructive' | 'outline'> = {
+): 'success' | 'secondary' | 'destructive' | 'outline' {
+  const variants: Record<string, 'success' | 'secondary' | 'destructive' | 'outline'> = {
     admin: 'destructive',
-    scientist: 'default',
+    scientist: 'success',
     clt_admin: 'secondary',
     viewer: 'outline',
   };

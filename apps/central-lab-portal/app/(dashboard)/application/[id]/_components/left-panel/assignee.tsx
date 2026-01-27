@@ -29,31 +29,31 @@ const USERS: User[] = [
     id: '1',
     name: 'Alex Johnson',
     role: 'Senior Lab Analyst',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
+    avatar: '',
   },
   {
     id: '2',
     name: 'Jane Smith',
     role: 'Lab Technician',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jane',
+    avatar: '',
   },
   {
     id: '3',
     name: 'Robert Brown',
     role: 'Quality Manager',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Robert',
+    avatar: '',
   },
   {
     id: '4',
     name: 'Sarah Wilson',
     role: 'Lab Assistant',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
+    avatar: '',
   },
   {
     id: '5',
     name: 'Michael Chen',
     role: 'Senior Chemist',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Michael',
+    avatar: '',
   },
 ];
 
@@ -64,9 +64,13 @@ export const AssigneeSelector = ({
   className?: string;
   selectedUser?: number;
 }) => {
-  const [selectedUser, setSelectedUser] = useState<User>(
-    initialUser ? USERS[initialUser] : USERS[0]
-  );
+  const [userList, setUserList] = useState<User[]>(() => {
+    const initialIndex = initialUser ?? 0;
+    const initial = USERS[initialIndex] || USERS[0];
+    const others = USERS.filter((u) => u.id !== initial.id);
+    return [initial, ...others];
+  });
+  const [selectedUser, setSelectedUser] = useState<User>(userList[0]);
   const [open, setOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
@@ -82,17 +86,19 @@ export const AssigneeSelector = ({
     };
   }, [searchQuery]);
 
-  const [filteredUsers, setFilteredUsers] = useState<User[]>(
-    USERS.filter((user) =>
-      user.name.toLowerCase().includes(debouncedSearchQuery.toLowerCase())
-    )
+  const filteredUsers = userList.filter((user) =>
+    user.name.toLowerCase().includes(debouncedSearchQuery.toLowerCase())
   );
 
   const handleSelectUser = (user: User) => {
-    // move the selected user to the top of the list
-    const newUsers = [user, ...filteredUsers.filter((u) => u.id !== user.id)];
-    setFilteredUsers(newUsers);
     setSelectedUser(user);
+
+    // Move the selected user to the first position in the list
+    setUserList((prev) => {
+      const remainingUsers = prev.filter((u) => u.id !== user.id);
+      return [user, ...remainingUsers];
+    });
+
     setOpen(false);
   };
 
@@ -133,7 +139,7 @@ export const AssigneeSelector = ({
       <PopoverContent className='p-0 w-[280px]' align='start'>
         <Command shouldFilter={false}>
           <CommandInput
-            placeholder='Search technician...'
+            placeholder='Search agent...'
             value={searchQuery}
             onValueChange={setSearchQuery}
           />
