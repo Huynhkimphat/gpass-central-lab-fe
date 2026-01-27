@@ -1,6 +1,7 @@
 'use client';
 
-import Image from '@/components/image';
+import Image from 'next/image';
+
 import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import { cn } from '@/lib/utils';
@@ -57,7 +58,6 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                   </video>
                 ) : isImage(item) ? (
                   <Image
-                    noHost
                     src={mediaUrl}
                     alt={item.name || `Media ${media.indexOf(item) + 1}`}
                     width={400}
@@ -103,7 +103,6 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                     </video>
                   ) : isImage(item) ? (
                     <Image
-                      noHost
                       src={mediaUrl}
                       alt={item.name || `Media ${media.indexOf(item) + 1}`}
                       width={400}
@@ -149,7 +148,6 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                         </video>
                       ) : isImage(item) ? (
                         <Image
-                          noHost
                           src={mediaUrl}
                           alt={item.name || `Media ${media.indexOf(item) + 1}`}
                           width={400}

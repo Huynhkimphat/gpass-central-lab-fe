@@ -1,6 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
-import Image from '@/components/image';
 import { cn } from '@/lib/utils';
 
 interface SharedFooterProps {
@@ -10,11 +10,10 @@ interface SharedFooterProps {
 export function PostFooter({ className }: SharedFooterProps) {
   return (
     <footer className={cn('w-full bg-white shadow-lg rounded-lg', className)}>
-      <div className='container mx-auto px-4 py-6 md:px-6'>
+      <div className='container mx-auto !p-6'>
         <div className='flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 flex-wrap'>
           <div className='flex-shrink-0'>
             <Image
-              internalAsset
               src='/gpass-footer-logo.png'
               alt='Green Passport Footer Logo'
               width={150}
@@ -37,7 +36,6 @@ export function PostFooter({ className }: SharedFooterProps) {
               className='transition-opacity hover:opacity-80'
             >
               <Image
-                internalAsset
                 src='/google-play-logo.png'
                 alt='Get it on Google Play'
                 width={135}
@@ -53,7 +51,6 @@ export function PostFooter({ className }: SharedFooterProps) {
               className='transition-opacity hover:opacity-80'
             >
               <Image
-                internalAsset
                 src='/apple-store-logo.png'
                 alt='Download on the App Store'
                 width={135}

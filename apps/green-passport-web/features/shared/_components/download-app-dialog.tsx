@@ -1,7 +1,8 @@
+import Image from 'next/image';
+
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { X } from 'lucide-react';
 
-import Image from '@/components/image';
 import { cn } from '@/lib/utils';
 
 interface DownloadAppDialogProps {
@@ -40,7 +41,6 @@ export function DownloadAppDialog({ open, onOpenChange }: DownloadAppDialogProps
               <div className='flex justify-center'>
                 <div className='relative h-48 w-48'>
                   <Image
-                    internalAsset
                     src='/qr-app.png'
                     alt='QR Code to download Green Passport app'
                     width={192}
@@ -72,7 +72,6 @@ export function DownloadAppDialog({ open, onOpenChange }: DownloadAppDialogProps
                   className='transition-opacity hover:opacity-80'
                 >
                   <Image
-                    internalAsset
                     src='/google-play-logo.png'
                     alt='Get it on Google Play'
                     width={135}
@@ -88,7 +87,6 @@ export function DownloadAppDialog({ open, onOpenChange }: DownloadAppDialogProps
                   className='transition-opacity hover:opacity-80'
                 >
                   <Image
-                    internalAsset
                     src='/apple-store-logo.png'
                     alt='Download on the App Store'
                     width={135}

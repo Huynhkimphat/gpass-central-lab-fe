@@ -130,6 +130,14 @@ export const parseDate = (
   });
 };
 
+export const formatDate = (date: Date, locale: string) => {
+  return date.toLocaleDateString(locale, {
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+  });
+};
+
 // Re-export date-fns functions for convenience
 export { format, parse, startOfDay, endOfDay, fromUnixTime };
 export type { Locale as DateFnsLocale } from 'date-fns';

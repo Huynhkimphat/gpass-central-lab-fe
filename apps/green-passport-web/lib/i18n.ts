@@ -2,9 +2,16 @@ import { cache } from 'react';
 
 import { getLocale } from './cookies';
 
+export const locales = ['en', 'th'] as const;
+
 // ============================================================================
 // Configuration
 // ============================================================================
+
+// Check if locale is valid
+export function isValidLocale(locale: string): locale is Locale {
+  return locales.includes(locale as Locale);
+}
 
 export const i18n = {
   defaultLocale: 'th',
@@ -13,9 +20,21 @@ export const i18n = {
 
 export type Locale = (typeof i18n)['locales'][number];
 
+export const defaultLocale: Locale = 'th';
+
 export const localeConfig = {
-  en: { name: 'English', flag: '🇬🇧' },
-  th: { name: 'ไทย', flag: '🇹🇭' },
+  en: {
+    abbr: 'EN',
+    name: 'English',
+    iconSrc: '/flag-en.png',
+    flag: '🇬🇧',
+  },
+  th: {
+    abbr: 'TH',
+    name: 'ภาษาไทย',
+    iconSrc: '/flag-th.png',
+    flag: '🇹🇭',
+  },
 } as const;
 
 // ============================================================================
@@ -59,7 +78,7 @@ export const getDictionaryWithLocale = cache(async () => {
 /**
  * Interpolate {{variable}} in translation strings
  */
-function interpolate(text: string, values: Record<string, unknown>): string {
+export function interpolate(text: string, values: Record<string, unknown>): string {
   return text.replace(/\{\{(\w+)\}\}/g, (_, key) =>
     values[key] !== undefined ? String(values[key]) : `{{${key}}}`
   );

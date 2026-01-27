@@ -1,4 +1,5 @@
-import Image from '@/components/image';
+import Image from 'next/image';
+
 import { cn } from '@/lib/utils';
 
 interface AppPromotionProps {
@@ -24,7 +25,6 @@ export function AppPromotion({ className }: AppPromotionProps) {
         <div className='flex justify-center pt-2'>
           <div className='relative h-48 w-48'>
             <Image
-              internalAsset
               src='/qr-app.png'
               alt='Download app QR code'
               width={192}

@@ -1,8 +1,9 @@
 'use client';
 
+import Image from 'next/image';
+
 import { MoreHorizontal } from 'lucide-react';
 
-import Image from '@/components/image';
 import { Button } from '@/components/ui/button';
 
 import { User } from '../../types';
@@ -15,7 +16,7 @@ interface CommentHeaderProps {
 
 export function CommentHeader({ user }: CommentHeaderProps) {
   const displayName = getUserDisplayName(user);
-  const avatarUrl = user.avatar;
+  const avatarUrl = user.avatar || '/gpass-footer-logo.png';
   const { openDialog } = useDownloadAppDialog();
   return (
     <div className='flex items-center justify-between'>
@@ -27,7 +28,6 @@ export function CommentHeader({ user }: CommentHeaderProps) {
           size='icon'
         >
           <Image
-            noHost
             src={avatarUrl}
             alt={displayName}
             width={32}

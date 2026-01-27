@@ -1,9 +1,18 @@
 'use client';
 
-import { type ReactNode, createContext, useContext, useMemo } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import {
+  type ReactNode,
+  createContext,
+  startTransition,
+  useCallback,
+  useContext,
+  useMemo,
+} from 'react';
 
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { createT } from '@/lib/i18n';
+import { setLocaleCookie } from '@/utils/cookie';
 import { initDateLocale } from '@/utils/date';
 
 /**
@@ -13,8 +22,10 @@ import { initDateLocale } from '@/utils/date';
 type TranslateFn = (key: string, values?: Record<string, unknown>) => string;
 
 interface I18nContextType {
+  messages: Dictionary;
   locale: Locale;
   t: TranslateFn;
+  changeLocale: (locale: Locale, isWA?: boolean) => Promise<void>;
 }
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
@@ -35,15 +46,43 @@ interface I18nProviderProps {
  * </I18nProvider>
  */
 export function I18nProvider({ locale, messages, children }: I18nProviderProps) {
+  const pathName = usePathname();
+  const searchParams = useSearchParams();
+
+  const urlEmbedded = searchParams.get('embedded');
   // Initialize date locale
   initDateLocale(locale);
 
+  const changeLocale = useCallback(
+    async (newLocale: Locale) => {
+      await setLocaleCookie(newLocale);
+
+      if (urlEmbedded) {
+        startTransition(() => {
+          const newSearchParams = new URLSearchParams(searchParams.toString());
+          newSearchParams.delete('lang');
+          newSearchParams.delete('embedded');
+
+          const newUrl = newSearchParams.toString()
+            ? `${pathName}?${newSearchParams.toString()}`
+            : pathName;
+
+          window.history.replaceState({}, '', newUrl);
+        });
+      }
+      window.location.reload();
+    },
+    [pathName, searchParams, urlEmbedded]
+  );
+
   const value = useMemo<I18nContextType>(
     () => ({
+      messages,
       locale,
       t: createT(messages),
+      changeLocale,
     }),
-    [locale, messages]
+    [locale, messages, changeLocale]
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

@@ -7,7 +7,10 @@ import {
 
 import { Toaster } from './ui/sonner';
 
-export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+export function ThemeProvider({
+  children,
+  ...props
+}: ThemeProviderProps & { children: React.ReactNode }) {
   return (
     <NextThemesProvider {...props}>
       <Toaster />
