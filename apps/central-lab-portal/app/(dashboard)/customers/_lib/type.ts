@@ -79,6 +79,14 @@ export interface CustomerData extends Customer {
   tags?: string[];
 }
 
+// Sample data for an application
+export interface ApplicationSample {
+  sampleCode: string; // e.g., "001", "002", "003"
+  normal: number; // Count of normal items
+  defect: number; // Count of defect items
+  price: number; // Price in Baht
+}
+
 // Linked application summary (for customer detail page)
 export interface CustomerApplication {
   id: string;
@@ -86,7 +94,8 @@ export interface CustomerApplication {
   submittedDate: string;
   status: 'pending' | 'in_progress' | 'completed' | 'failed' | 'cancelled';
   type: 'soil' | 'water' | 'fertilizer' | 'pesticide' | 'product';
-  sampleId?: string;
+  sampleId?: string; // Deprecated: Use samples array instead
+  samples?: ApplicationSample[]; // Multiple samples per application
   completionPercentage?: number;
   assignedScientist?: {
     id: string;

@@ -260,6 +260,24 @@ export function getResultLabel(result?: string): string {
 }
 
 /**
+ * Format application ID (e.g., "CLT-2026-0098" -> "CTL/2026-001")
+ */
+export function formatApplicationId(applicationId: string): string {
+  if (!applicationId) return '-';
+
+  // Handle format like "CLT-2026-0098" -> "CTL/2026-098"
+  const parts = applicationId.split('-');
+  if (parts.length === 3) {
+    // Remove leading zeros from the last part but keep at least 3 digits
+    const numPart = parts[2].replace(/^0+/, '') || '0';
+    const paddedNum = numPart.padStart(3, '0');
+    return `${parts[0]}/${parts[1]}-${paddedNum}`;
+  }
+
+  return applicationId;
+}
+
+/**
  * Create filter query string from filters object
  */
 export function createFilterQueryString(
