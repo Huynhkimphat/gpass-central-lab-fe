@@ -1,15 +1,11 @@
 import {
   IconCurrencyDollar,
-  IconFileText,
-  IconFlask,
-  IconMicroscope,
   IconPackage,
   IconReportAnalytics,
   IconSettings,
-  IconTestPipe,
   IconUsers,
 } from '@tabler/icons-react';
-import { User2, UserCircle, Users2 } from 'lucide-react';
+import { User2 } from 'lucide-react';
 
 export interface NavigationItem {
   title: string;
@@ -30,11 +26,7 @@ export const sidebarNavigationItems: NavigationItem[] = [
     href: '/application',
     icon: IconPackage,
   },
-  {
-    title: 'Central Lab Users',
-    href: '/users',
-    icon: User2,
-  },
+
   {
     title: 'Customers',
     href: '/customers',
@@ -48,6 +40,11 @@ export const sidebarNavigationItems: NavigationItem[] = [
 ];
 
 export const labNavigationItems: NavigationItem[] = [
+  {
+    title: 'Central Lab Users',
+    href: '/users',
+    icon: User2,
+  },
   {
     title: 'Summary',
     href: '/summary',
