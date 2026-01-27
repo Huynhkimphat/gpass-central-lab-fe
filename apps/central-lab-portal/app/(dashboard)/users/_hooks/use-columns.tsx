@@ -134,7 +134,7 @@ export function useColumns() {
         };
 
         return (
-          <div className='text-right'>
+          <div className='text-right' onClick={(e) => e.stopPropagation()}>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={

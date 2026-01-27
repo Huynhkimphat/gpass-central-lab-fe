@@ -2,13 +2,12 @@ import { User } from '@/types/user';
 
 /**
  * User role types for LIMS system
- * Based on domain: Farmer (External), CLT Admin, Lab Scientist
+ * Based on domain: CLT Admin, Lab Scientist
  */
 export enum UserRole {
   ADMIN = 'admin',
   SCIENTIST = 'scientist',
   CLT_ADMIN = 'clt_admin',
-  FARMER = 'farmer',
   VIEWER = 'viewer',
 }
 

@@ -42,7 +42,6 @@ export function getUserRoleLabel(role: string): string {
     admin: 'Administrator',
     scientist: 'Lab Scientist',
     clt_admin: 'CLT Admin',
-    farmer: 'Farmer',
     viewer: 'Viewer',
   };
   return labels[role] || role;
@@ -86,7 +85,6 @@ export function getUserRoleVariant(
     admin: 'destructive',
     scientist: 'default',
     clt_admin: 'secondary',
-    farmer: 'outline',
     viewer: 'outline',
   };
   return variants[role] || 'secondary';

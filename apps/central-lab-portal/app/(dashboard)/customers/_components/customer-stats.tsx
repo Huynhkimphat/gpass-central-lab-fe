@@ -47,7 +47,7 @@ export async function CustomerStats() {
             <CardContent className='p-6'>
               <div className='flex items-center justify-between'>
                 <div>
-                  <p className='text-sm font-medium text-muted-foreground'>
+                  <p className='text-lg font-medium text-muted-foreground'>
                     {stat.title}
                   </p>
                   <p className='text-2xl font-bold mt-2'>{stat.value}</p>
