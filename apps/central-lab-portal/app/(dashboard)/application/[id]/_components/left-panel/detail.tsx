@@ -1,4 +1,5 @@
-import { getStatusConfig } from '@/app/(dashboard)/application/_lib/config';
+import { AssigneeSelector } from '@/app/(dashboard)/application/[id]/_components/left-panel/assignee';
+import { StatusConfig, getStatusConfig } from '@/app/(dashboard)/application/_lib/config';
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -36,8 +37,12 @@ export default function ApplicationDetailView({
     console.log('Submit test result for application:', application.id);
   };
 
-  const statusInfo = getStatusConfig(application?.status);
-
+  // TODO: Remove this after demo 29/01
+  // const statusInfo = getStatusConfig(application?.status);
+  const statusInfo = {
+    label: 'Processing',
+    variant: 'default',
+  } as StatusConfig;
   return (
     <Card size='sm'>
       <CardHeader>
@@ -59,6 +64,12 @@ export default function ApplicationDetailView({
             {
               label: 'Created Date',
               value: application?.createdAt ? formatDate(application?.createdAt) : null,
+            },
+            {
+              label: 'Assigned Technician',
+              value: (
+                <AssigneeSelector className='p-0 mt-2 mx-0 hover:bg-transparent group-hover:bg-transparent' />
+              ),
             },
           ]}
         />

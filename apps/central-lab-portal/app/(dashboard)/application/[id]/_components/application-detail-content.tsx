@@ -21,10 +21,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 import { ApplicationTestResults } from '../_lib/test-results-type';
+import ApplicationDetailView from './left-panel/detail';
 import { PrintViewContent } from './left-panel/print-view/print-view-content';
 import { TestResultsTable } from './left-panel/test-results';
 import { WizardViewContent } from './left-panel/wizard-view/wizard-view-content';
-import ApplicationDetailView from './right-panel/detail';
 import { ApplicationTimeline } from './right-panel/timeline';
 
 interface ApplicationDetailContentProps {

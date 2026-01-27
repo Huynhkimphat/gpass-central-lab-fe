@@ -26,7 +26,7 @@ interface TypeConfig {
   variant: BadgeVariant;
 }
 
-interface StatusConfig {
+export interface StatusConfig {
   label: string;
   variant: BadgeVariant;
 }
