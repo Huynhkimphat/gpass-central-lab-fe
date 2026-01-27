@@ -1,3 +1,5 @@
+import { Route } from 'next';
+import { redirect } from 'next/navigation';
 import React from 'react';
 
 import { AppSidebar } from '@/components/layout/app-sidebar';
@@ -6,7 +8,15 @@ import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
 import { SidebarToggle } from '@/components/sidebar-toggle';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
+import { getCurrentUserOrNull } from '../actions/auth';
+
 export default async function MainLayout({ children }: React.PropsWithChildren) {
+  const user = await getCurrentUserOrNull();
+
+  if (!user) {
+    redirect(`/login` as Route);
+  }
+
   return (
     <SidebarProvider>
       <AppSidebar user={undefined} />
