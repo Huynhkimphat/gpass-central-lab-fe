@@ -108,8 +108,12 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
 
   return (
     <div className='flex flex-col h-full gap-4 overflow-hidden'>
-      <div className='ml-auto'>
-        <ApplicationRefreshButton />
+      <div className='inline-flex items-center gap-4'>
+        <h1 className='text-lg'>Good morning, Admin Users</h1>
+
+        <div className='ml-auto'>
+          <ApplicationRefreshButton />
+        </div>
       </div>
       <ApplicationSummaryLayout>
         <Suspense fallback={<TotalApplicationSkeleton />}>
