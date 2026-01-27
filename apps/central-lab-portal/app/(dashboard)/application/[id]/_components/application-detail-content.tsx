@@ -11,14 +11,13 @@ import {
 import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 import { ApplicationTestResults } from '../_lib/test-results-type';
@@ -91,30 +90,30 @@ export function ApplicationDetailContent({
               </CardContent>
             </Card>
 
-            <Card size='sm' className='mt-4'>
-              <CardHeader className='flex items-center'>
-                <CardTitle className='text-lg'>{application?.number}</CardTitle>
-                <div className='inline-flex items-center ml-auto gap-2'>
-                  <Label htmlFor='view-mode' className='text-sm'>
-                    {viewMode === 'wizard' ? 'Wizard View' : 'Print View'}
-                  </Label>
-                  <Switch
-                    id='view-mode'
-                    checked={viewMode === 'print'}
-                    onCheckedChange={(checked) =>
-                      setViewMode(checked ? 'print' : 'wizard')
-                    }
-                  />
-                </div>
-              </CardHeader>
-              <CardContent>
-                {viewMode === 'wizard' ? (
-                  <WizardViewContent application={application?.content} />
-                ) : (
-                  <PrintViewContent application={application?.content} />
-                )}
-              </CardContent>
-            </Card>
+            <Tabs
+              value={viewMode}
+              onValueChange={(value) => setViewMode(value as 'wizard' | 'print')}
+            >
+              <Card size='sm' className='mt-4'>
+                <CardHeader className='flex items-center'>
+                  <CardTitle className='text-lg'>{application?.number}</CardTitle>
+                  <div className='ml-auto'>
+                    <TabsList variant='line'>
+                      <TabsTrigger value='wizard'>Wizard View</TabsTrigger>
+                      <TabsTrigger value='print'>Print View</TabsTrigger>
+                    </TabsList>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <TabsContent value='wizard' className='mt-0'>
+                    <WizardViewContent application={application?.content} />
+                  </TabsContent>
+                  <TabsContent value='print' className='mt-0'>
+                    <PrintViewContent application={application?.content} />
+                  </TabsContent>
+                </CardContent>
+              </Card>
+            </Tabs>
           </ScrollArea>
         </ResizablePanel>
 

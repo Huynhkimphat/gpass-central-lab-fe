@@ -21,7 +21,7 @@ export function Step3({ data }: Step3Props) {
   return (
     <div className='flex flex-col gap-4'>
       {/* Test Options & Remarks */}
-      <Card className='shadow-none border-slate-200/60 bg-white rounded-xl'>
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader icon={Settings2} title='Test Options & Remarks' />
           <div className='grid grid-cols-1 md:grid-cols-12 gap-6 items-start'>

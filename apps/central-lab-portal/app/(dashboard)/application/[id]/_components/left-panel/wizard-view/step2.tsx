@@ -10,6 +10,7 @@ import {
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
 } from '@/app/(form)/application/new/_lib/utils';
+import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
@@ -20,24 +21,22 @@ interface Step2Props {
   data: Step2Sample;
 }
 
-const SampleField = ({
+const SampleCardField = ({
   label,
   value,
-  valueClassName,
+  className,
 }: {
   label: string;
-  value: string;
-  valueClassName?: string;
-}) => {
-  return (
-    <div className='flex justify-between items-center py-2 border-b border-slate-200/60'>
-      <span className='text-sm text-slate-500'>{label}</span>
-      <span className={cn('text-sm font-medium text-slate-700', valueClassName)}>
-        {value}
-      </span>
-    </div>
-  );
-};
+  value: string | number;
+  className?: string;
+}) => (
+  <div className={cn('flex flex-col gap-1', className)}>
+    <span className='text-sm text-slate-400 font-medium'>{label}</span>
+    <span className='text-base font-semibold text-slate-700 wrap-break-word'>
+      {value || '-'}
+    </span>
+  </div>
+);
 
 export function Step2({ data }: Step2Props) {
   if (!data) return null;
@@ -45,7 +44,7 @@ export function Step2({ data }: Step2Props) {
   return (
     <div className='flex flex-col gap-4'>
       {/* Sample Information */}
-      <Card className='shadow-none border-slate-200/60 bg-white rounded-xl'>
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader icon={Package} title='Sample Information' />
           <div className='grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12'>
@@ -59,11 +58,11 @@ export function Step2({ data }: Step2Props) {
               {data.moreInformation && (
                 <div className='mt-1 flex flex-col'>
                   <span className='text-sm text-slate-400 italic'>
-                    More Info:{' '}
-                    {getDisplayNameFromOptions(
+                    {`More Info:
+                    ${getDisplayNameFromOptions(
                       moreInformationOptions,
                       data.moreInformation
-                    )}
+                    )}`}
                   </span>
                   {data.standardLimitation && (
                     <span className='text-sm text-slate-500 italic mt-0.5'>
@@ -105,7 +104,7 @@ export function Step2({ data }: Step2Props) {
       </Card>
 
       {/* Sample List */}
-      <Card className='shadow-none border-slate-200/60 bg-white rounded-xl'>
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader
             icon={ClipboardList}
@@ -113,55 +112,56 @@ export function Step2({ data }: Step2Props) {
               (data.sampleList?.length || 0) !== 1 ? 's' : ''
             })`}
           />
-          <div className='space-y-4'>
+          <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'>
             {data.sampleList?.map((sample, index) => (
-              <div
+              <Card
                 key={`${sample.sampleName}-${sample.customerCode}-${index}`}
-                className='bg-primary/5 border border-slate-100 rounded-xl p-5'
+                className='shadow-none border-slate-200 bg-white rounded-2xl overflow-hidden'
               >
-                <div className='flex items-center gap-2 mb-4'>
-                  <div className='size-5 rounded-full bg-emerald-500 flex items-center justify-center text-[10px] font-bold text-white'>
-                    {index + 1}
+                <CardContent className='px-6 flex flex-col gap-6'>
+                  {/* Header */}
+                  <div className='flex justify-between items-center gap-4'>
+                    <h4 className='font-bold text-slate-800 text-lg'>
+                      Sample {String(index + 1).padStart(3, '0')}
+                    </h4>
+                    <Badge
+                      className={cn(
+                        'rounded-full px-4 py-1 text-xs font-semibold h-auto border-none',
+                        sample.sampleCondition === 'normal'
+                          ? 'bg-emerald-700 text-white hover:bg-emerald-800'
+                          : 'bg-amber-500 text-white hover:bg-amber-600'
+                      )}
+                    >
+                      {getDisplayNameFromOptions(
+                        sampleConditionOptions,
+                        sample.sampleCondition
+                      )}
+                    </Badge>
                   </div>
-                  <h4 className='font-bold text-slate-700 text-[15px]'>
-                    Sample {String(index + 1).padStart(3, '0')}
-                  </h4>
-                </div>
 
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8'>
-                  <SampleField label='Sample Name' value={sample.sampleName} />
-                  <SampleField label='Customer Code' value={sample.customerCode} />
-                  <SampleField
-                    label='Qty/Container'
-                    value={sample.quantityPerContainer.toString()}
-                  />
-                  <SampleField label='Container Unit' value={sample.containerUnit} />
-                  <SampleField
-                    label='Total Containers'
-                    value={sample.totalContainer.toString()}
-                  />
-                  <SampleField
-                    label='Condition'
-                    valueClassName={cn(
-                      sample.sampleCondition === 'normal'
-                        ? 'text-emerald-500'
-                        : 'text-amber-500'
-                    )}
-                    value={getDisplayNameFromOptions(
-                      sampleConditionOptions,
-                      sample.sampleCondition
-                    )}
-                  />
-                </div>
+                  {/* Divider */}
+                  <div className='h-px bg-slate-100' />
 
-                <div className='mt-6'>
-                  <SampleField
-                    label='Test Items'
-                    value={sample.testItem}
-                    valueClassName='text-slate-600 px-4 py-2 bg-white border border-slate-200 rounded-xl'
-                  />
-                </div>
-              </div>
+                  {/* Fields Grid */}
+                  <div className='grid grid-cols-2 gap-x-6 gap-y-6'>
+                    <SampleCardField label='Sample Name' value={sample.sampleName} />
+                    <SampleCardField
+                      label='Qty/Container'
+                      value={sample.quantityPerContainer}
+                    />
+                    <SampleCardField label='Customer Code' value={sample.customerCode} />
+                    <SampleCardField
+                      label='Total Containers'
+                      value={sample.totalContainer}
+                    />
+                    <SampleCardField
+                      label='Container Unit'
+                      value={sample.containerUnit}
+                    />
+                    <SampleCardField label='Test Items' value={sample.testItem} />
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </CardContent>

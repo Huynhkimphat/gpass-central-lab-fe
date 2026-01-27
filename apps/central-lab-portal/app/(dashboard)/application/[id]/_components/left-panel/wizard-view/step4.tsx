@@ -14,7 +14,7 @@ export function Step4({ data }: Step4Props) {
   return (
     <div className='flex flex-col gap-4'>
       {/* Submitted by */}
-      <Card className='shadow-none border-slate-200/60 bg-white rounded-xl'>
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader icon={UserCheck} title='Submitted by' />
           <div className='grid grid-cols-1 md:grid-cols-12 gap-6 items-start'>
