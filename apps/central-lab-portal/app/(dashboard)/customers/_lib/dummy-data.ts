@@ -3,6 +3,7 @@
  * Used in development environment for testing without API
  */
 import {
+  ApplicationSample,
   CustomerApplication,
   CustomerData,
   CustomerListParams,
@@ -396,6 +397,23 @@ export function generateDummyCustomerApplications(
     const type = types[i % types.length];
     const result = status === 'completed' ? results[i % 4] : 'pending';
 
+    // Generate samples (1-5 samples per application)
+    const sampleCount = Math.floor(Math.random() * 5) + 1;
+    const samples: ApplicationSample[] = [];
+
+    for (let j = 0; j < sampleCount; j++) {
+      const normalCount = Math.floor(Math.random() * 500) + 50;
+      const defectCount = Math.floor(Math.random() * 50);
+      const basePrice = Math.floor(Math.random() * 5000) + 1000;
+
+      samples.push({
+        sampleCode: String(j + 1).padStart(3, '0'),
+        normal: normalCount,
+        defect: defectCount,
+        price: basePrice + Math.random() * 500,
+      });
+    }
+
     applications.push({
       id: `app-${i + 1}`,
       applicationId: `CLT-2026-${String(1000 + i).padStart(4, '0')}`,
@@ -403,6 +421,7 @@ export function generateDummyCustomerApplications(
       status,
       type,
       sampleId: `SMP-${String(5000 + i).padStart(4, '0')}`,
+      samples,
       completionPercentage:
         status === 'completed'
           ? 100

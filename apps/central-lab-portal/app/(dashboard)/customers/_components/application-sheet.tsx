@@ -14,9 +14,19 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
 import type { CustomerApplication } from '../_lib/type';
 import {
+  formatApplicationId,
   formatCompletionPercentage,
   formatDate,
   getApplicationStatusLabel,
@@ -42,7 +52,7 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
       <SheetTrigger>
         {children || (
           <Button variant='link' className='text-blue-600 p-0 h-auto font-mono'>
-            {application.applicationId}
+            {formatApplicationId(application.applicationId)}
           </Button>
         )}
       </SheetTrigger>
@@ -54,7 +64,7 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
           <SheetDescription className='text-base'>
             Viewing details for Application ID:{' '}
             <span className='font-mono font-semibold text-foreground'>
-              {application.applicationId}
+              {formatApplicationId(application.applicationId)}
             </span>
           </SheetDescription>
         </SheetHeader>
@@ -112,22 +122,9 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
                   <span>Application ID</span>
                 </div>
                 <div className='font-mono text-base font-semibold text-foreground'>
-                  {application.applicationId}
+                  {formatApplicationId(application.applicationId)}
                 </div>
               </div>
-
-              {/* Sample ID */}
-              {application.sampleId && (
-                <div className='space-y-2 p-4 bg-muted/30 rounded-lg border border-border/50'>
-                  <div className='flex items-center gap-2 text-sm font-medium text-muted-foreground'>
-                    <IconFlask className='h-4 w-4' />
-                    <span>Sample ID</span>
-                  </div>
-                  <div className='font-mono text-base font-semibold text-foreground'>
-                    {application.sampleId}
-                  </div>
-                </div>
-              )}
 
               {/* Submitted Date */}
               <div className='space-y-2 p-4 bg-muted/30 rounded-lg border border-border/50'>
@@ -139,7 +136,6 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
                   {formatDate(application.submittedDate)}
                 </div>
               </div>
-
               {/* Result Date */}
               {application.resultDate && (
                 <div className='space-y-2 p-4 bg-muted/30 rounded-lg border border-border/50'>
@@ -167,6 +163,86 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
               </div>
             )}
           </div>
+
+          {/* Samples Table */}
+          {application.samples && application.samples.length > 0 && (
+            <>
+              <Separator />
+              <div className='space-y-4'>
+                <div className='flex items-center gap-2'>
+                  <IconFlask className='h-5 w-5 text-muted-foreground' />
+                  <h3 className='text-lg font-semibold text-foreground'>
+                    Sample Details
+                  </h3>
+                </div>
+                <div className='overflow-hidden rounded-lg border border-border/50'>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className='text-left font-semibold'>
+                          Sample Code
+                        </TableHead>
+                        <TableHead className='text-right font-semibold'>Normal</TableHead>
+                        <TableHead className='text-right font-semibold'>Defect</TableHead>
+                        <TableHead className='text-right font-semibold'>
+                          Price (฿)
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {application.samples.map((sample, index) => (
+                        <TableRow
+                          key={sample.sampleCode}
+                          className={index % 2 === 0 ? 'bg-background' : 'bg-muted/20'}
+                        >
+                          <TableCell className='font-mono font-medium'>
+                            {sample.sampleCode}
+                          </TableCell>
+                          <TableCell className='text-right font-medium'>
+                            {sample.normal.toLocaleString()}
+                          </TableCell>
+                          <TableCell className='text-right font-medium text-destructive'>
+                            {sample.defect.toLocaleString()}
+                          </TableCell>
+                          <TableCell className='text-right font-semibold'>
+                            {sample.price.toLocaleString('en-US', {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                    {application.samples.length > 1 && (
+                      <TableFooter>
+                        <TableRow>
+                          <TableCell className='font-semibold'>Total</TableCell>
+                          <TableCell className='text-right font-semibold'>
+                            {application.samples
+                              .reduce((sum, s) => sum + s.normal, 0)
+                              .toLocaleString()}
+                          </TableCell>
+                          <TableCell className='text-right font-semibold text-destructive'>
+                            {application.samples
+                              .reduce((sum, s) => sum + s.defect, 0)
+                              .toLocaleString()}
+                          </TableCell>
+                          <TableCell className='text-right font-semibold'>
+                            {application.samples
+                              .reduce((sum, s) => sum + s.price, 0)
+                              .toLocaleString('en-US', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              })}
+                          </TableCell>
+                        </TableRow>
+                      </TableFooter>
+                    )}
+                  </Table>
+                </div>
+              </div>
+            </>
+          )}
 
           {/* Additional Info Section */}
           {application.status === 'completed' && application.result === 'fail' && (
