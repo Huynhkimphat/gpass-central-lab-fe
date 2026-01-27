@@ -50,8 +50,8 @@ export function ApplicationSearch({ placeholder = 'Search...', className }: Sear
   const [searchValue, setSearchValue] = useState(filters.q ?? '');
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
-    actions.updateSearchParams({ q: value || null });
-  }, 200);
+    actions.updateSearchParams({ q: value || null }, false);
+  }, 300);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -62,17 +62,24 @@ export function ApplicationSearch({ placeholder = 'Search...', className }: Sear
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {
       setSearchValue('');
-      debouncedSearch('');
+      debouncedSearch.cancel();
+      actions.updateSearchParams({ q: null }, false);
     }
   };
 
   const handleClear = () => {
     setSearchValue('');
-    debouncedSearch('');
+    debouncedSearch.cancel();
+    actions.updateSearchParams({ q: null }, false);
   };
 
   useEffect(() => {
-    setSearchValue(filters.q ?? '');
+    // Only update local state if the URL param is different from current value
+    // This prevents the input from jumping around during typing
+    const urlQuery = filters.q ?? '';
+    if (urlQuery !== searchValue && !debouncedSearch.isPending()) {
+      setSearchValue(urlQuery);
+    }
   }, [filters.q]);
 
   return (

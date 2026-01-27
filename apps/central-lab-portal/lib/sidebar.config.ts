@@ -9,6 +9,7 @@ import {
   IconTestPipe,
   IconUsers,
 } from '@tabler/icons-react';
+import { User2, UserCircle, Users2 } from 'lucide-react';
 
 export interface NavigationItem {
   title: string;
@@ -30,8 +31,13 @@ export const sidebarNavigationItems: NavigationItem[] = [
     icon: IconPackage,
   },
   {
-    title: 'Users',
-    href: '/profile',
+    title: 'Central Lab Users',
+    href: '/users',
+    icon: User2,
+  },
+  {
+    title: 'Customers',
+    href: '/customers',
     icon: IconUsers,
   },
   {
