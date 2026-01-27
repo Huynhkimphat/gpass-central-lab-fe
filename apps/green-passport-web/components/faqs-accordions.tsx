@@ -2,15 +2,15 @@
 
 import { useCallback, useMemo } from 'react';
 
-import { sendGTMEvent } from '@next/third-parties/google';
-import clsx from 'clsx';
-
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/ui/accordion';
+} from '@dt/radix-ui/components/accordion';
+import { sendGTMEvent } from '@next/third-parties/google';
+import clsx from 'clsx';
+
 import { GA_EVENT } from '@/lib/constants/ga-event';
 import type { FAQ } from '@/services/faqs';
 

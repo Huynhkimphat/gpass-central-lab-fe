@@ -2,7 +2,7 @@
 import clsx from 'clsx';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { Button } from '../button';
+import { Button } from '../ui/button';
 import { PaginationItemType, usePagination } from './use-base-pagination';
 
 interface PaginationProps {
