@@ -40,7 +40,7 @@ export const step2SampleSchema = z
       .array(
         z.object({
           sampleName: z.string().trim().min(1, REQUIRED_MESSAGE),
-          customerCode: z.string().trim().min(1, REQUIRED_MESSAGE),
+          customerCode: z.string().trim().optional(),
           quantityPerContainer: z.number().min(1, REQUIRED_MESSAGE),
           containerUnit: z.string().trim().min(1, REQUIRED_MESSAGE),
           totalContainer: z.number().min(1, REQUIRED_MESSAGE),

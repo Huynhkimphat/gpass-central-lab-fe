@@ -55,7 +55,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step2Sample: {
     objectives: Objective.THAI_FDA_SUBMIT,
     objectivesOther: '',
-    moreInformation: MoreInformation.SHOW_STANDARD_LIMITATION,
+    moreInformation: MoreInformation.SHOW_STANDARD_VALUES_AND_STATEMENT_OF_CONFORMITY,
     standardLimitation: '',
     containerAfterTested: ContainerAfterTested.SAMPLE_RETURN,
     temperatureAtSampleReceived: SampleTemperature.ROOM,
@@ -76,7 +76,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step3Option: {
     testMethod: TestMethod.LAB,
     remark: '',
-    payment: PaymentMethod.CASH,
+    payment: PaymentMethod.TRANSFER,
   },
   step4SummaryAndSubmit: {
     sendBy: '',

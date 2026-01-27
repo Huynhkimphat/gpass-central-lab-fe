@@ -56,7 +56,8 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
           name={`step2Sample.sampleList.${index}.customerCode` as any}
           control={control}
           label='Customer Code'
-          required
+          // required
+          // TODO: customer code is filled by CL Agent
           placeholder='Enter customer code'
         />
 
