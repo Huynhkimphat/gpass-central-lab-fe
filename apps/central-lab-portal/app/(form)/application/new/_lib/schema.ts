@@ -1,5 +1,6 @@
 import z from 'zod';
 
+import { AUTO_FILLED } from '@/lib/constants';
 import {
   ByPostOption,
   CentralLabBranch,
@@ -8,6 +9,7 @@ import {
   MoreInformation,
   Objective,
   PaymentMethod,
+  ReportLanguage,
   SampleCondition,
   SampleTemperature,
   TRInformChannel,
@@ -32,25 +34,25 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step1LabTestInformation: {
     centralLabBranch: CentralLabBranch.BANGKOK,
     companyNameEn: '',
-    companyNameTh: '',
+    companyNameTh: `ทุเรียนทองบางกอก ${AUTO_FILLED}`,
     companyAddressEn: '',
-    companyAddressTh: '',
+    companyAddressTh: `173 Bang Khun Thian-Chai Thalae Rd, Tha Kham, Bang Khun Thian ${AUTO_FILLED}`,
     taxCompanyName: '',
     taxCompanyAddress: '',
     taxIdentificationNumber: '',
     branchName: '',
-    requiredReportIn: [],
+    requiredReportIn: [ReportLanguage.TH],
     originalTRTransfer: true,
     byPost: ByPostOption.REPORT_ADDRESS,
     byPostAddress: '',
     trInform: TRInformChannel.EMAIL,
-    contactPersonName: '',
+    contactPersonName: `Santichai ${AUTO_FILLED}`,
     contactPersonPotision: '',
-    contactPersonTel: '',
+    contactPersonTel: `843 253 212 ${AUTO_FILLED}`,
     contactPersonFax: '',
     contactPersonMobile: '',
     contactPersonLineId: '',
-    contactPersonEmail: '',
+    contactPersonEmail: `santichai@gmail.com`,
   },
   step2Sample: {
     objectives: Objective.THAI_FDA_SUBMIT,
@@ -66,7 +68,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
         sampleName: '',
         customerCode: '',
         quantityPerContainer: 1,
-        containerUnit: '',
+        containerUnit: 'ton',
         totalContainer: 1,
         sampleCondition: SampleCondition.NORMAL,
         testItem: '',
@@ -79,6 +81,6 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     payment: PaymentMethod.TRANSFER,
   },
   step4SummaryAndSubmit: {
-    sendBy: '',
+    sendBy: `Mr. Johnathan ${AUTO_FILLED}`,
   },
 };

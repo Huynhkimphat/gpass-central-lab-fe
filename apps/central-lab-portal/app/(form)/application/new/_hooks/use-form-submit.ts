@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
 import { submitCentralLabApplication } from '@/app/actions/application-new';
+import { AUTO_FILLED } from '@/lib/constants';
 import { useConfig } from '@/providers/config-context';
 
 import {
@@ -14,6 +15,34 @@ import {
 } from '../_lib/schema';
 import { useFormStep } from './use-form-step';
 import { useFormStorage } from './use-form-storage';
+
+/**
+ * Strips the AUTO_FILLED suffix from all string fields in an object
+ */
+const stripAutoFilled = (data: any): any => {
+  if (typeof data === 'string') {
+    return data
+      .replace(
+        new RegExp(`\\s*${AUTO_FILLED.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`),
+        ''
+      )
+      .trim();
+  }
+
+  if (Array.isArray(data)) {
+    return data.map(stripAutoFilled);
+  }
+
+  if (data !== null && typeof data === 'object') {
+    const stripped: any = {};
+    for (const key in data) {
+      stripped[key] = stripAutoFilled(data[key]);
+    }
+    return stripped;
+  }
+
+  return data;
+};
 
 export const useFormSubmit = () => {
   const { publicDomain } = useConfig();
@@ -84,23 +113,17 @@ export const useFormSubmit = () => {
       reset();
       goToStep(1);
       toast.success('Application submitted successfully', {
-        action: {
-          label: 'View Application',
-          onClick: () => {
-            if (applicationId) {
-              window.open(`${publicDomain}/applications/${applicationId}`, '_blank');
-            }
-          },
-        },
         duration: 10000,
       });
     });
   };
 
   const onSubmit = async (data: CentralLabApplicationData) => {
+    const strippedData = stripAutoFilled(data);
+
     startTransition(async () => {
-      addOptimisticSubmission(data);
-      const result = await submitCentralLabApplication(data);
+      addOptimisticSubmission(strippedData);
+      const result = await submitCentralLabApplication(strippedData);
 
       if (result.success && result.data) {
         setSubmissions((prev) => [
