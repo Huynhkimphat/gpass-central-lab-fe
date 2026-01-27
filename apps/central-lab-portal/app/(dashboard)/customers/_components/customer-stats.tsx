@@ -13,7 +13,7 @@ export async function CustomerStats() {
 
   const statsCards = [
     {
-      title: 'Total Farmers',
+      title: 'Total Customers',
       value: stats.total.toLocaleString(),
       icon: IconUsers,
       description: 'Registered customers',
@@ -28,7 +28,7 @@ export async function CustomerStats() {
       title: 'Total Applications',
       value: stats.totalApplications.toLocaleString(),
       icon: IconBuildingStore,
-      description: `${stats.avgApplicationsPerCustomer.toFixed(1)} avg per farmer`,
+      description: `${stats.avgApplicationsPerCustomer.toFixed(1)} avg per customer`,
     },
     {
       title: 'Provinces',

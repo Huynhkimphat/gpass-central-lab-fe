@@ -43,7 +43,7 @@ export function useColumns() {
     },
     {
       accessorKey: 'customerId',
-      header: 'Farmer ID',
+      header: 'Customer ID',
       cell: ({ row }) => {
         return (
           <div className='font-mono text-sm font-medium text-primary'>
@@ -54,7 +54,7 @@ export function useColumns() {
     },
     {
       accessorKey: 'name',
-      header: 'Farmer',
+      header: 'Customer',
       cell: ({ row }) => {
         const customer = row.original;
         return (
@@ -126,7 +126,7 @@ export function useColumns() {
       cell: ({ row }) => {
         const certifications = row.original.certifications;
         if (!certifications || certifications.length === 0) {
-          return <span className='text-xs text-muted-foreground'>None</span>;
+          return <span className='text-xs text-muted-foreground'>N/A</span>;
         }
 
         return (

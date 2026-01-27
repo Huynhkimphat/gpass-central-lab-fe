@@ -20,3 +20,5 @@ export const DEFAULT_FALSE = 0;
 export const phoneNumberRegex = /^[1-9]\d{7,8}$/;
 
 export const EMPTY_VALUE = '--';
+
+export const AUTO_FILLED = '(auto filled)';
