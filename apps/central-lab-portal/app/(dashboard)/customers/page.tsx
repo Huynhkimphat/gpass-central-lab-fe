@@ -53,16 +53,13 @@ export default async function CustomersPage({ searchParams }: CustomerPageProps)
       </Suspense>
 
       {/* Main Content */}
-      <Card className='flex-1 flex flex-col min-h-0'>
-        <CardHeader>
+      <Card size='sm' className='flex-1 flex flex-col min-h-0'>
+        <CardContent className='flex flex-col gap-4 flex-1 min-h-0'>
+          {/* Filters */}
           <div className='flex items-center gap-2'>
             <CustomerFiltersDefault />
             <CustomerClearFilters />
           </div>
-        </CardHeader>
-        <CardContent className='flex flex-col gap-4 flex-1 min-h-0'>
-          {/* Filters */}
-
           {/* Table */}
           <div className='flex-1 min-h-0'>
             <CustomerTable

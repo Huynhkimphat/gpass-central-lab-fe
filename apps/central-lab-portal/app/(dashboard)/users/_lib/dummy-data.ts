@@ -81,7 +81,6 @@ const positions = {
     'Quality Analyst',
   ],
   [UserRole.CLT_ADMIN]: ['Lab Manager', 'Operations Manager', 'Quality Manager'],
-  [UserRole.FARMER]: ['Farm Owner', 'Agricultural Producer', 'Grower'],
   [UserRole.VIEWER]: ['Auditor', 'Consultant', 'Observer'],
 };
 
@@ -105,10 +104,9 @@ export function generateDummyUser(index: number, role?: UserRole): UserData {
     [
       UserRole.SCIENTIST,
       UserRole.CLT_ADMIN,
-      UserRole.FARMER,
       UserRole.VIEWER,
       UserRole.ADMIN,
-    ][index % 5];
+    ][index % 4];
   const status = [
     UserStatus.ACTIVE,
     UserStatus.ACTIVE,
@@ -226,13 +224,12 @@ export function generateDummyUserList(
  */
 export function generateDummyUserStats(): UserStats {
   return {
-    total: 87,
-    active: 68,
-    pending: 12,
+    total: 62,
+    active: 50,
+    pending: 8,
     byRole: [
       { role: UserRole.SCIENTIST, count: 32 },
       { role: UserRole.CLT_ADMIN, count: 18 },
-      { role: UserRole.FARMER, count: 25 },
       { role: UserRole.ADMIN, count: 5 },
       { role: UserRole.VIEWER, count: 7 },
     ],

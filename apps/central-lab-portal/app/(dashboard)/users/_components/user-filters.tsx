@@ -204,9 +204,6 @@ export function UserFilters() {
               <DropdownMenuRadioItem value={UserRole.CLT_ADMIN}>
                 {getUserRoleLabel(UserRole.CLT_ADMIN)}
               </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value={UserRole.FARMER}>
-                {getUserRoleLabel(UserRole.FARMER)}
-              </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value={UserRole.VIEWER}>
                 {getUserRoleLabel(UserRole.VIEWER)}
               </DropdownMenuRadioItem>
