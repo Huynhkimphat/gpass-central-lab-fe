@@ -6,9 +6,14 @@ import { usePathname } from 'next/navigation';
 import { FC, startTransition, useEffect, useState } from 'react';
 
 import { sendGTMEvent } from '@next/third-parties/google';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
+import {
+  AnimatePresence,
+  MotionDiv,
+  MotionNav,
+  usePrefersReducedMotion,
+} from '@/components/motion/dynamic-motion';
 import { Button } from '@/components/ui/button';
 import { appConfigs } from '@/configs/app-config';
 import { GA_EVENT } from '@/constants/ga-event';
@@ -22,6 +27,7 @@ import { MIN_TOP_PX, localeItems, navigationItems } from './config';
 export const MobileHeader: FC = () => {
   const { messages, locale, changeLocale } = useI18n();
   const navDict = messages.navigation;
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -62,7 +68,7 @@ export const MobileHeader: FC = () => {
       setLastScrollY(currentScrollY);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
@@ -75,11 +81,42 @@ export const MobileHeader: FC = () => {
       }
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => window.removeEventListener('resize', handleResize);
   }, [isOpen]);
 
   useBlockScroll(isOpen);
+
+  // Animation configs - disabled if user prefers reduced motion
+  const navAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 1, background: '#ffffff00', y: 0 },
+        animate: {
+          opacity: hidden ? 0 : 1,
+          background: hidden || lastScrollY < MIN_TOP_PX ? '#ffffff00' : '#ffffffff',
+          y: hidden ? -100 : 0,
+        },
+        transition: { duration: 0.3 },
+      };
+
+  const menuAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { height: 0, opacity: 0, y: 50 },
+        animate: { height: '100dvh', opacity: 1, y: 0 },
+        exit: { height: 0, opacity: 0, y: 50 },
+        transition: { duration: 0.3, ease: 'easeInOut' as const },
+      };
+
+  const bgAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { backgroundPositionX: '34%' },
+        animate: { backgroundPositionX: '100%' },
+        exit: { backgroundPositionX: '34%' },
+        transition: { delay: 0.5, duration: 24, ease: 'easeInOut' as const },
+      };
 
   return (
     <>
@@ -89,14 +126,8 @@ export const MobileHeader: FC = () => {
           hidden ? '' : 'gpass-header'
         )}
       >
-        <motion.nav
-          initial={{ opacity: 1, background: '#ffffff00', y: 0 }}
-          animate={{
-            opacity: hidden ? 0 : 1,
-            background: hidden || lastScrollY < MIN_TOP_PX ? '#ffffff00' : '#ffffffff',
-            y: hidden ? -100 : 0,
-          }}
-          transition={{ duration: 0.3 }}
+        <MotionNav
+          {...navAnimation}
           className='w-full h-full flex justify-between items-center px-[var(--px-mobile)] py-3 cursor-pointer z-10'
         >
           <Link href={isHomePage ? '#hero' : ('/' as any)}>
@@ -108,20 +139,21 @@ export const MobileHeader: FC = () => {
               className='w-[127px] h-[66px] object-contain'
             />
           </Link>
-          <button onClick={onOpen} className='bg-transparent outline-0 border-0'>
-            <Image src='/hamburger.svg' width={48} height={48} alt='Logo' />
+          <button
+            onClick={onOpen}
+            className='bg-transparent outline-0 border-0'
+            aria-label='Open navigation menu'
+          >
+            <Image src='/hamburger.svg' width={48} height={48} alt='Menu' />
           </button>
-        </motion.nav>
+        </MotionNav>
       </header>
 
       {/* menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0, y: 50 }}
-            animate={{ height: '100dvh', opacity: 1, y: 0 }}
-            exit={{ height: 0, opacity: 0, y: 50 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+          <MotionDiv
+            {...menuAnimation}
             style={{
               overflow: 'hidden',
               backgroundColor: '#4B5563',
@@ -129,8 +161,12 @@ export const MobileHeader: FC = () => {
             className='w-full h-full !bg-no-repeat !bg-cover fixed left-0 bottom-0 rounded-tr-4xl z-1002'
           >
             <div className='flex justify-end px-[var(--px-mobile)] py-3 relative z-10'>
-              <button onClick={onClose} className='bg-transparent outline-0 border-0'>
-                <Image src='/close.svg' width={48} height={48} alt='Logo' />
+              <button
+                onClick={onClose}
+                className='bg-transparent outline-0 border-0'
+                aria-label='Close navigation menu'
+              >
+                <Image src='/close.svg' width={48} height={48} alt='Close' />
               </button>
             </div>
             <nav className='h-full relative z-10'>
@@ -152,13 +188,14 @@ export const MobileHeader: FC = () => {
                 ))}
                 <li className='flex gap-8 py-4'>
                   {localeItems.map((item) => (
-                    <div
+                    <button
                       key={item.key}
                       className={cn(
-                        'flex gap-2 items-center text-white not-last:pr-8 not-last:border-r-1 not-last:border-white uppercase',
+                        'flex gap-2 items-center text-white not-last:pr-8 not-last:border-r-1 not-last:border-white uppercase bg-transparent border-0 p-0 cursor-pointer',
                         locale === item.key && 'underline'
                       )}
                       onClick={() => handleChangeLocale(item.key)}
+                      aria-label={`Switch to ${item.key}`}
                     >
                       <Image
                         src={item.iconSrc}
@@ -168,7 +205,7 @@ export const MobileHeader: FC = () => {
                         className='w-[36px] h-[22px]'
                       />
                       {item.key}
-                    </div>
+                    </button>
                   ))}
                 </li>
                 <li>
@@ -182,20 +219,17 @@ export const MobileHeader: FC = () => {
 
             {isOpen && (
               <AnimatePresence>
-                <motion.div
-                  initial={{ backgroundPositionX: '34%' }}
-                  animate={{ backgroundPositionX: '100%' }}
-                  exit={{ backgroundPositionX: '34%' }}
-                  transition={{ delay: 0.5, duration: 24, ease: 'easeInOut' }}
+                <MotionDiv
+                  {...bgAnimation}
                   className={cn(
                     'w-full h-full bg-no-repeat bg-cover rounded-tr-4xl',
                     'absolute left-0 bottom-0 z-0',
                     "bg-[url('/home/menu-bg-mobile.webp')]"
                   )}
-                ></motion.div>
+                ></MotionDiv>
               </AnimatePresence>
             )}
-          </motion.div>
+          </MotionDiv>
         )}
       </AnimatePresence>
     </>

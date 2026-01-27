@@ -1,11 +1,15 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { sendGTMEvent } from '@next/third-parties/google';
-import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 
+import {
+  AnimatePresence,
+  MotionDiv,
+  usePrefersReducedMotion,
+} from '@/components/motion/dynamic-motion';
 import { GA_EVENT } from '@/constants/ga-event';
 
 interface VideoDialogProps {
@@ -15,6 +19,14 @@ interface VideoDialogProps {
 }
 
 export const VideoDialog = ({ isOpen, onClose, videoUrl }: VideoDialogProps) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  // Use ref for stable callback (rerender-dependencies rule)
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   // Block scroll when dialog is open
   useEffect(() => {
     if (isOpen) {
@@ -27,11 +39,11 @@ export const VideoDialog = ({ isOpen, onClose, videoUrl }: VideoDialogProps) => 
     };
   }, [isOpen]);
 
-  // Close on escape key
+  // Close on escape key - using stable ref
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
       }
     };
     if (isOpen) {
@@ -40,7 +52,7 @@ export const VideoDialog = ({ isOpen, onClose, videoUrl }: VideoDialogProps) => 
     return () => {
       window.removeEventListener('keydown', handleEscape);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   // Extract YouTube video ID from URL
   // const getYouTubeEmbedUrl = (url: string) => {
@@ -126,16 +138,32 @@ export const VideoDialog = ({ isOpen, onClose, videoUrl }: VideoDialogProps) => 
     };
   }, [isOpen]);
 
+  // Animation configs - disabled if user prefers reduced motion
+  const backdropAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0 },
+        transition: { duration: 0.3 },
+      };
+
+  const dialogAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, scale: 0.9, y: 20 },
+        animate: { opacity: 1, scale: 1, y: 0 },
+        exit: { opacity: 0, scale: 0.9, y: 20 },
+        transition: { duration: 0.3, ease: 'easeOut' as const },
+      };
+
   return (
     <AnimatePresence>
       {isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+          <MotionDiv
+            {...backdropAnimation}
             className='fixed inset-0 bg-black/80 z-[9999] backdrop-blur-sm'
             onClick={onClose}
           />
@@ -154,11 +182,8 @@ export const VideoDialog = ({ isOpen, onClose, videoUrl }: VideoDialogProps) => 
               <X className='w-6 h-6 md:w-8 md:h-8 text-white' strokeWidth={2.5} />
             </button>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
+            <MotionDiv
+              {...dialogAnimation}
               className='relative w-full max-w-5xl rounded-lg overflow-hidden shadow-2xl'
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
             >
@@ -185,7 +210,7 @@ export const VideoDialog = ({ isOpen, onClose, videoUrl }: VideoDialogProps) => 
                   <source src={videoUrl} type='video/mp4' />
                 </video>
               </div>
-            </motion.div>
+            </MotionDiv>
           </div>
         </>
       )}

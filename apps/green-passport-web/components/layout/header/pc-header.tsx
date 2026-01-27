@@ -6,9 +6,13 @@ import { usePathname } from 'next/navigation';
 import { startTransition, useEffect, useState } from 'react';
 
 import { sendGTMEvent } from '@next/third-parties/google';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
+import {
+  MotionDiv,
+  MotionNav,
+  usePrefersReducedMotion,
+} from '@/components/motion/dynamic-motion';
 import { Button } from '@/components/ui/button';
 import { appConfigs } from '@/configs/app-config';
 import { GA_EVENT } from '@/constants/ga-event';
@@ -22,6 +26,7 @@ export const PCHeader = () => {
   const { messages, locale, changeLocale } = useI18n();
   const navigationDict = messages.navigation;
   const pathname = usePathname();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -53,9 +58,40 @@ export const PCHeader = () => {
       setLastScrollY(currentScrollY);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY, hovering]);
+
+  // Animation configs - disabled if user prefers reduced motion
+  const navAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 1, background: '#ffffff00' },
+        animate: {
+          opacity: hidden && !hovering ? 0 : 1,
+          background:
+            (hidden && !hovering) || lastScrollY < MIN_TOP_PX ? '#ffffff00' : '#ffffffff',
+        },
+        transition: { duration: 0.3 },
+      };
+
+  const logoAnimation = prefersReducedMotion
+    ? {}
+    : {
+        animate:
+          hidden && !hovering
+            ? { x: 40, opacity: 0, filter: 'blur(4px)' }
+            : { x: 0, opacity: 1, filter: 'blur(0px)' },
+        transition: { duration: 0.4, ease: 'easeInOut' as const },
+      };
+
+  const underlineAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { scaleX: 0 },
+        animate: { scaleX: 1 },
+        transition: { duration: 0.2, ease: 'easeInOut' as const },
+      };
 
   return (
     <>
@@ -64,29 +100,13 @@ export const PCHeader = () => {
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
       >
-        <motion.nav
-          initial={{ opacity: 1, background: '#ffffff00' }}
-          animate={{
-            opacity: hidden && !hovering ? 0 : 1,
-            background:
-              (hidden && !hovering) || lastScrollY < MIN_TOP_PX
-                ? '#ffffff00'
-                : '#ffffffff',
-          }}
-          transition={{ duration: 0.3 }}
-          className='h-full px-(--px-pc) cursor-pointer z-10'
-        >
+        <MotionNav {...navAnimation} className='h-full px-(--px-pc) cursor-pointer z-10'>
           <div className='h-full container flex justify-between items-center'>
             <Link href={isHomePage ? '#hero' : ('/' as any)} prefetch>
               <div className='flex items-center gap-1 mb-7'>
                 <Image src='/logo.png' alt='Gpass Logo' width={37.24} height={39.28} />
-                <motion.div
-                  animate={
-                    hidden && !hovering
-                      ? { x: 40, opacity: 0, filter: 'blur(4px)' }
-                      : { x: 0, opacity: 1, filter: 'blur(0px)' }
-                  }
-                  transition={{ duration: 0.4, ease: 'easeInOut' }}
+                <MotionDiv
+                  {...logoAnimation}
                   className='overflow-hidden flex items-center'
                 >
                   <Image
@@ -98,7 +118,7 @@ export const PCHeader = () => {
                       marginTop: '18px',
                     }}
                   />
-                </motion.div>
+                </MotionDiv>
               </div>
             </Link>
 
@@ -118,11 +138,9 @@ export const PCHeader = () => {
                       {navigationDict[item.key as keyof typeof navigationDict]}
                     </Link>
                     {isActive && (
-                      <motion.div
+                      <MotionDiv
+                        {...underlineAnimation}
                         className='absolute -bottom-1 left-0 right-0 h-0.5 bg-blue-600'
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: 0.2, ease: 'easeInOut' }}
                       />
                     )}
                   </li>
@@ -146,7 +164,7 @@ export const PCHeader = () => {
               </Link>
             </div>
           </div>
-        </motion.nav>
+        </MotionNav>
       </header>
       {/* <div className="h-[100px] bg-transparent hidden md:block" /> */}
     </>

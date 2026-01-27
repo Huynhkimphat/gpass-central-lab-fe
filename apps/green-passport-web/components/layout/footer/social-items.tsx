@@ -4,7 +4,6 @@ import Link from 'next/link';
 
 import { sendGTMEvent } from '@next/third-parties/google';
 import clsx from 'clsx';
-import { motion } from 'framer-motion';
 
 import { GA_EVENT } from '@/constants/ga-event';
 

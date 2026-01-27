@@ -4,8 +4,8 @@ import Image from 'next/image';
 import { useState } from 'react';
 
 import clsx from 'clsx';
-import { motion } from 'framer-motion';
 
+import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
 import { Caption1 } from '@/components/typography';
 
 import { AnimatedScrollDown } from '../animated-scroll-down';
@@ -24,6 +24,7 @@ interface PCHeroClientProps {
 
 export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const handleOpenVideo = () => {
     setIsVideoOpen(true);
@@ -33,6 +34,31 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
     setIsVideoOpen(false);
   };
 
+  // Animation config - disabled if user prefers reduced motion
+  const leftSectionAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, scale: 0.8 },
+        animate: { opacity: 1, scale: 1 },
+        transition: {
+          duration: 0.3,
+          ease: 'easeOut' as const,
+          delay: 0.3,
+        },
+      };
+
+  const rightSectionAnimation = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, scale: 0.8 },
+        animate: { opacity: 1, scale: 1 },
+        transition: {
+          duration: 0.3,
+          ease: 'easeOut' as const,
+          delay: 0.8,
+        },
+      };
+
   return (
     <>
       {/* Content Container with padding - Positioned above video */}
@@ -40,19 +66,14 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
         {/* Main Content Grid - Two Columns Layout */}
         <div className='flex items-end justify-between h-full gap-8'>
           {/* Left Section */}
-          <motion.div
+          <MotionDiv
             className='flex flex-col gap-4 max-w-[293px] pb-[60px]'
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.3,
-              ease: 'easeOut',
-              delay: 0.3, // show first
-            }}
+            {...leftSectionAnimation}
           >
-            <div
+            <button
               onClick={handleOpenVideo}
-              className='relative cursor-pointer group overflow-hidden rounded-lg'
+              className='relative cursor-pointer group overflow-hidden rounded-lg border-0 p-0 bg-transparent'
+              aria-label='Play video teaser'
             >
               <Image
                 src='/home/gpass_teaser_thumbnail.png'
@@ -61,7 +82,7 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
                 className='w-full h-auto object-cover rounded-lg transition-transform duration-300 group-hover:scale-105 gpass-teaser-trigger'
                 alt='Gpass Teaser'
               />
-            </div>
+            </button>
 
             <Caption1
               content={dict['title-left']}
@@ -72,18 +93,12 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
               <Image src='/icons/icon-play.svg' width={24} height={24} alt='Play icon' />
               {dict['button-action']}
             </Button>
-          </motion.div>
+          </MotionDiv>
 
           {/* Right Section */}
-          <motion.div
+          <MotionDiv
             className='flex flex-col gap-6 max-w-[400px] pb-[60px]'
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.3,
-              ease: 'easeOut',
-              delay: 0.8, // appear after left section
-            }}
+            {...rightSectionAnimation}
           >
             <Caption1
               content={dict['title-right']}
@@ -93,7 +108,7 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
               )}
             />
             <AnimatedScrollDown text={dict['scroll-down']} className='items-start' />
-          </motion.div>
+          </MotionDiv>
         </div>
       </div>
 
