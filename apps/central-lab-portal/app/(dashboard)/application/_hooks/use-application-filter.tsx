@@ -26,8 +26,16 @@ export function useApplicationFilter() {
     status: searchParams.get('status') ?? undefined,
   };
 
-  const updateSearchParams = (updates: Record<string, string | null | undefined>) => {
+  const updateSearchParams = (
+    updates: Record<string, string | null | undefined>,
+    resetPage: boolean = true
+  ) => {
     const params = new URLSearchParams(searchParams.toString());
+
+    // Reset page to 1 if requested (default behavior for filter changes)
+    if (resetPage) {
+      params.set('page', '1');
+    }
 
     Object.entries(updates).forEach(([key, value]) => {
       if (value === null || value === undefined) {
