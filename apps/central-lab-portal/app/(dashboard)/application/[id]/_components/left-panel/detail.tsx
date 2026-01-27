@@ -66,7 +66,7 @@ export default function ApplicationDetailView({
               value: application?.createdAt ? formatDate(application?.createdAt) : null,
             },
             {
-              label: 'Assigned Technician',
+              label: 'Assigned Agent',
               value: (
                 <AssigneeSelector className='p-0 mt-2 mx-0 hover:bg-transparent group-hover:bg-transparent' />
               ),
