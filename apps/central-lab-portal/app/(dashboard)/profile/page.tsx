@@ -10,8 +10,6 @@ import {
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
-import InviteMemberButton from './_components/invite-member-button';
-
 export default async function ProfilePage() {
   const user = await getCurrentUserOrNull();
   if (!user) {
@@ -35,7 +33,6 @@ export default async function ProfilePage() {
           <h1 className='text-3xl font-bold tracking-tight'>Profile</h1>
           <p className='text-muted-foreground'>Manage your account information</p>
         </div>
-        <InviteMemberButton />
       </div>
 
       <div className='grid gap-6 md:grid-cols-2'>

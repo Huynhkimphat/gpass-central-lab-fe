@@ -1,3 +1,4 @@
+import { AssigneeSelector } from '@/app/(dashboard)/application/[id]/_components/left-panel/assignee';
 import { StatusConfig, getStatusConfig } from '@/app/(dashboard)/application/_lib/config';
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
@@ -63,6 +64,12 @@ export default function ApplicationDetailView({
             {
               label: 'Created Date',
               value: application?.createdAt ? formatDate(application?.createdAt) : null,
+            },
+            {
+              label: 'Assigned Technician',
+              value: (
+                <AssigneeSelector className='p-0 mt-2 mx-0 hover:bg-transparent group-hover:bg-transparent' />
+              ),
             },
           ]}
         />

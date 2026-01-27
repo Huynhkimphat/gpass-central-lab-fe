@@ -10,10 +10,15 @@ import { Checkbox } from '@/components/ui/checkbox';
 import useFormatDate from '@/hooks/use-format-date';
 import { useNavigation } from '@/hooks/use-navigation';
 
+import { AssigneeSelector } from '../[id]/_components/left-panel/assignee';
 import { getStatusConfig, getTypeConfig } from '../_lib/config';
 import { ApplicationData, ApplicationStatus, ApplicationType } from '../_lib/type';
 
 const DEFAULT_VALUE = '--';
+
+// Random mock assignee index from 0 to 4 for demo
+// TODO: Remove this after demo 29/01
+const mockAssigneeIndex = () => Math.floor(Math.random() * 5);
 
 export function useColumns() {
   'use memo';
@@ -136,7 +141,12 @@ export function useColumns() {
     {
       accessorKey: 'assignee',
       header: ({ column }) => <DataTableColumnHeader column={column} title='Assignee' />,
-      cell: ({ row }) => <div>{row.getValue('assignee') || DEFAULT_VALUE}</div>,
+      cell: ({ row }) => (
+        <div onClick={(e) => e.stopPropagation()}>
+          {/* Mock initial assignee for demo */}
+          <AssigneeSelector className='w-full' selectedUser={mockAssigneeIndex()} />
+        </div>
+      ),
       enableSorting: false,
     },
     {

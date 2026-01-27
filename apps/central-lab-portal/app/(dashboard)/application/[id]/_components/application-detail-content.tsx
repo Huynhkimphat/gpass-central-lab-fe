@@ -26,7 +26,6 @@ import { PrintViewContent } from './left-panel/print-view/print-view-content';
 import { TestResultsTable } from './left-panel/test-results';
 import { WizardViewContent } from './left-panel/wizard-view/wizard-view-content';
 import { ApplicationTimeline } from './right-panel/timeline';
-import { ApplicationRightPanelDetail } from './right-panel/detail';
 
 interface ApplicationDetailContentProps {
   application: ApplicationData;
@@ -124,7 +123,6 @@ export function ApplicationDetailContent({
         <ResizablePanel defaultSize={30} minSize={25}>
           <ScrollArea className='h-full w-full bg-muted/10 border-l'>
             <div className='flex flex-col gap-4 md:pl-2'>
-              <ApplicationRightPanelDetail />
               <ApplicationTimeline application={application} />
               {commentSection}
             </div>
