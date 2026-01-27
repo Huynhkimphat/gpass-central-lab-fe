@@ -22,7 +22,7 @@ export function Step1({ data }: Step1Props) {
   return (
     <div className='flex flex-col gap-4'>
       {/* Company Information */}
-      <Card className='shadow-none border-slate-200/60 bg-white rounded-xl'>
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader icon={Building2} title='Company Information (For Test Report)' />
           <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
@@ -35,7 +35,7 @@ export function Step1({ data }: Step1Props) {
       </Card>
 
       {/* Tax Invoice Information */}
-      <Card className='shadow-none border-slate-200/60 bg-white rounded-xl'>
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader icon={ReceiptText} title='Tax Invoice Information' />
           <div className='space-y-8'>
@@ -72,7 +72,7 @@ export function Step1({ data }: Step1Props) {
       {/* Bottom Grid */}
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
         {/* Test Report Delivery */}
-        <Card className='shadow-none border-slate-200/60 bg-white rounded-xl h-full'>
+        <Card className='shadow-none border-slate-200 bg-white rounded-xl h-full'>
           <CardContent className='p-6'>
             <SectionHeader icon={Truck} title='Test Report Delivery' />
             <div className='grid grid-cols-2 gap-y-8 gap-x-4'>
@@ -104,7 +104,7 @@ export function Step1({ data }: Step1Props) {
         </Card>
 
         {/* Contact Person */}
-        <Card className='shadow-none border-slate-200/60 bg-white rounded-xl h-full'>
+        <Card className='shadow-none border-slate-200 bg-white rounded-xl h-full'>
           <CardContent className='p-6'>
             <SectionHeader icon={User} title='Contact Person' />
             <div className='grid grid-cols-2 gap-y-8 gap-x-4'>

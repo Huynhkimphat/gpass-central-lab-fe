@@ -51,7 +51,7 @@ export default function ApplicationDetailView({
               label: 'Status',
               value: <Badge variant={statusInfo.variant}>{statusInfo?.label}</Badge>,
             },
-            { label: 'Payment ID', value: application?.paymentId },
+            { label: 'Transaction ID', value: application?.paymentId },
             {
               label: 'Created By',
               value: application?.userCreated?.firstName,
