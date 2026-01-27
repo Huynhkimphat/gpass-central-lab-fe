@@ -33,16 +33,16 @@ export default async function CustomersPage({ searchParams }: CustomerPageProps)
       {/* Header */}
       <div className='flex items-center justify-between'>
         <div>
-          <h1 className='text-3xl font-bold tracking-tight'>Farmer Management</h1>
+          <h1 className='text-3xl font-bold tracking-tight'>Customer Management</h1>
           <p className='text-sm text-muted-foreground mt-1'>
-            Manage farmers and view their lab test applications
+            Manage customers and view their lab test applications
           </p>
         </div>
         <div className='flex gap-2'>
           <CustomerRefreshButton />
           <Button>
             <IconUserPlus className='mr-2 h-4 w-4' />
-            Add Farmer
+            Add Customer
           </Button>
         </div>
       </div>
