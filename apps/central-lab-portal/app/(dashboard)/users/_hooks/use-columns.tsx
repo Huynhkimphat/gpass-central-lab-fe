@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import React from 'react';
 
 import { ColumnDef } from '@tanstack/react-table';
 import { MailIcon, MoreVertical } from 'lucide-react';
@@ -97,7 +98,9 @@ export function useColumns() {
       cell: ({ row }) => {
         const status = row.original.status || 'active';
         return (
-          <Badge variant={getUserStatusVariant(status)}>{getUserStatusLabel(status)}</Badge>
+          <Badge variant={getUserStatusVariant(status)}>
+            {getUserStatusLabel(status)}
+          </Badge>
         );
       },
     },
@@ -125,7 +128,8 @@ export function useColumns() {
       cell: ({ row }) => {
         const user = row.original;
 
-        const handleViewUser = () => {
+        const handleViewUser = (e: React.MouseEvent) => {
+          e.stopPropagation();
           router.push(`/users/${user.id}`);
         };
 
