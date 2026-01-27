@@ -6,7 +6,7 @@ import { Dialog as SheetPrimitive } from '@base-ui/react/dialog';
 import { IconX } from '@tabler/icons-react';
 
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot='sheet' {...props} />;

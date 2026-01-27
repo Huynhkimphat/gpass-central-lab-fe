@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 
-import { withBrushPaintingAnimation } from '@/animations/withBrushPaintingAnimation';
+import { withBrushPaintingAnimation } from '@/lib/animations/withBrushPaintingAnimation';
 
 export const AnimatedHighlightedLine = withBrushPaintingAnimation(
   () => (

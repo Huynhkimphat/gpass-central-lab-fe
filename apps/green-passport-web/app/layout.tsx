@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Kanit, Poppins } from 'next/font/google';
 
-import { keywords } from '@/configs/keywords';
+import { keywords } from '@/lib/configs/keywords';
 import { defaultLocale } from '@/lib/i18n';
+import { getConsentSettings, getLocaleCookie } from '@/lib/utils/cookie';
 import AppWrapper from '@/providers/app-wrapper';
-import { getConsentSettings, getLocaleCookie } from '@/utils/cookie';
 
 import './globals.css';
 import GTMScript from './gtm';

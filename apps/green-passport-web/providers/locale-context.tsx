@@ -12,8 +12,8 @@ import {
 
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { createT } from '@/lib/i18n';
-import { setLocaleCookie } from '@/utils/cookie';
-import { initDateLocale } from '@/utils/date';
+import { setLocaleCookie } from '@/lib/utils/cookie';
+import { initDateLocale } from '@/lib/utils/date';
 
 /**
  * Translation function type

@@ -7,10 +7,10 @@ import clsx from 'clsx';
 import { ChevronDownIcon } from 'lucide-react';
 
 import PlayIcon from '@/components/icons/PlayIcon';
-import { GA_EVENT } from '@/constants/ga-event';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 import { interpolate } from '@/lib/i18n';
+import { formatDate } from '@/lib/utils/date';
 import { useI18n } from '@/providers/locale-context';
-import { formatDate } from '@/utils/date';
 
 import PdfIcon from '../icons/PdfIcon';
 import { SectionMarker } from '../section-marker';

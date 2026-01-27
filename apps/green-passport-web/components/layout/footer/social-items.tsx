@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { sendGTMEvent } from '@next/third-parties/google';
 import clsx from 'clsx';
 
-import { GA_EVENT } from '@/constants/ga-event';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 
 export const socialItems = [
   {

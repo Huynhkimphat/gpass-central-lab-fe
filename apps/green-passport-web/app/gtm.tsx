@@ -1,4 +1,4 @@
-import { appConfigs } from '@/configs/app-config';
+import { appConfigs } from '@/lib/configs/app-config';
 
 export default function GTMScript() {
   const gtmId = appConfigs.gtmId;

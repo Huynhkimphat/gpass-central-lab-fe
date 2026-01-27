@@ -1,6 +1,6 @@
 'use client';
 
-import { withJumpInAnimation } from '@/animations/withJumpInAnimation';
+import { withJumpInAnimation } from '@/lib/animations/withJumpInAnimation';
 
 import { Description, SectionTitle, SubTitle, Title } from '../../typography';
 

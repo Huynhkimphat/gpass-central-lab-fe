@@ -2,13 +2,11 @@
 
 import { FC, useEffect, useRef, useState } from 'react';
 
-import {
-  AnimatePresence,
-  MotionDiv,
-  usePrefersReducedMotion,
-} from '@/components/motion/dynamic-motion';
+import { AnimatePresence } from 'framer-motion';
+
+import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
 import { useElePassedOnScroll } from '@/hooks/use-ele-passed-on-scroll';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 export type FAQTagProps = {
   id: string;

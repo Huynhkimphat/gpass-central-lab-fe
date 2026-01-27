@@ -11,7 +11,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { GA_EVENT } from '@/constants/ga-event';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 import type { FAQ } from '@/services/faqs';
 
 export type FAQAccordionsProps = {
@@ -54,6 +54,10 @@ export default function FAQAccordions({ faqs, value }: FAQAccordionsProps) {
             key={faq.id}
             value={faq.id.toString()}
             className='border border-border rounded-lg last:border-b'
+            style={{
+              contentVisibility: 'auto',
+              containIntrinsicSize: '0 100px',
+            }}
           >
             <AccordionTrigger
               className={clsx(

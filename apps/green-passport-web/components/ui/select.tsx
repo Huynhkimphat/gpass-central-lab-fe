@@ -10,7 +10,7 @@ import {
   IconSelector,
 } from '@tabler/icons-react';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 const Select = SelectPrimitive.Root;
 

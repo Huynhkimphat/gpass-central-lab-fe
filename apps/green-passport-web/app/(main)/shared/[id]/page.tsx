@@ -1,15 +1,16 @@
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
-import { AppPromotion } from '@/features/shared/_components/app-promotion';
-import { CommentsSkeleton } from '@/features/shared/_components/comment/comments-skeleton';
-import { Comments } from '@/features/shared/_components/comments';
-import { DownloadAppDialogProvider } from '@/features/shared/_components/download-app-dialog-provider';
-import { PostFooter } from '@/features/shared/_components/post/post-footer';
-import { Post } from '@/features/shared/_components/post/post-layout';
-import { Comment, Post as PostType } from '@/features/shared/types';
 import { isMobileDevice } from '@/lib/device-detection';
+import { Comment } from '@/lib/types/comment';
+import { Post as PostType } from '@/lib/types/post';
 
+import { AppPromotion } from '../_components/app-promotion';
+import { CommentsSkeleton } from '../_components/comment/comments-skeleton';
+import { Comments } from '../_components/comments';
+import { DownloadAppDialogProvider } from '../_components/download-app-dialog-provider';
+import { PostFooter } from '../_components/post/post-footer';
+import { Post } from '../_components/post/post-layout';
 import { getCommentsByPostId } from '../actions/comment';
 import { getPostContentById } from '../actions/post';
 

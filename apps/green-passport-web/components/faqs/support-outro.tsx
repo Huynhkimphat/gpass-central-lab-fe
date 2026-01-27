@@ -5,7 +5,7 @@ import { FC } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 import { serverTranslation } from '@/lib/i18n.server';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 const line = '@propass-support';
 

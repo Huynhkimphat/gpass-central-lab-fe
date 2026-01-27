@@ -3,14 +3,11 @@
 import { useEffect, useRef } from 'react';
 
 import { sendGTMEvent } from '@next/third-parties/google';
+import { AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
-import {
-  AnimatePresence,
-  MotionDiv,
-  usePrefersReducedMotion,
-} from '@/components/motion/dynamic-motion';
-import { GA_EVENT } from '@/constants/ga-event';
+import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 
 interface VideoDialogProps {
   isOpen: boolean;

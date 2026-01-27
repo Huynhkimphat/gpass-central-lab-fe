@@ -9,7 +9,7 @@ import {
 } from '@/components/home/animated/typography.animated';
 import { SectionMarker } from '@/components/section-marker';
 import { serverTranslation } from '@/lib/i18n.server';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 export const MissionSection = async () => {
   const { messages, locale } = await serverTranslation();

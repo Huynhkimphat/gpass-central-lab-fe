@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 import { Caption1 } from '@/components/typography';
 import { serverTranslation } from '@/lib/i18n.server';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 import { AnimatedScrollDown } from '../animated-scroll-down';
 import { MobileGetStartedButton } from './mobile-get-started-button';

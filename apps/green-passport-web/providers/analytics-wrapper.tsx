@@ -4,7 +4,7 @@ import { GoogleTagManager } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-import { appConfigs } from '@/configs/app-config';
+import { appConfigs } from '@/lib/configs/app-config';
 
 const gtmId = appConfigs.gtmId;
 

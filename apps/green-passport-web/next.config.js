@@ -3,6 +3,7 @@ import path from 'node:path';
 // https://nextjs.org/docs/app/guides/content-security-policy#without-nonces
 const cspHeader = `
     default-src 'self';
+    media-src 'self' https://directus-egap-asset.e-trace.bks.com;
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
     img-src 'self' blob: data: https://lh3.googleusercontent.com;

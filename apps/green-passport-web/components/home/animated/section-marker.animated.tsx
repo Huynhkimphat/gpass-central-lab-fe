@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 
-import { withSlideFromLeftAnimation } from '@/animations/withSlideFromLeftAnimation';
+import { withSlideFromLeftAnimation } from '@/lib/animations/withSlideFromLeftAnimation';
 
 export const AnimatedMobileFruitMarker = withSlideFromLeftAnimation(
   () => (

@@ -1,8 +1,8 @@
-import FollowSection from '@/components/home/FollowSection';
 import AboutSection from '@/components/home/about-section';
 import { AllInOneBenefitSection } from '@/components/home/allinone-benefit-section';
 import { BannerSection } from '@/components/home/banner-section';
 import FAQSection from '@/components/home/faqs-section';
+import FollowSection from '@/components/home/follow-section';
 import { HeroSection } from '@/components/home/hero-section';
 import HowGpassWorksSection from '@/components/home/how-gpass-works-section';
 import { KeyFeatureSection } from '@/components/home/key-feat-section';

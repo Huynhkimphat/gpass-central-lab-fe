@@ -10,12 +10,12 @@ import clsx from 'clsx';
 import { SearchIcon } from 'lucide-react';
 import { useOnClickOutside } from 'usehooks-ts';
 
-import { GA_EVENT } from '@/constants/ga-event';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 import { interpolate } from '@/lib/i18n';
+import { isMatching } from '@/lib/utils/common';
+import { highlightSearch } from '@/lib/utils/html';
 import { useI18n } from '@/providers/locale-context';
 import type { FAQ } from '@/services/faqs';
-import { isMatching } from '@/utils/common';
-import { highlightSearch } from '@/utils/html';
 
 import FAQAccordions from '../faqs-accordions';
 import Input from '../ui/input';

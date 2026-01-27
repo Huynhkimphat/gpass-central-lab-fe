@@ -1,0 +1,25 @@
+import { Post as PostType } from '@/lib/types/post';
+
+import { MediaGallery } from '../media-gallery';
+import { PostContent } from './post-content';
+import { PostHeader } from './post-header';
+import { PostReactions } from './post-reactions';
+
+interface PostProps {
+  post: PostType;
+  className?: string;
+}
+
+export function Post({ post, className }: PostProps) {
+  return (
+    <div className={className}>
+      <PostHeader post={post} />
+
+      <PostContent content={post.content} />
+
+      <MediaGallery media={post.media || []} />
+
+      <PostReactions post={post} />
+    </div>
+  );
+}

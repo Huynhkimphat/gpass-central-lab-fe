@@ -14,10 +14,10 @@ import {
   usePrefersReducedMotion,
 } from '@/components/motion/dynamic-motion';
 import { Button } from '@/components/ui/button';
-import { appConfigs } from '@/configs/app-config';
-import { GA_EVENT } from '@/constants/ga-event';
+import { appConfigs } from '@/lib/configs/app-config';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 import { localeConfig } from '@/lib/i18n';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 import { useI18n } from '@/providers/locale-context';
 
 import { MIN_TOP_PX, navigationItems } from './config';

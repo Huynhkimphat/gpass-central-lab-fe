@@ -4,7 +4,7 @@ import { forwardRef, useId, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 
 import { useControlledState } from '@/hooks/use-controlled-state';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 type ClassNames = Partial<{
   root: string;

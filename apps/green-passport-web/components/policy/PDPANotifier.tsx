@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from 'react';
 
-import { appConfigs } from '@/configs/app-config';
+import { appConfigs } from '@/lib/configs/app-config';
 
 import { ScrollTracker } from './ScrollTracker';
 

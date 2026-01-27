@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { startTransition, useEffect, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 
 import clsx from 'clsx';
 import { useDebouncedCallback } from 'use-debounce';
@@ -104,10 +104,16 @@ const MobileStakeHolderBenefitSection = ({
     }
   }, 100);
 
+  const updateHashRef = useRef(updateHash);
   useEffect(() => {
-    window.addEventListener('scroll', updateHash);
-    return () => window.removeEventListener('scroll', updateHash);
+    updateHashRef.current = updateHash;
   }, [updateHash]);
+
+  useEffect(() => {
+    const listener = () => updateHashRef.current();
+    window.addEventListener('scroll', listener);
+    return () => window.removeEventListener('scroll', listener);
+  }, []);
 
   return (
     <section className='w-full md:hidden py-4'>

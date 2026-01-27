@@ -6,7 +6,7 @@ import {
   HEADER_ACCESS_TOKEN,
   PROFILE_ID_COOKIE_NAME,
   TOKEN_COOKIE_NAME,
-} from './constants';
+} from './constants/common';
 
 /**
  * Get authentication token from cookie

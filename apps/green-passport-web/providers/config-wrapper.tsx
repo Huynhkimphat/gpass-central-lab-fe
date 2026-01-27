@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import { getConfig } from '@/lib/config';
+import { getConfig } from '@/lib/configs/config';
 
 import { ConfigProvider } from './config-context';
 

@@ -6,20 +6,20 @@ import { usePathname } from 'next/navigation';
 import { FC, startTransition, useEffect, useState } from 'react';
 
 import { sendGTMEvent } from '@next/third-parties/google';
+import { AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 import {
-  AnimatePresence,
   MotionDiv,
   MotionNav,
   usePrefersReducedMotion,
 } from '@/components/motion/dynamic-motion';
 import { Button } from '@/components/ui/button';
-import { appConfigs } from '@/configs/app-config';
-import { GA_EVENT } from '@/constants/ga-event';
 import { useBlockScroll } from '@/hooks/use-block-scroll';
+import { appConfigs } from '@/lib/configs/app-config';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 import { Locale } from '@/lib/i18n';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 import { useI18n } from '@/providers/locale-context';
 
 import { MIN_TOP_PX, localeItems, navigationItems } from './config';

@@ -2,50 +2,39 @@
 
 import dynamic from 'next/dynamic';
 import { ComponentType, useEffect, useState } from 'react';
-import type { HTMLMotionProps, SVGMotionProps } from 'framer-motion';
+
+import type { HTMLMotionProps } from 'framer-motion';
 
 /**
  * Dynamically imported motion components for better bundle splitting.
- * 
+ *
  * Benefits:
  * - Reduces initial bundle size by ~50-100KB gzipped
  * - Loads framer-motion only when needed
  * - Improves Time to Interactive (TTI)
  * - Supports prefers-reduced-motion
- * 
+ *
  * Usage:
  * Replace: import { motion } from 'framer-motion';
- * With: import { MotionDiv, MotionButton } from '@/components/motion/dynamic-motion';
+ * With: import { MotionDiv, MotionNav } from '@/components/motion/dynamic-motion';
+ *
+ * Note: AnimatePresence should be imported directly from 'framer-motion' to avoid timing issues.
  */
 
 // Dynamically import motion components with SSR disabled
 const MotionDiv = dynamic<HTMLMotionProps<'div'>>(
-  () => import('framer-motion').then((mod) => mod.motion.div as ComponentType<HTMLMotionProps<'div'>>),
-  { ssr: false }
-);
-
-const MotionButton = dynamic<HTMLMotionProps<'button'>>(
-  () => import('framer-motion').then((mod) => mod.motion.button as ComponentType<HTMLMotionProps<'button'>>),
-  { ssr: false }
-);
-
-const MotionSpan = dynamic<HTMLMotionProps<'span'>>(
-  () => import('framer-motion').then((mod) => mod.motion.span as ComponentType<HTMLMotionProps<'span'>>),
-  { ssr: false }
-);
-
-const MotionSection = dynamic<HTMLMotionProps<'section'>>(
-  () => import('framer-motion').then((mod) => mod.motion.section as ComponentType<HTMLMotionProps<'section'>>),
+  () =>
+    import('framer-motion').then(
+      (mod) => mod.motion.div as ComponentType<HTMLMotionProps<'div'>>
+    ),
   { ssr: false }
 );
 
 const MotionNav = dynamic<HTMLMotionProps<'nav'>>(
-  () => import('framer-motion').then((mod) => mod.motion.nav as ComponentType<HTMLMotionProps<'nav'>>),
-  { ssr: false }
-);
-
-const MotionSvg = dynamic<SVGMotionProps<SVGSVGElement>>(
-  () => import('framer-motion').then((mod) => mod.motion.svg as ComponentType<SVGMotionProps<SVGSVGElement>>),
+  () =>
+    import('framer-motion').then(
+      (mod) => mod.motion.nav as ComponentType<HTMLMotionProps<'nav'>>
+    ),
   { ssr: false }
 );
 
@@ -62,7 +51,7 @@ export function usePrefersReducedMotion(): boolean {
 
     const handleChange = () => setPrefersReducedMotion(mediaQuery.matches);
     mediaQuery.addEventListener('change', handleChange);
-    
+
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
@@ -78,7 +67,11 @@ interface MotionWrapperProps extends HTMLMotionProps<'div'> {
   fallback?: React.ReactNode;
 }
 
-export function MotionWrapper({ children, fallback, ...motionProps }: MotionWrapperProps) {
+export function MotionWrapper({
+  children,
+  fallback,
+  ...motionProps
+}: MotionWrapperProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   if (prefersReducedMotion) {
@@ -88,8 +81,4 @@ export function MotionWrapper({ children, fallback, ...motionProps }: MotionWrap
   return <MotionDiv {...motionProps}>{children}</MotionDiv>;
 }
 
-export { MotionDiv, MotionButton, MotionSpan, MotionSection, MotionNav, MotionSvg };
-
-// Re-export AnimatePresence for convenience
-export { AnimatePresence } from 'framer-motion';
-
+export { MotionDiv, MotionNav };

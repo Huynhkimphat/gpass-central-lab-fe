@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);

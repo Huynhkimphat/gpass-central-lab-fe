@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { appConfigs } from '@/configs/app-config';
-import { cn } from '@/lib/utils';
+import { appConfigs } from '@/lib/configs/app-config';
+import { cn } from '@/lib/utils/tw';
 import { useI18n } from '@/providers/locale-context';
 
 export const MobileGetStartedButton = () => {

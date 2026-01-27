@@ -6,7 +6,7 @@ import { sendGTMEvent } from '@next/third-parties/google';
 
 import { AnimatedTitle } from '@/components/home/animated/typography.animated';
 import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
-import { GA_EVENT } from '@/constants/ga-event';
+import { GA_EVENT } from '@/lib/constants/ga-event';
 
 interface MobileVideoSectionProps {
   videoUrl: string;

@@ -4,7 +4,7 @@ import { type InputHTMLAttributes, type RefObject, forwardRef } from 'react';
 
 import { IMaskInput } from 'react-imask';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 const INPUT_CLASSES =
   'h-12 w-full min-w-0 px-2.5 py-1 text-base dark:bg-input/30 border-input bg-white focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border shadow-xs transition-[color,box-shadow] focus-visible:ring-[3px] aria-invalid:ring-[3px] file:text-foreground placeholder:text-muted-foreground outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50';

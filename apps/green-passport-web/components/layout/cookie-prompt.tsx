@@ -6,10 +6,10 @@ import { sendGTMEvent } from '@next/third-parties/google';
 import clsx from 'clsx';
 
 import { Button } from '@/components/ui/button';
-import { GA_EVENT } from '@/constants/ga-event';
+import { GA_EVENT } from '@/lib/constants/ga-event';
+import { setContentSettingsCookie } from '@/lib/utils/cookie';
+import { updateGTMConsent } from '@/lib/utils/ga';
 import { useI18n } from '@/providers/locale-context';
-import { setContentSettingsCookie } from '@/utils/cookie';
-import { updateGTMConsent } from '@/utils/ga';
 
 export default function CookiePrompt() {
   const { messages } = useI18n();

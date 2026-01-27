@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 
 import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils/tw';
 
 interface AnimatedScrollDownProps {
   text?: string;
