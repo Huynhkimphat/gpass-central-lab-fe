@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { Button } from '@dt/base-ui/components/button';
 import { ArrowRight } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
 import { appConfigs } from '@/lib/configs/app-config';
 import { cn } from '@/lib/utils/tw';
 import { useI18n } from '@/providers/locale-context';

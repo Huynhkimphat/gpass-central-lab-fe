@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { Button } from '@dt/base-ui/components/button';
 import clsx from 'clsx';
 import { ArrowRight } from 'lucide-react';
 
@@ -9,7 +10,6 @@ import { getFaqs } from '@/services/faqs';
 import FAQAccordions from '../faqs-accordions';
 import { SectionMarker } from '../section-marker';
 import { Description, Title } from '../typography';
-import { Button } from '../ui/button';
 
 export default async function FAQSection() {
   const { messages, locale } = await serverTranslation();

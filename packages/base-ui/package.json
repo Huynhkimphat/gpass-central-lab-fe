@@ -21,8 +21,9 @@
     "typescript": "5.9.2"
   },
   "dependencies": {
-    "@base-ui/react": "^1.0.0",
+    "@base-ui/react": "latest",
     "@tabler/icons-react": "^3.29.0",
+    "next-themes": "latest",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
@@ -33,7 +34,8 @@
     "recharts": "^2.15.0",
     "sonner": "^1.7.3",
     "tailwind-merge": "^2.5.5",
-    "vaul": "^1.1.1"
+    "vaul": "^1.1.1",
+    "react-day-picker": "latest"
   },
   "peerDependencies": {
     "react": "^19.0.0",

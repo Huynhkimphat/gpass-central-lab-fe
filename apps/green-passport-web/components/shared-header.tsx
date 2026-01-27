@@ -1,14 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@dt/base-ui/components/button';
+
 import { cn } from '@/lib/utils/tw';
 
 interface SharedHeaderProps {
   className?: string;
 }
 
-export function Header({ className }: SharedHeaderProps) {
+export function SharedHeader({ className }: SharedHeaderProps) {
   return (
     <header
       className={cn('sticky top-0 z-50 w-full border-b bg-white shadow-sm', className)}

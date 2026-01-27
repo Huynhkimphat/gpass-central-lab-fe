@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@dt/base-ui/components/button';
 
 export default function Error({
   error,
@@ -19,9 +19,7 @@ export default function Error({
     <div className='container mx-auto px-4 py-8 md:px-6 md:py-12'>
       <div className='mx-auto max-w-2xl'>
         <div className='rounded-lg bg-white p-8 shadow-sm text-center'>
-          <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-            Something went wrong!
-          </h2>
+          <h2 className='text-2xl font-bold text-gray-900 mb-4'>Something went wrong!</h2>
           <p className='text-gray-600 mb-6'>
             We encountered an error while loading this post. Please try again.
           </p>
@@ -38,4 +36,3 @@ export default function Error({
     </div>
   );
 }
-

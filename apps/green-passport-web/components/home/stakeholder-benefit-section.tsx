@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { startTransition, useEffect, useRef, useState } from 'react';
 
+import { Tabs, TabsList, TabsTrigger } from '@dt/base-ui/components/tabs';
 import clsx from 'clsx';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -11,11 +12,10 @@ import {
   AnimatedSectionTitle,
 } from '@/components/home/animated/typography.animated';
 import { Check } from '@/components/icons';
+import { StakeholderBenefitSectionItem } from '@/lib/types/stakeholder-benefit.types';
 import { useI18n } from '@/providers/locale-context';
-import { StakeholderBenefitSectionItem } from '@/types/stakeholder-benefit.types';
 
 import { SectionMarker } from '../section-marker';
-import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 
 const scrollIntoSection = (id: string) => {
   const offset = 100; // due to fixed header and nav

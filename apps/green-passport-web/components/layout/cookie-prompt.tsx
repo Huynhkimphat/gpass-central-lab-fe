@@ -2,10 +2,10 @@
 
 import { startTransition, useState } from 'react';
 
+import { Button } from '@dt/base-ui/components/button';
 import { sendGTMEvent } from '@next/third-parties/google';
 import clsx from 'clsx';
 
-import { Button } from '@/components/ui/button';
 import { GA_EVENT } from '@/lib/constants/ga-event';
 import { setContentSettingsCookie } from '@/lib/utils/cookie';
 import { updateGTMConsent } from '@/lib/utils/ga';

@@ -1,12 +1,11 @@
 'use client';
 import React from 'react';
 
+import { Button } from '@dt/base-ui/components/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 import { interpolate } from '@/lib/i18n';
 import { useI18n } from '@/providers/locale-context';
-
-import { Button } from '../ui/button';
 
 interface MobilePaginationProps {
   page: number;

@@ -7,7 +7,10 @@
     },
     "outDir": "dist"
   },
-  "include": ["src"],
+  "include": [
+    "src",
+    "../mui-ui/src/components/toaster.tsx",
+    "../mui-ui/src/components/use-toast.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }
-

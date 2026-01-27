@@ -5,14 +5,15 @@ import * as React from 'react';
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { IconCheck, IconChevronDown, IconX } from '@tabler/icons-react';
 
-import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils/tw';
+
+import { Button } from './button';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from '@/components/ui/input-group';
-import { cn } from '@/lib/utils/tw';
+} from './input-group';
 
 const Combobox = ComboboxPrimitive.Root;
 

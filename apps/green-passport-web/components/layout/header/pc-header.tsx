@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { startTransition, useEffect, useState } from 'react';
 
+import { Button } from '@dt/base-ui/components/button';
 import { sendGTMEvent } from '@next/third-parties/google';
 import { ArrowRight } from 'lucide-react';
 
@@ -13,7 +14,6 @@ import {
   MotionNav,
   usePrefersReducedMotion,
 } from '@/components/motion/dynamic-motion';
-import { Button } from '@/components/ui/button';
 import { appConfigs } from '@/lib/configs/app-config';
 import { GA_EVENT } from '@/lib/constants/ga-event';
 import { localeConfig } from '@/lib/i18n';

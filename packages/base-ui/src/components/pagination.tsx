@@ -2,8 +2,9 @@ import * as React from 'react';
 
 import { IconChevronLeft, IconChevronRight, IconDots } from '@tabler/icons-react';
 
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/tw';
+
+import { Button } from './button';
 
 function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
   return (

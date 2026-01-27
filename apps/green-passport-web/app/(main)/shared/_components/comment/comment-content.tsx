@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@dt/base-ui/components/button';
+
 import { Comment } from '@/lib/types/comment';
 import { getFirstMediaUrl } from '@/lib/utils/media';
 

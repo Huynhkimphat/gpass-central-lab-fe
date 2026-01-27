@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
+import { SharedHeader } from '@/components/shared-header';
 import { ThemeProvider } from '@/components/theme-provider';
-import { Header } from '@/components/ui/header';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
 

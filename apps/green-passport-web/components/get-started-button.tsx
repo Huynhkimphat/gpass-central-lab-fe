@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
 
-import { Button } from './ui/button';
+import { Button } from '@dt/base-ui/components/button';
 
 const link = '#';
 

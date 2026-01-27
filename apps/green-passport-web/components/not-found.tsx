@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { Button } from '@dt/base-ui/components/button';
+
 import { Description, Title } from '@/components/typography';
-import { Button } from '@/components/ui/button';
 import { serverTranslation } from '@/lib/i18n.server';
 
 export const NotFound = async () => {

@@ -3,13 +3,13 @@
 import Image from 'next/image';
 import { useState } from 'react';
 
+import { Button } from '@dt/base-ui/components/button';
 import clsx from 'clsx';
 
 import { MotionDiv, usePrefersReducedMotion } from '@/components/motion/dynamic-motion';
 import { Caption1 } from '@/components/typography';
 
 import { AnimatedScrollDown } from '../animated-scroll-down';
-import { Button } from '../ui/button';
 import { VideoDialog } from '../video-dialog';
 
 interface PCHeroClientProps {

@@ -18,9 +18,9 @@ import { useI18n } from '@/providers/locale-context';
 import type { FAQ } from '@/services/faqs';
 
 import FAQAccordions from '../faqs-accordions';
+import Input from '../input';
 import MobilePagination from '../pagination/mobile-pagination';
 import Pagination from '../pagination/pagination';
-import Input from '../ui/input';
 
 const ITEMS_PER_PAGE = 10;
 const MAX_SUGGESTIONS = 10;

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FC, startTransition, useEffect, useState } from 'react';
 
+import { Button } from '@dt/base-ui/components/button';
 import { sendGTMEvent } from '@next/third-parties/google';
 import { AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -14,7 +15,6 @@ import {
   MotionNav,
   usePrefersReducedMotion,
 } from '@/components/motion/dynamic-motion';
-import { Button } from '@/components/ui/button';
 import { useBlockScroll } from '@/hooks/use-block-scroll';
 import { appConfigs } from '@/lib/configs/app-config';
 import { GA_EVENT } from '@/lib/constants/ga-event';

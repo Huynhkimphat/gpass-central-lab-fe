@@ -5,8 +5,9 @@ import * as React from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { IconX } from '@tabler/icons-react';
 
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/tw';
+
+import { Button } from './button';
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot='dialog' {...props} />;
@@ -142,3 +143,5 @@ export {
   DialogTitle,
   DialogTrigger,
 };
+
+export { Dialog as DialogPrimitive } from '@base-ui/react/dialog';

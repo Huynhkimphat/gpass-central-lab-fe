@@ -5,15 +5,16 @@ import * as React from 'react';
 import { IconCheck, IconSearch } from '@tabler/icons-react';
 import { Command as CommandPrimitive } from 'cmdk';
 
+import { cn } from '@/lib/utils/tw';
+
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { InputGroup, InputGroupAddon } from '@/components/ui/input-group';
-import { cn } from '@/lib/utils/tw';
+} from './dialog';
+import { InputGroup, InputGroupAddon } from './input-group';
 
 function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
   return (

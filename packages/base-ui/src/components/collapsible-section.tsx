@@ -2,12 +2,9 @@ import * as React from 'react';
 
 import { ChevronDown } from 'lucide-react';
 
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils/tw';
+
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible';
 
 export interface CollapsibleSectionProps {
   title?: string;
@@ -41,7 +38,9 @@ export const CollapsibleSection = ({
             : 'w-full bg-gray-50 px-5 py-3 text-left hover:bg-gray-100 rounded-t-lg'
         )}
       >
-        {!isInline && title && <h3 className='text-lg font-semibold text-gray-900'>{title}</h3>}
+        {!isInline && title && (
+          <h3 className='text-lg font-semibold text-gray-900'>{title}</h3>
+        )}
         <ChevronDown
           className={cn(
             'transition-transform duration-300',
