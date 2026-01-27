@@ -1,0 +1,6 @@
+central-lab-portal:
+    - apps/central-lab-portal/**
+    # - packages/**
+green-passport-web:
+    - apps/green-passport-web/**
+    # - packages/**

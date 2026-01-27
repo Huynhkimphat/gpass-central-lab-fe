@@ -1,0 +1,76 @@
+name: Main CI/CD Pipeline V2
+on:
+  pull_request:
+
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'The deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - dev
+          - staging
+          - sandbox
+          - prod
+      service:
+        description: 'The service name in mono repo'
+        required: false
+        default: ''
+        type: choice
+        options:
+          - central-lab-portal
+          - green-passport-web
+
+  push:
+    branches:
+      - 'main'
+
+  release:
+    types:
+      - published
+
+permissions:
+  id-token: write # This is required for requesting the JWT
+  contents: read # This is required for actions/checkout
+  packages: write # This is required for push to ghcr.io
+  pull-requests: write
+  discussions: write
+
+jobs:
+  PR-Check:
+    name: PR Check Jobs
+    uses: vietnam-silicon/cicd-workflows/.github/workflows/pr_check.yaml@main
+    secrets: inherit
+
+  List-Changed-Folders:
+    name: List Changed Folders
+    if: github.event_name != 'workflow_dispatch' && github.event_name != 'pull_request'
+    uses: vietnam-silicon/cicd-workflows/.github/workflows/list_apps_mono_repo.yml@main
+    with:
+      path_to_services_yaml: '.github/services.yaml'
+    secrets: inherit
+
+  Build-and-Deploy:
+    name: Backend CI/CD Pipeline V2
+    strategy:
+      matrix:
+        service: >- 
+          ${{ 
+            (github.event_name == 'workflow_dispatch' && fromJson(inputs.service)) ||
+            fromJson(needs.List-Changed-Folders.outputs.matrix)
+          }}
+    uses: vietnam-silicon/cicd-workflows/.github/workflows/cicd_docker_v2.yml@main
+    needs: [List-Changed-Folders]
+    if: >- 
+      ${{
+        always() && github.event_name != 'pull_request' && needs.List-Changed-Folders.result != 'failure'
+      }}
+    with:
+      environment: ${{ inputs.environment }}
+      rebuild_on_release: false
+      mono_repo_ci: true
+      mono_repo_service_name: ${{ matrix.service }}
+      dockerfile_path: ./apps/${{ matrix.service }}/Dockerfile
+    secrets: inherit

@@ -1,44 +1,34 @@
-# Base image
-FROM node:20.18-alpine AS builder
+ARG GPASS_CENTRAL_LAB_DEPLOYMENT_ENV
+ARG GPASS_IS_LOCAL_DEV
+ARG GPASS_CENTRAL_LAB_ASSET_DOMAIN
+ARG GPASS_CENTRAL_LAB_API_DOMAIN
+ARG GPASS_CENTRAL_LAB_PUBLIC_DOMAIN
+ARG GPASS_CENTRAL_LAB_LIFF_ID
 
-# Set working directory
+# Base image with pnpm and turbo
+FROM node:20.18-alpine AS base
+RUN npm install -g pnpm@10.16.1 turbo@2
 WORKDIR /app
 
-# Install pnpm using npm
-RUN npm install -g pnpm@10.16.1
+# Prune stage - create minimal monorepo subset
+FROM base AS pruner
+COPY . .
+RUN turbo prune central-lab-portal --docker
 
-# ENV vars
+# Builder stage - install deps and build
+FROM base AS builder
 
-ENV GPASS_CENTRAL_LAB_DEPLOYMENT_ENV=development
-ENV GPASS_IS_LOCAL_DEV=true
-ENV GPASS_CENTRAL_LAB_ASSET_DOMAIN=https://directus-egap-asset.dt-dev.vnsilicon.cloud
-ENV GPASS_CENTRAL_LAB_API_DOMAIN=https://egap.dt-dev.vnsilicon.cloud/api
-ENV GPASS_CENTRAL_LAB_PUBLIC_DOMAIN=https://egap.dt-dev.vnsilicon.cloud/central-lab
-ENV GPASS_CENTRAL_LAB_LIFF_ID=2008648296-LOPa9Bg5
+# Copy pruned lockfile and package.jsons (for better caching)
+COPY --from=pruner /app/out/json/ .
 
-# ENV DOMAIN=https://dt-dev.vnsilicon.cloud
-# ENV DEPLOYMENT_ENV=staging
-# ENV API_DOMAIN=https://dt-staging.bks.com/api/controller
-# ENV API_CORE_DOMAIN=https://dt-staging.bks.com/api/core
-# ENV API_DOMAIN_DIRECTUS=https://directus.dt-staging.vnsilicon.cloud
-# ENV EGAP_DOMAIN=https://egap.dt-dev.vnsilicon.cloud
-
-# Copy monorepo configuration files
-COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
-
-# Copy all workspace packages (needed for workspace dependencies)
-COPY packages ./packages
-COPY apps/central-lab-portal/package.json ./apps/central-lab-portal/
-
-# Install dependencies for the entire monorepo (ignore scripts to skip husky in Docker)
+# Install dependencies for the pruned workspace only
 RUN pnpm install --frozen-lockfile --ignore-scripts
 
-# Copy the app source code
-COPY apps/central-lab-portal ./apps/central-lab-portal
+# Copy pruned source code
+COPY --from=pruner /app/out/full/ .
 
-# Build the specific app
-WORKDIR /app/apps/central-lab-portal
-RUN pnpm build
+# Build the specific app using turbo
+RUN turbo run build --filter=central-lab-portal
 
 # ----------------------------
 # Runner image
