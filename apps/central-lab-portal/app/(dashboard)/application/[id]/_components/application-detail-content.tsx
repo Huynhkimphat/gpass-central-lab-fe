@@ -20,22 +20,18 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useIsMobile } from '@/hooks/use-mobile';
 
-import { ApplicationTestResults } from '../_lib/test-results-type';
 import ApplicationDetailView from './left-panel/detail';
 import { PrintViewContent } from './left-panel/print-view/print-view-content';
-import { TestResultsTable } from './left-panel/test-results';
 import { WizardViewContent } from './left-panel/wizard-view/wizard-view-content';
 import { ApplicationTimeline } from './right-panel/timeline';
 
 interface ApplicationDetailContentProps {
   application: ApplicationData;
-  testResults: ApplicationTestResults[];
   commentSection?: React.ReactNode;
 }
 
 export function ApplicationDetailContent({
   application,
-  testResults,
   commentSection,
 }: ApplicationDetailContentProps) {
   const isMobile = useIsMobile();
@@ -70,25 +66,6 @@ export function ApplicationDetailContent({
         <ResizablePanel defaultSize={70} minSize={50}>
           <ScrollArea className='h-full w-full md:pr-2'>
             <ApplicationDetailView application={application} />
-
-            {/* Test Results Section */}
-            <Card size='sm' className='mt-4'>
-              <CardHeader>
-                <CardTitle className='text-xl'>Test Results</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className='space-y-4'>
-                  <div className='flex items-center justify-between'>
-                    <h3 className='font-semibold'>Test Results History</h3>
-                    <span className='text-sm text-muted-foreground'>
-                      {testResults.length}{' '}
-                      {testResults.length === 1 ? 'result' : 'results'}
-                    </span>
-                  </div>
-                  <TestResultsTable testResults={testResults} />
-                </div>
-              </CardContent>
-            </Card>
 
             <Tabs
               value={viewMode}
