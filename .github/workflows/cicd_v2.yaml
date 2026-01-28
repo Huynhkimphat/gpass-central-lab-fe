@@ -44,12 +44,13 @@ jobs:
     uses: vietnam-silicon/cicd-workflows/.github/workflows/pr_check.yaml@main
     secrets: inherit
 
-  List-Changed-Folders:
-    name: List Changed Folders
-    if: github.event_name != 'workflow_dispatch' && github.event_name != 'pull_request' && github.event_name != 'release'
-    uses: vietnam-silicon/cicd-workflows/.github/workflows/list_apps_mono_repo.yml@main
+  Determine-Service:
+    name: Determine Service in Mono Repo
+    if: github.event_name != 'pull_request'
+    uses: vietnam-silicon/cicd-workflows/.github/workflows/determine_mono_service.yml@enhance-mono-ci-2801
     with:
       path_to_services_yaml: '.github/services.yaml'
+      service_name: ${{ inputs.service }}
     secrets: inherit
 
   Build-and-Deploy:
@@ -58,20 +59,19 @@ jobs:
       matrix:
         service: >- 
           ${{ 
-            (github.event_name == 'release' && fromJson('["release"]') ) ||
-            (github.event_name == 'workflow_dispatch' && fromJson(format('["{0}"]', inputs.service))) ||
-            fromJson(needs.List-Changed-Folders.outputs.matrix || '[none]')
+            fromJson(needs.Determine-Service.outputs.matrix)
           }}
     uses: vietnam-silicon/cicd-workflows/.github/workflows/cicd_docker_v2.yml@main
-    needs: [List-Changed-Folders]
+    needs: [Determine-Service]
     if: >- 
       ${{
-        always() && github.event_name != 'pull_request' && needs.List-Changed-Folders.result != 'failure' && needs.List-Changed-Folders.outputs.matrix != '[]'
+        always() && github.event_name != 'pull_request' && needs.Determine-Service.result != 'failure' && needs.Determine-Service.outputs.matrix != '[none]'
       }}
     with:
       environment: ${{ inputs.environment }}
-      rebuild_on_release: false
+      rebuild_on_release: true
       mono_repo_ci: true
       mono_repo_service_name: ${{ matrix.service }}
       dockerfile_path: ./apps/${{ matrix.service }}/Dockerfile
+      version: ${{ needs.Determine-Service.outputs.version }}
     secrets: inherit
