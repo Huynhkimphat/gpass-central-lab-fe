@@ -4,11 +4,13 @@ import { FormProvider } from '@/app/(form)/application/new/_components/context';
 import { CentralLabForm } from '@/components/central-lab-application-form/form';
 import { FormNavigation } from '@/components/central-lab-application-form/form-navigation';
 
-import { useFormSubmit } from '../_hooks/use-form-submit';
+import { stripAutoFilled, useFormSubmit } from '../_hooks/use-form-submit';
+import { PaymentDialog } from './payment-dialog';
 import { Step1LabTestInformation } from './steps/step1-lab-test-information';
 import { Step2Sample } from './steps/step2-sample';
 import { Step3Option } from './steps/step3-option';
 import { Step4SummaryAndSubmit } from './steps/step4-summary-and-submit';
+import { TrackingInfoDialog } from './tracking-info-dialog';
 
 export default function FormMain() {
   const {
@@ -23,6 +25,13 @@ export default function FormMain() {
     handleFormChange,
     onSubmit,
     isSubmitting,
+    isPaymentDialogOpen,
+    setIsPaymentDialogOpen,
+    isTrackingInfoDialogOpen,
+    setIsTrackingInfoDialogOpen,
+    trackingId,
+    handlePaymentSuccess,
+    pendingData,
   } = useFormSubmit();
   return (
     <FormProvider methods={methods}>
@@ -61,6 +70,19 @@ export default function FormMain() {
         </CentralLabForm.Content>
         <CentralLabForm.Actions />
       </CentralLabForm>
+
+      <PaymentDialog
+        open={isPaymentDialogOpen}
+        onOpenChange={setIsPaymentDialogOpen}
+        onPaymentSuccess={handlePaymentSuccess}
+        payerName={stripAutoFilled(pendingData?.step4SummaryAndSubmit?.sendBy)}
+      />
+
+      <TrackingInfoDialog
+        open={isTrackingInfoDialogOpen}
+        onOpenChange={setIsTrackingInfoDialogOpen}
+        trackingId={trackingId}
+      />
     </FormProvider>
   );
 }
