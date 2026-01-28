@@ -38,7 +38,7 @@ export const AuthTransitionProvider = ({ children }: { children: React.ReactNode
           }
         />
       )}
-      {!isPending && children}
+      <div hidden={isPending}>{children}</div>
     </AuthTransitionContext.Provider>
   );
 };

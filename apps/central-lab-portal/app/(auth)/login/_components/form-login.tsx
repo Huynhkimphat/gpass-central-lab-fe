@@ -19,12 +19,14 @@ import { useTranslation } from '@/providers/locale-context';
 
 export default function FormLogin() {
   const { t } = useTranslation();
-  const { startAuthTransition, isPending } = useAuthTransition();
+  const { startAuthTransition, isPending: isAuthPending } = useAuthTransition();
 
-  const [state, formAction] = useActionState<LoginState | null, FormData>(
-    loginAction,
-    null
-  );
+  const [state, formAction, isActionPending] = useActionState<
+    LoginState | null,
+    FormData
+  >(loginAction, null);
+
+  const isPending = isActionPending || isAuthPending;
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 p-4'>
@@ -39,7 +41,7 @@ export default function FormLogin() {
         </CardHeader>
         <CardContent>
           <form
-            action={async (formData) => {
+            action={(formData) => {
               startAuthTransition(async () => {
                 formAction(formData);
               }, '');
