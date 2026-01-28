@@ -92,16 +92,16 @@ export const objectivesOptions = [
 
 export const moreInformationOptions = [
   {
+    value: MoreInformation.SHOW_STANDARD_LIMITATION,
+    label: 'Show Standard Limitation (please specify)',
+  },
+  {
     value: MoreInformation.SHOW_STANDARD_VALUES_AND_STATEMENT_OF_CONFORMITY,
     label: 'Show Standard Values and Statement of Conformity (Charge)',
   },
   {
     value: MoreInformation.THE_MEASUREMENT_UNCERTAINTY,
     label: 'The Measurement Uncertainty (Charge)',
-  },
-  {
-    value: MoreInformation.SHOW_STANDARD_LIMITATION,
-    label: 'Show Standard Limitation (please specify)',
   },
 ];
 

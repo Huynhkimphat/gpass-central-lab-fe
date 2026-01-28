@@ -8,8 +8,13 @@ import { useFieldArray, useFormContext } from 'react-hook-form';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { SampleListItem } from '@/components/central-lab-application-form/sample-list-item';
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
-import { RadioGroupController, TextareaController } from '@/components/form-controllers';
+import {
+  CheckboxGroupController,
+  RadioGroupController,
+  TextareaController,
+} from '@/components/form-controllers';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
 import { SampleCondition } from '@/types/central-lab-form';
@@ -69,30 +74,35 @@ export const Step2Sample = () => {
       description='Please provide sample information'
     >
       {/* Objective */}
-      <RadioGroupController
+      <CheckboxGroupController
         name='step2Sample.objectives'
         control={control}
         label='Objective'
         required
         className='md:grid md:grid-cols-2 md:gap-x-4'
       >
-        {objectivesOptions.map((option) => (
-          <FieldLabel
-            key={option.value}
-            className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-          >
-            <RadioGroupItem value={option.value} />
-            {option.label}
-          </FieldLabel>
-        ))}
-      </RadioGroupController>
+        {({ value, onChange }) =>
+          objectivesOptions.map((option) => (
+            <FieldLabel
+              key={option.value}
+              className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+            >
+              <Checkbox
+                value={option.value}
+                checked={value?.includes(option.value)}
+                onCheckedChange={(checked) => onChange(option.value, checked as boolean)}
+              />
+              {option.label}
+            </FieldLabel>
+          ))
+        }
+      </CheckboxGroupController>
 
-      {objectives === 'other' && (
+      {objectives?.includes('other') && (
         <TextareaController
           name='step2Sample.objectivesOther'
           control={control}
           label='Please specify'
-          required
           placeholder='Enter other objective (max 500 characters)'
           maxLength={500}
         />
@@ -120,7 +130,6 @@ export const Step2Sample = () => {
           name='step2Sample.standardLimitation'
           control={control}
           label='Standard Limitation'
-          required
           placeholder='Enter standard limitation (max 500 characters)'
           maxLength={500}
         />
@@ -131,7 +140,7 @@ export const Step2Sample = () => {
         name='step2Sample.containerAfterTested'
         control={control}
         label='Container After Tested'
-        required
+        readOnly
       >
         {containerAfterTestedOptions.map((option) => (
           <FieldLabel
@@ -149,8 +158,8 @@ export const Step2Sample = () => {
         name='step2Sample.temperatureAtSampleReceived'
         control={control}
         label='Temperature at Sample Received'
-        required
         className='sm:flex-row sm:gap-4'
+        readOnly
       >
         {temperatureAtSampleReceivedOptions.map((option) => (
           <FieldLabel
@@ -168,7 +177,7 @@ export const Step2Sample = () => {
         name='step2Sample.sampleDeliveryMeans'
         control={control}
         label='Sample Delivery Means'
-        required
+        readOnly
       >
         {sampleDeliveryMeansOptions.map((option) => (
           <FieldLabel

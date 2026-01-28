@@ -41,7 +41,7 @@ export const ServiceSection = () => {
     <div className='space-y-4'>
       <div className='flex items-center gap-3'>
         <div className='w-1 h-6 bg-green-700 rounded-full' />
-        <h3 className='text-xl font-bold text-slate-900'>
+        <h3 className='text-lg font-semibold text-slate-900'>
           Select Service <span className='text-destructive'>*</span>
         </h3>
       </div>

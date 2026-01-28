@@ -16,12 +16,10 @@ const enumToValues = <T extends Record<string, string>>(e: T) =>
 
 export const step2SampleSchema = z
   .object({
-    objectives: z.enum(enumToValues(Objective), {
-      message: REQUIRED_MESSAGE,
-    }),
+    objectives: z.array(z.string()).min(1, REQUIRED_MESSAGE),
     objectivesOther: z.string().trim().optional(),
     moreInformation: z
-      .enum(MoreInformation, {
+      .enum(enumToValues(MoreInformation), {
         message: REQUIRED_MESSAGE,
       })
       .optional(),
@@ -52,30 +50,6 @@ export const step2SampleSchema = z
       )
       .min(1, 'At least one sample is required'),
   })
-  .refine(
-    (data) => {
-      if (data.objectives === Objective.OTHER) {
-        return data.objectivesOther && data.objectivesOther.trim().length > 0;
-      }
-      return true;
-    },
-    {
-      message: REQUIRED_MESSAGE,
-      path: ['objectivesOther'],
-    }
-  )
-  .refine(
-    (data) => {
-      if (data.moreInformation === MoreInformation.SHOW_STANDARD_LIMITATION) {
-        return data.standardLimitation && data.standardLimitation.trim().length > 0;
-      }
-      return true;
-    },
-    {
-      message: REQUIRED_MESSAGE,
-      path: ['standardLimitation'],
-    }
-  )
   .refine(
     (data) => {
       if (data.sampleDeliveryMeans === DeliveryMeans.OTHER) {
