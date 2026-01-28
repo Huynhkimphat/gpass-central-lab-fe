@@ -41,12 +41,12 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'https://dt-dev.vnsilicon.cloud',
+        hostname: 'https://egap.dt-dev.vnsilicon.cloud',
         pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: 'https://dt-staging.bks.com',
+        hostname: 'https://egap.dt-staging.bks.com',
         pathname: '/**',
       },
     ],
