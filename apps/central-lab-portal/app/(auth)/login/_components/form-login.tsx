@@ -1,17 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import { useActionState } from 'react';
 
 import { LoginState, loginAction } from '@/app/actions/login';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuthTransition } from '@/providers/auth-transition-context';
@@ -29,17 +23,37 @@ export default function FormLogin() {
   const isPending = isActionPending || isAuthPending;
 
   return (
-    <div className='flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 p-4'>
-      <Card className='w-full max-w-md'>
-        <CardHeader className='space-y-1'>
-          <CardTitle className='text-2xl font-bold text-center'>
-            {t('login.title')}
-          </CardTitle>
-          <CardDescription className='text-center'>
-            {t('login.description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className='flex min-h-screen'>
+      {/* Left side - Background image (3/10) */}
+      <div className='hidden lg:flex lg:w-4/10 relative'>
+        <Image
+          src='/central-lab/login_background.png'
+          alt='Login background'
+          fill
+          className='object-cover object-bottom'
+          preload
+        />
+      </div>
+
+      {/* Right side - Login form (7/10) */}
+      <div className='w-full lg:w-6/10 flex flex-col items-center justify-center bg-white dark:bg-gray-900 p-8 lg:p-16'>
+        {/* Form centered */}
+        <div className='w-full max-w-md'>
+          <div className='flex items-center gap-4 mb-1'>
+            <Image
+              src='/central-lab/central-lab-logo.png'
+              alt='Central Lab logo'
+              width={80}
+              height={80}
+              preload
+            />
+            <div>
+              <h1 className='text-2xl font-bold'>{t('login.title')}</h1>
+              <p className='text-muted-foreground mt-1'>{t('login.description')}</p>
+            </div>
+          </div>
+          <div className='mb-8' />
+
           <form
             action={(formData) => {
               startAuthTransition(async () => {
@@ -48,7 +62,6 @@ export default function FormLogin() {
             }}
             className='space-y-4'
           >
-            {/* Show error alert if there's a general error */}
             {state?.error && !state?.fieldErrors && (
               <Alert variant='destructive'>
                 <AlertDescription>{state.error}</AlertDescription>
@@ -89,12 +102,17 @@ export default function FormLogin() {
               )}
             </div>
 
-            <Button type='submit' size='lg' className='w-full' disabled={isPending}>
+            <Button
+              type='submit'
+              size='lg'
+              className='w-full h-[48px]'
+              disabled={isPending}
+            >
               {isPending ? t('login.signing-in') : t('login.sign-in-button')}
             </Button>
           </form>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
