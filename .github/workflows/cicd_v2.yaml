@@ -47,7 +47,7 @@ jobs:
   Determine-Service:
     name: Determine Service in Mono Repo
     if: github.event_name != 'pull_request'
-    uses: vietnam-silicon/cicd-workflows/.github/workflows/determine_mono_service.yml@enhance-mono-ci-2801
+    uses: vietnam-silicon/cicd-workflows/.github/workflows/determine_mono_service.yml@main
     with:
       path_to_services_yaml: '.github/services.yaml'
       service_name: ${{ inputs.service }}
