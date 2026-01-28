@@ -3,6 +3,7 @@ import { Edit2 } from 'lucide-react';
 import {
   containerAfterTestedOptions,
   getDisplayNameFromOptions,
+  labServiceOptions,
   moreInformationOptions,
   objectivesOptions,
   sampleConditionOptions,
@@ -50,6 +51,22 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
       <div className='space-y-10 text-base'>
         {step2Sample && (
           <>
+            {/* Select Service */}
+            <SummarySection title='Service'>
+              <SummaryField
+                label='Selected Service'
+                value={step2Sample.labService}
+                formatter={(value) => getDisplayNameFromOptions(labServiceOptions, value)}
+              />
+              <SummaryField
+                label='Estimate Time'
+                value={
+                  labServiceOptions.find((opt) => opt.value === step2Sample.labService)
+                    ?.testingTime || '-'
+                }
+              />
+            </SummarySection>
+
             {/* Objective */}
             <SummarySection title='Objective'>
               <SummaryField

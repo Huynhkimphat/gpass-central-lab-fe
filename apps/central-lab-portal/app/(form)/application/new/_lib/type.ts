@@ -13,6 +13,7 @@ import type {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
+  LabService,
 } from '../../../../../types/central-lab-form';
 
 export interface Step1LabTestInformation {
@@ -50,6 +51,7 @@ export interface SampleListItem {
 }
 
 export interface Step2Sample {
+  labService: LabService;
   objectives: Objective;
   objectivesOther: string;
   moreInformation: MoreInformation;

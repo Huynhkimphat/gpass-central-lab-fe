@@ -25,6 +25,14 @@ export enum ByPostOption {
 }
 
 // Additional enums for other steps to ensure scalability
+export enum LabService {
+  EXPORT_TO_CHINA = 'export-to-china',
+  CADMIUM = 'cadmium',
+  GMP_DURIAN = 'gmp-durian',
+  GMP_MANGOSTEEN = 'gmp-mangosteen',
+  OTHER = 'other',
+}
+
 export enum Objective {
   THAI_FDA_SUBMIT = 'thai-fda-submit',
   GENERAL_INFORMATION = 'general-information',
