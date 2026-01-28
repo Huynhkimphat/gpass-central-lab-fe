@@ -46,7 +46,7 @@ jobs:
 
   List-Changed-Folders:
     name: List Changed Folders
-    if: github.event_name != 'workflow_dispatch' && github.event_name != 'pull_request'
+    if: github.event_name != 'workflow_dispatch' && github.event_name != 'pull_request' && github.event_name != 'release'
     uses: vietnam-silicon/cicd-workflows/.github/workflows/list_apps_mono_repo.yml@main
     with:
       path_to_services_yaml: '.github/services.yaml'
@@ -58,6 +58,7 @@ jobs:
       matrix:
         service: >- 
           ${{ 
+            (github.event_name == 'release' && fromJson('release') ) ||
             (github.event_name == 'workflow_dispatch' && fromJson(inputs.service)) ||
             fromJson(needs.List-Changed-Folders.outputs.matrix)
           }}
