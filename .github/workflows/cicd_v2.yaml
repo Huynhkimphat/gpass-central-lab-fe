@@ -58,8 +58,8 @@ jobs:
       matrix:
         service: >- 
           ${{ 
-            (github.event_name == 'release' && fromJson('release') ) ||
-            (github.event_name == 'workflow_dispatch' && fromJson(inputs.service)) ||
+            (github.event_name == 'release' && fromJson('["release"]') ) ||
+            (github.event_name == 'workflow_dispatch' && fromJson(format('["{0}"]', inputs.service))) ||
             fromJson(needs.List-Changed-Folders.outputs.matrix)
           }}
     uses: vietnam-silicon/cicd-workflows/.github/workflows/cicd_docker_v2.yml@main
