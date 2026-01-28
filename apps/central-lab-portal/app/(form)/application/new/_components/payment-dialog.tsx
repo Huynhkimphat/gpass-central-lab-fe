@@ -35,7 +35,7 @@ export const PaymentDialog = ({
 }: PaymentDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className='p-0 border-none rounded-2xl'>
+      <DialogContent className='p-0 border-none rounded-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl '>
         <div className='bg-white'>
           {/* Header */}
           <div className='flex items-start justify-between p-4 sm:p-6 pb-2'>
@@ -52,7 +52,7 @@ export const PaymentDialog = ({
           <div className='grid grid-cols-1 gap-6 sm:gap-8 p-4 sm:p-6 md:grid-cols-2'>
             {/* Left: QR Code Section */}
             <div className='flex flex-col items-center justify-center space-y-4'>
-              <div className='relative p-4 bg-white border border-gray-100 rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.03)]'>
+              <div className='relative p-4 bg-white border border-gray-100 rounded-2xl shadow-2xl'>
                 <div className='relative w-40 h-40 sm:w-48 sm:h-48 overflow-hidden rounded-xl'>
                   {/* Placeholder for QR Code */}
                   <div className='flex items-center justify-center w-full h-full bg-gray-50'>

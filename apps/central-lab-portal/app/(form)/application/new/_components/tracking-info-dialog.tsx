@@ -29,7 +29,12 @@ export const TrackingInfoDialog = ({
 }: TrackingInfoDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={cn('p-0 border-none rounded-3xl bg-white shadow-xl')}>
+      <DialogContent
+        className={cn(
+          'p-0 border-none rounded-3xl bg-white shadow-xl',
+          'max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl'
+        )}
+      >
         {/* Header */}
         <div className='relative flex items-center justify-center p-4 border-b border-gray-100'>
           <DialogTitle className='text-lg font-bold text-gray-800'>

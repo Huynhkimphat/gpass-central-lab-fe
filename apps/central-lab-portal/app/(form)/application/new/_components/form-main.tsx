@@ -1,16 +1,23 @@
 'use client';
 
+import dynamic from 'next/dynamic';
+
 import { FormProvider } from '@/app/(form)/application/new/_components/context';
 import { CentralLabForm } from '@/components/central-lab-application-form/form';
 import { FormNavigation } from '@/components/central-lab-application-form/form-navigation';
 
 import { stripAutoFilled, useFormSubmit } from '../_hooks/use-form-submit';
-import { PaymentDialog } from './payment-dialog';
 import { Step1LabTestInformation } from './steps/step1-lab-test-information';
 import { Step2Sample } from './steps/step2-sample';
 import { Step3Option } from './steps/step3-option';
 import { Step4SummaryAndSubmit } from './steps/step4-summary-and-submit';
-import { TrackingInfoDialog } from './tracking-info-dialog';
+
+const PaymentDialog = dynamic(() =>
+  import('./payment-dialog').then((mod) => mod.PaymentDialog)
+);
+const TrackingInfoDialog = dynamic(() =>
+  import('./tracking-info-dialog').then((mod) => mod.TrackingInfoDialog)
+);
 
 export default function FormMain() {
   const {
