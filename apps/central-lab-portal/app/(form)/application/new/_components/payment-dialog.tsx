@@ -30,12 +30,9 @@ export const PaymentDialog = ({
   open,
   onOpenChange,
   onPaymentSuccess,
-  payerName = 'Mr. Johnathan',
-  totalAmount = 150.0,
-  serviceFee = 25.0,
+  totalAmount = 26.0,
+  serviceFee = 1.0,
 }: PaymentDialogProps) => {
-  const transactionId = 'TXN-88291402';
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='p-0 border-none rounded-2xl'>
@@ -44,7 +41,7 @@ export const PaymentDialog = ({
           <div className='flex items-start justify-between p-4 sm:p-6 pb-2'>
             <DialogHeader className='gap-1'>
               <DialogTitle className='text-xl sm:text-2xl font-bold text-gray-800'>
-                Payment Verification
+                Make Your Payment
               </DialogTitle>
               <DialogDescription className='text-xs sm:text-base text-gray-500'>
                 Please scan the QR code to complete your transaction
@@ -82,23 +79,25 @@ export const PaymentDialog = ({
             {/* Right: Payment Info Section */}
             <div className='flex flex-col space-y-4 sm:space-y-6'>
               <div className='space-y-3 sm:space-y-4'>
-                <h3 className='text-xs font-bold tracking-widest text-gray-800 uppercase'>
+                <h3 className='text-base font-bold tracking-widest text-gray-800 uppercase'>
                   PAYMENT INFORMATION
                 </h3>
                 <div className='space-y-2 sm:space-y-3'>
-                  <div className='flex justify-between text-sm'>
-                    <span className='text-gray-500'>Transaction ID</span>
-                    <span className='font-semibold text-gray-800'>{transactionId}</span>
+                  <div className='flex justify-between text-base'>
+                    <span className='text-gray-500'>Item</span>
+                    <span className='font-semibold text-gray-800'>Lab test service</span>
                   </div>
-                  <div className='flex justify-between text-sm'>
-                    <span className='text-gray-500'>Payer Name</span>
-                    <span className='font-semibold text-gray-800'>{payerName}</span>
-                  </div>
-                  <div className='flex justify-between text-sm'>
+                  <div className='flex justify-between text-base'>
                     <span className='text-gray-500'>Service Fee</span>
-                    <span className='font-semibold text-gray-800'>
-                      ฿ {serviceFee.toFixed(2)}
-                    </span>
+                    <span className='font-semibold text-gray-800'>฿ 25.00</span>
+                  </div>
+                  <div className='flex justify-between text-base'>
+                    <span className='text-gray-500'>Discount</span>
+                    <span className='font-semibold text-red-500'>- ฿2.00</span>
+                  </div>
+                  <div className='flex justify-between text-base'>
+                    <span className='text-gray-500'>Tax</span>
+                    <span className='font-semibold text-gray-800'>฿ 1.00</span>
                   </div>
                 </div>
               </div>
@@ -109,7 +108,7 @@ export const PaymentDialog = ({
                     Total Amount
                   </span>
                   <span className='text-xl sm:text-2xl font-bold text-primary'>
-                    ฿{totalAmount.toFixed(2)}
+                    ฿ 24.00
                   </span>
                 </div>
               </div>
