@@ -1,5 +1,14 @@
 import { Edit2 } from 'lucide-react';
 
+import {
+  byPostOptions,
+  formatRequiredReportIn,
+  getDisplayNameFromOptions,
+  paymentOptions,
+  testMethodOptions,
+  trInformOptions,
+} from '@/app/(form)/application/new/_lib/utils';
+
 import { Step3OptionData } from '../step3-option/schema';
 import { SummaryField } from './summary-field';
 
@@ -39,20 +48,82 @@ export const SummaryStep3 = ({ onHandleEdit, step3Option }: SummaryStep3Props) =
       </div>
       <div className='space-y-10 text-base'>
         {step3Option && (
-          <SummarySection title='Test Options'>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
-              <SummaryField label='Test Method' value={step3Option.testMethod} />
-              <SummaryField label='Payment' value={step3Option.payment} />
-              {step3Option.remark && (
+          <>
+            {/* Test Report Delivery */}
+            <SummarySection title='Test Report Delivery'>
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
                 <SummaryField
-                  label='Remark'
-                  value={step3Option.remark}
-                  colSpan={2}
-                  className='wrap-break-word'
+                  label='Required Report In'
+                  value={step3Option.requiredReportIn}
+                  formatter={formatRequiredReportIn}
                 />
-              )}
-            </div>
-          </SummarySection>
+                <SummaryField
+                  label='Report Delivery Method'
+                  value={step3Option.trInform}
+                  formatter={(value) => getDisplayNameFromOptions(trInformOptions, value)}
+                />
+                <SummaryField
+                  label='Original TR Transfer'
+                  value={step3Option.originalTRTransfer ? 'By hand' : 'Other'}
+                />
+                <SummaryField
+                  label='By Post'
+                  value={step3Option.byPost}
+                  formatter={(value) => getDisplayNameFromOptions(byPostOptions, value)}
+                />
+                {step3Option.byPost === 'other' && (
+                  <SummaryField
+                    label='Other Address'
+                    value={step3Option.byPostAddress}
+                    isOptional
+                    colSpan={2}
+                  />
+                )}
+              </div>
+            </SummarySection>
+
+            {/* Tax Invoice Information */}
+            <SummarySection title='Tax Invoice Information'>
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
+                <SummaryField label='Company Name' value={step3Option.taxCompanyName} />
+                <SummaryField label='Branch' value={step3Option.branchName} />
+                <SummaryField
+                  label='Company Address'
+                  value={step3Option.taxCompanyAddress}
+                  colSpan={2}
+                />
+                <SummaryField
+                  label='Tax ID'
+                  value={step3Option.taxIdentificationNumber}
+                />
+              </div>
+            </SummarySection>
+
+            <SummarySection title='Test Options'>
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
+                <SummaryField
+                  label='Test Method'
+                  value={step3Option.testMethod}
+                  formatter={(value) =>
+                    getDisplayNameFromOptions(testMethodOptions, value)
+                  }
+                />
+                <SummaryField
+                  label='Payment'
+                  value={step3Option.payment}
+                  formatter={(value) => getDisplayNameFromOptions(paymentOptions, value)}
+                />
+                {step3Option.remark && (
+                  <SummaryField
+                    label='Remark'
+                    value={step3Option.remark}
+                    colSpan={2}
+                    className='wrap-break-word'
+                  />
+                )}
+              </div>
+            </SummarySection>
+          </>
         )}
       </div>
     </div>

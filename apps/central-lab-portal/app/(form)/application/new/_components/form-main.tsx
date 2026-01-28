@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
 
 import { FormProvider } from '@/app/(form)/application/new/_components/context';
 import { CentralLabForm } from '@/components/central-lab-application-form/form';
@@ -20,6 +21,12 @@ const TrackingInfoDialog = dynamic(() =>
 );
 
 export default function FormMain() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const {
     methods,
     currentStep,
@@ -40,6 +47,11 @@ export default function FormMain() {
     handlePaymentSuccess,
     pendingData,
   } = useFormSubmit();
+
+  if (!isMounted) {
+    return null;
+  }
+
   return (
     <FormProvider methods={methods}>
       <div className='bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6'>

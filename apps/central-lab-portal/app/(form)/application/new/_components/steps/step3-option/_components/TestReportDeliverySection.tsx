@@ -17,16 +17,16 @@ import { CollapsibleSection } from '@/components/ui/collapsible-section';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
 
-export const DeliverySection = () => {
+export const TestReportDeliverySection = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const byPost = watch('step1LabTestInformation.byPost');
+  const byPost = watch('step3Option.byPost');
 
   return (
-    <CollapsibleSection title='Test Report' defaultOpen>
+    <CollapsibleSection title='Test Report Delivery' defaultOpen>
       <div className='space-y-4'>
         <FormGrid columns={2}>
           <CheckboxGroupController
-            name='step1LabTestInformation.requiredReportIn'
+            name='step3Option.requiredReportIn'
             control={control}
             label='Required Report In'
             description='(กรณีรายงานผล 2 ภาษา คิดค่าบริการ 100฿ / ฉลากโภชนาการ 100฿ (ไม่รวม VAT))'
@@ -58,7 +58,7 @@ export const DeliverySection = () => {
           </CheckboxGroupController>
 
           <RadioGroupController
-            name='step1LabTestInformation.trInform'
+            name='step3Option.trInform'
             control={control}
             label='Test Report Inform via'
             required
@@ -76,7 +76,7 @@ export const DeliverySection = () => {
           </RadioGroupController>
 
           <RadioGroupController
-            name='step1LabTestInformation.originalTRTransfer'
+            name='step3Option.originalTRTransfer'
             control={control}
             label='Original TR Transfer'
             required
@@ -88,7 +88,7 @@ export const DeliverySection = () => {
           </RadioGroupController>
 
           <RadioGroupController
-            name='step1LabTestInformation.byPost'
+            name='step3Option.byPost'
             control={control}
             label='By Post'
             required
@@ -107,7 +107,7 @@ export const DeliverySection = () => {
 
         {byPost === 'other' && (
           <InputController
-            name='step1LabTestInformation.byPostAddress'
+            name='step3Option.byPostAddress'
             control={control}
             label='Other Address'
             required

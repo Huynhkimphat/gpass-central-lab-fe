@@ -5,10 +5,10 @@ import { useFormContext } from 'react-hook-form';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 
 export const TAX_FIELD_NAMES = [
-  'step1LabTestInformation.taxCompanyName',
-  'step1LabTestInformation.taxCompanyAddress',
-  'step1LabTestInformation.taxIdentificationNumber',
-  'step1LabTestInformation.branchName',
+  'step3Option.taxCompanyName',
+  'step3Option.taxCompanyAddress',
+  'step3Option.taxIdentificationNumber',
+  'step3Option.branchName',
 ] as const;
 
 export const useTaxInvoiceLogic = () => {
@@ -16,17 +16,15 @@ export const useTaxInvoiceLogic = () => {
     useFormContext<CentralLabApplicationData>();
   const [sameCompanyForTaxReport, setSameCompanyForTaxReport] = useState<boolean>(false);
 
-  // Watch source fields for sync
+  // Watch source fields from Step 1 for sync
   const companyNameTh = watch('step1LabTestInformation.companyNameTh');
   const companyAddressTh = watch('step1LabTestInformation.companyAddressTh');
 
-  // Watch tax fields for "required" calculation
-  const taxCompanyName = watch('step1LabTestInformation.taxCompanyName');
-  const taxCompanyAddress = watch('step1LabTestInformation.taxCompanyAddress');
-  const taxIdentificationNumber = watch(
-    'step1LabTestInformation.taxIdentificationNumber'
-  );
-  const branchName = watch('step1LabTestInformation.branchName');
+  // Watch tax fields in Step 3 for "required" calculation
+  const taxCompanyName = watch('step3Option.taxCompanyName');
+  const taxCompanyAddress = watch('step3Option.taxCompanyAddress');
+  const taxIdentificationNumber = watch('step3Option.taxIdentificationNumber');
+  const branchName = watch('step3Option.branchName');
 
   const isTaxInfoRequired = Boolean(
     taxCompanyName?.trim() ||
@@ -38,10 +36,10 @@ export const useTaxInvoiceLogic = () => {
   // Sync logic
   useEffect(() => {
     if (sameCompanyForTaxReport) {
-      setValue('step1LabTestInformation.taxCompanyName', companyNameTh, {
+      setValue('step3Option.taxCompanyName', companyNameTh, {
         shouldValidate: true,
       });
-      setValue('step1LabTestInformation.taxCompanyAddress', companyAddressTh, {
+      setValue('step3Option.taxCompanyAddress', companyAddressTh, {
         shouldValidate: true,
       });
     }

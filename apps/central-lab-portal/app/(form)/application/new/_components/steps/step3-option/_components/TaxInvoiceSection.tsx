@@ -22,7 +22,7 @@ export const TaxInvoiceSection = ({
     <CollapsibleSection title='For Tax Invoice' defaultOpen>
       <FormGrid columns={2}>
         <InputController
-          name='step1LabTestInformation.taxCompanyName'
+          name='step3Option.taxCompanyName'
           control={control}
           label='Company Name'
           required={isTaxInfoRequired}
@@ -34,7 +34,7 @@ export const TaxInvoiceSection = ({
         />
 
         <InputController
-          name='step1LabTestInformation.taxCompanyAddress'
+          name='step3Option.taxCompanyAddress'
           control={control}
           label='Company Address'
           required={isTaxInfoRequired}
@@ -46,7 +46,7 @@ export const TaxInvoiceSection = ({
         />
 
         <MaskedInputController
-          name='step1LabTestInformation.taxIdentificationNumber'
+          name='step3Option.taxIdentificationNumber'
           control={control}
           component={MaskedTaxIdInput}
           label='Taxpayer Identification Number'
@@ -55,7 +55,7 @@ export const TaxInvoiceSection = ({
         />
 
         <InputController
-          name='step1LabTestInformation.branchName'
+          name='step3Option.branchName'
           control={control}
           label='Branch'
           required={isTaxInfoRequired}

@@ -11,7 +11,7 @@ import {
 
 export const ContactPersonSection = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const trInform = watch('step1LabTestInformation.trInform');
+  const trInform = watch('step3Option.trInform');
 
   return (
     <CollapsibleSection title='Contact Person' defaultOpen>

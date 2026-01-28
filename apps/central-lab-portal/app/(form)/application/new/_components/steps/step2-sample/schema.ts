@@ -8,7 +8,6 @@ import {
   Objective,
   SampleCondition,
   SampleTemperature,
-  LabService,
 } from '@/types/central-lab-form';
 
 // Helper to convert Enum to Zod-friendly tuple for z.enum()
@@ -17,9 +16,6 @@ const enumToValues = <T extends Record<string, string>>(e: T) =>
 
 export const step2SampleSchema = z
   .object({
-    labService: z.enum(enumToValues(LabService), {
-      message: REQUIRED_MESSAGE,
-    }),
     objectives: z.enum(enumToValues(Objective), {
       message: REQUIRED_MESSAGE,
     }),
