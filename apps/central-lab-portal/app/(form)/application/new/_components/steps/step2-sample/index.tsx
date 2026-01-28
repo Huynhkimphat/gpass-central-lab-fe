@@ -190,7 +190,9 @@ export const Step2Sample = () => {
       )}
 
       {/* Sample List */}
-      <div className='space-y-4'>
+      {/* Sample list: hidden for now since we keep the default value */}
+      {/* TODO: remove this section later */}
+      <div className='hidden space-y-4'>
         <div className='flex items-center justify-between'>
           <h3 className='text-lg font-semibold text-gray-900'>
             Sample List <span className='text-red-500'>*</span>

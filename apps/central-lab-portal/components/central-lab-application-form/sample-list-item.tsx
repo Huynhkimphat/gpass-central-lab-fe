@@ -51,16 +51,6 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
           placeholder='Enter sample name'
         />
 
-        {/* Customer Code */}
-        <InputController
-          name={`step2Sample.sampleList.${index}.customerCode` as any}
-          control={control}
-          label='Customer Code'
-          // required
-          // TODO: customer code is filled by CL Agent
-          placeholder='Enter customer code'
-        />
-
         {/* Quantity per Container */}
         <NumberFieldController
           name={`step2Sample.sampleList.${index}.quantityPerContainer` as any}
@@ -96,7 +86,7 @@ export const SampleListItem = ({ index, onRemove }: SampleListItemProps) => {
           control={control}
           label='Condition'
           required
-          className='sm:flex-row sm:gap-6'
+          className='flex items-center sm:flex-row sm:gap-6'
         >
           {sampleConditionOptions.map((option) => (
             <FieldLabel

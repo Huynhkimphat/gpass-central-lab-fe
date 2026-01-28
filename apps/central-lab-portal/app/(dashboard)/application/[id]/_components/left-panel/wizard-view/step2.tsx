@@ -104,7 +104,7 @@ export function Step2({ data }: Step2Props) {
       </Card>
 
       {/* Sample List */}
-      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
+      <Card className='hidden shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader
             icon={ClipboardList}

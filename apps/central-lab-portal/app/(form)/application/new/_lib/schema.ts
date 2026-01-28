@@ -65,13 +65,13 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     sampleDeliveryMeansOther: '',
     sampleList: [
       {
-        sampleName: '',
+        sampleName: 'Sample 1',
         customerCode: '',
         quantityPerContainer: 1,
         containerUnit: 'ton',
         totalContainer: 1,
         sampleCondition: SampleCondition.NORMAL,
-        testItem: '',
+        testItem: 'Test Item 1',
       },
     ],
   },

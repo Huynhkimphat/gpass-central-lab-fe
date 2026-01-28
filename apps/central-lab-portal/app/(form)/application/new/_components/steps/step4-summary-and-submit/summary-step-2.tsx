@@ -134,7 +134,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
               title={`Sample List (${step2Sample.sampleList?.length || 0} sample${
                 (step2Sample.sampleList?.length || 0) !== 1 ? 's' : ''
               })`}
-              className='space-y-4'
+              className='hidden space-y-4'
             >
               {step2Sample.sampleList?.map((sample, index) => (
                 <div
