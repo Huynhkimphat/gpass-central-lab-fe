@@ -66,7 +66,7 @@ jobs:
     needs: [List-Changed-Folders]
     if: >- 
       ${{
-        always() && github.event_name != 'pull_request' && needs.List-Changed-Folders.result != 'failure' && matrix.service != 'none'
+        always() && github.event_name != 'pull_request' && needs.List-Changed-Folders.result != 'failure' && needs.List-Changed-Folders.outputs.matrix != '[]'
       }}
     with:
       environment: ${{ inputs.environment }}
