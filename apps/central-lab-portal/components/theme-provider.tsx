@@ -10,7 +10,7 @@ import { Toaster } from './ui/sonner';
 export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return (
     <NextThemesProvider {...props}>
-      <Toaster richColors />
+      <Toaster richColors position='top-center' />
       {children}
     </NextThemesProvider>
   );

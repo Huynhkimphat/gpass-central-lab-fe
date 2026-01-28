@@ -19,7 +19,7 @@ import { useFormStorage } from './use-form-storage';
 /**
  * Strips the AUTO_FILLED suffix from all string fields in an object
  */
-const stripAutoFilled = (data: any): any => {
+export const stripAutoFilled = (data: any): any => {
   if (typeof data === 'string') {
     return data
       .replace(
@@ -59,6 +59,10 @@ export const useFormSubmit = () => {
   const { formData, updateFormData, clearStorage } = useFormStorage();
 
   const [submissions, setSubmissions] = useState<CentralLabApplicationData[]>([]);
+  const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
+  const [isTrackingInfoDialogOpen, setIsTrackingInfoDialogOpen] = useState(false);
+  const [trackingId, setTrackingId] = useState('');
+  const [pendingData, setPendingData] = useState<CentralLabApplicationData | null>(null);
   const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
     submissions,
     (current, next: CentralLabApplicationData) => [...current, next]
@@ -119,7 +123,14 @@ export const useFormSubmit = () => {
   };
 
   const onSubmit = async (data: CentralLabApplicationData) => {
-    const strippedData = stripAutoFilled(data);
+    setPendingData(data);
+    setIsPaymentDialogOpen(true);
+  };
+
+  const handlePaymentSuccess = async () => {
+    if (!pendingData) return;
+
+    const strippedData = stripAutoFilled(pendingData);
 
     startTransition(async () => {
       addOptimisticSubmission(strippedData);
@@ -130,7 +141,11 @@ export const useFormSubmit = () => {
           ...prev,
           result.data.validatedData as CentralLabApplicationData,
         ]);
+        setTrackingId('BK69/02187');
         cleanupAfterSubmission(result.id);
+        setIsPaymentDialogOpen(false);
+        setIsTrackingInfoDialogOpen(true);
+        setPendingData(null);
       } else {
         toast.error(result.message, {
           description: JSON.stringify(result.errors, null, 2),
@@ -153,5 +168,12 @@ export const useFormSubmit = () => {
     handleFormChange,
     isSubmitting: isPending || methods.formState.isSubmitting,
     onSubmit: handleSubmit(onSubmit),
+    isPaymentDialogOpen,
+    setIsPaymentDialogOpen,
+    isTrackingInfoDialogOpen,
+    setIsTrackingInfoDialogOpen,
+    trackingId,
+    handlePaymentSuccess,
+    pendingData,
   };
 };
