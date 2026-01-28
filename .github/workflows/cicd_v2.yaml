@@ -65,7 +65,7 @@ jobs:
     needs: [Determine-Service]
     if: >- 
       ${{
-        always() && github.event_name != 'pull_request' && needs.Determine-Service.result != 'failure' && needs.Determine-Service.outputs.matrix != '[none]'
+        always() && github.event_name != 'pull_request' && needs.Determine-Service.result != 'failure' && needs.Determine-Service.outputs.matrix != '["none"]'
       }}
     with:
       environment: ${{ inputs.environment }}
