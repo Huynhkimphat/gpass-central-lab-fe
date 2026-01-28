@@ -60,13 +60,13 @@ jobs:
           ${{ 
             (github.event_name == 'release' && fromJson('["release"]') ) ||
             (github.event_name == 'workflow_dispatch' && fromJson(format('["{0}"]', inputs.service))) ||
-            fromJson(needs.List-Changed-Folders.outputs.matrix)
+            fromJson(needs.List-Changed-Folders.outputs.matrix || '[none]')
           }}
     uses: vietnam-silicon/cicd-workflows/.github/workflows/cicd_docker_v2.yml@main
     needs: [List-Changed-Folders]
     if: >- 
       ${{
-        always() && github.event_name != 'pull_request' && needs.List-Changed-Folders.result != 'failure'
+        always() && github.event_name != 'pull_request' && needs.List-Changed-Folders.result != 'failure' && matrix.service != 'none'
       }}
     with:
       environment: ${{ inputs.environment }}
