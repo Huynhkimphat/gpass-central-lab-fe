@@ -233,11 +233,13 @@
   --font-display: 'Poppins', 'sans-serif';
 
   /* Border Radius */
-  --radius-sm: calc(var(--radius) - 0.25rem);
-  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 0.25rem);
-  --radius-2xl: calc(var(--radius) + 0.5rem);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
 /* ============================================
@@ -302,7 +304,7 @@
    ============================================ */
 
 @layer base {
-  * {
+  *:not(button) {
     @apply border-border;
   }
 
@@ -327,7 +329,7 @@
   }
 
   button {
-    @apply cursor-pointer;
+    @apply cursor-pointer border-transparent;
   }
 
   .scrollbar-hide::-webkit-scrollbar {
