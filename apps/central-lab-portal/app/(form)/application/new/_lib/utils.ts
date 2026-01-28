@@ -4,6 +4,7 @@ import {
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
+  LabService,
   MoreInformation,
   Objective,
   PaymentMethod,
@@ -15,6 +16,43 @@ import {
 } from '@/types/central-lab-form';
 
 export const REQUIRED_MESSAGE = 'This field is required';
+
+export const labServiceOptions = [
+  {
+    value: LabService.EXPORT_TO_CHINA,
+    label: 'Export to China',
+    description: 'Regulatory compliance testing for Chinese market export.',
+    price: 5885,
+    testingTime: '24 hours',
+  },
+  {
+    value: LabService.CADMIUM,
+    label: 'Cadmium',
+    description: 'Heavy metal analysis and toxic element detection.',
+    price: 500,
+    testingTime: '3 hours',
+  },
+  {
+    value: LabService.GMP_DURIAN,
+    label: 'GMP Durian',
+    description: 'Good Manufacturing Practice certification for durian.',
+    price: 7490,
+    testingTime: '5-7 days',
+  },
+  {
+    value: LabService.GMP_MANGOSTEEN,
+    label: 'GMP Mangosteen',
+    description: 'Quality assurance and GMP standard auditing.',
+    price: 3745,
+    testingTime: '5-7 days',
+  },
+  // {
+  //   value: LabService.OTHER,
+  //   label: 'Other',
+  //   description: 'Customized testing parameters upon request.',
+  //   price: 0,
+  // },
+];
 
 export const centralLabBranchOptions = [
   { value: CentralLabBranch.BANGKOK, label: 'Bangkok Branch' },

@@ -4,6 +4,7 @@ import { Step2Sample } from '@/app/(form)/application/new/_lib/type';
 import {
   containerAfterTestedOptions,
   getDisplayNameFromOptions,
+  labServiceOptions,
   moreInformationOptions,
   objectivesOptions,
   sampleConditionOptions,
@@ -48,6 +49,21 @@ export function Step2({ data }: Step2Props) {
         <CardContent className='p-6'>
           <SectionHeader icon={Package} title='Sample Information' />
           <div className='grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12'>
+            <div className='flex flex-col gap-1'>
+              <span className='text-sm font-semibold text-slate-400 uppercase'>
+                Lab Service
+              </span>
+              <span className='text-base font-medium text-slate-700'>
+                {getDisplayNameFromOptions(labServiceOptions, data.labService)}
+              </span>
+              <span className='text-sm text-slate-500 italic mt-0.5'>
+                {`Estimate Time: ${
+                  labServiceOptions.find((opt) => opt.value === data.labService)
+                    ?.testingTime || '-'
+                }`}
+              </span>
+            </div>
+
             <div className='flex flex-col gap-1'>
               <span className='text-sm font-semibold text-slate-400 uppercase'>
                 Objective
@@ -104,7 +120,7 @@ export function Step2({ data }: Step2Props) {
       </Card>
 
       {/* Sample List */}
-      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
+      <Card className='hidden shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader
             icon={ClipboardList}

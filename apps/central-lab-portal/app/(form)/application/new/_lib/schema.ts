@@ -6,6 +6,7 @@ import {
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
+  LabService,
   MoreInformation,
   Objective,
   PaymentMethod,
@@ -55,6 +56,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     contactPersonEmail: `santichai@gmail.com`,
   },
   step2Sample: {
+    labService: '',
     objectives: Objective.THAI_FDA_SUBMIT,
     objectivesOther: '',
     moreInformation: MoreInformation.SHOW_STANDARD_VALUES_AND_STATEMENT_OF_CONFORMITY,
@@ -65,13 +67,13 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     sampleDeliveryMeansOther: '',
     sampleList: [
       {
-        sampleName: '',
+        sampleName: 'Sample 1',
         customerCode: '',
         quantityPerContainer: 1,
         containerUnit: 'ton',
         totalContainer: 1,
         sampleCondition: SampleCondition.NORMAL,
-        testItem: '',
+        testItem: 'Test Item 1',
       },
     ],
   },
