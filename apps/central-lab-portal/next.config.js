@@ -11,7 +11,7 @@ const cspHeader = `
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    frame-src 'self' https://egap.dt-dev.vnsilicon.cloud;
+    frame-src 'self';
     upgrade-insecure-requests;
 `;
 
@@ -42,6 +42,11 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'https://dt-dev.vnsilicon.cloud',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'https://dt-staging.bks.com',
         pathname: '/**',
       },
     ],
