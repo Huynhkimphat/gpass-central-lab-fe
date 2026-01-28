@@ -40,8 +40,8 @@ export default function ApplicationDetailView({
   // TODO: Remove this after demo 29/01
   // const statusInfo = getStatusConfig(application?.status);
   const statusInfo = {
-    label: 'Processing',
-    variant: 'default',
+    label: 'Completed',
+    variant: 'success',
   } as StatusConfig;
   return (
     <Card size='sm'>

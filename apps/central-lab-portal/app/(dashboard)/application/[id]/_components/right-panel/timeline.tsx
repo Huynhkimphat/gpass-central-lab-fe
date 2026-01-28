@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils';
 
+import { Completed } from './timeline-details/completed';
 import { PaymentDetail } from './timeline-details/payment-detail';
 import { SampleDelivery } from './timeline-details/sample-delivery';
 import { SampleReceived } from './timeline-details/sample-received';
@@ -76,10 +77,12 @@ const data = [
   },
   {
     title: 'Completed',
-    date: '2025-15-01',
+    date: '2025-10-15',
     time: '05:12 PM',
     icon: IconCheck,
-    completed: false,
+    completed: true,
+    hasDetails: true,
+    detailType: 'completed' as const,
   },
 ];
 
@@ -100,7 +103,7 @@ function TimelineNode({
   icon: any;
   completed: boolean;
   hasDetails?: boolean;
-  detailType?: 'payment' | 'delivery' | 'sample';
+  detailType?: 'payment' | 'delivery' | 'sample' | 'completed';
   isLast: boolean;
   hasNextCompleted: boolean;
 }) {
@@ -116,6 +119,8 @@ function TimelineNode({
         return <SampleDelivery />;
       case 'sample':
         return <SampleReceived />;
+      case 'completed':
+        return <Completed />;
       default:
         return null;
     }
