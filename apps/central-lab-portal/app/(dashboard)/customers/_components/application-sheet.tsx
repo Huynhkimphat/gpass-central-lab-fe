@@ -62,7 +62,7 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
             Application Quick-View
           </SheetTitle>
           <SheetDescription className='text-base'>
-            Viewing details for Application ID:{' '}
+            Application ID:{' '}
             <span className='font-mono font-semibold text-foreground'>
               {formatApplicationId(application.applicationId)}
             </span>
@@ -271,10 +271,10 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
 
           {/* Action Buttons */}
           <div className='flex flex-col sm:flex-row gap-3 pb-4'>
-            <Button variant='default' size='lg' className='flex-1 font-medium'>
+            <Button variant='default' size='lg' className='flex-1 font-medium' disabled>
               View Full Details
             </Button>
-            <Button variant='outline' size='lg' className='flex-1 font-medium'>
+            <Button variant='outline' size='lg' className='flex-1 font-medium' disabled>
               Download Report
             </Button>
           </div>
