@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
-import { SharedHeader } from '@/components/shared-header';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
 
@@ -29,14 +28,9 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
     <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
       <body className='antialiased'>
-        <Suspense fallback={<>Loading...</>}>
+        <Suspense fallback={null}>
           <ConfigWrapper>
-            <LocaleWrapper>
-              <div className='flex min-h-screen flex-col'>
-                <SharedHeader />
-                <main className='flex-1 bg-gray-50'>{children}</main>
-              </div>
-            </LocaleWrapper>
+            <LocaleWrapper>{children}</LocaleWrapper>
           </ConfigWrapper>
         </Suspense>
       </body>
