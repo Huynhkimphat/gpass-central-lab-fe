@@ -1,6 +1,0 @@
-/**
- * Providers barrel export
- */
-
-export {};
-

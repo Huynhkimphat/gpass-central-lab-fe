@@ -5,26 +5,40 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 
 import { SectionMarker } from '@/components/section-marker';
-import { useI18n } from '@/providers/locale-context';
+import { Locale } from '@/lib/i18n';
 
 import {
   AnimatedDescription,
   AnimatedSectionTitle,
 } from '../animated/typography.animated';
 
-export const AllInOneBenefitSection = () => {
+interface BenefitItem {
+  title: string;
+  description: string;
+}
+
+interface AllInOneBenefitDict {
+  marker: string;
+  title: string;
+  description: string;
+  benefits: BenefitItem[];
+}
+
+interface AllInOneBenefitSectionProps {
+  dict: AllInOneBenefitDict;
+  locale: Locale;
+}
+
+export const AllInOneBenefitSection = ({ dict, locale }: AllInOneBenefitSectionProps) => {
   return (
     <div id='benefit' data-internal-view='benefit'>
-      <MobileAllInOneBenefitSection />
-      <PCAllInOneBenefitSection />
+      <MobileAllInOneBenefitSection dict={dict} locale={locale} />
+      <PCAllInOneBenefitSection dict={dict} locale={locale} />
     </div>
   );
 };
 
-const MobileAllInOneBenefitSection = () => {
-  const { messages, locale } = useI18n();
-  const dict = messages.homePage['allinone-benefit'];
-
+const MobileAllInOneBenefitSection = ({ dict, locale }: AllInOneBenefitSectionProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { amount: 0.3 });
@@ -125,10 +139,7 @@ const MobileAllInOneBenefitSection = () => {
     </section>
   );
 };
-const PCAllInOneBenefitSection = () => {
-  const { messages, locale } = useI18n();
-  const dict = messages.homePage['allinone-benefit'];
-
+const PCAllInOneBenefitSection = ({ dict, locale }: AllInOneBenefitSectionProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { amount: 0.3 });

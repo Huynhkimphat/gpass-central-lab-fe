@@ -6,17 +6,20 @@ import { Button } from '@dt/base-ui/components/button';
 import { sendGTMEvent } from '@next/third-parties/google';
 import clsx from 'clsx';
 
+import { GA_EVENT } from '@/lib/constants/ga-event';
 import { setContentSettingsCookie } from '@/lib/utils/cookie';
 import { updateGTMConsent } from '@/lib/utils/ga';
-import { useI18n } from '@/providers/locale-context';
 
-import { GA_EVENT } from '@/lib/constants/ga-event';
+interface CookiePromptProps {
+  cookiePrompt: {
+    desc1: string;
+    desc2: string;
+    accept: string;
+  };
+}
 
-export default function CookiePrompt() {
-  const { messages } = useI18n();
+export default function CookiePrompt({ cookiePrompt }: CookiePromptProps) {
   const [isOpen, setIsOpen] = useState(true);
-
-  const cookiePrompt = messages.cookiePrompt;
 
   const handleAccept = () => {
     setIsOpen(false);

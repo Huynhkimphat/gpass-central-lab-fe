@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
+import { ThemeProvider } from '@/components/theme-provider';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
 
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
     <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
       <body className='antialiased'>
         <Suspense fallback={null}>
-          <ConfigWrapper>
-            <LocaleWrapper>{children}</LocaleWrapper>
-          </ConfigWrapper>
+          <ThemeProvider>
+            <ConfigWrapper>
+              <LocaleWrapper>{children}</LocaleWrapper>
+            </ConfigWrapper>
+          </ThemeProvider>
         </Suspense>
       </body>
     </html>

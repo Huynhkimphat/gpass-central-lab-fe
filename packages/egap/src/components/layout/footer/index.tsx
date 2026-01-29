@@ -5,8 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FC } from 'react';
 
-import { useI18n } from '@/providers/locale-context';
-
 import SocialItems from './social-items';
 
 export const quickLinkItems = [
@@ -37,10 +35,22 @@ export const supportItems = [
 
 const line = '@propass-support';
 
-export const Footer: FC = () => {
-  const { messages } = useI18n();
-  const footerDict = messages.footer;
-  const navigationDict = messages.navigation;
+interface FooterProps {
+  footerDict: {
+    content: string;
+    quickLinks: string;
+    support: string;
+    contactInfo: string;
+    copyright: string;
+    cookies: string;
+    terms: string;
+    privacy: string;
+    poweredBy: string;
+  };
+  navigationDict: Record<string, string>;
+}
+
+export const Footer: FC<FooterProps> = ({ footerDict, navigationDict }) => {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   return (

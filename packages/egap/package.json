@@ -6,7 +6,6 @@
     ".": "./src/index.ts",
     "./components/*": "./src/components/*.tsx",
     "./lib/*": "./src/lib/*.ts",
-    "./providers/*": "./src/providers/*.tsx",
     "./services/*": "./src/services/*.ts",
     "./hooks/*": "./src/hooks/*",
     "./animations/*": "./src/lib/animations/*.tsx",

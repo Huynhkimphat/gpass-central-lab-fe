@@ -5,19 +5,17 @@ import { Button } from '@dt/base-ui/components/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 import { interpolate } from '@/lib/i18n';
-import { useI18n } from '@/providers/locale-context';
 
 interface MobilePaginationProps {
   page: number;
   total: number;
   onNext: () => void;
   onPrev: () => void;
+  pageText: string;
 }
 
 const MobilePagination = (props: MobilePaginationProps) => {
-  const { page, total, onNext, onPrev } = props;
-  const { messages } = useI18n();
-  const dict = messages.pagination;
+  const { page, total, onNext, onPrev, pageText } = props;
   return (
     <div className='flex items-center justify-between w-full'>
       <Button
@@ -30,7 +28,7 @@ const MobilePagination = (props: MobilePaginationProps) => {
         <ArrowLeft />
       </Button>
       <span className='text-sm leading-[1.4]'>
-        {interpolate(dict.page, {
+        {interpolate(pageText, {
           page: page.toString(),
           total: total.toString(),
         })}

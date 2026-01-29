@@ -5,12 +5,17 @@ import { useRef } from 'react';
 
 import clsx from 'clsx';
 
-import { useI18n } from '../../providers/locale-context';
 import { MotionDiv, usePrefersReducedMotion } from '../motion/dynamic-motion';
 
-const AnimatedKeyFeatureVideo = () => {
-  const { messages } = useI18n();
-  const dict = messages.homePage.keyFeatures;
+interface AnimatedKeyFeatureVideoProps {
+  dict: {
+    recordingYour: string;
+    ourAI: string;
+    successRate: string;
+  };
+}
+
+const AnimatedKeyFeatureVideo = ({ dict }: AnimatedKeyFeatureVideoProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 

@@ -7,9 +7,8 @@ import clsx from 'clsx';
 import { ChevronDownIcon } from 'lucide-react';
 
 import { GA_EVENT } from '../../lib/constants/ga-event';
-import { interpolate } from '../../lib/i18n';
+import { Locale, interpolate } from '../../lib/i18n';
 import { formatDate } from '../../lib/utils/date';
-import { useI18n } from '../../providers/locale-context';
 import PdfIcon from '../icons/PdfIcon';
 import PlayIcon from '../icons/PlayIcon';
 import { SectionMarker } from '../section-marker';
@@ -286,8 +285,12 @@ const getTutorialSlug = () => {
   return tutorialMap[video ?? '']?.slug ?? tutorialList[0]?.slug ?? '';
 };
 
-const HowGpassWorksSection = () => {
-  const { messages, locale } = useI18n();
+interface HowGpassWorksSectionProps {
+  dict: any;
+  locale: Locale;
+}
+
+const HowGpassWorksSection = ({ dict, locale }: HowGpassWorksSectionProps) => {
   const router = useRouter();
   const [tutorialListOpen, setTutorialListOpen] = useState(true);
   const [selectedTutorialSlug, setSelectedTutorialSlug] = useState(
@@ -295,7 +298,6 @@ const HowGpassWorksSection = () => {
   );
   const sectionRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const dict = messages.homePage.howGpassWorks;
 
   const selectedTutorial = tutorialMap[selectedTutorialSlug];
   const videos = selectedTutorial?.videos[locale];

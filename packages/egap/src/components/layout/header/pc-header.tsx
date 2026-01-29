@@ -11,9 +11,8 @@ import { ArrowRight } from 'lucide-react';
 
 import { appConfigs } from '../../../lib/configs/app-config';
 import { GA_EVENT } from '../../../lib/constants/ga-event';
-import { localeConfig } from '../../../lib/i18n';
+import { Locale, localeConfig } from '../../../lib/i18n';
 import { cn } from '../../../lib/utils/tw';
-import { useI18n } from '../../../providers/locale-context';
 import {
   MotionDiv,
   MotionNav,
@@ -21,9 +20,13 @@ import {
 } from '../../motion/dynamic-motion';
 import { MIN_TOP_PX, navigationItems } from './config';
 
-export const PCHeader = () => {
-  const { messages, locale, changeLocale } = useI18n();
-  const navigationDict = messages.navigation;
+interface PCHeaderProps {
+  navigationDict: Record<string, string>;
+  locale: Locale;
+  onChangeLocale: (locale: Locale) => Promise<void>;
+}
+
+export const PCHeader = ({ navigationDict, locale, onChangeLocale }: PCHeaderProps) => {
   const pathname = usePathname();
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -36,7 +39,7 @@ export const PCHeader = () => {
 
   const toggleLocale = async () => {
     const newLocale = locale === 'en' ? 'th' : 'en';
-    await changeLocale(newLocale);
+    await onChangeLocale(newLocale);
 
     startTransition(() => {
       sendGTMEvent({

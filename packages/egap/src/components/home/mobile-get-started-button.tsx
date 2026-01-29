@@ -6,12 +6,18 @@ import { Button } from '@dt/base-ui/components/button';
 import { ArrowRight } from 'lucide-react';
 
 import { appConfigs } from '@/lib/configs/app-config';
+import { Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils/tw';
-import { useI18n } from '@/providers/locale-context';
 
-export const MobileGetStartedButton = () => {
-  const { messages, locale } = useI18n();
-  const navDict = messages.navigation;
+interface MobileGetStartedButtonProps {
+  getStartedText: string;
+  locale: Locale;
+}
+
+export const MobileGetStartedButton = ({
+  getStartedText,
+  locale,
+}: MobileGetStartedButtonProps) => {
   const stickyRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [isSticky, setIsSticky] = useState(false);
@@ -76,9 +82,9 @@ export const MobileGetStartedButton = () => {
               onClick={handleGetStarted}
               size='lg'
               className='w-full transition-all duration-300 rounded-xl get-started-button'
-              aria-label={navDict.getStarted}
+              aria-label={getStartedText}
             >
-              {navDict.getStarted}
+              {getStartedText}
               <ArrowRight className='!w-[22px] !h-[22px] font-bold' />
             </Button>
           </div>
@@ -95,9 +101,9 @@ export const MobileGetStartedButton = () => {
         <Button
           onClick={handleGetStarted}
           className='w-full mx-auto rounded-xl py-2 get-started-button'
-          aria-label={navDict.getStarted}
+          aria-label={getStartedText}
         >
-          {navDict.getStarted}
+          {getStartedText}
           <ArrowRight className='!w-[22px] !h-[22px] font-bold' />
         </Button>
       </div>

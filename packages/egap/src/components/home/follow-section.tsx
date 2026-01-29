@@ -8,9 +8,8 @@ import clsx from 'clsx';
 import { ArrowUpRight } from 'lucide-react';
 
 import { SectionMarker } from '@/components/section-marker';
-import { useI18n } from '@/providers/locale-context';
-
 import { GA_EVENT } from '@/lib/constants/ga-event';
+
 import {
   AnimatedDescription,
   AnimatedSectionTitle,
@@ -44,9 +43,15 @@ const socialItems = [
   },
 ];
 
-const FollowSection = () => {
-  const { messages } = useI18n();
-  const dict = messages.homePage.socialMedia;
+interface FollowSectionProps {
+  dict: {
+    name: string;
+    title: string;
+    description: string;
+  };
+}
+
+const FollowSection = ({ dict }: FollowSectionProps) => {
   return (
     <section
       className='follow-section md:px-[120px] pt-16 md:pt-24 pb-16 md:pb-32'

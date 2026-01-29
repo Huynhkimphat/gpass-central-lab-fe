@@ -8,7 +8,6 @@ import clsx from 'clsx';
 import { useDebouncedCallback } from 'use-debounce';
 
 import { StakeholderBenefitSectionItem } from '@/lib/types/stakeholder-benefit.types';
-import { useI18n } from '@/providers/locale-context';
 
 import {
   AnimatedDescription,
@@ -68,10 +67,11 @@ const benefitSectionData = (dict: any): StakeholderBenefitSectionItem => ({
   ],
 });
 
-export const StakeHolderBenefitSection = () => {
-  const { messages } = useI18n();
-  const dict = messages.homePage['stakeholder-benefit'];
+interface StakeHolderBenefitSectionProps {
+  dict: any;
+}
 
+export const StakeHolderBenefitSection = ({ dict }: StakeHolderBenefitSectionProps) => {
   const item = benefitSectionData(dict);
 
   return (

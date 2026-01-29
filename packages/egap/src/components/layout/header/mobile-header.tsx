@@ -15,7 +15,6 @@ import { appConfigs } from '../../../lib/configs/app-config';
 import { GA_EVENT } from '../../../lib/constants/ga-event';
 import { Locale } from '../../../lib/i18n';
 import { cn } from '../../../lib/utils/tw';
-import { useI18n } from '../../../providers/locale-context';
 import {
   MotionDiv,
   MotionNav,
@@ -23,9 +22,17 @@ import {
 } from '../../motion/dynamic-motion';
 import { MIN_TOP_PX, localeItems, navigationItems } from './config';
 
-export const MobileHeader: FC = () => {
-  const { messages, locale, changeLocale } = useI18n();
-  const navDict = messages.navigation;
+interface MobileHeaderProps {
+  navDict: Record<string, string>;
+  locale: Locale;
+  onChangeLocale: (locale: Locale) => Promise<void>;
+}
+
+export const MobileHeader: FC<MobileHeaderProps> = ({
+  navDict,
+  locale,
+  onChangeLocale,
+}) => {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +50,7 @@ export const MobileHeader: FC = () => {
   const isHomePage = pathname === '/';
 
   const handleChangeLocale = async (locale: string) => {
-    await changeLocale(locale as Locale);
+    await onChangeLocale(locale as Locale);
 
     startTransition(() => {
       sendGTMEvent({
