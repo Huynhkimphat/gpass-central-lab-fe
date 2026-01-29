@@ -1,4 +1,4 @@
-import { NotFound } from '@/app/(main)/egap/_components/not-found';
+import { NotFound } from '@/components/not-found';
 
 export default async function Page() {
   return (

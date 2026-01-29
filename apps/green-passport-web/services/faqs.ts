@@ -23,9 +23,9 @@ export type GetFaqsParams = {
 // Load FAQ JSON file for specific locale
 async function loadFaqsFromFile(locale: string): Promise<FAQ[]> {
   try {
-    const faqs = await import(
-      `../app/(main)/egap/_libs/contents/faqs/${locale}.json`
-    ).then((module) => module.default);
+    const faqs = await import(`@/lib/contents/faqs/${locale}.json`).then(
+      (module) => module.default
+    );
     return faqs;
   } catch (error) {
     if (process.env.NODE_ENV === 'development') {

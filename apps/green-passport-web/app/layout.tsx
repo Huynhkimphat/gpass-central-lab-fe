@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
-import { ThemeProvider } from '@/app/(main)/egap/_components/theme-provider';
 import { SharedHeader } from '@/components/shared-header';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
@@ -33,17 +32,10 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
         <Suspense fallback={<>Loading...</>}>
           <ConfigWrapper>
             <LocaleWrapper>
-              <ThemeProvider
-                attribute='class'
-                defaultTheme='system'
-                enableSystem
-                disableTransitionOnChange
-              >
-                <div className='flex min-h-screen flex-col'>
-                  <SharedHeader />
-                  <main className='flex-1 bg-gray-50'>{children}</main>
-                </div>
-              </ThemeProvider>
+              <div className='flex min-h-screen flex-col'>
+                <SharedHeader />
+                <main className='flex-1 bg-gray-50'>{children}</main>
+              </div>
             </LocaleWrapper>
           </ConfigWrapper>
         </Suspense>
