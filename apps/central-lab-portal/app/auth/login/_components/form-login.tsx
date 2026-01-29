@@ -1,42 +1,43 @@
 'use client';
 
+import { Route } from 'next';
+import Form from 'next/form';
 import Image from 'next/image';
 import { useActionState } from 'react';
 
-import { LoginState, loginAction } from '@/app/actions/login';
+import { loginAction } from '@/app/actions/login';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useAuthTransition } from '@/providers/auth-transition-context';
 import { useTranslation } from '@/providers/locale-context';
+
+import { LoginState } from '../_lib/type';
 
 export default function FormLogin() {
   const { t } = useTranslation();
-  const { startAuthTransition, isPending: isAuthPending } = useAuthTransition();
+  const [state, formAction, isPending] = useActionState<LoginState | null, FormData>(
+    loginAction,
+    null
+  );
 
-  const [state, formAction, isActionPending] = useActionState<
-    LoginState | null,
-    FormData
-  >(loginAction, null);
-
-  const isPending = isActionPending || isAuthPending;
+  const fieldErrors = state?.fieldErrors;
 
   return (
     <div className='flex min-h-screen'>
       {/* Left side - Background image (3/10) */}
-      <div className='hidden lg:flex lg:w-4/10 relative'>
+      <div className='hidden lg:flex lg:w-5/10 relative'>
         <Image
           src='/central-lab/login_background.png'
           alt='Login background'
           fill
           className='object-cover object-bottom'
-          preload
+          priority
         />
       </div>
 
       {/* Right side - Login form (7/10) */}
-      <div className='w-full lg:w-6/10 flex flex-col items-center justify-center bg-white dark:bg-gray-900 p-8 lg:p-16'>
+      <div className='w-full lg:w-5/10 flex flex-col items-center justify-center bg-white dark:bg-gray-900 p-8 lg:p-16'>
         {/* Form centered */}
         <div className='w-full max-w-md'>
           <div className='flex items-center gap-4 mb-1'>
@@ -54,15 +55,8 @@ export default function FormLogin() {
           </div>
           <div className='mb-8' />
 
-          <form
-            action={(formData) => {
-              startAuthTransition(async () => {
-                formAction(formData);
-              }, '');
-            }}
-            className='space-y-4'
-          >
-            {state?.error && !state?.fieldErrors && (
+          <Form action={formAction} className='space-y-4'>
+            {state?.error && !fieldErrors && (
               <Alert variant='destructive'>
                 <AlertDescription>{state.error}</AlertDescription>
               </Alert>
@@ -78,10 +72,10 @@ export default function FormLogin() {
                 disabled={isPending}
                 defaultValue='admin-user@example.com'
                 required
-                className={state?.fieldErrors?.email ? 'border-red-500' : ''}
+                className={fieldErrors?.email ? 'border-red-500' : ''}
               />
-              {state?.fieldErrors?.email && (
-                <p className='text-sm text-red-500'>{state.fieldErrors.email[0]}</p>
+              {fieldErrors?.email && (
+                <p className='text-sm text-red-500'>{fieldErrors.email[0]}</p>
               )}
             </div>
 
@@ -95,10 +89,10 @@ export default function FormLogin() {
                 disabled={isPending}
                 defaultValue='password'
                 required
-                className={state?.fieldErrors?.password ? 'border-red-500' : ''}
+                className={fieldErrors?.password ? 'border-red-500' : ''}
               />
-              {state?.fieldErrors?.password && (
-                <p className='text-sm text-red-500'>{state.fieldErrors.password[0]}</p>
+              {fieldErrors?.password && (
+                <p className='text-sm text-red-500'>{fieldErrors.password[0]}</p>
               )}
             </div>
 
@@ -110,7 +104,7 @@ export default function FormLogin() {
             >
               {isPending ? t('login.signing-in') : t('login.sign-in-button')}
             </Button>
-          </form>
+          </Form>
         </div>
       </div>
     </div>

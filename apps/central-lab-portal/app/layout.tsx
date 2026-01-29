@@ -2,10 +2,8 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 
-import { RedirectPage } from '@/components/redirect-page';
 import { ThemeProvider } from '@/components/theme-provider';
 import { preloadedDictionaries } from '@/lib/i18n-dictionaries';
-import { AuthTransitionProvider } from '@/providers/auth-transition-context';
 import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
 
@@ -41,7 +39,7 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
           <Suspense fallback={null}>
             <ConfigWrapper>
               <LocaleWrapper dictionaries={preloadedDictionaries}>
-                <AuthTransitionProvider>{children}</AuthTransitionProvider>
+                {children}
               </LocaleWrapper>
             </ConfigWrapper>
           </Suspense>

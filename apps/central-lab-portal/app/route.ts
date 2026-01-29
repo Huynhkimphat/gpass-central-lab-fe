@@ -7,7 +7,7 @@ export async function GET() {
   const user = await getCurrentUserOrNull();
 
   if (!user) {
-    redirect(`/central-lab/login` as Route);
+    redirect(`/central-lab/auth/login` as Route);
   }
   redirect(`/central-lab/application` as Route);
 }

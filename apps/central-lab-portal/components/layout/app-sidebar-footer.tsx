@@ -2,6 +2,7 @@
 
 import { type Route } from 'next';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 
 import {
@@ -42,7 +43,6 @@ import {
 import { setLocale } from '@/lib/cookies';
 import { type Locale, i18n, localeConfig } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
-import { useAuthTransition } from '@/providers/auth-transition-context';
 import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
 
@@ -54,22 +54,19 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   const { state } = useSidebar();
   const { locale } = useTranslation();
   const { setTheme, resolvedTheme, theme } = useTheme();
+  const router = useRouter();
+
   const [isPending, startTransition] = useTransition();
-  const { startAuthTransition } = useAuthTransition();
   const isCollapsed = state === 'collapsed';
 
-  const handleLogout = () => {
-    startAuthTransition(async () => {
-      await logout();
-    }, 'Logging out');
+  const handleLogout = async () => {
+    await logout();
   };
 
   const handleLocaleChange = (newLocale: Locale) => {
     startTransition(async () => {
       await setLocale(newLocale);
-      startTransition(() => {
-        window.location.reload();
-      });
+      router.refresh();
     });
   };
 
