@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@dt/base-ui/components/skeleton';
 
 import { CommentsSkeleton } from './comment/comments-skeleton';
 import { PostSkeleton } from './post/post-skeleton';

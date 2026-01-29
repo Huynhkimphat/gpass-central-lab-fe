@@ -251,8 +251,8 @@
     "description": "Terms of Service for using GPass Platform"
   },
   "notfound": {
-    "title": "Page Not Found",
-    "description": "We can't find the page you're looking for. It might be deleted, renamed, or never existed.",
+    "title": "Post Not Found",
+    "description": "We can't find the post you're looking for. It might be deleted, renamed, or never existed.",
     "backToHome": "Back to Homepage"
   },
   "error": {

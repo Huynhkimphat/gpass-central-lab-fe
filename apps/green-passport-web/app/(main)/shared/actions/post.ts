@@ -2,9 +2,10 @@
 
 import { cacheLife, revalidateTag } from 'next/cache';
 
-import { Post } from '@/lib/types/post';
 import { apiCommunity } from '@/lib/utils/api.config';
 import { fetchApi } from '@/lib/utils/fetch-api';
+
+import { Post } from '../_lib/type';
 
 export async function getPostContentById(id: string) {
   return getPostContentByIdCached(id);

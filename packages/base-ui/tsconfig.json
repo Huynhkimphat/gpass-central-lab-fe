@@ -1,0 +1,16 @@
+{
+  "extends": "@dt/typescript-config/react-library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "outDir": "dist"
+  },
+  "include": [
+    "src",
+    "../mui-ui/src/components/toaster.tsx",
+    "../mui-ui/src/components/use-toast.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

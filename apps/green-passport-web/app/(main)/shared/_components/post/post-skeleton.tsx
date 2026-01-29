@@ -1,4 +1,5 @@
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@dt/base-ui/components/skeleton';
+
 import { cn } from '@/lib/utils/tw';
 
 interface PostSkeletonProps {

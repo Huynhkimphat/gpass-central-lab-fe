@@ -1,11 +1,10 @@
 'use client';
 
+import { Toaster } from '@dt/base-ui/components/sonner';
 import {
   ThemeProvider as NextThemesProvider,
   type ThemeProviderProps,
 } from 'next-themes';
-
-import { Toaster } from './ui/sonner';
 
 export function ThemeProvider({
   children,

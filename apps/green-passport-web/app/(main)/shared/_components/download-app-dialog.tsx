@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
+import { DialogPrimitive } from '@dt/base-ui/components/dialog';
 import { X } from 'lucide-react';
 
 import { cn } from '@/lib/utils/tw';
