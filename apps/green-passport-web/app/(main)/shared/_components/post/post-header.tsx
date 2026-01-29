@@ -2,9 +2,9 @@
 
 import Image from 'next/image';
 
+import { Button } from '@dt/base-ui/components/button';
 import { MoreHorizontal } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
 import { Post } from '@/lib/types/post';
 import { formatTimestamp } from '@/lib/utils/time';
 import { getUserDisplayName } from '@/lib/utils/user';

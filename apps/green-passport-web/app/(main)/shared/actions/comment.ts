@@ -2,9 +2,10 @@
 
 import { cacheLife, revalidateTag } from 'next/cache';
 
-import { Comment } from '@/lib/types/comment';
 import { apiCommunity } from '@/lib/utils/api.config';
 import { fetchApi } from '@/lib/utils/fetch-api';
+
+import { Comment } from '../_lib/type';
 
 export async function getCommentsByPostId(postId: string) {
   return getCommentsByPostIdCached(postId);
