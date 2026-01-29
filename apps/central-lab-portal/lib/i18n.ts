@@ -1,4 +1,6 @@
 import { cache } from 'react';
+import {getLocale} from "@/lib/cookies";
+import {getDictionary} from "@/lib/i18n-dictionaries";
 
 // ============================================================================
 // Configuration
@@ -36,14 +38,13 @@ export {
 // Dynamic Dictionary Loading (Deprecated - kept for backward compatibility)
 // ============================================================================
 
+/**
+ * @deprecated Use getDictionary() from i18n-dictionaries.ts for cacheable operations
+ */
 const dictionaries = {
   en: () => import('../messages/en.json').then((m) => m.default),
   th: () => import('../messages/th.json').then((m) => m.default),
 };
-
-/**
- * @deprecated Use getDictionary() from i18n-dictionaries.ts for cacheable operations
- */
 export const getDictionaryAsync = cache(async (locale: Locale) => {
   try {
     return await dictionaries[locale]();
@@ -51,6 +52,20 @@ export const getDictionaryAsync = cache(async (locale: Locale) => {
     return await dictionaries.th();
   }
 });
+
+
+export const serverTranslation = cache(async () => {
+  const locale = await getLocale();
+  const messages = getDictionary(locale);
+
+  return {
+    locale,
+    messages,
+    t: createT(messages),
+  };
+});
+
+
 
 // ============================================================================
 // Translation Function

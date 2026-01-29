@@ -1,8 +1,6 @@
 'use client';
 
-import { Route } from 'next';
 import Form from 'next/form';
-import Image from 'next/image';
 import { useActionState } from 'react';
 
 import { loginAction } from '@/app/actions/login';
@@ -24,89 +22,50 @@ export default function FormLogin() {
   const fieldErrors = state?.fieldErrors;
 
   return (
-    <div className='flex min-h-screen'>
-      {/* Left side - Background image (3/10) */}
-      <div className='hidden lg:flex lg:w-5/10 relative'>
-        <Image
-          src='/central-lab/login_background.png'
-          alt='Login background'
-          fill
-          className='object-cover object-bottom'
-          priority
+    <Form action={formAction} className='space-y-4'>
+      {state?.error && !fieldErrors && (
+        <Alert variant='destructive'>
+          <AlertDescription>{state.error}</AlertDescription>
+        </Alert>
+      )}
+
+      <div className='space-y-2'>
+        <Label htmlFor='email'>{t('login.email-label')}</Label>
+        <Input
+          id='email'
+          name='email'
+          type='email'
+          placeholder={t('login.username-placeholder')}
+          disabled={isPending}
+          defaultValue='admin-user@example.com'
+          required
+          className={fieldErrors?.email ? 'border-red-500' : ''}
         />
+        {fieldErrors?.email && (
+          <p className='text-sm text-red-500'>{fieldErrors.email[0]}</p>
+        )}
       </div>
 
-      {/* Right side - Login form (7/10) */}
-      <div className='w-full lg:w-5/10 flex flex-col items-center justify-center bg-white dark:bg-gray-900 p-8 lg:p-16'>
-        {/* Form centered */}
-        <div className='w-full max-w-md'>
-          <div className='flex items-center gap-4 mb-1'>
-            <Image
-              src='/central-lab/central-lab-logo.png'
-              alt='Central Lab logo'
-              width={80}
-              height={80}
-              preload
-            />
-            <div>
-              <h1 className='text-2xl font-bold'>{t('login.title')}</h1>
-              <p className='text-muted-foreground mt-1'>{t('login.description')}</p>
-            </div>
-          </div>
-          <div className='mb-8' />
-
-          <Form action={formAction} className='space-y-4'>
-            {state?.error && !fieldErrors && (
-              <Alert variant='destructive'>
-                <AlertDescription>{state.error}</AlertDescription>
-              </Alert>
-            )}
-
-            <div className='space-y-2'>
-              <Label htmlFor='email'>{t('login.email-label')}</Label>
-              <Input
-                id='email'
-                name='email'
-                type='email'
-                placeholder={t('login.username-placeholder')}
-                disabled={isPending}
-                defaultValue='admin-user@example.com'
-                required
-                className={fieldErrors?.email ? 'border-red-500' : ''}
-              />
-              {fieldErrors?.email && (
-                <p className='text-sm text-red-500'>{fieldErrors.email[0]}</p>
-              )}
-            </div>
-
-            <div className='space-y-2'>
-              <Label htmlFor='password'>{t('login.password-label')}</Label>
-              <Input
-                id='password'
-                name='password'
-                type='password'
-                placeholder={t('login.password-placeholder')}
-                disabled={isPending}
-                defaultValue='password'
-                required
-                className={fieldErrors?.password ? 'border-red-500' : ''}
-              />
-              {fieldErrors?.password && (
-                <p className='text-sm text-red-500'>{fieldErrors.password[0]}</p>
-              )}
-            </div>
-
-            <Button
-              type='submit'
-              size='lg'
-              className='w-full h-[48px]'
-              disabled={isPending}
-            >
-              {isPending ? t('login.signing-in') : t('login.sign-in-button')}
-            </Button>
-          </Form>
-        </div>
+      <div className='space-y-2'>
+        <Label htmlFor='password'>{t('login.password-label')}</Label>
+        <Input
+          id='password'
+          name='password'
+          type='password'
+          placeholder={t('login.password-placeholder')}
+          disabled={isPending}
+          defaultValue='password'
+          required
+          className={fieldErrors?.password ? 'border-red-500' : ''}
+        />
+        {fieldErrors?.password && (
+          <p className='text-sm text-red-500'>{fieldErrors.password[0]}</p>
+        )}
       </div>
-    </div>
+
+      <Button type='submit' size='lg' className='w-full h-[48px]' disabled={isPending}>
+        {isPending ? t('login.signing-in') : t('login.sign-in-button')}
+      </Button>
+    </Form>
   );
 }

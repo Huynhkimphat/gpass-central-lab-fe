@@ -2,11 +2,7 @@
 
 import { cookies } from 'next/headers';
 
-import {
-  HEADER_ACCESS_TOKEN,
-  PROFILE_ID_COOKIE_NAME,
-  TOKEN_COOKIE_NAME,
-} from './constants';
+import { HEADER_ACCESS_TOKEN, TOKEN_COOKIE_NAME } from './constants';
 
 /**
  * Get authentication token from cookie
@@ -33,7 +29,7 @@ export const getHeaderAccessToken = async function () {
 export async function clearAuthCookies() {
   const cookieStore = await cookies();
 
-  const cookiesToClear = [TOKEN_COOKIE_NAME, PROFILE_ID_COOKIE_NAME, HEADER_ACCESS_TOKEN];
+  const cookiesToClear = [TOKEN_COOKIE_NAME, HEADER_ACCESS_TOKEN, 'sidebar'];
 
   cookiesToClear.forEach((cookieName) => {
     if (cookieStore.has(cookieName)) {
