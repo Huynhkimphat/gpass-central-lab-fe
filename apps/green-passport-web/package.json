@@ -10,7 +10,6 @@
     "start": "next start",
     "lint": "eslint .",
     "dev:https": "next dev --experimental-https",
-    "prepare": "husky",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint:staged": "lint-staged",
