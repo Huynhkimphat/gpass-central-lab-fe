@@ -1,5 +1,6 @@
 'use server';
 
+import { Route } from 'next';
 import { revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
@@ -10,16 +11,15 @@ import { User } from '@/types/user';
 import { fetchMe, getDummyUser } from '@/utils/api.server';
 
 /**
- * Clear auth cookies and redirect to login
+ * Clear auth cookies and return redirect path
  */
-export const logout = async function () {
+export const logout = async function (): Promise<{ redirectTo: Route }> {
   await clearAuthCookies();
-
-  await new Promise((resolve) => setTimeout(resolve, 500));
 
   // Revalidate user cache
   revalidateTag('user-me', { expire: 0 });
-  redirect('/login');
+
+  redirect('/auth/callback?action=logout');
 };
 
 /**

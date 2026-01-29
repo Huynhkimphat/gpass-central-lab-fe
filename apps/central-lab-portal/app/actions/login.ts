@@ -3,23 +3,10 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { z } from 'zod';
-
 import { TOKEN_COOKIE_NAME } from '@/lib/constants';
 
-const loginSchema = z.object({
-  email: z.string().trim().email('Invalid email address'),
-  password: z.string().trim().min(1, 'Password is required'),
-});
-
-export type LoginState = {
-  success?: boolean;
-  error?: string;
-  fieldErrors?: {
-    email?: string[];
-    password?: string[];
-  };
-};
+import { loginSchema } from '../auth/login/_lib/schema';
+import { LoginState } from '../auth/login/_lib/type';
 
 export async function loginAction(
   _prevState: LoginState | null,
@@ -53,8 +40,7 @@ export async function loginAction(
         path: '/',
       });
 
-      // Redirect to central-lab home page
-      redirect('/application');
+      redirect('/auth/callback?action=login');
     }
     // END dummy
 

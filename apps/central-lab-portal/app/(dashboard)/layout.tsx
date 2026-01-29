@@ -14,7 +14,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
   const user = await getCurrentUserOrNull();
 
   if (!user) {
-    redirect(`/login` as Route);
+    redirect(`/auth/login` as Route);
   }
 
   return (
