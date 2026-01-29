@@ -1,7 +1,7 @@
+import { BackToTop } from '@/app/(main)/egap/_components/policy/BackToTop';
+import BannerSection from '@/app/(main)/egap/_components/policy/BannerSection';
+import { PDPANotifier } from '@/app/(main)/egap/_components/policy/PDPANotifier';
 import { LayoutWrapper } from '@/components/layout/layout-wrapper';
-import { BackToTop } from '@/components/policy/BackToTop';
-import BannerSection from '@/components/policy/BannerSection';
-import { PDPANotifier } from '@/components/policy/PDPANotifier';
 import { getHtmlContent } from '@/lib/html-loader';
 import { Locale } from '@/lib/i18n';
 import { serverTranslation } from '@/lib/i18n.server';

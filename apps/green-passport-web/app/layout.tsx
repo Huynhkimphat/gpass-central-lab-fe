@@ -1,63 +1,52 @@
-import type { Metadata, Viewport } from 'next';
-import { Kanit, Poppins } from 'next/font/google';
+import type { Metadata } from 'next';
+import { Poppins } from 'next/font/google';
+import { Suspense } from 'react';
 
-import { keywords } from '@/lib/configs/keywords';
-import { defaultLocale } from '@/lib/i18n';
-import { getConsentSettings, getLocaleCookie } from '@/lib/utils/cookie';
-import AppWrapper from '@/providers/app-wrapper';
+import { ThemeProvider } from '@/app/(main)/egap/_components/theme-provider';
+import { SharedHeader } from '@/components/shared-header';
+import ConfigWrapper from '@/providers/config-wrapper';
+import LocaleWrapper from '@/providers/locale-wrapper';
 
 import './globals.css';
-import GTMScript from './gtm';
-
-const kanit = Kanit({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  display: 'swap',
-  variable: '--font-kanit',
-});
 
 const poppins = Poppins({
+  weight: ['300', '400', '500', '700'],
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
   display: 'swap',
   variable: '--font-poppins',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_DEPLOYMENT_ENV === 'development'
-      ? 'http://localhost:5000'
-      : 'https://gpass.bks.com'
-  ),
-  title: 'G-PASS - ระบบ Digital GAP ใช้งานง่าย สะดวก ด้วยเทคโนโลยี',
-  description:
-    'G-PASS ทำให้การรับรอง GAP เป็นเรื่องง่าย ใช้งานสะดวก บันทึกข้อมูลสวนด้วย AI พร้อมยืนยันคุณภาพที่ตรวจสอบได้และเชื่อถือได้ในตลาด',
-  alternates: {
-    canonical: 'https://gpass.bks.com',
-  },
-  keywords: keywords,
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
+  title: 'Central Lab Portal',
+  description: 'Central Laboratory Portal for Quality Control',
 };
 
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-};
+interface LayoutProps {
+  children: React.ReactNode;
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const localePromise = getLocaleCookie();
-  const consentPromise = getConsentSettings();
-
+export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
-    <html lang={defaultLocale}>
-      <body className={`${kanit.variable} ${poppins.variable} antialiased gpass`}>
-        {/* Google Tag Manager (noscript) */}
-        <GTMScript />
-        {/* End Google Tag Manager (noscript) */}
-
-        <AppWrapper localePromise={localePromise} consentPromise={consentPromise}>
-          {children}
-        </AppWrapper>
+    <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
+      <body className='antialiased'>
+        <Suspense fallback={<>Loading...</>}>
+          <ConfigWrapper>
+            <LocaleWrapper>
+              <ThemeProvider
+                attribute='class'
+                defaultTheme='system'
+                enableSystem
+                disableTransitionOnChange
+              >
+                <div className='flex min-h-screen flex-col'>
+                  <SharedHeader />
+                  <main className='flex-1 bg-gray-50'>{children}</main>
+                </div>
+              </ThemeProvider>
+            </LocaleWrapper>
+          </ConfigWrapper>
+        </Suspense>
       </body>
     </html>
   );

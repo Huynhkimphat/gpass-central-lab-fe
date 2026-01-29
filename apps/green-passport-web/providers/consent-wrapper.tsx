@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 
-import CookiePrompt from '@/components/layout/cookie-prompt';
+import CookiePrompt from '@/app/(main)/egap/_components/layout/cookie-prompt';
 
 export default function ConsentWrapper({
   initialConsent,

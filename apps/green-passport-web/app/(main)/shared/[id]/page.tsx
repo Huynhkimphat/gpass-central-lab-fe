@@ -2,8 +2,6 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import { isMobileDevice } from '@/lib/device-detection';
-import { Comment } from '@/lib/types/comment';
-import { Post as PostType } from '@/lib/types/post';
 
 import { AppPromotion } from '../_components/app-promotion';
 import { CommentsSkeleton } from '../_components/comment/comments-skeleton';
@@ -11,6 +9,7 @@ import { Comments } from '../_components/comments';
 import { DownloadAppDialogProvider } from '../_components/download-app-dialog-provider';
 import { PostFooter } from '../_components/post/post-footer';
 import { Post } from '../_components/post/post-layout';
+import { Comment, Post as PostType } from '../_lib/type';
 import { getCommentsByPostId } from '../actions/comment';
 import { getPostContentById } from '../actions/post';
 

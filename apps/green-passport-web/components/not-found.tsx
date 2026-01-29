@@ -3,8 +3,9 @@ import Link from 'next/link';
 
 import { Button } from '@dt/base-ui/components/button';
 
-import { Description, Title } from '@/components/typography';
 import { serverTranslation } from '@/lib/i18n.server';
+
+import { Description, Title } from './typography';
 
 export const NotFound = async () => {
   const { messages } = await serverTranslation();
