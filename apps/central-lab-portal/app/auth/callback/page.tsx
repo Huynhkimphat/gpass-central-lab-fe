@@ -12,13 +12,15 @@ export default async function AuthCallbackPage({
   let message = 'Redirecting...';
   let redirectTo: Route = '/';
 
-  if (isSuperAdmin && actionName === 'login') {
+  if (actionName === 'login' && isSuperAdmin) {
     redirectTo = '/overview';
   }
 
   if (actionName === 'login' && !isSuperAdmin) {
     redirectTo = '/application';
-  } else if (actionName === 'logout') {
+  }
+
+  if (actionName === 'logout') {
     message = 'Logging out...';
     redirectTo = '/auth/login';
   }
