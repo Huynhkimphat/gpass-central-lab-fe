@@ -4,6 +4,7 @@ import Image from 'next/image';
 
 import { Button } from '@dt/base-ui/components/button';
 import { Carousel, CarouselContent, CarouselItem } from '@dt/base-ui/components/carousel';
+import { Play } from 'lucide-react';
 
 import { cn } from '@/lib/utils/tw';
 
@@ -41,29 +42,41 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                 key={item.id}
                 onClick={openDialog}
                 className={cn(
-                  'relative overflow-hidden rounded-lg transition-opacity hover:opacity-90',
+                  'relative overflow-hidden rounded-lg transition-opacity hover:opacity-90 p-0 h-auto aspect-[4/3]',
                   mediaCount === 1 && 'w-full',
                   mediaCount === 2 && 'w-[calc(50%-0.25rem)]',
                   mediaCount >= 3 && 'w-[calc(33.333%-0.375rem)]'
                 )}
               >
                 {isVideo(item) ? (
-                  <video
-                    src={mediaUrl}
-                    className='h-auto w-full object-cover'
-                    preload='metadata'
-                    playsInline
-                    muted
-                  >
-                    <source src={mediaUrl} type={item.mimeType} />
-                  </video>
+                  <>
+                    <video
+                      src={`${mediaUrl}#t=0.01`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                        borderRadius: '8px',
+                      }}
+                      playsInline
+                      muted
+                    >
+                      <source src={mediaUrl} type={item.mimeType} />
+                    </video>
+                    <div className='absolute inset-0 flex items-center justify-center bg-black/20 rounded-lg'>
+                      <div className='w-12 h-12 rounded-full bg-white/90 flex items-center justify-center'>
+                        <Play className='w-6 h-6 text-gray-900 fill-gray-900' />
+                      </div>
+                    </div>
+                  </>
                 ) : isImage(item) ? (
                   <Image
                     src={mediaUrl}
                     alt={item.name || `Media ${media.indexOf(item) + 1}`}
                     width={400}
                     height={300}
-                    className='h-auto w-full object-cover'
+                    className='h-full w-full object-cover'
                   />
                 ) : null}
               </Button>
@@ -87,28 +100,40 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                   key={item.id}
                   onClick={openDialog}
                   className={cn(
-                    'relative overflow-hidden rounded-lg transition-opacity hover:opacity-90',
+                    'relative overflow-hidden rounded-lg transition-opacity hover:opacity-90 p-0 h-auto aspect-[4/3]',
                     mediaCount === 1 && 'w-full',
                     mediaCount === 2 && 'w-[calc(50%-0.25rem)]'
                   )}
                 >
                   {isVideo(item) ? (
-                    <video
-                      src={mediaUrl}
-                      className='h-auto w-full object-cover'
-                      preload='metadata'
-                      playsInline
-                      muted
-                    >
-                      <source src={mediaUrl} type={item.mimeType} />
-                    </video>
+                    <>
+                      <video
+                        src={`${mediaUrl}#t=0.01`}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          display: 'block',
+                          borderRadius: '8px',
+                        }}
+                        playsInline
+                        muted
+                      >
+                        <source src={mediaUrl} type={item.mimeType} />
+                      </video>
+                      <div className='absolute inset-0 flex items-center justify-center bg-black/20 rounded-lg'>
+                        <div className='w-12 h-12 rounded-full bg-white/90 flex items-center justify-center'>
+                          <Play className='w-6 h-6 text-gray-900 fill-gray-900' />
+                        </div>
+                      </div>
+                    </>
                   ) : isImage(item) ? (
                     <Image
                       src={mediaUrl}
                       alt={item.name || `Media ${media.indexOf(item) + 1}`}
                       width={400}
                       height={300}
-                      className='h-auto w-full object-cover'
+                      className='h-full w-full object-cover'
                     />
                   ) : null}
                 </Button>
@@ -135,25 +160,38 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                   <CarouselItem key={item.id} className='basis-[40%] pl-2'>
                     <Button
                       onClick={openDialog}
-                      className='relative overflow-hidden rounded-lg transition-opacity hover:opacity-90 w-full'
+                      className='relative overflow-hidden rounded-lg transition-opacity hover:opacity-90 w-full p-0 aspect-[4/3]'
+                      style={{ minHeight: '200px' }}
                     >
                       {isVideo(item) ? (
-                        <video
-                          src={mediaUrl}
-                          className='h-auto w-full object-cover'
-                          preload='metadata'
-                          playsInline
-                          muted
-                        >
-                          <source src={mediaUrl} type={item.mimeType} />
-                        </video>
+                        <>
+                          <video
+                            src={`${mediaUrl}#t=0.01`}
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                              display: 'block',
+                              borderRadius: '8px',
+                            }}
+                            playsInline
+                            muted
+                          >
+                            <source src={mediaUrl} type={item.mimeType} />
+                          </video>
+                          <div className='absolute inset-0 flex items-center justify-center bg-black/20 rounded-lg'>
+                            <div className='w-12 h-12 rounded-full bg-white/90 flex items-center justify-center'>
+                              <Play className='w-6 h-6 text-gray-900 fill-gray-900' />
+                            </div>
+                          </div>
+                        </>
                       ) : isImage(item) ? (
                         <Image
                           src={mediaUrl}
                           alt={item.name || `Media ${media.indexOf(item) + 1}`}
                           width={400}
                           height={300}
-                          className='h-auto w-full object-cover'
+                          className='h-full w-full object-cover'
                         />
                       ) : null}
                     </Button>

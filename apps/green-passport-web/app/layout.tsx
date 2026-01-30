@@ -17,8 +17,8 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
-  title: 'Central Lab Portal',
-  description: 'Central Laboratory Portal for Quality Control',
+  title: 'Green Passport Shared Post',
+  description: 'Green Passport Shared Post',
 };
 
 interface LayoutProps {

@@ -3,7 +3,7 @@ import path from 'node:path';
 // https://nextjs.org/docs/app/guides/content-security-policy#without-nonces
 const cspHeader = `
     default-src 'self';
-    media-src 'self' https://directus-egap-asset.e-trace.bks.com;
+    media-src 'self' https://community-cdn.dt-staging.bks.com https://community-cdn.dt-dev.vnsilicon.cloud ;
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
     img-src 'self' blob: data: https://lh3.googleusercontent.com;
@@ -32,6 +32,16 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'directus-egap-asset.dt-dev.vnsilicon.cloud',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'community-cdn.dt-dev.vnsilicon.cloud',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'community-cdn.dt-staging.vnsilicon.cloud',
         pathname: '/**',
       },
       {
