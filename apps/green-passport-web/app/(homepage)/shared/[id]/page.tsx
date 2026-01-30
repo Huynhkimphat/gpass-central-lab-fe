@@ -19,23 +19,6 @@ interface SharedPageProps {
   }>;
 }
 
-async function CommentsContent({
-  commentsPromise,
-}: {
-  commentsPromise: Promise<Comment[]>;
-}) {
-  let comments: Comment[];
-
-  try {
-    comments = await commentsPromise;
-  } catch (error) {
-    console.error('Error fetching comments:', error);
-    comments = [];
-  }
-
-  return <Comments comments={comments} />;
-}
-
 export default async function SharedPage({ params }: SharedPageProps) {
   const paramsPromise = params;
   const isMobilePromise = isMobileDevice();
@@ -72,7 +55,7 @@ export default async function SharedPage({ params }: SharedPageProps) {
                 <Post post={post} />
 
                 <Suspense fallback={<CommentsSkeleton />}>
-                  <CommentsContent commentsPromise={commentsPromise} />
+                  <Comments commentsPromise={commentsPromise} />
                 </Suspense>
               </div>
               <PostFooter />

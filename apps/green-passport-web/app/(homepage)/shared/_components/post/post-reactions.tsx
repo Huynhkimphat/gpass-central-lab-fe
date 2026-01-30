@@ -4,9 +4,9 @@ import Image from 'next/image';
 
 import { Button } from '@dt/base-ui/components/button';
 
-import { Post } from '@/lib/types/post';
 import { formatCount } from '@/lib/utils/number';
 
+import { Post } from '../../_lib/type';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface PostReactionsProps {

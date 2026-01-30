@@ -5,10 +5,11 @@ import Image from 'next/image';
 import { Button } from '@dt/base-ui/components/button';
 import { MoreHorizontal } from 'lucide-react';
 
-import { Post } from '@/lib/types/post';
+import { getMediaUrl } from '@/lib/utils/media';
 import { formatTimestamp } from '@/lib/utils/time';
 import { getUserDisplayName } from '@/lib/utils/user';
 
+import { Post } from '../../_lib/type';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface PostHeaderProps {
@@ -18,7 +19,7 @@ interface PostHeaderProps {
 export function PostHeader({ post }: PostHeaderProps) {
   const { openDialog } = useDownloadAppDialog();
   const displayName = getUserDisplayName(post.user);
-  const avatarUrl = post.user.avatar || '/gpass-footer-logo.png';
+  const avatarUrl = getMediaUrl(post.user.avatar) || '/gpass-footer-logo.png';
   const timestamp = formatTimestamp(post.createdAt);
   const isVerified = post.user.isKol;
 

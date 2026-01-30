@@ -4,10 +4,10 @@ import Image from 'next/image';
 
 import { Button } from '@dt/base-ui/components/button';
 
-import { Comment } from '@/lib/types/comment';
 import { formatCount } from '@/lib/utils/number';
 import { formatTimestamp } from '@/lib/utils/time';
 
+import { Comment } from '../../_lib/type';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface CommentReactionsProps {
