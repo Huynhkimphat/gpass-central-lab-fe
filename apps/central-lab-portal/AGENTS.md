@@ -1,17 +1,32 @@
-# AGENTS.md
+# Agent Instructions
 
-This file provides guidance to AI coding agents (Claude Code, Cursor, Gemini, etc.) when working with code in this repository.
+Rules for contributing to this repository.
 
-## Repository Overview
+## Style Guidelines
 
-A collection of skills for Claude.ai, Cursor and Claude Code for working with our team deployments. Skills are packaged instructions and scripts that extend Claude's capabilities.
+- **No emojis** in any markdown files or code comments
+- Use `Yes/No` in tables instead of checkmarks or emoji
+- Keep examples concise and focused
+- Use `// Bad:` and `// Good:` comments in code examples
+- Follow existing file patterns in `skills/next-best-practices/`
+- With React common follow existing file patterns in `skills/vercel-react-best-practices`
+- With web design follow guidelines in `skills/web-design-guidelines`
 
-## Central Lab Portal Specifics
+## File Structure
 
-The `central-lab-portal` application utilizes specific AI agent skills for various functionalities. These skills are located in the following directories:
+Each skill topic should have:
 
-- **Claude.ai Skills:** `.claude/skills/`
-- **Cursor Skills:** `.cursor/skills/`
-- **Gemini Skills:** `.gemini/skills/`
+- Clear heading with brief description
+- Detection rules or patterns (if applicable)
+- Code examples showing bad vs good patterns
+- Quick reference table at the end
 
-Within these directories, you will find specialized settings and configurations relevant to the `central-lab-portal`. Agents should refer to these skill sets for context and capabilities when working on tasks related to this application.
+## Code Examples
+
+```tsx
+// Bad: description of the problem
+<problematic code>
+
+// Good: description of the solution
+<correct code>
+```
