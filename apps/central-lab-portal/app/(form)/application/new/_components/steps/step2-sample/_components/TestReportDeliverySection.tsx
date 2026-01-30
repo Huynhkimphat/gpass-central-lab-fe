@@ -19,14 +19,14 @@ import { RadioGroupItem } from '@/components/ui/radio-group';
 
 export const TestReportDeliverySection = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const byPost = watch('step3Option.byPost');
+  const byPost = watch('step2Sample.byPost');
 
   return (
     <CollapsibleSection title='Test Report Delivery' defaultOpen>
       <div className='space-y-4'>
         <FormGrid columns={2}>
           <CheckboxGroupController
-            name='step3Option.requiredReportIn'
+            name='step2Sample.requiredReportIn'
             control={control}
             label='Required Report In'
             description='(กรณีรายงานผล 2 ภาษา คิดค่าบริการ 100฿ / ฉลากโภชนาการ 100฿ (ไม่รวม VAT))'
@@ -58,7 +58,7 @@ export const TestReportDeliverySection = () => {
           </CheckboxGroupController>
 
           <RadioGroupController
-            name='step3Option.trInform'
+            name='step2Sample.trInform'
             control={control}
             label='Test Report Inform via'
             required
@@ -76,7 +76,7 @@ export const TestReportDeliverySection = () => {
           </RadioGroupController>
 
           <RadioGroupController
-            name='step3Option.originalTRTransfer'
+            name='step2Sample.originalTRTransfer'
             control={control}
             label='Original TR Transfer'
             required
@@ -88,7 +88,7 @@ export const TestReportDeliverySection = () => {
           </RadioGroupController>
 
           <RadioGroupController
-            name='step3Option.byPost'
+            name='step2Sample.byPost'
             control={control}
             label='By Post'
             required
@@ -107,7 +107,7 @@ export const TestReportDeliverySection = () => {
 
         {byPost === 'other' && (
           <InputController
-            name='step3Option.byPostAddress'
+            name='step2Sample.byPostAddress'
             control={control}
             label='Other Address'
             required

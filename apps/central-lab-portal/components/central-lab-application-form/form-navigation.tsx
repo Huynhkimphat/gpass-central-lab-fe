@@ -14,9 +14,8 @@ interface FormNavigationProps {
 
 const steps = [
   { id: 1, label: 'Lab Test Info' },
-  { id: 2, label: 'Sample' },
-  { id: 3, label: 'Option' },
-  { id: 4, label: 'Summary' },
+  { id: 2, label: 'Option' },
+  { id: 3, label: 'Summary' },
 ];
 
 export const FormNavigation = ({

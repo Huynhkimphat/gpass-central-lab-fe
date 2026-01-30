@@ -6,7 +6,6 @@ import {
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
-  LabService,
   MoreInformation,
   Objective,
   PaymentMethod,
@@ -19,21 +18,19 @@ import {
 
 import { step1LabTestInformationSchema } from '../_components/steps/step1-lab-test-information/schema';
 import { step2SampleSchema } from '../_components/steps/step2-sample/schema';
-import { step3OptionSchema } from '../_components/steps/step3-option/schema';
-import { step4SummaryAndSubmitSchema } from '../_components/steps/step4-summary-and-submit/schema';
+import { step3SummaryAndSubmitSchema } from '../_components/steps/step3-summary-and-submit/schema';
 import { REQUIRED_MESSAGE } from './utils';
 
 export const centralLabApplicationSchema = z
   .object({
     step1LabTestInformation: step1LabTestInformationSchema,
     step2Sample: step2SampleSchema,
-    step3Option: step3OptionSchema,
-    step4SummaryAndSubmit: step4SummaryAndSubmitSchema,
+    step3SummaryAndSubmit: step3SummaryAndSubmitSchema,
   })
   .superRefine((data, ctx) => {
-    const { step1LabTestInformation, step3Option } = data;
+    const { step1LabTestInformation, step2Sample } = data;
 
-    if (step3Option.trInform === TRInformChannel.FAX) {
+    if (step2Sample.trInform === TRInformChannel.FAX) {
       if (
         !step1LabTestInformation.contactPersonFax ||
         step1LabTestInformation.contactPersonFax.trim().length === 0
@@ -46,7 +43,7 @@ export const centralLabApplicationSchema = z
       }
     }
 
-    if (step3Option.trInform === TRInformChannel.LINE) {
+    if (step2Sample.trInform === TRInformChannel.LINE) {
       if (
         !step1LabTestInformation.contactPersonLineId ||
         step1LabTestInformation.contactPersonLineId.trim().length === 0
@@ -59,7 +56,7 @@ export const centralLabApplicationSchema = z
       }
     }
 
-    if (step3Option.trInform === TRInformChannel.EMAIL) {
+    if (step2Sample.trInform === TRInformChannel.EMAIL) {
       if (
         !step1LabTestInformation.contactPersonEmail ||
         step1LabTestInformation.contactPersonEmail.trim().length === 0
@@ -111,22 +108,17 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
         testItem: 'Test Item 1',
       },
     ],
-  },
-  step3Option: {
+    // Fields moved from Step 3
     testMethod: TestMethod.LAB,
     remark: '',
     payment: PaymentMethod.TRANSFER,
-    taxCompanyName: '',
-    taxCompanyAddress: '',
-    taxIdentificationNumber: '',
-    branchName: '',
     requiredReportIn: [ReportLanguage.TH],
     originalTRTransfer: true,
     byPost: ByPostOption.REPORT_ADDRESS,
     byPostAddress: '',
     trInform: TRInformChannel.EMAIL,
   },
-  step4SummaryAndSubmit: {
+  step3SummaryAndSubmit: {
     sendBy: `Mr. Johnathan ${AUTO_FILLED}`,
   },
 };

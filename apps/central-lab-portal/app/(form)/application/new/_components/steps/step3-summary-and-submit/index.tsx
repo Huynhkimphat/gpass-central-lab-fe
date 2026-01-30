@@ -8,18 +8,16 @@ import { InputController } from '@/components/form-controllers';
 
 import { Step1LabTestInformationData } from '../step1-lab-test-information/schema';
 import { Step2SampleData } from '../step2-sample/schema';
-import { Step3OptionData } from '../step3-option/schema';
 import FormPreviewDialog from './form-preview-dialog';
 import { ImportantNotice } from './important-notice';
 import { SummaryStep1 } from './summary-step-1';
 import { SummaryStep2 } from './summary-step-2';
-import { SummaryStep3 } from './summary-step-3';
 
-interface Step4Props {
+interface Step3Props {
   onEditStep?: (step: number) => void;
 }
 
-export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
+export const Step3SummaryAndSubmit = ({ onEditStep }: Step3Props) => {
   const { control } = useFormContext<CentralLabApplicationData>();
 
   // Watch all form data for display
@@ -31,7 +29,7 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
     }
   };
 
-  const { step1LabTestInformation, step2Sample, step3Option } = formData;
+  const { step1LabTestInformation, step2Sample } = formData;
 
   return (
     <StepContainer
@@ -53,14 +51,9 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
           step2Sample={step2Sample as Step2SampleData}
         />
 
-        <SummaryStep3
-          onHandleEdit={onHandleEdit}
-          step3Option={step3Option as Step3OptionData}
-        />
-
         {/* Send By Field */}
         <InputController
-          name='step4SummaryAndSubmit.sendBy'
+          name='step3SummaryAndSubmit.sendBy'
           control={control}
           label='Send By'
           required

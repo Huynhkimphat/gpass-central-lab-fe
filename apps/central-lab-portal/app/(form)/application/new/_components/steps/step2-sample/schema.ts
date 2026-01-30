@@ -2,12 +2,17 @@ import z from 'zod';
 
 import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/_lib/utils';
 import {
+  ByPostOption,
   ContainerAfterTested,
   DeliveryMeans,
   MoreInformation,
   Objective,
+  PaymentMethod,
+  ReportLanguage,
   SampleCondition,
   SampleTemperature,
+  TRInformChannel,
+  TestMethod,
 } from '@/types/central-lab-form';
 
 // Helper to convert Enum to Zod-friendly tuple for z.enum()
@@ -49,6 +54,33 @@ export const step2SampleSchema = z
         })
       )
       .min(1, 'At least one sample is required'),
+
+    // Fields moved from Step 3
+    testMethod: z.enum(TestMethod, {
+      message: REQUIRED_MESSAGE,
+    }),
+    remark: z
+      .string()
+      .trim()
+      .max(1000, 'Remark must be less than 1000 characters')
+      .optional()
+      .or(z.literal('')),
+    payment: z.enum(PaymentMethod, {
+      message: REQUIRED_MESSAGE,
+    }),
+    requiredReportIn: z
+      .array(z.enum(ReportLanguage), {
+        message: REQUIRED_MESSAGE,
+      })
+      .min(1, REQUIRED_MESSAGE),
+    originalTRTransfer: z.boolean(),
+    byPost: z.enum(ByPostOption, {
+      message: REQUIRED_MESSAGE,
+    }),
+    byPostAddress: z.string().trim().optional(),
+    trInform: z.enum(TRInformChannel, {
+      message: REQUIRED_MESSAGE,
+    }),
   })
   .refine(
     (data) => {
@@ -62,6 +94,18 @@ export const step2SampleSchema = z
     {
       message: REQUIRED_MESSAGE,
       path: ['sampleDeliveryMeansOther'],
+    }
+  )
+  .refine(
+    (data) => {
+      if (data.byPost === ByPostOption.OTHER) {
+        return data.byPostAddress && data.byPostAddress.trim().length > 0;
+      }
+      return true;
+    },
+    {
+      message: REQUIRED_MESSAGE,
+      path: ['byPostAddress'],
     }
   );
 

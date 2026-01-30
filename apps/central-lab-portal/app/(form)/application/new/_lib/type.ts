@@ -5,6 +5,7 @@ import type {
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
+  LabService,
   MoreInformation,
   Objective,
   PaymentMethod,
@@ -13,24 +14,15 @@ import type {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
-  LabService,
 } from '../../../../../types/central-lab-form';
 
 export interface Step1LabTestInformation {
+  labService: LabService;
   centralLabBranch: CentralLabBranch;
   companyNameEn: string;
   companyNameTh: string;
   companyAddressEn: string;
   companyAddressTh: string;
-  taxCompanyName: string;
-  taxCompanyAddress: string;
-  taxIdentificationNumber: string;
-  branchName: string;
-  requiredReportIn: ReportLanguage[];
-  originalTRTransfer: boolean;
-  byPost: ByPostOption;
-  byPostAddress: string;
-  trInform: TRInformChannel;
   contactPersonName: string;
   contactPersonPotision: string;
   contactPersonTel: string;
@@ -51,8 +43,7 @@ export interface SampleListItem {
 }
 
 export interface Step2Sample {
-  labService: LabService;
-  objectives: Objective;
+  objectives: Objective[];
   objectivesOther: string;
   moreInformation: MoreInformation;
   standardLimitation: string;
@@ -61,23 +52,25 @@ export interface Step2Sample {
   sampleDeliveryMeans: DeliveryMeans;
   sampleDeliveryMeansOther: string;
   sampleList: SampleListItem[];
-}
-
-export interface Step3Option {
+  // Fields moved from Step 3
   testMethod: TestMethod;
   remark: string;
   payment: PaymentMethod;
+  requiredReportIn: ReportLanguage[];
+  originalTRTransfer: boolean;
+  byPost: ByPostOption;
+  byPostAddress: string;
+  trInform: TRInformChannel;
 }
 
-export interface Step4SummaryAndSubmit {
+export interface Step3SummaryAndSubmit {
   sendBy: string;
 }
 
 export interface ApplicationContent {
   step1LabTestInformation: Step1LabTestInformation;
   step2Sample: Step2Sample;
-  step3Option: Step3Option;
-  step4SummaryAndSubmit: Step4SummaryAndSubmit;
+  step3SummaryAndSubmit: Step3SummaryAndSubmit;
 }
 
 export interface ApplicationDetailResponse {

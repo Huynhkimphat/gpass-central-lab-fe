@@ -10,8 +10,7 @@ import { FormNavigation } from '@/components/central-lab-application-form/form-n
 import { stripAutoFilled, useFormSubmit } from '../_hooks/use-form-submit';
 import { Step1LabTestInformation } from './steps/step1-lab-test-information';
 import { Step2Sample } from './steps/step2-sample';
-import { Step3Option } from './steps/step3-option';
-import { Step4SummaryAndSubmit } from './steps/step4-summary-and-submit';
+import { Step3SummaryAndSubmit } from './steps/step3-summary-and-submit';
 
 const PaymentDialog = dynamic(() =>
   import('./payment-dialog').then((mod) => mod.PaymentDialog)
@@ -84,8 +83,7 @@ export default function FormMain() {
         <CentralLabForm.Content>
           {currentStep === 1 && <Step1LabTestInformation />}
           {currentStep === 2 && <Step2Sample />}
-          {currentStep === 3 && <Step3Option />}
-          {currentStep === 4 && <Step4SummaryAndSubmit onEditStep={goToStep} />}
+          {currentStep === 3 && <Step3SummaryAndSubmit onEditStep={goToStep} />}
         </CentralLabForm.Content>
         <CentralLabForm.Actions />
       </CentralLabForm>
@@ -94,7 +92,7 @@ export default function FormMain() {
         open={isPaymentDialogOpen}
         onOpenChange={setIsPaymentDialogOpen}
         onPaymentSuccess={handlePaymentSuccess}
-        payerName={stripAutoFilled(pendingData?.step4SummaryAndSubmit?.sendBy)}
+        payerName={stripAutoFilled(pendingData?.step3SummaryAndSubmit?.sendBy)}
       />
 
       <TrackingInfoDialog
