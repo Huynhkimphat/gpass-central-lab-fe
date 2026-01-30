@@ -11,8 +11,10 @@ import {
   CustomerRefreshButton,
 } from './_components/customer-filters';
 import { CustomerStats, CustomerStatsSkeleton } from './_components/customer-stats';
-import { CustomerTable } from './_components/customer-table';
-import { getCustomerList } from './_lib/queries';
+import {
+  CustomerTableServer,
+  CustomerTableSkeleton,
+} from './_components/customer-table-server';
 import type { CustomerPageProps } from './_lib/type';
 import { parseSearchParams } from './_lib/utils';
 
@@ -24,9 +26,6 @@ export const metadata = {
 export default async function CustomersPage({ searchParams }: CustomerPageProps) {
   const params = await searchParams;
   const query = parseSearchParams(params);
-
-  // Fetch customer data
-  const customerData = await getCustomerList(query);
 
   return (
     <div className='flex flex-col h-full gap-6'>
@@ -47,7 +46,6 @@ export default async function CustomersPage({ searchParams }: CustomerPageProps)
         </div>
       </div>
 
-      {/* Statistics */}
       <Suspense fallback={<CustomerStatsSkeleton />}>
         <CustomerStats />
       </Suspense>
@@ -60,14 +58,11 @@ export default async function CustomersPage({ searchParams }: CustomerPageProps)
             <CustomerFiltersDefault />
             <CustomerClearFilters />
           </div>
-          {/* Table */}
+
           <div className='flex-1 min-h-0'>
-            <CustomerTable
-              data={customerData.data}
-              total={customerData.pagination.total}
-              page={customerData.pagination.page}
-              pageSize={customerData.pagination.pageSize}
-            />
+            <Suspense fallback={<CustomerTableSkeleton />}>
+              <CustomerTableServer query={query} />
+            </Suspense>
           </div>
         </CardContent>
       </Card>
