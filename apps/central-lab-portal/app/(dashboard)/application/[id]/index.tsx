@@ -3,7 +3,6 @@ import DisplayCheckboxField from '@/components/application-detail/display-checkb
 import DisplayTextField from '@/components/application-detail/display-text-field';
 import { cn } from '@/lib/utils';
 import {
-  ByPostOption,
   ContainerAfterTested,
   MoreInformation,
   Objective,
@@ -12,6 +11,7 @@ import {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
+  TestReportTransfer,
 } from '@/types/central-lab-form';
 
 import PrintView from './_components/left-panel/print-view';
@@ -76,25 +76,29 @@ export default function Index({
           >
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayCheckboxField
-                isSelected={step2?.originalTRTransfer}
+                isSelected={step2?.testReportTransfer === TestReportTransfer.BY_HAND}
                 label='มารับด้วยตัวเอง / By hand'
               />
               <p className='font-bold text-center mt-2'>ส่งทางไปรษณีย์ / By post</p>
               <div className='space-y-1'>
                 <DisplayCheckboxField
-                  isSelected={step2?.byPost === ByPostOption.REPORT_ADDRESS}
+                  isSelected={
+                    step2?.testReportTransfer === TestReportTransfer.REPORT_ADDRESS
+                  }
                   label='ตามที่อยู่ในรายงานผล'
                 />
                 <DisplayCheckboxField
-                  isSelected={step2?.byPost === ByPostOption.INVOICE_ADDRESS}
+                  isSelected={
+                    step2?.testReportTransfer === TestReportTransfer.INVOICE_ADDRESS
+                  }
                   label='ตามที่อยู่ในใบกำกับภาษี'
                 />
                 <div className='flex flex-col gap-1'>
                   <DisplayCheckboxField
-                    isSelected={step2?.byPost === ByPostOption.OTHER}
+                    isSelected={step2?.testReportTransfer === TestReportTransfer.OTHER}
                     label='ตามที่อยู่อื่นๆ (ระบุหมายเหตุ)'
                   />
-                  {step2?.byPost === ByPostOption.OTHER && (
+                  {step2?.testReportTransfer === TestReportTransfer.OTHER && (
                     <div className='pdf-text-underline text-[10px] ml-6'>
                       {step2?.byPostAddress}
                     </div>
@@ -271,28 +275,29 @@ export default function Index({
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <div className='flex flex-col gap-1'>
                 <DisplayCheckboxField
-                  isSelected={
-                    step2?.moreInformation === MoreInformation.SHOW_STANDARD_LIMITATION
-                  }
+                  isSelected={step2?.moreInformation?.includes(
+                    MoreInformation.SHOW_STANDARD_LIMITATION
+                  )}
                   label='กรณีต้องการระบุค่ามาตรฐาน (โปรดระบุ) / Show Standard Limitation (please specify)'
                 />
-                {step2?.moreInformation === MoreInformation.SHOW_STANDARD_LIMITATION && (
+                {step2?.moreInformation?.includes(
+                  MoreInformation.SHOW_STANDARD_LIMITATION
+                ) && (
                   <div className='pdf-text-underline min-h-3 ml-6'>
                     {step2?.standardLimitation}
                   </div>
                 )}
               </div>
               <DisplayCheckboxField
-                isSelected={
-                  step2?.moreInformation ===
+                isSelected={step2?.moreInformation?.includes(
                   MoreInformation.SHOW_STANDARD_VALUES_AND_STATEMENT_OF_CONFORMITY
-                }
+                )}
                 label='กรณีต้องการค่ามาตรฐานเพื่อตัดสินผลทดสอบ (คิดค่าธรรมเนียม) / Show Standard Values and Statement of Conformity (Charge)'
               />
               <DisplayCheckboxField
-                isSelected={
-                  step2?.moreInformation === MoreInformation.THE_MEASUREMENT_UNCERTAINTY
-                }
+                isSelected={step2?.moreInformation?.includes(
+                  MoreInformation.THE_MEASUREMENT_UNCERTAINTY
+                )}
                 label='ค่าความไม่แน่นอนของผลทดสอบ (คิดค่าธรรมเนียม) / The measurement uncertainty (Charge)'
               />
             </div>

@@ -24,6 +24,13 @@ export enum ByPostOption {
   OTHER = 'other',
 }
 
+export enum TestReportTransfer {
+  BY_HAND = 'by-hand',
+  REPORT_ADDRESS = 'report-address',
+  INVOICE_ADDRESS = 'invoice-address',
+  OTHER = 'other',
+}
+
 // Additional enums for other steps to ensure scalability
 export enum LabService {
   EXPORT_TO_CHINA = 'export-to-china',

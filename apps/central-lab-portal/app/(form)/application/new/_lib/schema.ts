@@ -14,61 +14,18 @@ import {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
+  TestReportTransfer,
 } from '@/types/central-lab-form';
 
 import { step1LabTestInformationSchema } from '../_components/steps/step1-lab-test-information/schema';
 import { step2SampleSchema } from '../_components/steps/step2-sample/schema';
 import { step3SummaryAndSubmitSchema } from '../_components/steps/step3-summary-and-submit/schema';
-import { REQUIRED_MESSAGE } from './utils';
 
-export const centralLabApplicationSchema = z
-  .object({
-    step1LabTestInformation: step1LabTestInformationSchema,
-    step2Sample: step2SampleSchema,
-    step3SummaryAndSubmit: step3SummaryAndSubmitSchema,
-  })
-  .superRefine((data, ctx) => {
-    const { step1LabTestInformation, step2Sample } = data;
-
-    if (step2Sample.trInform === TRInformChannel.FAX) {
-      if (
-        !step1LabTestInformation.contactPersonFax ||
-        step1LabTestInformation.contactPersonFax.trim().length === 0
-      ) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: REQUIRED_MESSAGE,
-          path: ['step1LabTestInformation', 'contactPersonFax'],
-        });
-      }
-    }
-
-    if (step2Sample.trInform === TRInformChannel.LINE) {
-      if (
-        !step1LabTestInformation.contactPersonLineId ||
-        step1LabTestInformation.contactPersonLineId.trim().length === 0
-      ) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: REQUIRED_MESSAGE,
-          path: ['step1LabTestInformation', 'contactPersonLineId'],
-        });
-      }
-    }
-
-    if (step2Sample.trInform === TRInformChannel.EMAIL) {
-      if (
-        !step1LabTestInformation.contactPersonEmail ||
-        step1LabTestInformation.contactPersonEmail.trim().length === 0
-      ) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: REQUIRED_MESSAGE,
-          path: ['step1LabTestInformation', 'contactPersonEmail'],
-        });
-      }
-    }
-  });
+export const centralLabApplicationSchema = z.object({
+  step1LabTestInformation: step1LabTestInformationSchema,
+  step2Sample: step2SampleSchema,
+  step3SummaryAndSubmit: step3SummaryAndSubmitSchema,
+});
 
 export type CentralLabApplicationData = z.infer<typeof centralLabApplicationSchema>;
 
@@ -91,7 +48,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step2Sample: {
     objectives: [Objective.GENERAL_INFORMATION, Objective.OTHER],
     objectivesOther: '',
-    moreInformation: MoreInformation.SHOW_STANDARD_LIMITATION,
+    moreInformation: [MoreInformation.SHOW_STANDARD_LIMITATION],
     standardLimitation: '',
     containerAfterTested: ContainerAfterTested.NO_RETURN,
     temperatureAtSampleReceived: SampleTemperature.ROOM,
@@ -113,8 +70,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     remark: '',
     payment: PaymentMethod.TRANSFER,
     requiredReportIn: [ReportLanguage.TH],
-    originalTRTransfer: true,
-    byPost: ByPostOption.REPORT_ADDRESS,
+    testReportTransfer: TestReportTransfer.REPORT_ADDRESS,
     byPostAddress: '',
     trInform: TRInformChannel.EMAIL,
   },

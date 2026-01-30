@@ -14,6 +14,7 @@ import type {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
+  TestReportTransfer,
 } from '../../../../../types/central-lab-form';
 
 export interface Step1LabTestInformation {
@@ -45,7 +46,7 @@ export interface SampleListItem {
 export interface Step2Sample {
   objectives: Objective[];
   objectivesOther: string;
-  moreInformation: MoreInformation;
+  moreInformation: MoreInformation[];
   standardLimitation: string;
   containerAfterTested: ContainerAfterTested;
   temperatureAtSampleReceived: SampleTemperature;
@@ -57,8 +58,7 @@ export interface Step2Sample {
   remark: string;
   payment: PaymentMethod;
   requiredReportIn: ReportLanguage[];
-  originalTRTransfer: boolean;
-  byPost: ByPostOption;
+  testReportTransfer: TestReportTransfer;
   byPostAddress: string;
   trInform: TRInformChannel;
 }

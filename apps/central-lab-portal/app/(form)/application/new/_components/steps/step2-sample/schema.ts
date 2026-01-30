@@ -13,6 +13,7 @@ import {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
+  TestReportTransfer,
 } from '@/types/central-lab-form';
 
 // Helper to convert Enum to Zod-friendly tuple for z.enum()
@@ -23,11 +24,7 @@ export const step2SampleSchema = z
   .object({
     objectives: z.array(z.string()).min(1, REQUIRED_MESSAGE),
     objectivesOther: z.string().trim().optional(),
-    moreInformation: z
-      .enum(enumToValues(MoreInformation), {
-        message: REQUIRED_MESSAGE,
-      })
-      .optional(),
+    moreInformation: z.array(z.string()).min(1, REQUIRED_MESSAGE).optional(),
     standardLimitation: z.string().trim().optional(),
     containerAfterTested: z.enum(enumToValues(ContainerAfterTested), {
       message: REQUIRED_MESSAGE,
@@ -73,8 +70,7 @@ export const step2SampleSchema = z
         message: REQUIRED_MESSAGE,
       })
       .min(1, REQUIRED_MESSAGE),
-    originalTRTransfer: z.boolean(),
-    byPost: z.enum(ByPostOption, {
+    testReportTransfer: z.enum(enumToValues(TestReportTransfer), {
       message: REQUIRED_MESSAGE,
     }),
     byPostAddress: z.string().trim().optional(),
@@ -84,21 +80,7 @@ export const step2SampleSchema = z
   })
   .refine(
     (data) => {
-      if (data.sampleDeliveryMeans === DeliveryMeans.OTHER) {
-        return (
-          data.sampleDeliveryMeansOther && data.sampleDeliveryMeansOther.trim().length > 0
-        );
-      }
-      return true;
-    },
-    {
-      message: REQUIRED_MESSAGE,
-      path: ['sampleDeliveryMeansOther'],
-    }
-  )
-  .refine(
-    (data) => {
-      if (data.byPost === ByPostOption.OTHER) {
+      if (data.testReportTransfer === TestReportTransfer.OTHER) {
         return data.byPostAddress && data.byPostAddress.trim().length > 0;
       }
       return true;

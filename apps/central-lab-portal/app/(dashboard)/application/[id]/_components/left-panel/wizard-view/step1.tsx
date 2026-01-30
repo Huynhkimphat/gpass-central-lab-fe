@@ -1,11 +1,9 @@
-import { Building2, Info, ReceiptText, Truck, User } from 'lucide-react';
+import { Building2, User } from 'lucide-react';
 
 import { Step1LabTestInformation } from '@/app/(form)/application/new/_lib/type';
 import {
-  byPostOptions,
-  formatRequiredReportIn,
   getDisplayNameFromOptions,
-  trInformOptions,
+  labServiceOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -26,6 +24,21 @@ export function Step1({ data }: Step1Props) {
         <CardContent className='p-6'>
           <SectionHeader icon={Building2} title='Company Information (For Test Report)' />
           <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
+            <div className='flex flex-col gap-1'>
+              <span className='text-sm font-semibold text-slate-400 uppercase'>
+                Lab Service
+              </span>
+              <span className='text-base font-medium text-slate-700'>
+                {getDisplayNameFromOptions(labServiceOptions, data.labService)}
+              </span>
+              <span className='text-sm text-slate-500 italic mt-0.5'>
+                {`Estimate Time: ${
+                  labServiceOptions.find((opt) => opt.value === data.labService)
+                    ?.testingTime || '-'
+                }`}
+              </span>
+            </div>
+            <div className='flex flex-col gap-1' /> {/* Spacer */}
             <InfoItem label='Company Name (Thai)' value={data.companyNameTh} />
             <InfoItem label='Company Name (English)' value={data.companyNameEn} />
             <InfoItem label='Company Address (Thai)' value={data.companyAddressTh} />
@@ -34,75 +47,8 @@ export function Step1({ data }: Step1Props) {
         </CardContent>
       </Card>
 
-      {/* Tax Invoice Information */}
-      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
-        <CardContent className='p-6'>
-          <SectionHeader icon={ReceiptText} title='Tax Invoice Information' />
-          <div className='space-y-8'>
-            <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
-              <InfoItem label='Billing Name' value={data.taxCompanyName} />
-              <InfoItem
-                label='Tax ID'
-                value={data.taxIdentificationNumber}
-                valueClassName='font-bold text-slate-900 tracking-widest'
-              />
-              <InfoItem label='Branch' value={data.branchName} />
-            </div>
-            <div className='border-t border-slate-100 pt-6'>
-              <div className='grid grid-cols-1 md:grid-cols-3 gap-6 items-start'>
-                <InfoItem
-                  label='Billing Address'
-                  value={data.taxCompanyAddress}
-                  className='md:col-span-2'
-                />
-                <div className='bg-primary/10 border border-primary/20 rounded-xl p-4 flex gap-4 items-center'>
-                  <div className='bg-white p-1.5 rounded-full shadow-sm'>
-                    <Info className='size-4 text-primary-500 shrink-0' />
-                  </div>
-                  <p className='text-[13px] text-primary-700 font-semibold leading-snug'>
-                    Invoice will be generated upon test completion
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
       {/* Bottom Grid */}
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-        {/* Test Report Delivery */}
-        <Card className='shadow-none border-slate-200 bg-white rounded-xl h-full'>
-          <CardContent className='p-6'>
-            <SectionHeader icon={Truck} title='Test Report Delivery' />
-            <div className='grid grid-cols-2 gap-y-8 gap-x-4'>
-              <InfoItem
-                label='Language'
-                value={formatRequiredReportIn(data.requiredReportIn)}
-              />
-              <InfoItem
-                label='Method'
-                value={
-                  <div className='flex items-center gap-2'>
-                    <div className='size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' />
-                    <span>
-                      {getDisplayNameFromOptions(trInformOptions, data.trInform)} Delivery
-                    </span>
-                  </div>
-                }
-              />
-              <InfoItem
-                label='Original TR Transfer'
-                value={data.originalTRTransfer ? 'By hand' : 'Other'}
-              />
-              <InfoItem
-                label='Postal Address'
-                value={getDisplayNameFromOptions(byPostOptions, data.byPost)}
-              />
-            </div>
-          </CardContent>
-        </Card>
-
         {/* Contact Person */}
         <Card className='shadow-none border-slate-200 bg-white rounded-xl h-full'>
           <CardContent className='p-6'>

@@ -113,23 +113,31 @@ export const Step2Sample = () => {
         )}
 
         {/* More Information */}
-        <RadioGroupController
+        <CheckboxGroupController
           name='step2Sample.moreInformation'
           control={control}
           label='More Information'
         >
-          {moreInformationOptions.map((option) => (
-            <FieldLabel
-              key={option.value}
-              className='cla-field-value flex items-center cursor-pointer font-normal'
-            >
-              <RadioGroupItem value={option.value} />
-              {option.label}
-            </FieldLabel>
-          ))}
-        </RadioGroupController>
+          {({ value, onChange }) =>
+            moreInformationOptions.map((option) => (
+              <FieldLabel
+                key={option.value}
+                className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+              >
+                <Checkbox
+                  value={option.value}
+                  checked={value?.includes(option.value)}
+                  onCheckedChange={(checked) =>
+                    onChange(option.value, checked as boolean)
+                  }
+                />
+                {option.label}
+              </FieldLabel>
+            ))
+          }
+        </CheckboxGroupController>
 
-        {moreInformation === 'show-standard-limitation' && (
+        {moreInformation?.includes('show-standard-limitation') && (
           <TextareaController
             name='step2Sample.standardLimitation'
             control={control}
@@ -139,71 +147,8 @@ export const Step2Sample = () => {
           />
         )}
 
-        {/* Container After Tested */}
-        <RadioGroupController
-          name='step2Sample.containerAfterTested'
-          control={control}
-          label='Container After Tested'
-          readOnly
-        >
-          {containerAfterTestedOptions.map((option) => (
-            <FieldLabel
-              key={option.value}
-              className='cla-field-value flex items-center cursor-pointer font-normal'
-            >
-              <RadioGroupItem value={option.value} />
-              {option.label}
-            </FieldLabel>
-          ))}
-        </RadioGroupController>
-
-        {/* Temperature at Sample Received */}
-        <RadioGroupController
-          name='step2Sample.temperatureAtSampleReceived'
-          control={control}
-          label='Temperature at Sample Received'
-          className='sm:flex-row sm:gap-4'
-          readOnly
-        >
-          {temperatureAtSampleReceivedOptions.map((option) => (
-            <FieldLabel
-              key={option.value}
-              className='cla-field-value flex items-center cursor-pointer font-normal'
-            >
-              <RadioGroupItem value={option.value} />
-              {option.label}
-            </FieldLabel>
-          ))}
-        </RadioGroupController>
-
-        {/* Sample Delivery Means */}
-        <RadioGroupController
-          name='step2Sample.sampleDeliveryMeans'
-          control={control}
-          label='Sample Delivery Means'
-          readOnly
-        >
-          {sampleDeliveryMeansOptions.map((option) => (
-            <FieldLabel
-              key={option.value}
-              className='cla-field-value flex items-center cursor-pointer font-normal'
-            >
-              <RadioGroupItem value={option.value} />
-              {option.label}
-            </FieldLabel>
-          ))}
-        </RadioGroupController>
-
-        {sampleDeliveryMeans === 'other' && (
-          <TextareaController
-            name='step2Sample.sampleDeliveryMeansOther'
-            control={control}
-            label='Please specify'
-            required
-            placeholder='Enter other delivery means (max 500 characters)'
-            maxLength={500}
-          />
-        )}
+        {/* Fixed fields: Container After Tested, Temperature at Sample Received, Sample Delivery Means, Payment */}
+        {/* These fields are now fixed to default values and displayed only in the summary step */}
 
         {/* Test Report Delivery Section (Moved from Step 3) */}
         <TestReportDeliverySection />
@@ -236,24 +181,6 @@ export const Step2Sample = () => {
           maxLength={1000}
           rows={6}
         />
-
-        {/* Payment (Moved from Step 3) */}
-        <RadioGroupController
-          name='step2Sample.payment'
-          control={control}
-          label='Payment'
-          required
-        >
-          {paymentOptions.map((option) => (
-            <FieldLabel
-              key={option.value}
-              className='cla-field-value flex items-center cursor-pointer font-normal'
-            >
-              <RadioGroupItem value={option.value} />
-              {option.label}
-            </FieldLabel>
-          ))}
-        </RadioGroupController>
 
         {/* Sample List */}
         {/* Sample list: hidden for now since we keep the default value */}

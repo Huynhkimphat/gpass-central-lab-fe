@@ -13,6 +13,7 @@ import {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
+  TestReportTransfer,
 } from '@/types/central-lab-form';
 
 export const REQUIRED_MESSAGE = 'This field is required';
@@ -74,10 +75,11 @@ export const trInformOptions = [
   { value: TRInformChannel.LINE, label: 'LINE' },
 ];
 
-export const byPostOptions = [
-  { value: ByPostOption.REPORT_ADDRESS, label: 'Use Report Address' },
-  { value: ByPostOption.INVOICE_ADDRESS, label: 'Use Invoice Address' },
-  { value: ByPostOption.OTHER, label: 'Other Address' },
+export const testReportTransferOptions = [
+  { value: TestReportTransfer.BY_HAND, label: 'By hand' },
+  { value: TestReportTransfer.REPORT_ADDRESS, label: 'Use Report Address' },
+  { value: TestReportTransfer.INVOICE_ADDRESS, label: 'Use Invoice Address' },
+  { value: TestReportTransfer.OTHER, label: 'Other Address' },
 ];
 
 export const objectivesOptions = [
@@ -152,8 +154,16 @@ export const paymentOptions = [
 // Generic utility function to get display name from options array
 export const getDisplayNameFromOptions = <T extends { value: string; label: string }>(
   options: readonly T[],
-  value: string
+  value: string | string[]
 ): string => {
+  if (Array.isArray(value)) {
+    return value
+      .map((val) => {
+        const option = options.find((opt) => opt.value === val);
+        return option?.label || val;
+      })
+      .join(', ');
+  }
   const option = options.find((opt) => opt.value === value);
   return option?.label || value;
 };

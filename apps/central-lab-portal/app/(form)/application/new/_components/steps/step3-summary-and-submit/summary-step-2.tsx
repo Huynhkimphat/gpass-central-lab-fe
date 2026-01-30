@@ -1,7 +1,6 @@
 import { Edit2 } from 'lucide-react';
 
 import {
-  byPostOptions,
   containerAfterTestedOptions,
   formatRequiredReportIn,
   getDisplayNameFromOptions,
@@ -12,6 +11,7 @@ import {
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
   testMethodOptions,
+  testReportTransferOptions,
   trInformOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 
@@ -62,7 +62,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                 value={step2Sample.objectives}
                 formatter={(value) => getDisplayNameFromOptions(objectivesOptions, value)}
               />
-              {step2Sample.objectives === 'other' && (
+              {step2Sample.objectives?.includes('other') && (
                 <SummaryField
                   label='Other Objective'
                   value={step2Sample.objectivesOther}
@@ -73,7 +73,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
             </SummarySection>
 
             {/* More Information */}
-            {step2Sample.moreInformation && (
+            {step2Sample.moreInformation && step2Sample.moreInformation.length > 0 && (
               <SummarySection title='More Information'>
                 <SummaryField
                   label='Selected Option'
@@ -82,7 +82,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                     getDisplayNameFromOptions(moreInformationOptions, value)
                   }
                 />
-                {step2Sample.moreInformation === 'show-standard-limitation' && (
+                {step2Sample.moreInformation?.includes('show-standard-limitation') && (
                   <SummaryField
                     label='Standard Limitation'
                     value={step2Sample.standardLimitation}
@@ -134,7 +134,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
               )}
             </SummarySection>
 
-            {/* Test Report Delivery (Moved from Step 3) */}
+            {/* Test Report Delivery */}
             <SummarySection title='Test Report Delivery'>
               <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
                 <SummaryField
@@ -148,15 +148,13 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                   formatter={(value) => getDisplayNameFromOptions(trInformOptions, value)}
                 />
                 <SummaryField
-                  label='Original TR Transfer'
-                  value={step2Sample.originalTRTransfer ? 'By hand' : 'Other'}
+                  label='Test Report Transfer'
+                  value={step2Sample.testReportTransfer}
+                  formatter={(value) =>
+                    getDisplayNameFromOptions(testReportTransferOptions, value)
+                  }
                 />
-                <SummaryField
-                  label='By Post'
-                  value={step2Sample.byPost}
-                  formatter={(value) => getDisplayNameFromOptions(byPostOptions, value)}
-                />
-                {step2Sample.byPost === 'other' && (
+                {step2Sample.testReportTransfer === 'other' && (
                   <SummaryField
                     label='Other Address'
                     value={step2Sample.byPostAddress}
