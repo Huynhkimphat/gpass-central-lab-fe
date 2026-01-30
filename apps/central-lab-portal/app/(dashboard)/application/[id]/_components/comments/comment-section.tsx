@@ -4,7 +4,7 @@ import { MessageSquare } from 'lucide-react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-import { getComments } from '../../../../../actions/comment';
+import { getComments } from '../../_lib/queries';
 import CommentListSkeleton from './comment-list-skeleton';
 import { CommentSectionClient } from './comment-section-client';
 

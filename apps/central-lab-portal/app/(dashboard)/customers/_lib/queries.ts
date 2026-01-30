@@ -1,7 +1,4 @@
-'use server';
-
 import { cache } from 'react';
-import { revalidateTag } from 'next/cache';
 
 import { cacheLife } from 'next/dist/server/use-cache/cache-life';
 
@@ -10,26 +7,26 @@ import type { QueryParamsFilter } from '@/types/common';
 import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi } from '@/utils/fetch-api';
 
+import {
+  CUSTOMER_APPLICATIONS_CACHE_TAG,
+  CUSTOMER_DETAIL_CACHE_TAG,
+  CUSTOMER_LIST_CACHE_TAG,
+  CUSTOMER_STATS_CACHE_TAG,
+} from './config';
+import {
+  generateDummyCustomer,
+  generateDummyCustomerApplications,
+  generateDummyCustomerList,
+  generateDummyCustomerStats,
+} from './dummy-data';
 import type {
   CustomerApplication,
   CustomerDetailResponse,
   CustomerListParams,
   CustomerListResponse,
   CustomerStatsResponse,
-} from '../(dashboard)/customers/_lib/type';
-import { EMPTY_CUSTOMER_LIST_RESPONSE } from '../(dashboard)/customers/_lib/type';
-import {
-  generateDummyCustomer,
-  generateDummyCustomerApplications,
-  generateDummyCustomerList,
-  generateDummyCustomerStats,
-} from '../(dashboard)/customers/_lib/dummy-data';
-
-/** Cache tags */
-const CUSTOMER_LIST_CACHE_TAG = 'customer-list';
-const CUSTOMER_DETAIL_CACHE_TAG = 'customer-detail';
-const CUSTOMER_STATS_CACHE_TAG = 'customer-stats';
-const CUSTOMER_APPLICATIONS_CACHE_TAG = 'customer-applications';
+} from './type';
+import { EMPTY_CUSTOMER_LIST_RESPONSE } from './type';
 
 /**
  * Get customer list with server-side caching
@@ -220,66 +217,4 @@ async function getCustomerApplicationsCached(customerId: string) {
     console.error('Failed to fetch customer applications:', error);
     return [];
   }
-}
-
-/**
- * Update customer status
- */
-export async function updateCustomerStatus(
-  customerId: string,
-  status: string
-): Promise<{ success: boolean; message: string; error?: string }> {
-  'use server';
-
-  try {
-    const url = apiCentralLab(`/customers/${customerId}/status`, 'v1');
-
-    const response = await fetchApi(url, {
-      method: 'PATCH',
-      body: JSON.stringify({ status }),
-      logLabel: 'UpdateCustomerStatus',
-    });
-
-    if (!response) {
-      return {
-        success: false,
-        message: '',
-        error: 'Failed to update customer status',
-      };
-    }
-
-    // Revalidate caches
-    await revalidateCustomerList();
-    revalidateTag(`${CUSTOMER_DETAIL_CACHE_TAG}-${customerId}`, { expire: 0 });
-
-    return {
-      success: true,
-      message: 'Customer status updated successfully',
-    };
-  } catch (error: any) {
-    console.error('Failed to update customer status:', error);
-    return {
-      success: false,
-      message: '',
-      error: error.message || 'Failed to update customer status',
-    };
-  }
-}
-
-/**
- * Revalidate customer list cache
- */
-export async function revalidateCustomerList() {
-  'use server';
-  revalidateTag(CUSTOMER_LIST_CACHE_TAG, { expire: 10 });
-  revalidateTag(CUSTOMER_STATS_CACHE_TAG, { expire: 10 });
-}
-
-/**
- * Revalidate customer detail cache
- */
-export async function revalidateCustomerDetail(customerId: string) {
-  'use server';
-  revalidateTag(`${CUSTOMER_DETAIL_CACHE_TAG}-${customerId}`, { expire: 0 });
-  revalidateTag(`${CUSTOMER_APPLICATIONS_CACHE_TAG}-${customerId}`, { expire: 0 });
 }

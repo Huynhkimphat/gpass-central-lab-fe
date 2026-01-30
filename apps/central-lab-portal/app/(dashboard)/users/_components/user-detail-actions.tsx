@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Edit, Lock, MoreVertical, Trash2, UserCheck, UserX } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { updateUserStatus } from '@/app/actions/users';
+import { updateUserStatus } from '../_lib/actions';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,

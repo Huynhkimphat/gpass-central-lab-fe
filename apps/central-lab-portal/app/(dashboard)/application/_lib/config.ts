@@ -1,5 +1,8 @@
 import { ApplicationStatus, ApplicationType } from './type';
 
+/** Cache tag for application list data */
+export const APPLICATION_LIST_CACHE_TAG = 'application-list';
+
 export const AppTypeConfig = {
   [ApplicationType.LAB_TEST]: 'Lab Test',
   [ApplicationType.REVIEW_DOC]: 'Review Document',

@@ -1,6 +1,6 @@
 import { UserCheck, UserPlus, Users, Users2 } from 'lucide-react';
 
-import { getUserStats } from '@/app/actions/users';
+import { getUserStats } from '../_lib/queries';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export async function UserStats() {

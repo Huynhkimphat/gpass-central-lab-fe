@@ -4,7 +4,7 @@ import { useMemo, useOptimistic, useTransition } from 'react';
 
 import { toast } from 'sonner';
 
-import { createComment, uploadCommentFile } from '../../../../../actions/comment';
+import { createComment, uploadCommentFile } from '../../_lib/actions';
 import type { Comment, PendingAttachment } from '../../_lib/type';
 import { CommentInput } from './comment-input';
 import { CommentList } from './comment-list';

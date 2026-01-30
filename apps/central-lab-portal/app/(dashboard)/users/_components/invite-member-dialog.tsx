@@ -6,7 +6,7 @@ import { useActionState, useState } from 'react';
 import { UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { inviteUser } from '@/app/actions/users';
+import { inviteUser } from '../_lib/actions';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,

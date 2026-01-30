@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { getUserList } from '@/app/actions/users';
+import { getUserList } from './_lib/queries';
 import { Card, CardContent } from '@/components/ui/card';
 
 import { InviteMemberDialog } from './_components/invite-member-dialog';

@@ -1,20 +1,19 @@
 'use server';
 
-import { cacheLife, revalidateTag } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 
 import { getConfig } from '@/lib/config';
 import { apiCentralLab } from '@/utils/api.config';
-import { fetchApi, getCookieContext } from '@/utils/fetch-api';
+import { fetchApi } from '@/utils/fetch-api';
 
-import { COMMENT_CACHE_TAG } from '../(dashboard)/application/[id]/_lib/config';
+import { APPLICATION_DETAIL_CACHE_TAG, COMMENT_CACHE_TAG } from './config';
 import type {
   Comment,
   CommentApiItem,
-  CommentsApiResponse,
   CreateCommentApiResponse,
   CreateCommentPayload,
   UploadFileApiResponse,
-} from '../(dashboard)/application/[id]/_lib/type';
+} from './type';
 
 /**
  * Transform API comment item to UI comment format
@@ -38,45 +37,20 @@ function transformComment(item: CommentApiItem, assetDomain: string): Comment {
 }
 
 /**
- * Get comments for an application
+ * Revalidate application detail cache
  */
-export async function getComments(applicationId: string) {
-  return getCommentsCached(applicationId);
-}
-
-async function getCommentsCached(applicationId: string) {
-  'use cache';
-  cacheLife('minutes');
-
-  const config = getConfig();
-  const url = apiCentralLab(`/test-comment/${applicationId}`, 'v1');
-
-  const response = await fetchApi<CommentsApiResponse>(url, {
-    method: 'GET',
-    cacheTags: [`${COMMENT_CACHE_TAG}-${applicationId}`],
-    logLabel: 'CommentList',
-  });
-
-  if (!response) {
-    throw new Error('Failed to fetch comments');
-  }
-
-  return {
-    ...response,
-    data: response.data?.map((item) => transformComment(item, config.assetDomain)),
-  };
+export async function revalidateApplicationDetailById(id: string) {
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${id}`, { expire: 0 });
 }
 
 /**
  * Create a new comment
  */
 export async function createComment(payload: CreateCommentPayload) {
-  // const ctx = await getCookieContext();
   const config = getConfig();
   const url = apiCentralLab('/test-comment', 'v1');
 
   const response = await fetchApi<CreateCommentApiResponse>(url, {
-    // ...ctx,
     method: 'POST',
     body: payload,
     logLabel: 'CreateComment',
@@ -101,7 +75,6 @@ export async function createComment(payload: CreateCommentPayload) {
  * Revalidate comments cache for an application
  */
 export async function revalidateComments(applicationId: string) {
-  'use server';
   revalidateTag(`${COMMENT_CACHE_TAG}-${applicationId}`, { expire: 0 });
 }
 
@@ -111,12 +84,10 @@ export async function revalidateComments(applicationId: string) {
  * @returns The uploaded file ID
  */
 export async function uploadCommentFile(formData: FormData): Promise<string> {
-  // const ctx = await getCookieContext();
   const config = getConfig();
   const url = `${config.publicDomain}/files`;
 
   const response = await fetchApi<UploadFileApiResponse>(url, {
-    // ...ctx,
     method: 'POST',
     body: formData,
     accessToken: config.token, // dummy token

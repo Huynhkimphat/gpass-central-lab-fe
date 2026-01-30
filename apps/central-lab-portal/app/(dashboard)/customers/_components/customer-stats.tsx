@@ -1,6 +1,6 @@
 import { IconBuildingStore, IconMapPin, IconUser, IconUsers } from '@tabler/icons-react';
 
-import { getCustomerStats } from '@/app/actions/customers';
+import { getCustomerStats } from '../_lib/queries';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 

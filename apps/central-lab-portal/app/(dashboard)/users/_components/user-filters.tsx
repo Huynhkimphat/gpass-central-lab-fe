@@ -11,7 +11,7 @@ import {
 } from '@tabler/icons-react';
 import { useDebouncedCallback } from 'use-debounce';
 
-import { revalidateUserList } from '@/app/actions/users';
+import { revalidateUserList } from '../_lib/actions';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,

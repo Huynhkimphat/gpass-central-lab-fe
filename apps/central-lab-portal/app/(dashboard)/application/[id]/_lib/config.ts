@@ -1,3 +1,6 @@
+// Cache tags for application detail data
+export const APPLICATION_DETAIL_CACHE_TAG = 'application-detail';
+
 // Cache tags for comment data
 export const COMMENT_CACHE_TAG = 'application-comments';
 

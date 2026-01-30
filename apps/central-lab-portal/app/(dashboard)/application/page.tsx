@@ -2,7 +2,7 @@ import { Route } from 'next';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
-import { getApplicationList } from '@/app/actions/application';
+import { getApplicationList } from './_lib/queries';
 import { Card, CardContent } from '@/components/ui/card';
 
 import {

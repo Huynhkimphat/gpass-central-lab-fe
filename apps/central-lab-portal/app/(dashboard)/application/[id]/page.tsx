@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { getApplicationById } from '@/app/actions/application-detail';
+import { getApplicationById } from './_lib/queries';
 
 import { ApplicationDetailContent } from './_components/application-detail-content';
 import { CommentSection } from './_components/comments/comment-section';

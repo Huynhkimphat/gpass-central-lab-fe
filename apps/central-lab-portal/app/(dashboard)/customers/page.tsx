@@ -2,9 +2,8 @@ import { Suspense } from 'react';
 
 import { IconUserPlus } from '@tabler/icons-react';
 
-import { getCustomerList } from '@/app/actions/customers';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 
 import {
   CustomerClearFilters,
@@ -13,6 +12,7 @@ import {
 } from './_components/customer-filters';
 import { CustomerStats, CustomerStatsSkeleton } from './_components/customer-stats';
 import { CustomerTable } from './_components/customer-table';
+import { getCustomerList } from './_lib/queries';
 import type { CustomerPageProps } from './_lib/type';
 import { parseSearchParams } from './_lib/utils';
 
