@@ -33,8 +33,13 @@ export const sidebarNavigationItems: NavigationItem[] = [
     icon: IconUsers,
   },
   {
-    title: 'Pricing',
+    title: 'Sample Pricing',
     href: '/pricing',
+    icon: IconCurrencyDollar,
+  },
+  {
+    title: 'Billing',
+    href: '/billing/transactions',
     icon: IconCurrencyDollar,
   },
 ];
