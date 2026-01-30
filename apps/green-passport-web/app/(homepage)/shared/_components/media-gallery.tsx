@@ -160,7 +160,8 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                   <CarouselItem key={item.id} className='basis-[40%] pl-2'>
                     <Button
                       onClick={openDialog}
-                      className='relative overflow-hidden rounded-lg transition-opacity hover:opacity-90 w-full p-0 h-auto aspect-[4/3]'
+                      className='relative overflow-hidden rounded-lg transition-opacity hover:opacity-90 w-full p-0 aspect-[4/3]'
+                      style={{ minHeight: '200px' }}
                     >
                       {isVideo(item) ? (
                         <>
