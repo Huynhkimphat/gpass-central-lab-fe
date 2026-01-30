@@ -5,9 +5,10 @@ import Image from 'next/image';
 import { Button } from '@dt/base-ui/components/button';
 import { MoreHorizontal } from 'lucide-react';
 
-import { User } from '@/lib/types/user';
 import { getUserDisplayName } from '@/lib/utils/user';
 
+import { User } from '../../_lib/type';
+import { getMediaUrl } from '../../_lib/utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface CommentHeaderProps {
@@ -16,7 +17,7 @@ interface CommentHeaderProps {
 
 export function CommentHeader({ user }: CommentHeaderProps) {
   const displayName = getUserDisplayName(user);
-  const avatarUrl = user.avatar || '/gpass-footer-logo.png';
+  const avatarUrl = getMediaUrl(user.avatar) || '/gpass-footer-logo.png';
   const { openDialog } = useDownloadAppDialog();
   return (
     <div className='flex items-center justify-between'>

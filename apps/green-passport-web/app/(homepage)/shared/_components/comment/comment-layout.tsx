@@ -1,6 +1,6 @@
-import { Comment as CommentType } from '@/lib/types/comment';
 import { cn } from '@/lib/utils/tw';
 
+import { Comment as CommentType } from '../../_lib/type';
 import { CommentContent } from './comment-content';
 import { CommentHeader } from './comment-header';
 import { CommentReactions } from './comment-reactions';

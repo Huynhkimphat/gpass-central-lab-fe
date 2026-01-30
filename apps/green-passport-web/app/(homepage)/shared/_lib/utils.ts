@@ -1,4 +1,4 @@
-import { type Media } from '../../features/shared/types';
+import { Media } from './type';
 
 export function getMediaUrl(media: Media): string {
   if (!media.host || !media.path) {

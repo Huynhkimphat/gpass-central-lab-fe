@@ -41,7 +41,7 @@ export interface Post {
 export interface User {
   id: string;
   nickname: string;
-  avatar: string;
+  avatar: Media;
   firstName: string;
   lastName: string;
   userName: string;

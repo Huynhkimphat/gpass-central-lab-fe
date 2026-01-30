@@ -5,10 +5,10 @@ import Image from 'next/image';
 import { Button } from '@dt/base-ui/components/button';
 import { Carousel, CarouselContent, CarouselItem } from '@dt/base-ui/components/carousel';
 
-import { Media } from '@/lib/types/media';
-import { getMediaUrl, isImage, isVideo } from '@/lib/utils/media';
 import { cn } from '@/lib/utils/tw';
 
+import { Media } from '../_lib/type';
+import { getMediaUrl, isImage, isVideo } from '../_lib/utils';
 import { useDownloadAppDialog } from './download-app-dialog-provider';
 
 interface MediaGalleryProps {

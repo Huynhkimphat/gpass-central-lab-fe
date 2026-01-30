@@ -1,5 +1,4 @@
-import { Post as PostType } from '@/lib/types/post';
-
+import { Post as PostType } from '../../_lib/type';
 import { MediaGallery } from '../media-gallery';
 import { PostContent } from './post-content';
 import { PostHeader } from './post-header';
