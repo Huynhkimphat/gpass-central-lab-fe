@@ -7,12 +7,16 @@ export default async function AuthCallbackPage({
 }: PageProps<'/auth/callback'>) {
   const queryParams = await searchParams;
   const actionName = typeof queryParams.action === 'string' ? queryParams.action : null;
+  const isSuperAdmin = queryParams.is_super_admin === '1';
 
   let message = 'Redirecting...';
   let redirectTo: Route = '/';
 
-  if (actionName === 'login') {
-    message = 'Redirecting...';
+  if (isSuperAdmin && actionName === 'login') {
+    redirectTo = '/overview';
+  }
+
+  if (actionName === 'login' && !isSuperAdmin) {
     redirectTo = '/application';
   } else if (actionName === 'logout') {
     message = 'Logging out...';

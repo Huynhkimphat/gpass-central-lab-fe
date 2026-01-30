@@ -61,7 +61,7 @@ export async function loginAction(
         path: '/',
       });
 
-      redirect('/auth/callback?action=login');
+      redirect('/auth/callback?action=login&is_super_admin=1');
     }
 
     // Check Branch Admin credentials
