@@ -7,6 +7,9 @@ export const NEXT_LOCALE = 'NEXT_LOCALE';
 export const TOKEN_COOKIE_NAME = 'credentials';
 export const PROFILE_ID_COOKIE_NAME = 'X-PROFILE-ID';
 export const HEADER_ACCESS_TOKEN = 'accessToken';
+export const SELECTED_BRANCH_COOKIE_NAME = 'selected_branch';
+export const ALL_BRANCHES = 'all';
+export const DUMMY_USER_TYPE_COOKIE_NAME = 'dummy_user_type';
 
 export const ARRAY_SEPARATOR = ',';
 

@@ -11,6 +11,7 @@ import { User } from '@/types/user';
 
 interface AppSidebarProps {
   user?: User;
+  selectedBranch?: string | null;
   organizations?: Organization[];
   currentOrganization?: Organization;
   onOrganizationChange?: (org: Organization) => void;
@@ -18,6 +19,7 @@ interface AppSidebarProps {
 
 export function AppSidebar({
   user,
+  selectedBranch,
   organizations,
   currentOrganization,
   onOrganizationChange,
@@ -26,6 +28,7 @@ export function AppSidebar({
     <Sidebar variant='inset' collapsible='icon'>
       <AppSidebarHeader
         user={user}
+        selectedBranch={selectedBranch}
         organizations={organizations}
         currentOrganization={currentOrganization}
         onOrganizationChange={onOrganizationChange}

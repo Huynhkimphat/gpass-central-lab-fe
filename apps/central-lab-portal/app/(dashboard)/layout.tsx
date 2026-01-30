@@ -7,11 +7,13 @@ import { Notifications } from '@/components/notifications';
 import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
 import { SidebarToggle } from '@/components/sidebar-toggle';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { getSelectedBranch } from '@/lib/cookies';
 
 import { getCurrentUserOrNull } from '../actions/auth';
 
 export default async function MainLayout({ children }: React.PropsWithChildren) {
   const user = await getCurrentUserOrNull();
+  const selectedBranch = await getSelectedBranch();
 
   if (!user) {
     redirect(`/auth/login` as Route);
@@ -19,7 +21,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
 
   return (
     <SidebarProvider>
-      <AppSidebar user={undefined} />
+      <AppSidebar user={user} selectedBranch={selectedBranch} />
       <SidebarInset>
         <header className='sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between gap-2 bg-background/80 border-b border-muted backdrop-blur-sm px-4'>
           <div className='flex items-center gap-3'>

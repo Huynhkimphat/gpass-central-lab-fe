@@ -72,7 +72,8 @@ const labBranches = [
   'Ubon Ratchathani',
 ];
 
-const positions = {
+const positions: Record<string, string[]> = {
+  [UserRole.SUPER_ADMIN]: ['Super Administrator', 'Chief Administrator', 'Director'],
   [UserRole.ADMIN]: ['System Administrator', 'Senior Administrator', 'IT Manager'],
   [UserRole.SCIENTIST]: [
     'Senior Scientist',

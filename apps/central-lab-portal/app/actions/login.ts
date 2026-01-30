@@ -3,10 +3,20 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { TOKEN_COOKIE_NAME } from '@/lib/constants';
+import { DUMMY_USER_TYPE_COOKIE_NAME, TOKEN_COOKIE_NAME } from '@/lib/constants';
 
 import { loginSchema } from '../auth/login/_lib/schema';
 import { LoginState } from '../auth/login/_lib/type';
+
+/**
+ * Dummy login credentials for development testing
+ * - Super Admin: super-admin@example.com / password
+ * - Branch Admin: admin@example.com / password
+ */
+const DUMMY_CREDENTIALS = {
+  super_admin: { email: 'super-admin@example.com', password: 'password' },
+  admin: { email: 'admin@example.com', password: 'password' },
+} as const;
 
 export async function loginAction(
   _prevState: LoginState | null,
@@ -30,10 +40,42 @@ export async function loginAction(
 
     const { email: validEmail, password: validPassword } = validationResult.data;
 
-    // Dummy login for testing
+    // Dummy login for testing - check credentials and set user type
     const cookieStore = await cookies();
-    if (validEmail === 'admin-user@example.com' && validPassword === 'password') {
-      cookieStore.set(TOKEN_COOKIE_NAME, 'dummy-token', {
+
+    // Check Super Admin credentials
+    if (
+      validEmail === DUMMY_CREDENTIALS.super_admin.email &&
+      validPassword === DUMMY_CREDENTIALS.super_admin.password
+    ) {
+      cookieStore.set(TOKEN_COOKIE_NAME, 'dummy-token-super-admin', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60 * 24 * 7, // 1 week
+        path: '/',
+      });
+      cookieStore.set(DUMMY_USER_TYPE_COOKIE_NAME, 'super_admin', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60 * 24 * 7, // 1 week
+        path: '/',
+      });
+
+      redirect('/auth/callback?action=login');
+    }
+
+    // Check Branch Admin credentials
+    if (
+      validEmail === DUMMY_CREDENTIALS.admin.email &&
+      validPassword === DUMMY_CREDENTIALS.admin.password
+    ) {
+      cookieStore.set(TOKEN_COOKIE_NAME, 'dummy-token-admin', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 60 * 60 * 24 * 7, // 1 week
+        path: '/',
+      });
+      cookieStore.set(DUMMY_USER_TYPE_COOKIE_NAME, 'admin', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         maxAge: 60 * 60 * 24 * 7, // 1 week
@@ -69,7 +111,8 @@ export async function loginAction(
 
     return {
       success: false,
-      error: 'Invalid credentials. Use admin-user@example.com / password',
+      error:
+        'Invalid credentials. Use super-admin@example.com or admin@example.com with password: password',
     };
   } catch (error) {
     // Re-throw redirect errors - they're intentional, not actual errors

@@ -8,6 +8,7 @@ import {
   HEADER_ACCESS_TOKEN,
   NEXT_LOCALE,
   PROFILE_ID_COOKIE_NAME,
+  SELECTED_BRANCH_COOKIE_NAME,
   TOKEN_COOKIE_NAME,
 } from './constants';
 import { Locale } from './i18n';
@@ -78,4 +79,28 @@ export async function setCredential(token: string) {
     maxAge: 60 * 60 * 24 * 7, // 7 days
     path: '/',
   });
+}
+
+/**
+ * Selected Branch
+ * Used by super admin to select which branch to view
+ */
+export const getSelectedBranch = cache(async function (): Promise<string | null> {
+  const cookieStore = await cookies();
+  return cookieStore.get(SELECTED_BRANCH_COOKIE_NAME)?.value || null;
+});
+
+export async function setSelectedBranch(branch: string | null) {
+  const cookieStore = await cookies();
+  if (branch === null) {
+    cookieStore.delete(SELECTED_BRANCH_COOKIE_NAME);
+  } else {
+    cookieStore.set(SELECTED_BRANCH_COOKIE_NAME, branch, {
+      httpOnly: true,
+      secure: appEnv === 'production',
+      sameSite: 'lax',
+      maxAge: 60 * 60 * 24 * 30, // 30 days
+      path: '/',
+    });
+  }
 }

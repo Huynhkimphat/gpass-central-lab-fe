@@ -5,6 +5,7 @@ import { User } from '@/types/user';
  * Based on domain: CLT Admin, Lab Scientist
  */
 export enum UserRole {
+  SUPER_ADMIN = 'super_admin',
   ADMIN = 'admin',
   SCIENTIST = 'scientist',
   CLT_ADMIN = 'clt_admin',

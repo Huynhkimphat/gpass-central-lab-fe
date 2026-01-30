@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers';
 import { cache } from 'react';
 
-import { HEADER_ACCESS_TOKEN } from '@/lib/constants';
+import { DUMMY_USER_TYPE_COOKIE_NAME, HEADER_ACCESS_TOKEN } from '@/lib/constants';
 import { User } from '@/types/user';
 
 import { logHttpRequest } from './logger.server';
@@ -69,21 +69,49 @@ export const fetchMe = cache(async (): Promise<User | null> => {
 });
 
 /**
- * Get dummy user for development
- * TODO: Remove this and use fetchMe in production
+ * Dummy users for development testing
+ * User type is determined by login credentials (stored in cookie)
  */
-export const getDummyUser = (): User => {
-  return {
-    id: 'dummy-user-id',
-    email: 'admin-user@example.com',
-    firstName: 'Admin',
-    lastName: 'User',
-    name: 'Admin User',
+type DummyUserType = 'super_admin' | 'admin';
+
+const DUMMY_USERS: Record<DummyUserType, User> = {
+  super_admin: {
+    id: 'dummy-super-admin-id',
+    email: 'super-admin@example.com',
+    firstName: 'Super',
+    lastName: 'Admin',
+    name: 'Super Admin',
+    avatar: '',
+    role: 'super_admin',
+    roleLabel: { en: 'Super Admin', th: 'ผู้ดูแลระบบ' },
+    profile: {
+      nickname: 'SA',
+    },
+  },
+  admin: {
+    id: 'dummy-admin-id',
+    email: 'admin@example.com',
+    firstName: 'Branch',
+    lastName: 'Admin',
+    name: 'Branch Admin (Bangkok)',
     avatar: '',
     role: 'admin',
-    roleLabel: { en: 'admin', th: 'admin' },
+    roleLabel: { en: 'Admin', th: 'ผู้ดูแล' },
     profile: {
-      nickname: 'VP',
+      nickname: 'BA',
     },
-  };
+  },
 };
+
+/**
+ * Get dummy user for development based on login credentials
+ * User type is stored in cookie during login
+ * TODO: Remove this and use fetchMe in production
+ */
+export const getDummyUser = cache(async (): Promise<User> => {
+  const cookieStore = await cookies();
+  const userType = cookieStore.get(DUMMY_USER_TYPE_COOKIE_NAME)?.value as DummyUserType | undefined;
+
+  // Default to admin if no user type cookie found
+  return DUMMY_USERS[userType || 'admin'];
+});

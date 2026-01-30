@@ -2,6 +2,8 @@ import { Route } from 'next';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { getCurrentUserOrNull } from '@/app/actions/auth';
+
 import {
   ApplicationContentServer,
   ApplicationContentSkeleton,
@@ -42,6 +44,8 @@ async function getApiParams(searchParams: ApplicationPageProps['searchParams']) 
 }
 
 export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
+  const user = await getCurrentUserOrNull();
+
   const params = await searchParams;
   const { apiParams, defaultUrl } = await getApiParams(searchParams);
 
@@ -53,7 +57,7 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
   return (
     <div className='flex flex-col h-full gap-4 overflow-hidden'>
       <div className='inline-flex items-center gap-4'>
-        <h1 className='text-lg'>Good morning, Admin Users</h1>
+        <h1 className='text-lg'>Good morning, {user?.firstName || 'Admin Users'}</h1>
 
         <div className='ml-auto'>
           <ApplicationRefreshButton />

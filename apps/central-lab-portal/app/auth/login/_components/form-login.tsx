@@ -37,7 +37,7 @@ export default function FormLogin() {
           type='email'
           placeholder={t('login.username-placeholder')}
           disabled={isPending}
-          defaultValue='admin-user@example.com'
+          defaultValue='admin@example.com'
           required
           className={fieldErrors?.email ? 'border-red-500' : ''}
         />
