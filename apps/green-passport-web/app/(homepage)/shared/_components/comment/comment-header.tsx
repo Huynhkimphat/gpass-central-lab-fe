@@ -5,10 +5,10 @@ import Image from 'next/image';
 import { Button } from '@dt/base-ui/components/button';
 import { MoreHorizontal } from 'lucide-react';
 
-import { getMediaUrl } from '@/lib/utils/media';
 import { getUserDisplayName } from '@/lib/utils/user';
 
 import { User } from '../../_lib/type';
+import { getMediaUrl } from '../../_lib/utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface CommentHeaderProps {

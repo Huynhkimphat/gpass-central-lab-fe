@@ -4,9 +4,8 @@ import Image from 'next/image';
 
 import { Button } from '@dt/base-ui/components/button';
 
-import { getFirstMediaUrl } from '@/lib/utils/media';
-
 import { Comment } from '../../_lib/type';
+import { getFirstMediaUrl } from '../../_lib/utils';
 import { useDownloadAppDialog } from '../download-app-dialog-provider';
 
 interface CommentContentProps {
