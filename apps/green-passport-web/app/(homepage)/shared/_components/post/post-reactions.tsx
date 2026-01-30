@@ -17,6 +17,7 @@ export function PostReactions({ post }: PostReactionsProps) {
   const { openDialog } = useDownloadAppDialog();
   const likeCount = post.likeCount;
   const commentCount = post.commentCount;
+  const shareCount = post.shareCount;
 
   return (
     <div className='flex items-center gap-6 px-4 pt-3'>
@@ -33,7 +34,9 @@ export function PostReactions({ post }: PostReactionsProps) {
           height={20}
           className='h-5 w-5'
         />
-        <span className='text-sm font-medium'>{formatCount(likeCount)}</span>
+        {likeCount > 0 && (
+          <span className='text-sm font-medium'>{formatCount(likeCount)}</span>
+        )}
       </Button>
 
       <Button
@@ -49,7 +52,9 @@ export function PostReactions({ post }: PostReactionsProps) {
           height={20}
           className='h-5 w-5'
         />
-        <span className='text-sm font-medium'>{formatCount(commentCount)}</span>
+        {commentCount > 0 && (
+          <span className='text-sm font-medium'>{formatCount(commentCount)}</span>
+        )}
       </Button>
 
       <Button
@@ -65,6 +70,9 @@ export function PostReactions({ post }: PostReactionsProps) {
           height={20}
           className='h-5 w-5'
         />
+        {shareCount > 0 && (
+          <span className='text-sm font-medium'>{formatCount(shareCount)}</span>
+        )}
       </Button>
     </div>
   );

@@ -54,7 +54,9 @@ export function CommentReactions({ comment }: CommentReactionsProps) {
           height={16}
           className='h-4 w-4 text-gray-500'
         />
-        <span className='text-xs text-gray-600'>{formatCount(likeCount)}</span>
+        {likeCount > 0 && (
+          <span className='text-xs text-gray-600'>{formatCount(likeCount)}</span>
+        )}
       </Button>
     </div>
   );
