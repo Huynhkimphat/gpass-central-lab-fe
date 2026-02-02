@@ -206,8 +206,12 @@ export async function fetchApi<T>(
     // Transform response to camelCase if enabled
     if (transformResponse) {
       const config = getConfig();
-      if (config.publicDomain.includes('dt-dev.vnsilicon.cloud')) {
-        console.log(logLabel, 'Response before transform:', toCamel(result) as T);
+      if (config.appEnv === 'development') {
+        console.log(
+          logLabel,
+          'Response before transform:',
+          JSON.stringify(toCamel(result) as T, null, 2)
+        );
       }
 
       return toCamel(result) as T;

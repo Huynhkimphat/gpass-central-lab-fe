@@ -54,13 +54,16 @@ async function getTransactionListCached(
   const config = getConfig();
 
   // Use dummy data in development
-  if (config.publicDomain.includes('dt-dev.vnsilicon.cloud')) {
+  if (config.appEnv === 'development') {
     const result = generateDummyTransactionList(
       params?.page || 1,
       params?.size || 20,
       params
     );
-    console.log('[DEV] Transaction list - using dummy data', result);
+    console.log(
+      '[DEV] Transaction list - using dummy data',
+      JSON.stringify(result, null, 2)
+    );
     return result;
   }
 
@@ -102,9 +105,12 @@ async function getTransactionStatsCached(): Promise<TransactionStatsData> {
   const config = getConfig();
 
   // Use dummy data in development
-  if (config.publicDomain.includes('dt-dev.vnsilicon.cloud')) {
+  if (config.appEnv === 'development') {
     const result = generateDummyTransactionStats();
-    console.log('[DEV] Transaction stats - using dummy data', result);
+    console.log(
+      '[DEV] Transaction stats - using dummy data',
+      JSON.stringify(result, null, 2)
+    );
     return result;
   }
 
@@ -145,9 +151,9 @@ async function getInvoiceDetailCached(invoiceId: string): Promise<InvoiceData> {
   const config = getConfig();
 
   // Use dummy data in development
-  if (config.publicDomain.includes('dt-dev.vnsilicon.cloud')) {
+  if (config.appEnv === 'development') {
     const result = generateDummyInvoice(invoiceId);
-    console.log('[DEV] Using dummy invoice data', result);
+    console.log('[DEV] Using dummy invoice data', JSON.stringify(result, null, 2));
     return result;
   }
 
