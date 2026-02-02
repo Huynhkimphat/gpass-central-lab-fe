@@ -5,10 +5,14 @@ interface BranchDetailsPageProps {
   params: Promise<{
     branch: CentralLabBranch;
   }>;
+  searchParams: Promise<{ startDate?: string; endDate?: string }>;
 }
 
-export default async function BranchDetailsPage({ params }: BranchDetailsPageProps) {
+export default async function BranchDetailsPage({
+  params,
+  searchParams,
+}: BranchDetailsPageProps) {
   const { branch } = await params;
 
-  return <BranchDetailsAnalytics branch={branch} />;
+  return <BranchDetailsAnalytics branch={branch} searchParams={searchParams} />;
 }

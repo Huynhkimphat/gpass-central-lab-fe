@@ -1,6 +1,12 @@
 'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
 import type { BranchStats } from '../../type';
@@ -29,7 +35,7 @@ export function BranchApplicationsChart({ data }: BranchApplicationsChartProps) 
             <div className='flex items-center justify-between mb-2'>
               <span className='text-sm font-medium'>Completed</span>
               <span className='text-sm text-muted-foreground'>
-                {completed.toLocaleString()} ({completedPercentage.toFixed(1)}%)
+                {completed?.toLocaleString()} ({completedPercentage?.toFixed(1)}%)
               </span>
             </div>
             <div className='h-2 bg-muted rounded-full overflow-hidden'>
@@ -44,7 +50,7 @@ export function BranchApplicationsChart({ data }: BranchApplicationsChartProps) 
             <div className='flex items-center justify-between mb-2'>
               <span className='text-sm font-medium'>Pending</span>
               <span className='text-sm text-muted-foreground'>
-                {pending.toLocaleString()} ({pendingPercentage.toFixed(1)}%)
+                {pending?.toLocaleString()} ({pendingPercentage?.toFixed(1)}%)
               </span>
             </div>
             <div className='h-2 bg-muted rounded-full overflow-hidden'>
@@ -58,7 +64,7 @@ export function BranchApplicationsChart({ data }: BranchApplicationsChartProps) 
           <div className='pt-4 border-t'>
             <div className='flex items-center justify-between'>
               <span className='text-sm font-semibold'>Total Applications</span>
-              <span className='text-sm font-semibold'>{total.toLocaleString()}</span>
+              <span className='text-sm font-semibold'>{total?.toLocaleString()}</span>
             </div>
           </div>
         </div>

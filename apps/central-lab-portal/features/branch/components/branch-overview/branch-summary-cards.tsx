@@ -9,41 +9,73 @@ import type { BranchOverviewData } from '../../type';
 
 interface BranchSummaryCardsProps {
   data: BranchOverviewData;
+  enhanced?: {
+    totalApplications: number;
+    totalRevenue: number;
+    avgProcessingTime: number;
+  };
 }
 
-export function BranchSummaryCards({ data }: BranchSummaryCardsProps) {
+export function BranchSummaryCards({ data, enhanced }: BranchSummaryCardsProps) {
   const totalPending = data.branches.reduce((sum, b) => sum + b.pendingApplications, 0);
   const totalCompleted = data.branches.reduce((sum, b) => sum + b.completedApplications, 0);
 
-  const cards = [
-    {
-      title: 'Total Branches',
-      value: data.branches.length,
-      icon: IconBuilding,
-      color: 'text-blue-600',
-    },
-    {
-      title: 'Total Applications',
-      value: data.totalAllBranches,
-      icon: IconFileStack,
-      color: 'text-purple-600',
-    },
-    {
-      title: 'Pending',
-      value: totalPending,
-      icon: IconClock,
-      color: 'text-amber-600',
-    },
-    {
-      title: 'Completed',
-      value: totalCompleted,
-      icon: IconCheck,
-      color: 'text-green-600',
-    },
-  ];
+  const cards = enhanced
+    ? [
+        {
+          title: 'Total Branches',
+          value: data.branches.length.toString(),
+          icon: IconBuilding,
+          color: 'text-blue-600',
+        },
+        {
+          title: 'Total Applications',
+          value: enhanced.totalApplications.toLocaleString(),
+          icon: IconFileStack,
+          color: 'text-purple-600',
+        },
+        {
+          title: 'Total Revenue',
+          value: `฿${(enhanced.totalRevenue / 1000).toFixed(0)}K`,
+          icon: IconCheck,
+          color: 'text-green-600',
+        },
+        {
+          title: 'Avg Processing Time',
+          value: `${enhanced.avgProcessingTime.toFixed(1)}h`,
+          icon: IconClock,
+          color: 'text-amber-600',
+        },
+      ]
+    : [
+        {
+          title: 'Total Branches',
+          value: data.branches.length.toString(),
+          icon: IconBuilding,
+          color: 'text-blue-600',
+        },
+        {
+          title: 'Total Applications',
+          value: data.totalAllBranches.toLocaleString(),
+          icon: IconFileStack,
+          color: 'text-purple-600',
+        },
+        {
+          title: 'Pending',
+          value: totalPending.toLocaleString(),
+          icon: IconClock,
+          color: 'text-amber-600',
+        },
+        {
+          title: 'Completed',
+          value: totalCompleted.toLocaleString(),
+          icon: IconCheck,
+          color: 'text-green-600',
+        },
+      ];
 
   return (
-    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
+    <>
       {cards.map((card) => (
         <Card key={card.title} size='sm'>
           <CardHeader className='flex flex-row items-center justify-between pb-2'>
@@ -53,11 +85,11 @@ export function BranchSummaryCards({ data }: BranchSummaryCardsProps) {
             <card.icon className={`size-5 ${card.color}`} />
           </CardHeader>
           <CardContent>
-            <div className='text-2xl font-bold'>{card.value.toLocaleString()}</div>
+            <div className='text-2xl font-bold'>{card.value}</div>
           </CardContent>
         </Card>
       ))}
-    </div>
+    </>
   );
 }
 

@@ -8,8 +8,13 @@ import { redirect } from 'next/navigation';
 import { getConfig } from '@/lib/config';
 import { SELECTED_BRANCH_COOKIE_NAME } from '@/lib/constants';
 
-import { BRANCH_DATA_CACHE_TAG, BRANCH_OVERVIEW_CACHE_TAG } from './config';
-import { BranchValue } from './type';
+import {
+  BRANCH_DATA_CACHE_TAG,
+  BRANCH_FILTERS_CACHE_TAG,
+  BRANCH_METRICS_CACHE_TAG,
+  BRANCH_OVERVIEW_CACHE_TAG,
+} from './config';
+import { BranchFilterParams, BranchValue } from './type';
 
 const { appEnv } = getConfig();
 
@@ -49,4 +54,27 @@ export async function changeBranch(branch: BranchValue) {
  */
 export async function revalidateBranchOverview() {
   revalidateTag(BRANCH_OVERVIEW_CACHE_TAG, { expire: 10 });
+}
+
+/**
+ * Apply branch filters and revalidate caches
+ */
+export async function applyBranchFilters(filters: BranchFilterParams) {
+  // Revalidate filtered data caches
+  revalidateTag(BRANCH_FILTERS_CACHE_TAG, { expire: 0 });
+  revalidateTag(BRANCH_METRICS_CACHE_TAG, { expire: 0 });
+  revalidatePath('/overview');
+  revalidatePath('/branch-details');
+  revalidatePath('/admin-overview');
+}
+
+/**
+ * Clear branch filters
+ */
+export async function clearBranchFilters() {
+  revalidateTag(BRANCH_FILTERS_CACHE_TAG, { expire: 0 });
+  revalidateTag(BRANCH_METRICS_CACHE_TAG, { expire: 0 });
+  revalidatePath('/overview');
+  revalidatePath('/branch-details');
+  revalidatePath('/admin-overview');
 }

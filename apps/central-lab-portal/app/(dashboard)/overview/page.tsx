@@ -4,7 +4,11 @@ import { getCurrentUserOrNull } from '@/app/actions/auth';
 import { BranchOverviewDashboard } from '@/features/branch/components/branch-overview';
 import { isSuperAdmin } from '@/lib/auth-utils';
 
-export default async function CentralLabOverviewPage() {
+type PageProps = {
+  searchParams: Promise<{ startDate?: string; endDate?: string }>;
+};
+
+export default async function CentralLabOverviewPage({ searchParams }: PageProps) {
   const user = await getCurrentUserOrNull();
 
   // Only super admin can access this page
@@ -12,5 +16,5 @@ export default async function CentralLabOverviewPage() {
     redirect('/application');
   }
 
-  return <BranchOverviewDashboard />;
+  return <BranchOverviewDashboard searchParams={searchParams} />;
 }

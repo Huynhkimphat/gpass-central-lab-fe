@@ -32,6 +32,12 @@ export const sidebarNavigationItems: NavigationItem[] = [
     requiredRole: 'super_admin',
   },
   {
+    title: 'Overview',
+    href: '/admin-overview',
+    icon: IconLayoutDashboard,
+    excludedRole: 'super_admin', // Admin branch overview - not for super admin
+  },
+  {
     title: 'Applications',
     href: '/application',
     icon: IconApps,
