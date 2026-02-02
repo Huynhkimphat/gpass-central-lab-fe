@@ -17,6 +17,7 @@ import { useDebouncedCallback } from 'use-debounce';
 
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
+import { DateRangePicker } from '@/components/ui/date-range-picker';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -427,97 +428,39 @@ export function DatePickerWithRange({
   maxDate,
   onDateChange,
 }: DatePickerFieldProps) {
+  const { locale } = useTranslation();
   const [date, setDate] = useState<DateRange | undefined>({
     from: minDate,
     to: maxDate,
   });
-  const [tempDate, setTempDate] = useState<DateRange | undefined>({
-    from: minDate,
-    to: maxDate,
-  });
-  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) {
-      const newDate = {
-        from: minDate,
-        to: maxDate,
-      };
+    const newDate = {
+      from: minDate,
+      to: maxDate,
+    };
+    setDate(newDate);
+  }, [minDate, maxDate]);
+
+  const handleDateChange = (newDate: DateRange | undefined) => {
+    if (newDate) {
       setDate(newDate);
-      setTempDate(newDate);
+      onDateChange(newDate);
     }
-  }, [minDate, maxDate, isOpen]);
-
-  // Sync temp date when popover opens
-  const handleOpenChange = (open: boolean) => {
-    if (open) {
-      setTempDate(date);
-    }
-    setIsOpen(open);
-  };
-
-  const handleApply = () => {
-    if (tempDate?.from && tempDate?.to) {
-      setDate(tempDate);
-      onDateChange(tempDate);
-      setIsOpen(false);
-    }
-  };
-
-  const handleCancel = () => {
-    setTempDate(date);
-    setIsOpen(false);
   };
 
   return (
     <Field className='mx-auto'>
-      <Popover open={isOpen} onOpenChange={handleOpenChange}>
-        <PopoverTrigger
-          render={
-            <Button
-              variant='outline'
-              id='date-picker-range'
-              className='justify-start px-2.5 font-normal'
-            >
-              <CalendarIcon />
-              {date?.from ? (
-                date.to ? (
-                  <>
-                    {format(date.from, 'LLL dd, y')} - {format(date.to, 'LLL dd, y')}
-                  </>
-                ) : (
-                  format(date.from, 'LLL dd, y')
-                )
-              ) : (
-                <span>Pick a date</span>
-              )}
-            </Button>
-          }
-        ></PopoverTrigger>
-        <PopoverContent className='w-auto p-0' align='start'>
-          <div className='flex flex-col'>
-            <Calendar
-              mode='range'
-              defaultMonth={tempDate?.from}
-              selected={tempDate}
-              onSelect={setTempDate}
-              numberOfMonths={2}
-            />
-            <div className='flex justify-between p-3 border-t'>
-              <Button variant='ghost' size='sm' onClick={handleCancel}>
-                Cancel
-              </Button>
-              <Button
-                size='sm'
-                onClick={handleApply}
-                disabled={!tempDate?.from || !tempDate?.to}
-              >
-                Apply
-              </Button>
-            </div>
-          </div>
-        </PopoverContent>
-      </Popover>
+      <DateRangePicker
+        date={date}
+        onDateChange={handleDateChange}
+        numberOfMonths={2}
+        align='start'
+        placeholder='Pick a date'
+        showPresets={false}
+        className='px-2.5'
+        locale={locale}
+      />
     </Field>
   );
 }

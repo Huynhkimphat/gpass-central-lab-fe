@@ -2,167 +2,126 @@
 
 import { Route } from 'next';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { IconCalendar, IconX } from '@tabler/icons-react';
-import { endOfMonth, format, startOfMonth, subDays, subMonths } from 'date-fns';
+import { IconX } from '@tabler/icons-react';
+import { endOfDay, format, parse, startOfDay, subDays } from 'date-fns';
+import { DateRange } from 'react-day-picker';
 
 import { Button } from '@/components/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { DateRangePicker } from '@/components/ui/date-range-picker';
+import { useTranslation } from '@/providers/locale-context';
 
-type DatePreset = {
-  label: string;
-  getValue: () => { start: Date; end: Date };
-};
+/**
+ * Parse date string (yyyy-MM-dd) to Date object
+ */
+function parseDate(dateString: string | null): Date | undefined {
+  if (!dateString) return undefined;
+  try {
+    return parse(dateString, 'yyyy-MM-dd', new Date());
+  } catch {
+    return undefined;
+  }
+}
 
-const DATE_PRESETS: DatePreset[] = [
-  {
-    label: 'Last 7 days',
-    getValue: () => ({
-      start: subDays(new Date(), 7),
-      end: new Date(),
-    }),
-  },
-  {
-    label: 'Last 30 days',
-    getValue: () => ({
-      start: subDays(new Date(), 30),
-      end: new Date(),
-    }),
-  },
-  {
-    label: 'This month',
-    getValue: () => ({
-      start: startOfMonth(new Date()),
-      end: endOfMonth(new Date()),
-    }),
-  },
-  {
-    label: 'Last month',
-    getValue: () => {
-      const lastMonth = subMonths(new Date(), 1);
-      return {
-        start: startOfMonth(lastMonth),
-        end: endOfMonth(lastMonth),
-      };
-    },
-  },
-];
+/**
+ * Format Date to yyyy-MM-dd string
+ */
+function formatDate(date: Date): string {
+  return format(date, 'yyyy-MM-dd');
+}
+
+/**
+ * Convert Date to Unix timestamp (seconds)
+ */
+function toUnixTimestamp(date: Date): number {
+  return Math.floor(date.getTime() / 1000);
+}
 
 export function DateRangeFilter() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [open, setOpen] = useState(false);
+  const { locale } = useTranslation();
 
-  const startDateParam = searchParams.get('startDate');
-  const endDateParam = searchParams.get('endDate');
+  const fromDateParam = searchParams.get('fromDate');
+  const toDateParam = searchParams.get('toDate');
 
-  const startDate = startDateParam ? new Date(startDateParam) : subDays(new Date(), 30);
-  const endDate = endDateParam ? new Date(endDateParam) : new Date();
+  const defaultFromDate = fromDateParam
+    ? parseDate(fromDateParam)
+    : startOfDay(subDays(new Date(), 30));
+  const defaultToDate = toDateParam ? parseDate(toDateParam) : endOfDay(new Date());
 
-  const updateSearchParams = (start: Date, end: Date) => {
+  const [date, setDate] = useState<DateRange | undefined>({
+    from: defaultFromDate,
+    to: defaultToDate,
+  });
+
+  useEffect(() => {
+    const newDate = {
+      from: fromDateParam ? parseDate(fromDateParam) : startOfDay(subDays(new Date(), 30)),
+      to: toDateParam ? parseDate(toDateParam) : endOfDay(new Date()),
+    };
+    setDate(newDate);
+  }, [fromDateParam, toDateParam]);
+
+  const updateSearchParams = (dateRange: DateRange | undefined) => {
+    if (!dateRange?.from || !dateRange?.to) return;
+
     const params = new URLSearchParams(searchParams.toString());
-    params.set('startDate', start.toISOString());
-    params.set('endDate', end.toISOString());
+    // Store as yyyy-MM-dd format in URL (fromDate, toDate)
+    params.set('fromDate', formatDate(dateRange.from));
+    params.set('toDate', formatDate(dateRange.to));
     router.push(`${pathname}?${params.toString()}` as Route);
-  };
-
-  const handlePresetClick = (preset: DatePreset) => {
-    const { start, end } = preset.getValue();
-    updateSearchParams(start, end);
-    setOpen(false);
   };
 
   const handleClear = () => {
     const params = new URLSearchParams(searchParams.toString());
-    params.delete('startDate');
-    params.delete('endDate');
+    params.delete('fromDate');
+    params.delete('toDate');
     router.push(`${pathname}?${params.toString()}` as Route);
-  };
-
-  const handleCustomDateChange = (start: Date, end: Date) => {
-    updateSearchParams(start, end);
-  };
-
-  const formatDateRange = () => {
-    if (!startDate || !endDate) return 'Select date range';
-    return `${format(startDate, 'MMM d, yyyy')} - ${format(endDate, 'MMM d, yyyy')}`;
   };
 
   return (
     <div className='flex items-center gap-2'>
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger
-          render={
-            <Button
-              variant='outline'
-              size='sm'
-              className='justify-start text-left font-normal'
-            >
-              <IconCalendar className='mr-2 size-4' />
-              <span className='text-sm'>{formatDateRange()}</span>
-            </Button>
-          }
-        ></PopoverTrigger>
-        <PopoverContent className='w-auto p-0' align='start'>
-          <div className='p-3'>
-            <div className='mb-3'>
-              <p className='text-sm font-medium'>Quick select</p>
-              <div className='mt-2 grid gap-1'>
-                {DATE_PRESETS.map((preset) => (
-                  <Button
-                    key={preset.label}
-                    variant='ghost'
-                    size='sm'
-                    className='justify-start'
-                    onClick={() => handlePresetClick(preset)}
-                  >
-                    {preset.label}
-                  </Button>
-                ))}
-              </div>
-            </div>
-            <div className='border-t pt-3'>
-              <p className='mb-2 text-sm font-medium'>Custom range</p>
-              <div className='grid gap-2'>
-                <div>
-                  <label className='text-xs text-muted-foreground'>Start Date</label>
-                  <input
-                    type='date'
-                    className='mt-1 w-full rounded-md border px-3 py-2 text-sm'
-                    value={startDate ? format(startDate, 'yyyy-MM-dd') : ''}
-                    onChange={(e) => {
-                      const newStart = new Date(e.target.value);
-                      handleCustomDateChange(newStart, endDate);
-                    }}
-                  />
-                </div>
-                <div>
-                  <label className='text-xs text-muted-foreground'>End Date</label>
-                  <input
-                    type='date'
-                    className='mt-1 w-full rounded-md border px-3 py-2 text-sm'
-                    value={endDate ? format(endDate, 'yyyy-MM-dd') : ''}
-                    onChange={(e) => {
-                      const newEnd = new Date(e.target.value);
-                      handleCustomDateChange(startDate, newEnd);
-                    }}
-                  />
-                </div>
-                <Button size='sm' onClick={() => setOpen(false)}>
-                  Apply
-                </Button>
-              </div>
-            </div>
-          </div>
-        </PopoverContent>
-      </Popover>
-      {(startDateParam || endDateParam) && (
+      <DateRangePicker
+        date={date}
+        onDateChange={updateSearchParams}
+        numberOfMonths={2}
+        align='start'
+        placeholder='Select date range'
+        size='sm'
+        locale={locale}
+      />
+      {(fromDateParam || toDateParam) && (
         <Button variant='ghost' size='sm' onClick={handleClear}>
           <IconX className='size-4' />
         </Button>
       )}
     </div>
   );
+}
+
+/**
+ * Hook to get date range filter params formatted for API calls
+ * Converts URL params (fromDate, toDate in yyyy-MM-dd) to API params (from_date, to_date as Unix timestamps)
+ *
+ * @example
+ * const apiParams = useDateRangeFilterParams();
+ * // URL has: ?fromDate=2024-01-01&toDate=2024-01-31
+ * // Returns: { from_date: 1704067200, to_date: 1706745599 }
+ */
+export function useDateRangeFilterParams() {
+  const searchParams = useSearchParams();
+
+  const fromDateStr = searchParams.get('fromDate');
+  const toDateStr = searchParams.get('toDate');
+
+  const fromDate = fromDateStr ? parseDate(fromDateStr) : undefined;
+  const toDate = toDateStr ? parseDate(toDateStr) : undefined;
+
+  return {
+    from_date: fromDate ? toUnixTimestamp(startOfDay(fromDate)) : undefined,
+    to_date: toDate ? toUnixTimestamp(endOfDay(toDate)) : undefined,
+  };
 }
