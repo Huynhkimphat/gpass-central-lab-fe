@@ -6,6 +6,7 @@ import {
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
+  LabService,
   MoreInformation,
   Objective,
   PaymentMethod,
@@ -31,7 +32,12 @@ export type CentralLabApplicationData = z.infer<typeof centralLabApplicationSche
 
 export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step1LabTestInformation: {
-    labService: '',
+    labService: LabService.EXPORT_TO_CHINA,
+    subPlans: ['basic-yellow-2', 'cadmium'],
+    serviceTotalPrice: 0,
+    sampleName: 'Durian Monthong',
+    sampleQuantity: 1,
+    gapNumber: '',
     centralLabBranch: CentralLabBranch.BANGKOK,
     companyNameEn: '',
     companyNameTh: `ทุเรียนทองบางกอก ${AUTO_FILLED}`,

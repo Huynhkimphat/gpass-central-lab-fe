@@ -91,3 +91,18 @@ export const MaskedFaxNumberInput = forwardRef<
     <span className={PREFIX_CLASSES}>(+66)</span>
   </div>
 ));
+
+export const MaskedGapNumberInput = forwardRef<
+  HTMLInputElement,
+  Omit<MaskedInputProps, 'mask'>
+>((props, ref) => (
+  <div className='relative'>
+    <MaskedInput
+      {...props}
+      ref={ref}
+      mask='00-0000-00-000-000000'
+      className='peer pl-12'
+    />
+    <span className={PREFIX_CLASSES}>AC</span>
+  </div>
+));

@@ -11,6 +11,7 @@ import {
   ReportLanguage,
   SampleCondition,
   SampleTemperature,
+  ServiceInfo,
   TRInformChannel,
   TestMethod,
   TestReportTransfer,
@@ -18,41 +19,64 @@ import {
 
 export const REQUIRED_MESSAGE = 'This field is required';
 
-export const labServiceOptions = [
+export const labServiceOptions: ServiceInfo[] = [
   {
     value: LabService.EXPORT_TO_CHINA,
     label: 'Export to China',
-    description: 'Regulatory compliance testing for Chinese market export.',
+    description: 'Comprehensive testing for China export standards.',
+    testingTime: '7-10 Days',
     price: 5885,
-    testingTime: '24 hours',
+    selectionType: 'multi',
+    subPlans: [
+      { id: 'basic-yellow-2', name: 'Basic yellow 2', price: 3785 },
+      { id: 'cadmium', name: 'Cadmium', price: 2100 },
+    ],
   },
   {
     value: LabService.CADMIUM,
     label: 'Cadmium',
-    description: 'Heavy metal analysis and toxic element detection.',
+    description: 'Specific cadmium level testing for various samples.',
+    testingTime: '5 Days',
     price: 500,
-    testingTime: '3 hours',
+    selectionType: 'single',
+    subPlans: [
+      { id: 'water', name: 'Water', price: 500 },
+      { id: 'soil', name: 'Soil', price: 500 },
+      { id: 'leaves', name: 'Leaves', price: 500 },
+      { id: 'flowers', name: 'Flowers', price: 500 },
+      { id: 'fertilizer', name: 'Fertilizer', price: 500 },
+    ],
   },
   {
-    value: LabService.GMP_DURIAN,
-    label: 'GMP Durian',
-    description: 'Good Manufacturing Practice certification for durian.',
-    price: 7490,
-    testingTime: '5-7 days',
+    value: LabService.GENERAL_FRUITS,
+    label: 'General fruits',
+    description: 'Quality and safety testing for various fruit types.',
+    testingTime: '3-5 Days',
+    price: 0,
+    selectionType: 'single',
+    subPlans: [
+      { id: 'durian', name: 'Durian', price: 1200 },
+      { id: 'longan', name: 'Longan', price: 1000 },
+      { id: 'mangosteen', name: 'Mangosteen', price: 1100 },
+      { id: 'rambutan', name: 'Rambutan', price: 900 },
+      { id: 'pomelo', name: 'Pomelo', price: 1300 },
+      { id: 'mango', name: 'Mango', price: 1050 },
+      { id: 'pineapple', name: 'Pineapple', price: 950 },
+      { id: 'lychee', name: 'Lychee', price: 1150 },
+      { id: 'banana', name: 'Banana', price: 800 },
+      { id: 'coconut', name: 'Coconut', price: 1250 },
+      { id: 'papaya', name: 'Papaya', price: 850 },
+      { id: 'guava', name: 'Guava', price: 900 },
+      { id: 'rose-apple', name: 'Rose Apple', price: 1100 },
+      { id: 'jackfruit', name: 'Jackfruit', price: 1400 },
+      { id: 'dragon-fruit', name: 'Dragon Fruit', price: 1000 },
+      { id: 'passion-fruit', name: 'Passion Fruit', price: 1200 },
+      { id: 'tamarind', name: 'Tamarind', price: 950 },
+      { id: 'custard-apple', name: 'Custard Apple', price: 1050 },
+      { id: 'langsat', name: 'Langsat', price: 1150 },
+      { id: 'santol', name: 'Santol', price: 1000 },
+    ],
   },
-  {
-    value: LabService.GMP_MANGOSTEEN,
-    label: 'GMP Mangosteen',
-    description: 'Quality assurance and GMP standard auditing.',
-    price: 3745,
-    testingTime: '5-7 days',
-  },
-  // {
-  //   value: LabService.OTHER,
-  //   label: 'Other',
-  //   description: 'Customized testing parameters upon request.',
-  //   price: 0,
-  // },
 ];
 
 export const centralLabBranchOptions = [
@@ -175,4 +199,18 @@ export const formatRequiredReportIn = (languages: string[]): string => {
     .map((lang) => (lang === 'th' ? 'Thai' : 'English'))
     .join(', ');
   return formatted;
+};
+
+/** Get comma-separated sub-plan display names for a service and selected sub-plan ids */
+export const getSubPlanDisplayNames = (
+  serviceId: string,
+  subPlanIds: string[]
+): string => {
+  if (!subPlanIds?.length) return EMPTY_VALUE;
+  const service = labServiceOptions.find((s) => s.value === serviceId);
+  if (!service?.subPlans?.length) return subPlanIds.join(', ');
+  const names = subPlanIds
+    .map((id) => service.subPlans.find((p) => p.id === id)?.name ?? id)
+    .filter(Boolean);
+  return names.length > 0 ? names.join(', ') : EMPTY_VALUE;
 };
