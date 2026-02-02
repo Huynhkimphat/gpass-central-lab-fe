@@ -33,14 +33,14 @@ export async function changeBranch(branch: BranchValue) {
 
   // Revalidate all branch-dependent data
   revalidateTag(BRANCH_DATA_CACHE_TAG, { expire: 0 });
-  revalidatePath('/application');
+  revalidatePath('/branch-details');
   revalidatePath('/overview');
 
   // Redirect to appropriate page based on branch selection
   if (branch === 'all') {
     redirect('/overview' as Route);
   } else {
-    redirect('/application' as Route);
+    redirect(`/branch-details/${branch}` as Route);
   }
 }
 

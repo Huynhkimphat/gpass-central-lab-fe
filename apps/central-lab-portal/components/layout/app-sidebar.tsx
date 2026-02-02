@@ -33,7 +33,7 @@ export function AppSidebar({
         currentOrganization={currentOrganization}
         onOrganizationChange={onOrganizationChange}
       />
-      <AppSidebarMenu />
+      <AppSidebarMenu user={user} />
       <AppSidebarFooter user={user} />
     </Sidebar>
   );

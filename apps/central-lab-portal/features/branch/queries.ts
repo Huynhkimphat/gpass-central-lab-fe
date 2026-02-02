@@ -93,3 +93,51 @@ async function getBranchOverviewCached(): Promise<BranchOverviewData> {
     return EMPTY_OVERVIEW;
   }
 }
+
+/**
+ * Get details for a specific branch
+ * Request-level deduplication via React cache()
+ */
+export const getBranchDetails = cache(async (branch: CentralLabBranch) => {
+  return getBranchDetailsCached(branch);
+});
+
+/**
+ * Cached function to get specific branch details
+ */
+async function getBranchDetailsCached(branch: CentralLabBranch): Promise<BranchStats> {
+  'use cache';
+  cacheLife('minutes');
+
+  const config = getConfig();
+
+  // Use dummy data in development
+  if (config.appEnv === 'development') {
+    console.log(`[DEV] Using dummy data for ${branch} branch details`);
+    const overview = generateDummyBranchOverview();
+    const branchData = overview.branches.find((b) => b.branch === branch);
+    if (!branchData) {
+      throw new Error(`Branch ${branch} not found`);
+    }
+    return branchData;
+  }
+
+  const url = apiCentralLab(`/branches/${branch}/details`, 'v1');
+
+  try {
+    const response = await fetchApi<{ message: string; data: BranchStats }>(url, {
+      method: 'GET',
+      cacheTags: [`branch-${branch}`],
+      logLabel: `BranchDetails-${branch}`,
+    });
+
+    if (!response) {
+      throw new Error(`Failed to fetch ${branch} branch details`);
+    }
+
+    return response.data;
+  } catch (error) {
+    console.error(`Failed to fetch branch details for ${branch}:`, error);
+    throw error;
+  }
+}

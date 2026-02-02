@@ -1,5 +1,8 @@
 'use client';
 
+import { type Route } from 'next';
+import Link from 'next/link';
+
 import { IconArrowRight } from '@tabler/icons-react';
 
 import { Badge } from '@/components/ui/badge';
@@ -21,18 +24,13 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
-import { changeBranch } from '../../actions';
-import type { BranchOverviewData, BranchStats } from '../../type';
+import type { BranchOverviewData } from '../../type';
 
 interface BranchTableProps {
   data: BranchOverviewData;
 }
 
 export function BranchTable({ data }: BranchTableProps) {
-  const handleViewBranch = async (branch: BranchStats) => {
-    await changeBranch(branch.branch);
-  };
-
   return (
     <Card>
       <CardHeader>
@@ -76,12 +74,14 @@ export function BranchTable({ data }: BranchTableProps) {
                   {branch.lastMonthApplications.toLocaleString()}
                 </TableCell>
                 <TableCell className='text-right'>
-                  <form action={() => handleViewBranch(branch)}>
-                    <Button type='submit' variant='ghost' size='sm'>
-                      View
-                      <IconArrowRight className='size-4 ml-1' />
-                    </Button>
-                  </form>
+                  <Button
+                    variant='ghost'
+                    size='sm'
+                    render={<Link href={`/branch-details/${branch.branch}` as Route} />}
+                  >
+                    View Details
+                    <IconArrowRight className='size-4 ml-1' />
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}

@@ -25,18 +25,40 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { isSuperAdmin } from '@/lib/auth-utils';
 import { NavigationItem, sidebarNavigationSections } from '@/lib/sidebar.config';
 import { cn } from '@/lib/utils';
+import { User } from '@/types/user';
 
 const baseNavClass = 'rounded-lg hover:bg-sidebar-accent';
 const activeNavClass = 'border-border bg-accent hover:bg-accent';
 
-export function AppSidebarMenu() {
+export function AppSidebarMenu({ user }: { user?: User }) {
   const pathname = usePathname();
   const { state } = useSidebar();
   const [openItems, setOpenItems] = useState<Set<string>>(new Set());
   const [openPopovers, setOpenPopovers] = useState<Set<string>>(new Set());
   const isCollapsed = state === 'collapsed';
+
+  const shouldShowItem = (item: NavigationItem): boolean => {
+    // Check if item is excluded for this user's role
+    if (item.excludedRole) {
+      if (item.excludedRole === 'super_admin' && isSuperAdmin(user)) {
+        return false; // Hide from super admin
+      }
+      // Add other exclusion checks if needed in the future
+    }
+
+    // Check if item requires a specific role
+    if (item.requiredRole) {
+      if (item.requiredRole === 'super_admin') {
+        return isSuperAdmin(user);
+      }
+      // Add other role checks if needed in the future
+    }
+
+    return true; // No restrictions, show by default
+  };
 
   const getPathname = (url: string) => {
     try {
@@ -96,7 +118,7 @@ export function AppSidebarMenu() {
   return (
     <SidebarContent className='overflow-x-hidden overflow-y-auto'>
       {/* New application submit */}
-      <NewApplicationItem isCollapsed={isCollapsed} />
+      {!isSuperAdmin && <NewApplicationItem isCollapsed={isCollapsed} />}
 
       {/* Navigation Sections */}
       {sidebarNavigationSections.map((section, sectionIndex) => (
@@ -112,7 +134,7 @@ export function AppSidebarMenu() {
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <div className='flex flex-col gap-1'>
-                {section.items.map((item) => {
+                {section.items.filter(shouldShowItem).map((item) => {
                   const isActive = isItemActive(item);
                   const isOpen = openItems.has(item.href) || hasActiveChild(item);
                   const hasChildren = item.children && item.children.length > 0;

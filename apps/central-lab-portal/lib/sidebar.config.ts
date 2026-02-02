@@ -1,5 +1,6 @@
 import {
   IconApps,
+  IconLayoutDashboard,
   IconPackage,
   IconReportAnalytics,
   IconReportMoney,
@@ -13,6 +14,8 @@ export interface NavigationItem {
   href: string;
   icon: any;
   badge?: string | number;
+  requiredRole?: 'super_admin' | 'admin' | 'scientist' | 'clt_admin' | 'viewer';
+  excludedRole?: 'super_admin' | 'admin' | 'scientist' | 'clt_admin' | 'viewer';
   children?: NavigationItem[];
 }
 
@@ -23,25 +26,22 @@ export interface NavigationSection {
 
 export const sidebarNavigationItems: NavigationItem[] = [
   {
+    title: 'Overview',
+    href: '/overview',
+    icon: IconLayoutDashboard,
+    requiredRole: 'super_admin',
+  },
+  {
     title: 'Applications',
     href: '/application',
     icon: IconApps,
+    excludedRole: 'super_admin', // Operational - not for super admin
   },
-
   {
     title: 'Customers',
     href: '/customers',
     icon: IconUsers,
-  },
-  {
-    title: 'Sample Pricing',
-    href: '/pricing',
-    icon: IconPackage,
-  },
-  {
-    title: 'Billing',
-    href: '/billing/transactions',
-    icon: IconReportMoney,
+    excludedRole: 'super_admin', // Operational - not for super admin
   },
 ];
 
@@ -50,11 +50,25 @@ export const labNavigationItems: NavigationItem[] = [
     title: 'Central Lab Users',
     href: '/users',
     icon: User2,
+    // Available to both super admin and branch admin
+  },
+  {
+    title: 'Sample Pricing',
+    href: '/pricing',
+    icon: IconPackage,
+    excludedRole: 'super_admin', // Operational - not for super admin
   },
   {
     title: 'Summary',
     href: '/summary',
     icon: IconReportAnalytics,
+    excludedRole: 'super_admin', // Branch-specific - not for super admin
+  },
+  {
+    title: 'Billing',
+    href: '/billing/transactions',
+    icon: IconReportMoney,
+    excludedRole: 'super_admin', // Operational - not for super admin
   },
   // {
   //   title: 'Reviews',
