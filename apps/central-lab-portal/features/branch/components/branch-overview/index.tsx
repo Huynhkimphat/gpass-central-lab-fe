@@ -22,7 +22,7 @@ export async function BranchOverviewDashboard() {
         <BranchSummaryCardsServer />
       </Suspense>
 
-      <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
+      <div className='grid grid-cols-1 gap-6'>
         <Suspense fallback={<BranchComparisonChartSkeleton />}>
           <BranchComparisonChartServer />
         </Suspense>

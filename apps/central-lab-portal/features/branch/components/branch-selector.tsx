@@ -48,7 +48,7 @@ export function BranchSelector({ selectedBranch, className }: BranchSelectorProp
         render={
           <Button
             variant='ghost'
-            size='sm'
+            size='lg'
             className={cn(
               'w-full justify-start gap-2 px-2 font-normal',
               isPending && 'opacity-50',
@@ -85,7 +85,10 @@ export function BranchSelector({ selectedBranch, className }: BranchSelectorProp
                 )}
               >
                 <IconBuilding
-                  className={cn('size-5 shrink-0', isSelected ? 'text-primary' : 'text-muted-foreground')}
+                  className={cn(
+                    'size-5 shrink-0',
+                    isSelected ? 'text-primary' : 'text-muted-foreground'
+                  )}
                 />
                 <div className='flex-1 min-w-0'>
                   <div className={cn('font-medium', isSelected && 'text-primary')}>
