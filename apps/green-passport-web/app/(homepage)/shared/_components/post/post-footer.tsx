@@ -16,9 +16,10 @@ export function PostFooter({ className }: SharedFooterProps) {
             <Image
               src='/gpass-footer-logo.png'
               alt='Green Passport Footer Logo'
-              width={150}
-              height={50}
-              className='h-12 w-auto'
+              width={300}
+              height={100}
+              className='h-12 w-auto object-contain'
+              priority
             />
           </div>
 
@@ -38,9 +39,9 @@ export function PostFooter({ className }: SharedFooterProps) {
               <Image
                 src='/google-play-logo.png'
                 alt='Get it on Google Play'
-                width={135}
-                height={40}
-                className='h-10 w-auto'
+                width={270}
+                height={80}
+                className='h-10 w-auto object-contain'
               />
             </Link>
 
@@ -53,9 +54,9 @@ export function PostFooter({ className }: SharedFooterProps) {
               <Image
                 src='/apple-store-logo.png'
                 alt='Download on the App Store'
-                width={135}
-                height={40}
-                className='h-10 w-auto'
+                width={270}
+                height={80}
+                className='h-10 w-auto object-contain'
               />
             </Link>
           </div>
