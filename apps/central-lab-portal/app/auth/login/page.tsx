@@ -15,6 +15,7 @@ export default async function LoginPage() {
           src='/central-lab/login_background.png'
           alt='Login background'
           fill
+          sizes='(max-width: 1024px) 100vw, 50vw'
           className='object-cover object-bottom'
           priority
         />

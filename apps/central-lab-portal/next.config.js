@@ -36,7 +36,7 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'directus-egap-asset.dt-staging.vnsilicon.cloud',
+        hostname: 'directus-egap-asset.dt-staging.bks.com',
         pathname: '/**',
       },
       {

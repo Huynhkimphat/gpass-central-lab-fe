@@ -62,7 +62,7 @@ function ChartContainer({
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>
+        <RechartsPrimitive.ResponsiveContainer aspect={1.5}>
           {children}
         </RechartsPrimitive.ResponsiveContainer>
       </div>

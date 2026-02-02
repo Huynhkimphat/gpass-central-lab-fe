@@ -1,7 +1,8 @@
 import {
-  IconCurrencyDollar,
+  IconApps,
   IconPackage,
   IconReportAnalytics,
+  IconReportMoney,
   IconSettings,
   IconUsers,
 } from '@tabler/icons-react';
@@ -24,7 +25,7 @@ export const sidebarNavigationItems: NavigationItem[] = [
   {
     title: 'Applications',
     href: '/application',
-    icon: IconPackage,
+    icon: IconApps,
   },
 
   {
@@ -35,12 +36,12 @@ export const sidebarNavigationItems: NavigationItem[] = [
   {
     title: 'Sample Pricing',
     href: '/pricing',
-    icon: IconCurrencyDollar,
+    icon: IconPackage,
   },
   {
     title: 'Billing',
     href: '/billing/transactions',
-    icon: IconCurrencyDollar,
+    icon: IconReportMoney,
   },
 ];
 

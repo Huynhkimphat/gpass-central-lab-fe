@@ -12,7 +12,7 @@ import {
 } from './constants/common';
 import { Locale } from './i18n';
 
-const { isLocalDev, appEnv } = getConfig();
+const { appEnv } = getConfig();
 
 /**
  * Locale
@@ -60,15 +60,23 @@ export async function setProfileId(profileId: string) {
  */
 export async function setCredential(token: string) {
   const cookieStore = await cookies();
-  if (isLocalDev) {
-    cookieStore.set(TOKEN_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: appEnv === 'production',
-      sameSite: 'lax',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-      path: '/',
-    });
-  }
+  // if (isLocalDev) {
+  //   cookieStore.set(TOKEN_COOKIE_NAME, token, {
+  //     httpOnly: true,
+  //     secure: appEnv === 'production',
+  //     sameSite: 'lax',
+  //     maxAge: 60 * 60 * 24 * 7, // 7 days
+  //     path: '/',
+  //   });
+  // }
+
+  cookieStore.set(TOKEN_COOKIE_NAME, token, {
+    httpOnly: true,
+    secure: appEnv === 'production',
+    sameSite: 'lax',
+    maxAge: 60 * 60 * 24 * 7, // 7 days
+    path: '/',
+  });
 
   // This is force server api using header authorization in server to server.
   cookieStore.set(HEADER_ACCESS_TOKEN, token, {

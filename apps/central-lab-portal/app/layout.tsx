@@ -17,7 +17,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
+  metadataBase: new URL(
+    process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN || 'http://localhost:3000'
+  ),
   title: 'Central Lab Portal',
   description: 'Central Laboratory Portal for Quality Control',
 };

@@ -7,8 +7,16 @@ import { QueryParamsFilter } from '@/types/common';
 import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi } from '@/utils/fetch-api';
 
-import { USER_DETAIL_CACHE_TAG, USER_LIST_CACHE_TAG, USER_STATS_CACHE_TAG } from './config';
-import { generateDummyUserDetail, generateDummyUserList, generateDummyUserStats } from './dummy-data';
+import {
+  USER_DETAIL_CACHE_TAG,
+  USER_LIST_CACHE_TAG,
+  USER_STATS_CACHE_TAG,
+} from './config';
+import {
+  generateDummyUserDetail,
+  generateDummyUserList,
+  generateDummyUserStats,
+} from './dummy-data';
 import { UserDetailResponse, UserListParams, UserListResponse, UserStats } from './type';
 
 /** Default empty response for error cases */
