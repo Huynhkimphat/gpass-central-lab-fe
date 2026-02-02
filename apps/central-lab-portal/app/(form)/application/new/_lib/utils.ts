@@ -1,3 +1,4 @@
+import { dummySubPlans } from '@/app/(form)/application/new/_components/steps/step1-lab-test-information/_lib/dummy-data';
 import { EMPTY_VALUE } from '@/lib/constants';
 import {
   ByPostOption,
@@ -54,28 +55,7 @@ export const labServiceOptions: ServiceInfo[] = [
     testingTime: '3-5 Days',
     price: 0,
     selectionType: 'single',
-    subPlans: [
-      { id: 'durian', name: 'Durian', price: 1200 },
-      { id: 'longan', name: 'Longan', price: 1000 },
-      { id: 'mangosteen', name: 'Mangosteen', price: 1100 },
-      { id: 'rambutan', name: 'Rambutan', price: 900 },
-      { id: 'pomelo', name: 'Pomelo', price: 1300 },
-      { id: 'mango', name: 'Mango', price: 1050 },
-      { id: 'pineapple', name: 'Pineapple', price: 950 },
-      { id: 'lychee', name: 'Lychee', price: 1150 },
-      { id: 'banana', name: 'Banana', price: 800 },
-      { id: 'coconut', name: 'Coconut', price: 1250 },
-      { id: 'papaya', name: 'Papaya', price: 850 },
-      { id: 'guava', name: 'Guava', price: 900 },
-      { id: 'rose-apple', name: 'Rose Apple', price: 1100 },
-      { id: 'jackfruit', name: 'Jackfruit', price: 1400 },
-      { id: 'dragon-fruit', name: 'Dragon Fruit', price: 1000 },
-      { id: 'passion-fruit', name: 'Passion Fruit', price: 1200 },
-      { id: 'tamarind', name: 'Tamarind', price: 950 },
-      { id: 'custard-apple', name: 'Custard Apple', price: 1050 },
-      { id: 'langsat', name: 'Langsat', price: 1150 },
-      { id: 'santol', name: 'Santol', price: 1000 },
-    ],
+    subPlans: dummySubPlans,
   },
 ];
 
