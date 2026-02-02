@@ -1,11 +1,14 @@
-import { Building2, User } from 'lucide-react';
+import { Building2, FlaskConical, User } from 'lucide-react';
 
 import { Step1LabTestInformation } from '@/app/(form)/application/new/_lib/type';
 import {
+  centralLabBranchOptions,
   getDisplayNameFromOptions,
+  getSubPlanDisplayNames,
   labServiceOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
+import { formatNumber } from '@/utils/number';
 
 import { InfoItem } from './info-item';
 import { SectionHeader } from './section-header';
@@ -17,28 +20,50 @@ interface Step1Props {
 export function Step1({ data }: Step1Props) {
   if (!data) return null;
 
+  const serviceOption = labServiceOptions.find((opt) => opt.value === data.labService);
+  const subPlanNames = getSubPlanDisplayNames(data.labService ?? '', data.subPlans ?? []);
+  const totalPrice =
+    data.serviceTotalPrice != null ? formatNumber(data.serviceTotalPrice) : null;
+
   return (
     <div className='flex flex-col gap-4'>
+      {/* Service & Sample */}
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
+        <CardContent className='p-6'>
+          <SectionHeader icon={FlaskConical} title='Service & Sample Information' />
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
+            <InfoItem
+              label='Lab Service'
+              value={getDisplayNameFromOptions(labServiceOptions, data.labService ?? '')}
+            />
+            <InfoItem label='Estimate Time' value={serviceOption?.testingTime ?? '-'} />
+            <InfoItem
+              label='Central Lab Branch'
+              value={getDisplayNameFromOptions(
+                centralLabBranchOptions,
+                data.centralLabBranch ?? ''
+              )}
+            />
+            <InfoItem label='Selected Sub-plans' value={subPlanNames} />
+            <InfoItem label='Sample Name' value={data.sampleName ?? '-'} />
+            <InfoItem
+              label='Quantity (KG)'
+              value={data.sampleQuantity != null ? String(data.sampleQuantity) : '-'}
+            />
+            <InfoItem label='GAP Number' value={data.gapNumber ?? '-'} />
+            <InfoItem
+              label='Total Estimate Cost'
+              value={totalPrice != null ? `฿${totalPrice}` : '-'}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Company Information */}
       <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
         <CardContent className='p-6'>
           <SectionHeader icon={Building2} title='Company Information (For Test Report)' />
           <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
-            <div className='flex flex-col gap-1'>
-              <span className='text-sm font-semibold text-slate-400 uppercase'>
-                Lab Service
-              </span>
-              <span className='text-base font-medium text-slate-700'>
-                {getDisplayNameFromOptions(labServiceOptions, data.labService)}
-              </span>
-              <span className='text-sm text-slate-500 italic mt-0.5'>
-                {`Estimate Time: ${
-                  labServiceOptions.find((opt) => opt.value === data.labService)
-                    ?.testingTime || '-'
-                }`}
-              </span>
-            </div>
-            <div className='flex flex-col gap-1' /> {/* Spacer */}
             <InfoItem label='Company Name (Thai)' value={data.companyNameTh} />
             <InfoItem label='Company Name (English)' value={data.companyNameEn} />
             <InfoItem label='Company Address (Thai)' value={data.companyAddressTh} />

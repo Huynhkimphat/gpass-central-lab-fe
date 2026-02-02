@@ -19,6 +19,11 @@ import type {
 
 export interface Step1LabTestInformation {
   labService: LabService;
+  subPlans: string[];
+  serviceTotalPrice: number;
+  sampleName: string;
+  sampleQuantity: number;
+  gapNumber?: string;
   centralLabBranch: CentralLabBranch;
   companyNameEn: string;
   companyNameTh: string;

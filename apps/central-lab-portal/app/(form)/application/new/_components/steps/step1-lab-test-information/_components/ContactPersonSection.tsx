@@ -10,8 +10,7 @@ import {
 } from '@/components/ui/masked-input';
 
 export const ContactPersonSection = () => {
-  const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const trInform = watch('step3Option.trInform');
+  const { control } = useFormContext<CentralLabApplicationData>();
 
   return (
     <CollapsibleSection title='Contact Person' defaultOpen>
@@ -45,7 +44,6 @@ export const ContactPersonSection = () => {
           control={control}
           component={MaskedFaxNumberInput}
           label='Fax'
-          required={trInform === 'fax'}
           placeholder='Enter fax number'
         />
 
@@ -61,7 +59,6 @@ export const ContactPersonSection = () => {
           name='step1LabTestInformation.contactPersonLineId'
           control={control}
           label='LINE ID'
-          required={trInform === 'line'}
           placeholder='Enter LINE ID'
         />
 
@@ -69,7 +66,6 @@ export const ContactPersonSection = () => {
           name='step1LabTestInformation.contactPersonEmail'
           control={control}
           label='E-mail'
-          required={trInform === 'email'}
           type='email'
           placeholder='Enter email address'
         />

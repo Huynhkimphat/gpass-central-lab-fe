@@ -3,8 +3,10 @@ import { Edit2 } from 'lucide-react';
 import {
   centralLabBranchOptions,
   getDisplayNameFromOptions,
+  getSubPlanDisplayNames,
   labServiceOptions,
 } from '@/app/(form)/application/new/_lib/utils';
+import { formatNumber } from '@/utils/number';
 
 import { Step1LabTestInformationData } from '../step1-lab-test-information/schema';
 import { SummaryField } from './summary-field';
@@ -61,9 +63,39 @@ export const SummaryStep1 = ({
                 value={
                   labServiceOptions.find(
                     (opt) => opt.value === step1LabTestInformation.labService
-                  )?.testingTime || '-'
+                  )?.testingTime ?? '-'
                 }
               />
+              <SummaryField
+                label='Selected Sub-plans'
+                value={getSubPlanDisplayNames(
+                  step1LabTestInformation.labService,
+                  step1LabTestInformation.subPlans ?? []
+                )}
+              />
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-2 mt-2'>
+                <SummaryField
+                  label='Sample Name'
+                  value={step1LabTestInformation.sampleName}
+                />
+                <SummaryField
+                  label='Quantity (KG)'
+                  value={step1LabTestInformation.sampleQuantity}
+                />
+                <SummaryField
+                  label='GAP Number'
+                  value={step1LabTestInformation.gapNumber}
+                  isOptional
+                />
+                <SummaryField
+                  label='Total Estimate Cost'
+                  value={
+                    step1LabTestInformation.serviceTotalPrice != null
+                      ? `฿${formatNumber(step1LabTestInformation.serviceTotalPrice)}`
+                      : undefined
+                  }
+                />
+              </div>
             </SummarySection>
 
             {/* Central Lab Selection */}

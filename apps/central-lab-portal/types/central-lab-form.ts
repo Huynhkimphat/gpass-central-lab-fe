@@ -35,10 +35,24 @@ export enum TestReportTransfer {
 export enum LabService {
   EXPORT_TO_CHINA = 'export-to-china',
   CADMIUM = 'cadmium',
-  GMP_DURIAN = 'gmp-durian',
-  GMP_MANGOSTEEN = 'gmp-mangosteen',
-  OTHER = 'other',
+  GENERAL_FRUITS = 'general-fruits',
 }
+
+export type SubPlan = {
+  id: string;
+  name: string;
+  price: number;
+};
+
+export type ServiceInfo = {
+  value: LabService;
+  label: string;
+  description: string;
+  testingTime: string;
+  price: number;
+  subPlans: SubPlan[];
+  selectionType: 'single' | 'multi';
+};
 
 export enum Objective {
   THAI_FDA_SUBMIT = 'thai-fda-submit',
