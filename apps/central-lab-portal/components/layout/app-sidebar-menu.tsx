@@ -118,7 +118,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
   return (
     <SidebarContent className='overflow-x-hidden overflow-y-auto'>
       {/* New application submit */}
-      {!isSuperAdmin && <NewApplicationItem isCollapsed={isCollapsed} />}
+      {!isSuperAdmin(user) && <NewApplicationItem isCollapsed={isCollapsed} />}
 
       {/* Navigation Sections */}
       {sidebarNavigationSections.map((section, sectionIndex) => (
