@@ -25,64 +25,77 @@ export const Stepper = ({ steps, currentStep, onStepClick, className }: StepperP
   };
 
   return (
-    <nav aria-label='Progress' className={clsx('w-full', className)}>
-      <ol className='flex items-center justify-between'>
-        {steps.map((step, index) => {
+    <nav
+      aria-label='Progress'
+      className={clsx('w-full border border-border bg-white rounded-none', className)}
+    >
+      <ol className='flex items-stretch divide-x divide-border'>
+        {steps.map((step) => {
           const isCompleted = step.id < currentStep;
           const isCurrent = step.id === currentStep;
           const isPending = step.id > currentStep;
           const isClickable = isCompleted;
 
           return (
-            <li
-              key={step.id}
-              className={clsx('flex items-center', {
-                'flex-1': index < steps.length - 1,
-              })}
-            >
-              <div className='flex flex-col items-center'>
-                <button
-                  type='button'
-                  onClick={() => handleStepClick(step.id)}
-                  disabled={!isClickable}
+            <li key={step.id} className='flex-1'>
+              <button
+                type='button'
+                onClick={() => handleStepClick(step.id)}
+                disabled={!isClickable}
+                className={clsx(
+                  'flex w-full h-full items-center gap-4 p-5 text-left transition-all duration-200 relative',
+                  {
+                    'bg-primary text-primary-foreground': isCurrent,
+                    'bg-white text-muted-foreground': !isCurrent,
+                    'cursor-pointer hover:bg-muted/50': isClickable && !isCurrent,
+                    'cursor-not-allowed': !isClickable && !isCurrent,
+                  }
+                )}
+                aria-current={isCurrent ? 'step' : undefined}
+              >
+                <div
                   className={clsx(
-                    'flex size-10 items-center justify-center rounded-full border-2 text-sm font-semibold transition-colors',
+                    'flex size-9 shrink-0 items-center justify-center border-2 text-sm font-bold transition-colors rounded-full',
                     {
-                      'border-primary bg-primary text-primary-foreground': isCompleted,
-                      'border-primary bg-white text-primary ring-2 ring-primary ring-offset-2':
+                      'border-primary-foreground bg-primary-foreground text-primary':
                         isCurrent,
-                      'border-gray-300 bg-white text-gray-500': isPending,
-                      'cursor-pointer hover:border-primary/80 hover:bg-primary/80':
-                        isClickable,
-                      'cursor-not-allowed': !isClickable,
+                      'border-primary bg-primary text-primary-foreground':
+                        isCompleted && !isCurrent,
+                      'border-border bg-white text-muted-foreground': isPending,
                     }
                   )}
-                  aria-current={isCurrent ? 'step' : undefined}
                 >
-                  {isCompleted ? (
+                  {isCompleted && !isCurrent ? (
                     <Check className='size-5' aria-hidden='true' />
                   ) : (
                     <span>{step.id}</span>
                   )}
-                </button>
-                <span
-                  className={clsx('mt-2 text-xs font-medium text-center max-w-[80px]', {
-                    'text-primary': isCurrent || isCompleted,
-                    'text-gray-500': isPending,
-                  })}
-                >
-                  {step.label}
-                </span>
-              </div>
-              {index < steps.length - 1 && (
-                <div
-                  className={clsx('h-0.5 flex-1 mx-2 transition-colors', {
-                    'bg-primary': isCompleted,
-                    'bg-gray-300': !isCompleted,
-                  })}
-                  aria-hidden='true'
-                />
-              )}
+                </div>
+                <div className='flex flex-col min-w-0'>
+                  <span
+                    className={clsx(
+                      'text-sm font-bold uppercase tracking-wider truncate',
+                      {
+                        'text-primary-foreground': isCurrent,
+                        'text-foreground': isCompleted && !isCurrent,
+                        'text-muted-foreground': isPending,
+                      }
+                    )}
+                  >
+                    {step.label}
+                  </span>
+                  {step.description && (
+                    <span
+                      className={clsx('mt-1 text-xs line-clamp-1 opacity-80', {
+                        'text-primary-foreground': isCurrent,
+                        'text-muted-foreground': !isCurrent,
+                      })}
+                    >
+                      {step.description}
+                    </span>
+                  )}
+                </div>
+              </button>
             </li>
           );
         })}
