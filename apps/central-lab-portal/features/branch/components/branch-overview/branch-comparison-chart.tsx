@@ -35,6 +35,7 @@ interface BranchComparisonChartProps {
 }
 
 export function BranchComparisonChart({ data }: BranchComparisonChartProps) {
+  'use memo';
   const chartData = data.branches.map((branch) => ({
     name: branch.branchLabel,
     thisMonth: branch.thisMonthApplications,
@@ -45,10 +46,12 @@ export function BranchComparisonChart({ data }: BranchComparisonChartProps) {
     <Card>
       <CardHeader>
         <CardTitle>Branch Comparison</CardTitle>
-        <CardDescription>Applications per branch - This Month vs Last Month</CardDescription>
+        <CardDescription>
+          Applications per branch - This Month vs Last Month
+        </CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className='h-[300px] w-full'>
+        <ChartContainer config={chartConfig} className='h-[180px] aspect-auto w-full'>
           <BarChart
             accessibilityLayer
             data={chartData}
@@ -72,7 +75,9 @@ export function BranchComparisonChart({ data }: BranchComparisonChartProps) {
             />
             <Legend
               verticalAlign='bottom'
-              formatter={(value) => chartConfig[value as keyof typeof chartConfig]?.label || value}
+              formatter={(value) =>
+                chartConfig[value as keyof typeof chartConfig]?.label || value
+              }
             />
             <Bar dataKey='thisMonth' fill='var(--color-thisMonth)' radius={4}>
               <LabelList

@@ -26,6 +26,8 @@ export function TotalApplication({
   thisMonth: number;
   lastMonth: number;
 }) {
+  'use memo';
+
   const chartData = [
     { month: 'Previous Month', applications: lastMonth },
     { month: 'Current Month', applications: thisMonth },
@@ -55,17 +57,21 @@ export function TotalApplication({
         </span>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className='mx-auto h-full max-h-[180px]'>
+        <ChartContainer config={chartConfig} className='h-[180px] mx-auto aspect-auto'>
           <BarChart
             accessibilityLayer
             data={chartData}
             margin={{
-              top: 30,
+              top: 25,
+              right: 0,
+              left: 0,
+              bottom: 5,
             }}
           >
             <CartesianGrid vertical={false} />
             <XAxis dataKey='month' tickLine={false} tickMargin={10} axisLine={false} />
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+
             <Bar dataKey='applications' fill='var(--color-applications)' radius={8}>
               <LabelList
                 position='top'

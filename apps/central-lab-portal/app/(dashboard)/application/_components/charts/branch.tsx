@@ -70,7 +70,7 @@ export function TotalBranchChart({ data }: { data: BranchChartData[] }) {
       </CardHeader>
 
       <CardContent className='flex-1 min-h-0 overflow-auto pt-0'>
-        <ChartContainer config={chartConfig} className='h-[180px] w-full'>
+        <ChartContainer config={chartConfig} className='h-[180px] aspect-auto w-full'>
           <BarChart
             accessibilityLayer
             data={chartData}

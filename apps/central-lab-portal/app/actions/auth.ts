@@ -42,7 +42,7 @@ export const getCurrentUserOrNull = cache(async (): Promise<User | null> => {
 
   // For development: use dummy user
   const config = getConfig();
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     return await getDummyUser();
   }
 
