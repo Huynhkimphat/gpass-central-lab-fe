@@ -57,7 +57,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                         height: '100%',
                         objectFit: 'cover',
                         display: 'block',
-                        borderRadius: '20px',
+                        borderRadius: '10px',
                       }}
                       playsInline
                       muted
@@ -76,7 +76,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                     alt={item.name || `Media ${media.indexOf(item) + 1}`}
                     width={400}
                     height={300}
-                    className='h-full w-full object-cover rounded-[20px]'
+                    className='h-full w-full object-cover rounded-xl'
                   />
                 ) : null}
               </Button>
@@ -133,7 +133,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                       alt={item.name || `Media ${media.indexOf(item) + 1}`}
                       width={400}
                       height={300}
-                      className='h-full w-full object-cover rounded-[20px]'
+                      className='h-full w-full object-cover rounded-xl'
                     />
                   ) : null}
                 </Button>
@@ -172,7 +172,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                               height: '100%',
                               objectFit: 'cover',
                               display: 'block',
-                              borderRadius: '20px',
+                              borderRadius: '10px',
                             }}
                             playsInline
                             muted
@@ -191,7 +191,7 @@ export function MediaGallery({ media, className }: MediaGalleryProps) {
                           alt={item.name || `Media ${media.indexOf(item) + 1}`}
                           width={400}
                           height={300}
-                          className='h-full w-full object-cover rounded-[20px]'
+                          className='h-full w-full object-cover rounded-xl'
                         />
                       ) : null}
                     </Button>

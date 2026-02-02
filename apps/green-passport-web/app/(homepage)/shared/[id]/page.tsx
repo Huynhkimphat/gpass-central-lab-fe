@@ -46,7 +46,7 @@ export default async function SharedPage({ params }: SharedPageProps) {
   const commentsPromise = getCommentsByPostId(id);
 
   return (
-    <div className='container mx-auto px-4 py-8 md:px-6 md:py-12'>
+    <div className='container mx-auto px-4 py-4'>
       <div className='mx-auto max-w-7xl'>
         <DownloadAppDialogProvider isMobile={isMobile}>
           <div className='grid grid-cols-1 gap-6 md:grid-cols-12'>
