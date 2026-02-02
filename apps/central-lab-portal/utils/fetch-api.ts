@@ -3,6 +3,7 @@
 import { cookies } from 'next/headers';
 
 import { getHeaderAccessToken } from '@/lib/auth';
+import { getConfig } from '@/lib/config';
 import { NEXT_LOCALE } from '@/lib/constants';
 import { QueryParamsFilter } from '@/types/common';
 
@@ -204,6 +205,11 @@ export async function fetchApi<T>(
 
     // Transform response to camelCase if enabled
     if (transformResponse) {
+      const config = getConfig();
+      if (config.appEnv === 'development') {
+        console.log(logLabel, 'Response before transform:', toCamel(result) as T);
+      }
+
       return toCamel(result) as T;
     }
 

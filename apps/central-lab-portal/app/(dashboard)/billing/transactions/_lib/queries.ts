@@ -25,15 +25,21 @@ import type {
   TransactionStatsData,
   TransactionStatsResponse,
 } from './type';
-import { EMPTY_INVOICE, EMPTY_TRANSACTION_LIST_RESPONSE, EMPTY_TRANSACTION_STATS } from './type';
+import {
+  EMPTY_INVOICE,
+  EMPTY_TRANSACTION_LIST_RESPONSE,
+  EMPTY_TRANSACTION_STATS,
+} from './type';
 
 /**
  * Get transaction list with server-side caching
  * Request-level deduplication via React cache()
  */
-export const getTransactionList = cache(async (reqParams?: Partial<TransactionListParams>) => {
-  return getTransactionListCached(reqParams);
-});
+export const getTransactionList = cache(
+  async (reqParams?: Partial<TransactionListParams>) => {
+    return getTransactionListCached(reqParams);
+  }
+);
 
 /**
  * Cached function with "use cache" directive
@@ -49,8 +55,13 @@ async function getTransactionListCached(
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
-    console.log('[DEV] Using dummy transaction data');
-    return generateDummyTransactionList(params?.page || 1, params?.size || 20, params);
+    const result = generateDummyTransactionList(
+      params?.page || 1,
+      params?.size || 20,
+      params
+    );
+    console.log('[DEV] Transaction list - using dummy data', result);
+    return result;
   }
 
   const url = apiCentralLab('/transactions', 'v1');
@@ -92,8 +103,9 @@ async function getTransactionStatsCached(): Promise<TransactionStatsData> {
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
-    console.log('[DEV] Using dummy transaction stats data');
-    return generateDummyTransactionStats();
+    const result = generateDummyTransactionStats();
+    console.log('[DEV] Transaction stats - using dummy data', result);
+    return result;
   }
 
   const url = apiCentralLab('/transactions/stats', 'v1');
@@ -134,8 +146,9 @@ async function getInvoiceDetailCached(invoiceId: string): Promise<InvoiceData> {
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
-    console.log('[DEV] Using dummy invoice data');
-    return generateDummyInvoice(invoiceId);
+    const result = generateDummyInvoice(invoiceId);
+    console.log('[DEV] Using dummy invoice data', result);
+    return result;
   }
 
   const url = apiCentralLab(`/invoices/${invoiceId}`, 'v1');
