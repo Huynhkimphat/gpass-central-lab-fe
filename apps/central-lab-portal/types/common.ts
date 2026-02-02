@@ -54,4 +54,6 @@ export interface AppConfig {
   isLocalDev: boolean;
 
   token: string;
+
+  googleMapsApiKey: string;
 }

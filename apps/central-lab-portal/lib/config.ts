@@ -31,6 +31,7 @@ export function getConfig(): AppConfig {
     featureFlags: {
       experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
     },
+    googleMapsApiKey: String(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''),
     isLocalDev: toBool(process.env.GPASS_IS_LOCAL_DEV),
     token: String(process.env.DUMMY_ACCESS_TOKEN),
   };

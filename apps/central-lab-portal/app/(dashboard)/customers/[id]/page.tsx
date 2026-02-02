@@ -11,7 +11,6 @@ import {
   IconUser,
 } from '@tabler/icons-react';
 
-import { getCustomerApplications, getCustomerDetail } from '../_lib/queries';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,6 +18,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 
 import { ApplicationSheet } from '../_components/application-sheet';
+import { FarmLocationMap } from '../_components/farm-location-map';
+import { getCustomerApplications, getCustomerDetail } from '../_lib/queries';
 import type { CustomerDetailPageProps } from '../_lib/type';
 import {
   formatDate,
@@ -166,6 +167,12 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
               )}
             </CardContent>
           </Card>
+
+          {/* Farm Location Map */}
+          <FarmLocationMap
+            farmLocation={customerData.farmLocation}
+            farmName={customerData.name}
+          />
 
           {/* Farm Information */}
           <Card>

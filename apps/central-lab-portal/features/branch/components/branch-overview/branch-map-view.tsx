@@ -105,7 +105,7 @@ export function BranchMapView({ branches }: BranchMapViewProps) {
                 )}
 
                 <Link href={`/branch-details/${location.branch}`}>
-                  <Button variant='outline' size='sm' className='w-full'>
+                  <Button variant='outline' className='w-full'>
                     View Details
                   </Button>
                 </Link>

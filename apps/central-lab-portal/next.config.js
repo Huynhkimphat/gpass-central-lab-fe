@@ -11,7 +11,7 @@ const cspHeader = `
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    frame-src 'self';
+    frame-src 'self' https://www.google.com/;
     upgrade-insecure-requests;
 `;
 

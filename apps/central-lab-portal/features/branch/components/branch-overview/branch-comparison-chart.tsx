@@ -51,12 +51,12 @@ export function BranchComparisonChart({ data }: BranchComparisonChartProps) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className='h-[180px] aspect-auto w-full'>
+        <ChartContainer config={chartConfig} className='h-100 aspect-auto w-full'>
           <BarChart
             accessibilityLayer
             data={chartData}
             layout='vertical'
-            margin={{ left: 0, right: 40, top: 0, bottom: 0 }}
+            margin={{ left: 0, right: 40, top: 20, bottom: 20 }}
           >
             <CartesianGrid horizontal={false} vertical={false} />
             <YAxis
@@ -65,7 +65,7 @@ export function BranchComparisonChart({ data }: BranchComparisonChartProps) {
               tickLine={false}
               tickMargin={10}
               axisLine={false}
-              width={100}
+              width={150}
               tick={{ fontSize: 12 }}
             />
             <XAxis type='number' hide />
