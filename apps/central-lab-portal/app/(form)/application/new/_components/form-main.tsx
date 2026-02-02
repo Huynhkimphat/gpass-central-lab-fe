@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 
 import { FormProvider } from '@/app/(form)/application/new/_components/context';
 import { CentralLabForm } from '@/components/central-lab-application-form/form';
-import { FormNavigation } from '@/components/central-lab-application-form/form-navigation';
 
 import { stripAutoFilled, useFormSubmit } from '../_hooks/use-form-submit';
 import { Step1LabTestInformation } from './steps/step1-lab-test-information';
@@ -53,14 +52,6 @@ export default function FormMain() {
 
   return (
     <FormProvider methods={methods}>
-      <div className='bg-white rounded-lg shadow-sm p-5 md:p-6 mb-6'>
-        <FormNavigation
-          currentStep={currentStep}
-          totalSteps={totalSteps}
-          onStepClick={(step) => step < currentStep && goToStep(step)}
-        />
-      </div>
-
       <CentralLabForm
         onSubmit={
           isLastStep

@@ -23,7 +23,7 @@ export const useFormContext = () => {
 
 interface FormProviderProps {
   children: React.ReactNode;
-  methods: UseFormReturn<CentralLabApplicationData>;
+  methods: UseFormReturn<CentralLabApplicationData, any, any>;
 }
 
 /**
