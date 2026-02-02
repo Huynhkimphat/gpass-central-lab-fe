@@ -271,10 +271,10 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
 
           {/* Action Buttons */}
           <div className='flex flex-col sm:flex-row gap-3 pb-4'>
-            <Button variant='default' size='lg' className='flex-1 font-medium' disabled>
+            <Button variant='default' size='lg' disabled className='flex-1 font-medium'>
               View Full Details
             </Button>
-            <Button variant='outline' size='lg' className='flex-1 font-medium' disabled>
+            <Button variant='outline' size='lg' disabled className='flex-1 font-medium'>
               Download Report
             </Button>
           </div>

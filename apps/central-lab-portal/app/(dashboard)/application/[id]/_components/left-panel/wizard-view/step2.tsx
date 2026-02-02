@@ -1,19 +1,22 @@
-import { ClipboardList, Package } from 'lucide-react';
+import { ClipboardList, Package, Truck } from 'lucide-react';
 
 import { Step2Sample } from '@/app/(form)/application/new/_lib/type';
 import {
   containerAfterTestedOptions,
+  formatRequiredReportIn,
   getDisplayNameFromOptions,
-  labServiceOptions,
   moreInformationOptions,
   objectivesOptions,
   sampleConditionOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
+  testReportTransferOptions,
+  trInformOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { MoreInformation, TestReportTransfer } from '@/types/central-lab-form';
 
 import { InfoItem } from './info-item';
 import { SectionHeader } from './section-header';
@@ -51,27 +54,12 @@ export function Step2({ data }: Step2Props) {
           <div className='grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12'>
             <div className='flex flex-col gap-1'>
               <span className='text-sm font-semibold text-slate-400 uppercase'>
-                Lab Service
-              </span>
-              <span className='text-base font-medium text-slate-700'>
-                {getDisplayNameFromOptions(labServiceOptions, data.labService)}
-              </span>
-              <span className='text-sm text-slate-500 italic mt-0.5'>
-                {`Estimate Time: ${
-                  labServiceOptions.find((opt) => opt.value === data.labService)
-                    ?.testingTime || '-'
-                }`}
-              </span>
-            </div>
-
-            <div className='flex flex-col gap-1'>
-              <span className='text-sm font-semibold text-slate-400 uppercase'>
                 Objective
               </span>
               <span className='text-base font-medium text-slate-700'>
                 {getDisplayNameFromOptions(objectivesOptions, data.objectives)}
               </span>
-              {data.moreInformation && (
+              {data.moreInformation && data.moreInformation.length > 0 && (
                 <div className='mt-1 flex flex-col'>
                   <span className='text-sm text-slate-400 italic'>
                     {`More Info:
@@ -80,11 +68,14 @@ export function Step2({ data }: Step2Props) {
                       data.moreInformation
                     )}`}
                   </span>
-                  {data.standardLimitation && (
-                    <span className='text-sm text-slate-500 italic mt-0.5'>
-                      "{data.standardLimitation}"
-                    </span>
-                  )}
+                  {data.moreInformation.includes(
+                    MoreInformation.SHOW_STANDARD_LIMITATION
+                  ) &&
+                    data.standardLimitation && (
+                      <span className='text-sm text-slate-500 italic mt-0.5'>
+                        "{data.standardLimitation}"
+                      </span>
+                    )}
                 </div>
               )}
             </div>
@@ -115,6 +106,40 @@ export function Step2({ data }: Step2Props) {
                 )}
               />
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Test Report Delivery */}
+      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
+        <CardContent className='p-6'>
+          <SectionHeader icon={Truck} title='Test Report Delivery' />
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-12'>
+            <InfoItem
+              label='Language'
+              value={formatRequiredReportIn(data.requiredReportIn)}
+            />
+            <InfoItem
+              label='Method'
+              value={
+                <div className='flex items-center gap-2'>
+                  <div className='size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' />
+                  <span>
+                    {getDisplayNameFromOptions(trInformOptions, data.trInform)} Delivery
+                  </span>
+                </div>
+              }
+            />
+            <InfoItem
+              label='Test Report Transfer'
+              value={getDisplayNameFromOptions(
+                testReportTransferOptions,
+                data.testReportTransfer
+              )}
+            />
+            {data.testReportTransfer === TestReportTransfer.OTHER && (
+              <InfoItem label='Postal Address' value={data.byPostAddress} />
+            )}
           </div>
         </CardContent>
       </Card>

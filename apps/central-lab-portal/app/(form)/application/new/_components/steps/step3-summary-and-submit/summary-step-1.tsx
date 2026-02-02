@@ -1,11 +1,9 @@
 import { Edit2 } from 'lucide-react';
 
 import {
-  byPostOptions,
   centralLabBranchOptions,
-  formatRequiredReportIn,
   getDisplayNameFromOptions,
-  trInformOptions,
+  labServiceOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 
 import { Step1LabTestInformationData } from '../step1-lab-test-information/schema';
@@ -51,6 +49,23 @@ export const SummaryStep1 = ({
       <div className='space-y-10 text-base'>
         {step1LabTestInformation && (
           <>
+            {/* Service Selection */}
+            <SummarySection title='Service'>
+              <SummaryField
+                label='Selected Service'
+                value={step1LabTestInformation.labService}
+                formatter={(value) => getDisplayNameFromOptions(labServiceOptions, value)}
+              />
+              <SummaryField
+                label='Estimate Time'
+                value={
+                  labServiceOptions.find(
+                    (opt) => opt.value === step1LabTestInformation.labService
+                  )?.testingTime || '-'
+                }
+              />
+            </SummarySection>
+
             {/* Central Lab Selection */}
             <SummarySection title='Central Lab'>
               <SummaryField
@@ -62,8 +77,8 @@ export const SummaryStep1 = ({
               />
             </SummarySection>
 
-            {/* Company Information for Test Report */}
-            <SummarySection title='Company Information (For Test Report)'>
+            {/* Company Information */}
+            <SummarySection title='Company Information'>
               <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
                 <SummaryField
                   label='Company Name (Thai)'
@@ -85,59 +100,6 @@ export const SummaryStep1 = ({
                   isOptional
                   colSpan={2}
                 />
-              </div>
-            </SummarySection>
-
-            {/* Tax Invoice Information */}
-            <SummarySection title='Tax Invoice Information'>
-              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
-                <SummaryField
-                  label='Company Name'
-                  value={step1LabTestInformation.taxCompanyName}
-                />
-                <SummaryField label='Branch' value={step1LabTestInformation.branchName} />
-                <SummaryField
-                  label='Company Address'
-                  value={step1LabTestInformation.taxCompanyAddress}
-                  colSpan={2}
-                />
-                <SummaryField
-                  label='Tax ID'
-                  value={step1LabTestInformation.taxIdentificationNumber}
-                />
-              </div>
-            </SummarySection>
-
-            {/* Test Report Delivery */}
-            <SummarySection title='Test Report Delivery'>
-              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
-                <SummaryField
-                  label='Required Report In'
-                  value={step1LabTestInformation.requiredReportIn}
-                  formatter={formatRequiredReportIn}
-                />
-                <SummaryField
-                  label='Report Delivery Method'
-                  value={step1LabTestInformation.trInform}
-                  formatter={(value) => getDisplayNameFromOptions(trInformOptions, value)}
-                />
-                <SummaryField
-                  label='Original TR Transfer'
-                  value={step1LabTestInformation.originalTRTransfer ? 'By hand' : 'Other'}
-                />
-                <SummaryField
-                  label='By Post'
-                  value={step1LabTestInformation.byPost}
-                  formatter={(value) => getDisplayNameFromOptions(byPostOptions, value)}
-                />
-                {step1LabTestInformation.byPost === 'other' && (
-                  <SummaryField
-                    label='Other Address'
-                    value={step1LabTestInformation.byPostAddress}
-                    isOptional
-                    colSpan={2}
-                  />
-                )}
               </div>
             </SummarySection>
 

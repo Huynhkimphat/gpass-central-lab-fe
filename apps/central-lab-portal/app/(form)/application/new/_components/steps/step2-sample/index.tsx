@@ -1,38 +1,32 @@
-'use client';
-
 import { useState } from 'react';
 
-import { FileCheck, FlaskConical, Loader2, Plus, Ship } from 'lucide-react';
+import { Loader2, Plus } from 'lucide-react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { SampleListItem } from '@/components/central-lab-application-form/sample-list-item';
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
-import { RadioGroupController, TextareaController } from '@/components/form-controllers';
-import { Button } from '@/components/ui/button';
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+  CheckboxGroupController,
+  RadioGroupController,
+  TextareaController,
+} from '@/components/form-controllers';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
-import { cn } from '@/lib/utils';
-import { LabService, SampleCondition } from '@/types/central-lab-form';
-import { formatNumber } from '@/utils/number';
+import { SampleCondition } from '@/types/central-lab-form';
 
 import {
   containerAfterTestedOptions,
-  labServiceOptions,
   moreInformationOptions,
   objectivesOptions,
+  paymentOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
+  testMethodOptions,
 } from '../../../_lib/utils';
+import { TestReportDeliverySection } from './_components/TestReportDeliverySection';
 
 export const Step2Sample = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
@@ -48,20 +42,6 @@ export const Step2Sample = () => {
     control,
     name: 'step2Sample.sampleList',
   });
-
-  const getServiceIcon = (service: string) => {
-    switch (service) {
-      case LabService.EXPORT_TO_CHINA:
-        return <Ship className='size-6 text-green-700' />;
-      case LabService.CADMIUM:
-        return <FlaskConical className='size-6 text-green-700' />;
-      case LabService.GMP_DURIAN:
-      case LabService.GMP_MANGOSTEEN:
-        return <FileCheck className='size-6 text-green-700' />;
-      default:
-        return <Plus className='size-6 text-green-700' />;
-    }
-  };
 
   const handleAddSample = () => {
     if (isAdding) return;
@@ -90,237 +70,150 @@ export const Step2Sample = () => {
   };
 
   return (
-    <StepContainer title='Service' description='Please provide service information'>
-      {/* Select Service */}
-      <div className='space-y-4'>
-        <div className='flex items-center gap-3'>
-          <div className='w-1 h-6 bg-green-700 rounded-full' />
-          <h3 className='text-xl font-bold text-slate-900'>
-            Select Service <span className='text-destructive'>*</span>
-          </h3>
-        </div>
-
-        <RadioGroupController
-          name='step2Sample.labService'
+    <StepContainer
+      title='Option'
+      description='Please provide sample and option information'
+    >
+      <div className='space-y-7'>
+        {/* Objective */}
+        <CheckboxGroupController
+          name='step2Sample.objectives'
           control={control}
-          className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'
+          label='Objective'
+          required
+          className='md:grid md:grid-cols-2 md:gap-x-4'
         >
-          {labServiceOptions.map((option) => (
+          {({ value, onChange }) =>
+            objectivesOptions.map((option) => (
+              <FieldLabel
+                key={option.value}
+                className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+              >
+                <Checkbox
+                  value={option.value}
+                  checked={value?.includes(option.value)}
+                  onCheckedChange={(checked) =>
+                    onChange(option.value, checked as boolean)
+                  }
+                />
+                {option.label}
+              </FieldLabel>
+            ))
+          }
+        </CheckboxGroupController>
+
+        {objectives?.includes('other') && (
+          <TextareaController
+            name='step2Sample.objectivesOther'
+            control={control}
+            label='Please specify'
+            placeholder='Enter other objective (max 500 characters)'
+            maxLength={500}
+          />
+        )}
+
+        {/* More Information */}
+        <CheckboxGroupController
+          name='step2Sample.moreInformation'
+          control={control}
+          label='More Information'
+        >
+          {({ value, onChange }) =>
+            moreInformationOptions.map((option) => (
+              <FieldLabel
+                key={option.value}
+                className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+              >
+                <Checkbox
+                  value={option.value}
+                  checked={value?.includes(option.value)}
+                  onCheckedChange={(checked) =>
+                    onChange(option.value, checked as boolean)
+                  }
+                />
+                {option.label}
+              </FieldLabel>
+            ))
+          }
+        </CheckboxGroupController>
+
+        {moreInformation?.includes('show-standard-limitation') && (
+          <TextareaController
+            name='step2Sample.standardLimitation'
+            control={control}
+            label='Standard Limitation'
+            placeholder='Enter standard limitation (max 500 characters)'
+            maxLength={500}
+          />
+        )}
+
+        {/* Fixed fields: Container After Tested, Temperature at Sample Received, Sample Delivery Means, Payment */}
+        {/* These fields are now fixed to default values and displayed only in the summary step */}
+
+        {/* Test Report Delivery Section (Moved from Step 3) */}
+        <TestReportDeliverySection />
+
+        {/* Test Method (Moved from Step 3) */}
+        <RadioGroupController
+          name='step2Sample.testMethod'
+          control={control}
+          label='Test Method'
+          required
+          className='sm:flex-row sm:gap-4'
+        >
+          {testMethodOptions.map((option) => (
             <FieldLabel
               key={option.value}
-              className={cn(
-                'cla-field-value group flex flex-col items-stretch gap-0 p-0 cursor-pointer overflow-hidden rounded-xl border-2 transition-all hover:border-primary/50',
-                watch('step2Sample.labService') === option.value
-                  ? 'border-primary bg-primary/2'
-                  : 'border-slate-200 bg-white'
-              )}
+              className='cla-field-value flex items-center cursor-pointer font-normal'
             >
-              <Card className='border-0 shadow-none bg-transparent py-0 h-full flex flex-col'>
-                <CardHeader className='flex flex-row items-start justify-between p-5 pb-2'>
-                  <div className='flex flex-col gap-3 flex-1'>
-                    {getServiceIcon(option.value)}
-                    <CardTitle className='text-[15px] font-bold text-slate-900 pr-2 leading-tight'>
-                      {option.label}
-                    </CardTitle>
-                  </div>
-                  <CardAction className='m-0'>
-                    <RadioGroupItem
-                      value={option.value}
-                      className={cn(
-                        'size-5 border-2',
-                        watch('step2Sample.labService') === option.value &&
-                          'border-primary'
-                      )}
-                    />
-                  </CardAction>
-                </CardHeader>
-                <CardContent className='px-5 pb-4 flex-1'>
-                  <CardDescription className='text-sm text-slate-500 leading-normal'>
-                    {option.description}
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className='px-5 pb-5 pt-0 flex justify-between items-end'>
-                  <div className='flex flex-col gap-0.5'>
-                    <span className='text-[10px] font-semibold text-slate-400 uppercase leading-none'>
-                      Estimate Time
-                    </span>
-                    <span className='text-sm font-bold text-slate-700 leading-none'>
-                      {option.testingTime}
-                    </span>
-                  </div>
-                  <div className='text-lg font-bold text-green-700 leading-none'>
-                    {option.price > 0 ? (
-                      <>
-                        <span className='text-sm font-medium mr-1'>฿</span>
-                        {formatNumber(option.price)}
-                      </>
-                    ) : (
-                      'Free'
-                    )}
-                  </div>
-                </CardFooter>
-              </Card>
+              <RadioGroupItem value={option.value} />
+              {option.label}
             </FieldLabel>
           ))}
         </RadioGroupController>
-      </div>
 
-      {/* Objective */}
-      <RadioGroupController
-        name='step2Sample.objectives'
-        control={control}
-        label='Objective'
-        required
-        className='md:grid md:grid-cols-2 md:gap-x-4'
-      >
-        {objectivesOptions.map((option) => (
-          <FieldLabel
-            key={option.value}
-            className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-          >
-            <RadioGroupItem value={option.value} />
-            {option.label}
-          </FieldLabel>
-        ))}
-      </RadioGroupController>
-
-      {objectives === 'other' && (
+        {/* Remark (Moved from Step 3) */}
         <TextareaController
-          name='step2Sample.objectivesOther'
+          name='step2Sample.remark'
           control={control}
-          label='Please specify'
-          required
-          placeholder='Enter other objective (max 500 characters)'
-          maxLength={500}
+          label='Note'
+          placeholder='Enter any remarks (max 1000 characters)'
+          maxLength={1000}
+          rows={6}
         />
-      )}
 
-      {/* More Information */}
-      <RadioGroupController
-        name='step2Sample.moreInformation'
-        control={control}
-        label='More Information'
-      >
-        {moreInformationOptions.map((option) => (
-          <FieldLabel
-            key={option.value}
-            className='cla-field-value flex items-center cursor-pointer font-normal'
-          >
-            <RadioGroupItem value={option.value} />
-            {option.label}
-          </FieldLabel>
-        ))}
-      </RadioGroupController>
+        {/* Sample List */}
+        {/* Sample list: hidden for now since we keep the default value */}
+        <div className='hidden space-y-4'>
+          <div className='flex items-center justify-between'>
+            <h3 className='text-lg font-semibold text-gray-900'>
+              Sample List <span className='text-red-500'>*</span>
+            </h3>
+            <Button
+              type='button'
+              variant='outline'
+              size='lg'
+              onClick={handleAddSample}
+              disabled={isAdding}
+            >
+              {isAdding ? (
+                <Loader2 className='size-5 mr-2 animate-spin' />
+              ) : (
+                <Plus className='size-5 mr-2' />
+              )}
+              Add Sample
+            </Button>
+          </div>
 
-      {moreInformation === 'show-standard-limitation' && (
-        <TextareaController
-          name='step2Sample.standardLimitation'
-          control={control}
-          label='Standard Limitation'
-          required
-          placeholder='Enter standard limitation (max 500 characters)'
-          maxLength={500}
-        />
-      )}
-
-      {/* Container After Tested */}
-      <RadioGroupController
-        name='step2Sample.containerAfterTested'
-        control={control}
-        label='Container After Tested'
-        required
-      >
-        {containerAfterTestedOptions.map((option) => (
-          <FieldLabel
-            key={option.value}
-            className='cla-field-value flex items-center cursor-pointer font-normal'
-          >
-            <RadioGroupItem value={option.value} />
-            {option.label}
-          </FieldLabel>
-        ))}
-      </RadioGroupController>
-
-      {/* Temperature at Sample Received */}
-      <RadioGroupController
-        name='step2Sample.temperatureAtSampleReceived'
-        control={control}
-        label='Temperature at Sample Received'
-        required
-        className='sm:flex-row sm:gap-8'
-      >
-        {temperatureAtSampleReceivedOptions.map((option) => (
-          <FieldLabel
-            key={option.value}
-            className='cla-field-value flex items-center cursor-pointer font-normal'
-          >
-            <RadioGroupItem value={option.value} />
-            {option.label}
-          </FieldLabel>
-        ))}
-      </RadioGroupController>
-
-      {/* Sample Delivery Means */}
-      <RadioGroupController
-        name='step2Sample.sampleDeliveryMeans'
-        control={control}
-        label='Sample Delivery Means'
-        required
-      >
-        {sampleDeliveryMeansOptions.map((option) => (
-          <FieldLabel
-            key={option.value}
-            className='cla-field-value flex items-center cursor-pointer font-normal'
-          >
-            <RadioGroupItem value={option.value} />
-            {option.label}
-          </FieldLabel>
-        ))}
-      </RadioGroupController>
-
-      {sampleDeliveryMeans === 'other' && (
-        <TextareaController
-          name='step2Sample.sampleDeliveryMeansOther'
-          control={control}
-          label='Please specify'
-          required
-          placeholder='Enter other delivery means (max 500 characters)'
-          maxLength={500}
-        />
-      )}
-
-      {/* Sample List */}
-      {/* Sample list: hidden for now since we keep the default value */}
-      {/* TODO: remove this section later */}
-      <div className='hidden space-y-4'>
-        <div className='flex items-center justify-between'>
-          <h3 className='text-lg font-semibold text-gray-900'>
-            Sample List <span className='text-red-500'>*</span>
-          </h3>
-          <Button
-            type='button'
-            variant='outline'
-            size='lg'
-            onClick={handleAddSample}
-            disabled={isAdding}
-          >
-            {isAdding ? (
-              <Loader2 className='size-5 mr-2 animate-spin' />
-            ) : (
-              <Plus className='size-5 mr-2' />
-            )}
-            Add Sample
-          </Button>
-        </div>
-
-        <div className='space-y-4'>
-          {fields.map((field, index) => (
-            <SampleListItem
-              key={field.id}
-              index={index}
-              onRemove={() => handleRemoveSample(index)}
-            />
-          ))}
+          <div className='space-y-4'>
+            {fields.map((field, index) => (
+              <SampleListItem
+                key={field.id}
+                index={index}
+                onRemove={() => handleRemoveSample(index)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </StepContainer>

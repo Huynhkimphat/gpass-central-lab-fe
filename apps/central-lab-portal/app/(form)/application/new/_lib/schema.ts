@@ -6,7 +6,6 @@ import {
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
-  LabService,
   MoreInformation,
   Objective,
   PaymentMethod,
@@ -15,38 +14,29 @@ import {
   SampleTemperature,
   TRInformChannel,
   TestMethod,
+  TestReportTransfer,
 } from '@/types/central-lab-form';
 
 import { step1LabTestInformationSchema } from '../_components/steps/step1-lab-test-information/schema';
 import { step2SampleSchema } from '../_components/steps/step2-sample/schema';
-import { step3OptionSchema } from '../_components/steps/step3-option/schema';
-import { step4SummaryAndSubmitSchema } from '../_components/steps/step4-summary-and-submit/schema';
+import { step3SummaryAndSubmitSchema } from '../_components/steps/step3-summary-and-submit/schema';
 
 export const centralLabApplicationSchema = z.object({
   step1LabTestInformation: step1LabTestInformationSchema,
   step2Sample: step2SampleSchema,
-  step3Option: step3OptionSchema,
-  step4SummaryAndSubmit: step4SummaryAndSubmitSchema,
+  step3SummaryAndSubmit: step3SummaryAndSubmitSchema,
 });
 
 export type CentralLabApplicationData = z.infer<typeof centralLabApplicationSchema>;
 
 export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step1LabTestInformation: {
+    labService: '',
     centralLabBranch: CentralLabBranch.BANGKOK,
     companyNameEn: '',
     companyNameTh: `ทุเรียนทองบางกอก ${AUTO_FILLED}`,
     companyAddressEn: '',
     companyAddressTh: `173 Bang Khun Thian-Chai Thalae Rd, Tha Kham, Bang Khun Thian ${AUTO_FILLED}`,
-    taxCompanyName: '',
-    taxCompanyAddress: '',
-    taxIdentificationNumber: '',
-    branchName: '',
-    requiredReportIn: [ReportLanguage.TH],
-    originalTRTransfer: true,
-    byPost: ByPostOption.REPORT_ADDRESS,
-    byPostAddress: '',
-    trInform: TRInformChannel.EMAIL,
     contactPersonName: `Santichai ${AUTO_FILLED}`,
     contactPersonPotision: '',
     contactPersonTel: `843 253 212 ${AUTO_FILLED}`,
@@ -56,12 +46,11 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     contactPersonEmail: `santichai@gmail.com`,
   },
   step2Sample: {
-    labService: '',
-    objectives: Objective.THAI_FDA_SUBMIT,
+    objectives: [Objective.GENERAL_INFORMATION, Objective.OTHER],
     objectivesOther: '',
-    moreInformation: MoreInformation.SHOW_STANDARD_VALUES_AND_STATEMENT_OF_CONFORMITY,
+    moreInformation: [MoreInformation.SHOW_STANDARD_LIMITATION],
     standardLimitation: '',
-    containerAfterTested: ContainerAfterTested.SAMPLE_RETURN,
+    containerAfterTested: ContainerAfterTested.NO_RETURN,
     temperatureAtSampleReceived: SampleTemperature.ROOM,
     sampleDeliveryMeans: DeliveryMeans.CLT_STAFF_PICKUP,
     sampleDeliveryMeansOther: '',
@@ -76,13 +65,16 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
         testItem: 'Test Item 1',
       },
     ],
-  },
-  step3Option: {
+    // Fields moved from Step 3
     testMethod: TestMethod.LAB,
     remark: '',
     payment: PaymentMethod.TRANSFER,
+    requiredReportIn: [ReportLanguage.TH],
+    testReportTransfer: TestReportTransfer.REPORT_ADDRESS,
+    byPostAddress: '',
+    trInform: TRInformChannel.EMAIL,
   },
-  step4SummaryAndSubmit: {
+  step3SummaryAndSubmit: {
     sendBy: `Mr. Johnathan ${AUTO_FILLED}`,
   },
 };

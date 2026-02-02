@@ -1,16 +1,16 @@
 import { UserCheck } from 'lucide-react';
 
-import { Step4SummaryAndSubmit } from '@/app/(form)/application/new/_lib/type';
+import { Step3SummaryAndSubmit } from '@/app/(form)/application/new/_lib/type';
 import { Card, CardContent } from '@/components/ui/card';
 
 import { InfoItem } from './info-item';
 import { SectionHeader } from './section-header';
 
-interface Step4Props {
-  data: Step4SummaryAndSubmit;
+interface Step3Props {
+  data: Step3SummaryAndSubmit;
 }
 
-export function Step4({ data }: Step4Props) {
+export function Step3({ data }: Step3Props) {
   return (
     <div className='flex flex-col gap-4'>
       {/* Submitted by */}

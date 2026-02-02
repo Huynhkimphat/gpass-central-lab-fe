@@ -3,23 +3,15 @@ import { useFormContext } from 'react-hook-form';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { InputController } from '@/components/form-controllers';
 import { FormGrid } from '@/components/form-grid';
-import { Checkbox } from '@/components/ui/checkbox';
 import { CollapsibleSection } from '@/components/ui/collapsible-section';
-import { Field, FieldLabel } from '@/components/ui/field';
 
-interface TestReportSectionProps {
-  sameCompanyForTaxReport: boolean;
-  setSameCompanyForTaxReport: (value: boolean) => void;
-}
+interface TestReportSectionProps {}
 
-export const TestReportSection = ({
-  sameCompanyForTaxReport,
-  setSameCompanyForTaxReport,
-}: TestReportSectionProps) => {
+export const TestReportSection = ({}: TestReportSectionProps) => {
   const { control } = useFormContext<CentralLabApplicationData>();
 
   return (
-    <CollapsibleSection title='For Test Report' defaultOpen>
+    <CollapsibleSection title='Applicant Information' defaultOpen>
       <div className='space-y-4'>
         <FormGrid columns={2}>
           <InputController
@@ -52,18 +44,6 @@ export const TestReportSection = ({
             placeholder='Enter company address in English'
           />
         </FormGrid>
-
-        <Field>
-          <FieldLabel className='cla-field-value flex items-center gap-2 cursor-pointer w-fit font-normal'>
-            <Checkbox
-              checked={sameCompanyForTaxReport}
-              onCheckedChange={(checked) =>
-                setSameCompanyForTaxReport(checked as boolean)
-              }
-            />
-            Same company for tax report
-          </FieldLabel>
-        </Field>
       </div>
     </CollapsibleSection>
   );

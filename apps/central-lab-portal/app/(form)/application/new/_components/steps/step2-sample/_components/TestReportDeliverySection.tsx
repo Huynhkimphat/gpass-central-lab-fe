@@ -2,8 +2,8 @@ import { useFormContext } from 'react-hook-form';
 
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import {
-  byPostOptions,
   requiredReportInOptions,
+  testReportTransferOptions,
   trInformOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 import {
@@ -16,17 +16,18 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { CollapsibleSection } from '@/components/ui/collapsible-section';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
+import { TestReportTransfer } from '@/types/central-lab-form';
 
-export const DeliverySection = () => {
+export const TestReportDeliverySection = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const byPost = watch('step1LabTestInformation.byPost');
+  const testReportTransfer = watch('step2Sample.testReportTransfer');
 
   return (
-    <CollapsibleSection title='Test Report' defaultOpen>
+    <CollapsibleSection title='Test Report Delivery' defaultOpen>
       <div className='space-y-4'>
         <FormGrid columns={2}>
           <CheckboxGroupController
-            name='step1LabTestInformation.requiredReportIn'
+            name='step2Sample.requiredReportIn'
             control={control}
             label='Required Report In'
             description='(กรณีรายงานผล 2 ภาษา คิดค่าบริการ 100฿ / ฉลากโภชนาการ 100฿ (ไม่รวม VAT))'
@@ -58,7 +59,7 @@ export const DeliverySection = () => {
           </CheckboxGroupController>
 
           <RadioGroupController
-            name='step1LabTestInformation.trInform'
+            name='step2Sample.trInform'
             control={control}
             label='Test Report Inform via'
             required
@@ -76,38 +77,40 @@ export const DeliverySection = () => {
           </RadioGroupController>
 
           <RadioGroupController
-            name='step1LabTestInformation.originalTRTransfer'
+            name='step2Sample.testReportTransfer'
             control={control}
-            label='Original TR Transfer'
+            label='Test report transfer'
             required
           >
-            <FieldLabel className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'>
-              <RadioGroupItem value={true as any} />
-              By hand
-            </FieldLabel>
-          </RadioGroupController>
-
-          <RadioGroupController
-            name='step1LabTestInformation.byPost'
-            control={control}
-            label='By Post'
-            required
-          >
-            {byPostOptions.map((option) => (
-              <FieldLabel
-                key={option.value}
-                className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-              >
-                <RadioGroupItem value={option.value} />
-                {option.label}
+            <div className='flex flex-col gap-3'>
+              <FieldLabel className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'>
+                <RadioGroupItem value={TestReportTransfer.BY_HAND} />
+                By hand
               </FieldLabel>
-            ))}
+
+              <div className='flex flex-col gap-2'>
+                <span className='text-sm font-medium text-gray-700'>By post</span>
+                <div className='pl-4 flex flex-col gap-2'>
+                  {testReportTransferOptions
+                    .filter((opt) => opt.value !== TestReportTransfer.BY_HAND)
+                    .map((option) => (
+                      <FieldLabel
+                        key={option.value}
+                        className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+                      >
+                        <RadioGroupItem value={option.value} />
+                        {option.label}
+                      </FieldLabel>
+                    ))}
+                </div>
+              </div>
+            </div>
           </RadioGroupController>
         </FormGrid>
 
-        {byPost === 'other' && (
+        {testReportTransfer === TestReportTransfer.OTHER && (
           <InputController
-            name='step1LabTestInformation.byPostAddress'
+            name='step2Sample.byPostAddress'
             control={control}
             label='Other Address'
             required

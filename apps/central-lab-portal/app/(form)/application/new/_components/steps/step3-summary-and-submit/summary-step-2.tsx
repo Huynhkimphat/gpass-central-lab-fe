@@ -2,13 +2,17 @@ import { Edit2 } from 'lucide-react';
 
 import {
   containerAfterTestedOptions,
+  formatRequiredReportIn,
   getDisplayNameFromOptions,
-  labServiceOptions,
   moreInformationOptions,
   objectivesOptions,
+  paymentOptions,
   sampleConditionOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
+  testMethodOptions,
+  testReportTransferOptions,
+  trInformOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 
 import { Step2SampleData } from '../step2-sample/schema';
@@ -36,7 +40,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
   return (
     <div className='border border-gray-200 rounded-lg p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
-        <h3 className='text-xl font-semibold text-primary'>Sample</h3>
+        <h3 className='text-xl font-semibold text-primary'>Sample and Options</h3>
         {onHandleEdit && (
           <button
             type='button'
@@ -51,22 +55,6 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
       <div className='space-y-10 text-base'>
         {step2Sample && (
           <>
-            {/* Select Service */}
-            <SummarySection title='Service'>
-              <SummaryField
-                label='Selected Service'
-                value={step2Sample.labService}
-                formatter={(value) => getDisplayNameFromOptions(labServiceOptions, value)}
-              />
-              <SummaryField
-                label='Estimate Time'
-                value={
-                  labServiceOptions.find((opt) => opt.value === step2Sample.labService)
-                    ?.testingTime || '-'
-                }
-              />
-            </SummarySection>
-
             {/* Objective */}
             <SummarySection title='Objective'>
               <SummaryField
@@ -74,7 +62,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                 value={step2Sample.objectives}
                 formatter={(value) => getDisplayNameFromOptions(objectivesOptions, value)}
               />
-              {step2Sample.objectives === 'other' && (
+              {step2Sample.objectives?.includes('other') && (
                 <SummaryField
                   label='Other Objective'
                   value={step2Sample.objectivesOther}
@@ -85,7 +73,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
             </SummarySection>
 
             {/* More Information */}
-            {step2Sample.moreInformation && (
+            {step2Sample.moreInformation && step2Sample.moreInformation.length > 0 && (
               <SummarySection title='More Information'>
                 <SummaryField
                   label='Selected Option'
@@ -94,7 +82,7 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                     getDisplayNameFromOptions(moreInformationOptions, value)
                   }
                 />
-                {step2Sample.moreInformation === 'show-standard-limitation' && (
+                {step2Sample.moreInformation?.includes('show-standard-limitation') && (
                   <SummaryField
                     label='Standard Limitation'
                     value={step2Sample.standardLimitation}
@@ -144,6 +132,63 @@ export const SummaryStep2 = ({ onHandleEdit, step2Sample }: SummaryStep2Props) =
                   className='mt-2'
                 />
               )}
+            </SummarySection>
+
+            {/* Test Report Delivery */}
+            <SummarySection title='Test Report Delivery'>
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
+                <SummaryField
+                  label='Required Report In'
+                  value={step2Sample.requiredReportIn}
+                  formatter={formatRequiredReportIn}
+                />
+                <SummaryField
+                  label='Report Delivery Method'
+                  value={step2Sample.trInform}
+                  formatter={(value) => getDisplayNameFromOptions(trInformOptions, value)}
+                />
+                <SummaryField
+                  label='Test Report Transfer'
+                  value={step2Sample.testReportTransfer}
+                  formatter={(value) =>
+                    getDisplayNameFromOptions(testReportTransferOptions, value)
+                  }
+                />
+                {step2Sample.testReportTransfer === 'other' && (
+                  <SummaryField
+                    label='Other Address'
+                    value={step2Sample.byPostAddress}
+                    isOptional
+                    colSpan={2}
+                  />
+                )}
+              </div>
+            </SummarySection>
+
+            {/* Test Options (Moved from Step 3) */}
+            <SummarySection title='Test Options'>
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
+                <SummaryField
+                  label='Test Method'
+                  value={step2Sample.testMethod}
+                  formatter={(value) =>
+                    getDisplayNameFromOptions(testMethodOptions, value)
+                  }
+                />
+                <SummaryField
+                  label='Payment'
+                  value={step2Sample.payment}
+                  formatter={(value) => getDisplayNameFromOptions(paymentOptions, value)}
+                />
+                {step2Sample.remark && (
+                  <SummaryField
+                    label='Note'
+                    value={step2Sample.remark}
+                    colSpan={2}
+                    className='wrap-break-word'
+                  />
+                )}
+              </div>
             </SummarySection>
 
             {/* Sample List */}

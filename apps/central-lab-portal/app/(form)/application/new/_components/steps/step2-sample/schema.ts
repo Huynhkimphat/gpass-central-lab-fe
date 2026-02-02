@@ -2,13 +2,18 @@ import z from 'zod';
 
 import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/_lib/utils';
 import {
+  ByPostOption,
   ContainerAfterTested,
   DeliveryMeans,
   MoreInformation,
   Objective,
+  PaymentMethod,
+  ReportLanguage,
   SampleCondition,
   SampleTemperature,
-  LabService,
+  TRInformChannel,
+  TestMethod,
+  TestReportTransfer,
 } from '@/types/central-lab-form';
 
 // Helper to convert Enum to Zod-friendly tuple for z.enum()
@@ -17,18 +22,9 @@ const enumToValues = <T extends Record<string, string>>(e: T) =>
 
 export const step2SampleSchema = z
   .object({
-    labService: z.enum(enumToValues(LabService), {
-      message: REQUIRED_MESSAGE,
-    }),
-    objectives: z.enum(enumToValues(Objective), {
-      message: REQUIRED_MESSAGE,
-    }),
+    objectives: z.array(z.string()).min(1, REQUIRED_MESSAGE),
     objectivesOther: z.string().trim().optional(),
-    moreInformation: z
-      .enum(MoreInformation, {
-        message: REQUIRED_MESSAGE,
-      })
-      .optional(),
+    moreInformation: z.array(z.string()).min(1, REQUIRED_MESSAGE).optional(),
     standardLimitation: z.string().trim().optional(),
     containerAfterTested: z.enum(enumToValues(ContainerAfterTested), {
       message: REQUIRED_MESSAGE,
@@ -55,43 +51,43 @@ export const step2SampleSchema = z
         })
       )
       .min(1, 'At least one sample is required'),
+
+    // Fields moved from Step 3
+    testMethod: z.enum(TestMethod, {
+      message: REQUIRED_MESSAGE,
+    }),
+    remark: z
+      .string()
+      .trim()
+      .max(1000, 'Remark must be less than 1000 characters')
+      .optional()
+      .or(z.literal('')),
+    payment: z.enum(PaymentMethod, {
+      message: REQUIRED_MESSAGE,
+    }),
+    requiredReportIn: z
+      .array(z.enum(ReportLanguage), {
+        message: REQUIRED_MESSAGE,
+      })
+      .min(1, REQUIRED_MESSAGE),
+    testReportTransfer: z.enum(enumToValues(TestReportTransfer), {
+      message: REQUIRED_MESSAGE,
+    }),
+    byPostAddress: z.string().trim().optional(),
+    trInform: z.enum(TRInformChannel, {
+      message: REQUIRED_MESSAGE,
+    }),
   })
   .refine(
     (data) => {
-      if (data.objectives === Objective.OTHER) {
-        return data.objectivesOther && data.objectivesOther.trim().length > 0;
+      if (data.testReportTransfer === TestReportTransfer.OTHER) {
+        return data.byPostAddress && data.byPostAddress.trim().length > 0;
       }
       return true;
     },
     {
       message: REQUIRED_MESSAGE,
-      path: ['objectivesOther'],
-    }
-  )
-  .refine(
-    (data) => {
-      if (data.moreInformation === MoreInformation.SHOW_STANDARD_LIMITATION) {
-        return data.standardLimitation && data.standardLimitation.trim().length > 0;
-      }
-      return true;
-    },
-    {
-      message: REQUIRED_MESSAGE,
-      path: ['standardLimitation'],
-    }
-  )
-  .refine(
-    (data) => {
-      if (data.sampleDeliveryMeans === DeliveryMeans.OTHER) {
-        return (
-          data.sampleDeliveryMeansOther && data.sampleDeliveryMeansOther.trim().length > 0
-        );
-      }
-      return true;
-    },
-    {
-      message: REQUIRED_MESSAGE,
-      path: ['sampleDeliveryMeansOther'],
+      path: ['byPostAddress'],
     }
   );
 

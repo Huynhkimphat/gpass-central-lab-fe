@@ -91,8 +91,7 @@ export const useFormSubmit = () => {
     const stepFieldMap: Record<number, string[]> = {
       1: ['step1LabTestInformation'],
       2: ['step2Sample'],
-      3: ['step3Option'],
-      4: ['step4SummaryAndSubmit'],
+      3: ['step3SummaryAndSubmit'],
     };
 
     const fieldsToValidate = stepFieldMap[
