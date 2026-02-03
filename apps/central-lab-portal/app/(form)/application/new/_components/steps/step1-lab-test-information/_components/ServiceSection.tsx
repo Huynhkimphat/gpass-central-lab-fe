@@ -1,12 +1,17 @@
-import { Apple, Check, FlaskConical, Info, Ship, Timer } from 'lucide-react';
-import { useFormContext } from 'react-hook-form';
+import { useEffect } from 'react';
+
+import { Apple, Check, FlaskConical, Ship, Timer } from 'lucide-react';
+import { useController, useFormContext } from 'react-hook-form';
 
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { labServiceOptions } from '@/app/(form)/application/new/_lib/utils';
 import {
+  CheckboxGroupController,
+  FieldWrapper,
   InputController,
   MaskedInputController,
   NumberFieldController,
+  RadioGroupController,
 } from '@/components/form-controllers';
 import {
   Card,
@@ -32,13 +37,10 @@ const getTotalPriceForSubPlans = (service: ServiceInfo, subPlanIds: string[]): n
 /**
  * ServiceList - Left column component for selecting the main lab service
  */
-const ServiceList = ({
-  selectedServiceId,
-  onServiceChange,
-}: {
-  selectedServiceId: string;
-  onServiceChange: (value: string) => void;
-}) => {
+const ServiceList = () => {
+  const { control, watch } = useFormContext<CentralLabApplicationData>();
+  const selectedServiceId = watch('step1LabTestInformation.labService');
+
   const getServiceIcon = (service: LabService) => {
     switch (service) {
       case LabService.EXPORT_TO_CHINA:
@@ -53,55 +55,105 @@ const ServiceList = ({
   };
 
   return (
-    <>
-      <p className='text-sm font-medium text-slate-500 mb-2 uppercase tracking-wider'>
-        Choose Service
-      </p>
-      <RadioGroup
-        value={selectedServiceId}
-        onValueChange={onServiceChange}
-        className='flex flex-col gap-3'
-      >
-        {labServiceOptions.map((service) => (
-          <FieldLabel
-            key={service.value}
+    <RadioGroupController
+      name='step1LabTestInformation.labService'
+      control={control}
+      label='Choose Service'
+      required
+      className='flex flex-col gap-3'
+    >
+      {labServiceOptions.map((service) => (
+        <FieldLabel
+          key={service.value}
+          className={cn(
+            'relative w-full flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 hover:shadow-md',
+            selectedServiceId === service.value
+              ? 'border-green-600 bg-green-50/50 shadow-sm'
+              : 'border-slate-200 bg-white hover:border-slate-300'
+          )}
+        >
+          <div
             className={cn(
-              'relative w-full flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 hover:shadow-md',
-              selectedServiceId === service.value
-                ? 'border-green-600 bg-green-50/50 shadow-sm'
+              'p-2.5 rounded-lg',
+              selectedServiceId === service.value ? 'bg-green-100' : 'bg-slate-100'
+            )}
+          >
+            {getServiceIcon(service.value)}
+          </div>
+          <div className='flex-1'>
+            <span
+              className={cn(
+                'block font-bold',
+                selectedServiceId === service.value ? 'text-green-900' : 'text-slate-900'
+              )}
+            >
+              {service.label}
+            </span>
+          </div>
+          <RadioGroupItem value={service.value} className='sr-only' />
+          {selectedServiceId === service.value && (
+            <div className='absolute right-4 top-1/2 -translate-y-1/2'>
+              <Check className='size-5 text-green-600' />
+            </div>
+          )}
+        </FieldLabel>
+      ))}
+    </RadioGroupController>
+  );
+};
+
+/**
+ * SingleSelectSubPlans - Handles single-select sub-plans using RadioGroupController
+ * Converts single string value to array format required by schema
+ */
+const SingleSelectSubPlans = ({ service }: { service: ServiceInfo }) => {
+  const { control, watch } = useFormContext<CentralLabApplicationData>();
+  const selectedSubPlans = watch('step1LabTestInformation.subPlans') || [];
+  const selectedValue = selectedSubPlans[0] || '';
+
+  const {
+    field,
+    fieldState: { error },
+  } = useController({
+    name: 'step1LabTestInformation.subPlans' as const,
+    control,
+  });
+
+  const handleValueChange = (value: string) => {
+    // Convert single value to array format
+    field.onChange([value]);
+  };
+
+  return (
+    <FieldWrapper error={error?.message} invalid={!!error}>
+      <RadioGroup
+        name={field.name}
+        value={selectedValue}
+        onValueChange={handleValueChange}
+        onBlur={field.onBlur}
+        className='flex items-center justify-between flex-wrap gap-y-4'
+      >
+        {service.subPlans.map((plan) => (
+          <FieldLabel
+            key={plan.id}
+            className={cn(
+              'w-full md:w-[48%] flex items-center justify-between p-3 rounded-lg border-2 transition-all cursor-pointer',
+              selectedSubPlans.includes(plan.id)
+                ? 'border-green-600 bg-green-50'
                 : 'border-slate-200 bg-white hover:border-slate-300'
             )}
           >
-            <div
-              className={cn(
-                'p-2.5 rounded-lg',
-                selectedServiceId === service.value ? 'bg-green-100' : 'bg-slate-100'
-              )}
-            >
-              {getServiceIcon(service.value)}
+            <div className='flex items-center gap-3'>
+              <RadioGroupItem value={plan.id} className='size-4' />
+              <span className='text-sm font-medium text-slate-700'>{plan.name}</span>
             </div>
-            <div className='flex-1'>
-              <span
-                className={cn(
-                  'block font-bold',
-                  selectedServiceId === service.value
-                    ? 'text-green-900'
-                    : 'text-slate-900'
-                )}
-              >
-                {service.label}
-              </span>
-            </div>
-            <RadioGroupItem value={service.value} className='sr-only' />
-            {selectedServiceId === service.value && (
-              <div className='absolute right-4 top-1/2 -translate-y-1/2'>
-                <Check className='size-5 text-green-600' />
-              </div>
-            )}
+            <span className='text-sm font-bold text-primary'>
+              ฿{formatNumber(plan.price)}
+            </span>
           </FieldLabel>
         ))}
       </RadioGroup>
-    </>
+    </FieldWrapper>
   );
 };
 
@@ -109,24 +161,16 @@ const ServiceList = ({
  * SubPlanSelection - Displays sub-plans (checkboxes or radio buttons) for the current service
  */
 const SubPlanSelection = ({ service }: { service: ServiceInfo }) => {
-  const { watch, setValue } = useFormContext<CentralLabApplicationData>();
+  const { control, watch, setValue } = useFormContext<CentralLabApplicationData>();
   const selectedSubPlans = watch('step1LabTestInformation.subPlans') || [];
 
-  const handleToggleSubPlan = (planId: string) => {
-    const newSubPlans = selectedSubPlans.includes(planId)
-      ? selectedSubPlans.filter((id) => id !== planId)
-      : [...selectedSubPlans, planId];
-    setValue('step1LabTestInformation.subPlans', newSubPlans);
-    const newTotal = getTotalPriceForSubPlans(service, newSubPlans);
-    setValue('step1LabTestInformation.serviceTotalPrice', newTotal);
-  };
-
-  const handleSingleSubPlanChange = (planId: string) => {
-    const newSubPlans = [planId];
-    setValue('step1LabTestInformation.subPlans', newSubPlans);
-    const newTotal = getTotalPriceForSubPlans(service, newSubPlans);
-    setValue('step1LabTestInformation.serviceTotalPrice', newTotal);
-  };
+  // Update serviceTotalPrice whenever subPlans change
+  useEffect(() => {
+    const newTotal = getTotalPriceForSubPlans(service, selectedSubPlans);
+    setValue('step1LabTestInformation.serviceTotalPrice', newTotal, {
+      shouldValidate: false,
+    });
+  }, [selectedSubPlans, service, setValue]);
 
   return (
     <>
@@ -143,54 +187,42 @@ const SubPlanSelection = ({ service }: { service: ServiceInfo }) => {
 
       <div className='max-h-64 overflow-y-auto'>
         {service.selectionType === 'multi' ? (
-          <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
-            {service.subPlans.map((plan) => (
-              <div
-                key={plan.id}
-                className={cn(
-                  'flex items-center justify-between p-3 rounded-lg border-2 transition-all cursor-pointer',
-                  selectedSubPlans.includes(plan.id)
-                    ? 'border-green-600 bg-green-50'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                )}
-                onClick={() => handleToggleSubPlan(plan.id)}
-              >
-                <div className='flex items-center gap-3'>
-                  <Checkbox checked={selectedSubPlans.includes(plan.id)} />
-                  <span className='text-sm font-medium text-slate-700'>{plan.name}</span>
-                </div>
-                <span className='text-sm font-bold text-primary'>
-                  ฿{formatNumber(plan.price)}
-                </span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <RadioGroup
-            value={selectedSubPlans[0] || ''}
-            onValueChange={handleSingleSubPlanChange}
-            className='flex items-center justify-between flex-wrap gap-y-4'
+          <CheckboxGroupController
+            name='step1LabTestInformation.subPlans'
+            control={control}
+            className='grid grid-cols-1 sm:grid-cols-2 gap-3'
           >
-            {service.subPlans.map((plan) => (
-              <FieldLabel
-                key={plan.id}
-                className={cn(
-                  'w-full md:w-[48%] flex items-center justify-between p-3 rounded-lg border-2 transition-all cursor-pointer',
-                  selectedSubPlans.includes(plan.id)
-                    ? 'border-green-600 bg-green-50'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                )}
-              >
-                <div className='flex items-center gap-3'>
-                  <RadioGroupItem value={plan.id} className='size-4' />
-                  <span className='text-sm font-medium text-slate-700'>{plan.name}</span>
+            {({ value, onChange }) =>
+              service.subPlans.map((plan) => (
+                <div
+                  key={plan.id}
+                  className={cn(
+                    'flex items-center justify-between p-3 rounded-lg border-2 transition-all cursor-pointer',
+                    value?.includes(plan.id)
+                      ? 'border-green-600 bg-green-50'
+                      : 'border-slate-200 bg-white hover:border-slate-300'
+                  )}
+                  onClick={() => onChange(plan.id, !value?.includes(plan.id))}
+                >
+                  <div className='flex items-center gap-3'>
+                    <Checkbox
+                      value={plan.id}
+                      checked={value?.includes(plan.id)}
+                      onCheckedChange={(checked) => onChange(plan.id, checked as boolean)}
+                    />
+                    <span className='text-sm font-medium text-slate-700'>
+                      {plan.name}
+                    </span>
+                  </div>
+                  <span className='text-sm font-bold text-primary'>
+                    ฿{formatNumber(plan.price)}
+                  </span>
                 </div>
-                <span className='text-sm font-bold text-primary'>
-                  ฿{formatNumber(plan.price)}
-                </span>
-              </FieldLabel>
-            ))}
-          </RadioGroup>
+              ))
+            }
+          </CheckboxGroupController>
+        ) : (
+          <SingleSelectSubPlans service={service} />
         )}
       </div>
     </>
@@ -219,7 +251,7 @@ const PlanSummary = ({
         </h4>
       </div>
       <CardContent className='p-6'>
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-6 mb-6'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-6'>
           <InputController
             name='step1LabTestInformation.sampleName'
             control={control}
@@ -233,13 +265,13 @@ const PlanSummary = ({
             className='bg-white'
             min={1}
           />
-          <MaskedInputController
-            name='step1LabTestInformation.gapNumber'
-            control={control}
-            component={MaskedGapNumberInput}
-            label='GAP Number'
-          />
         </div>
+        <MaskedInputController
+          name='step1LabTestInformation.gapNumber'
+          control={control}
+          component={MaskedGapNumberInput}
+          label='GAP Number'
+        />
 
         <div className='mt-8 pt-6 border-t border-primary/10'>
           <div className='text-slate-800 text-sm'>
@@ -301,25 +333,40 @@ export const ServiceSection = () => {
 
   const currentService = labServiceOptions.find((s) => s.value === selectedServiceId);
 
-  const handleServiceChange = (value: string) => {
-    const service = labServiceOptions.find((s) => s.value === value);
+  // Handle service change and set default sub-plans
+  useEffect(() => {
+    if (!selectedServiceId) return;
+
+    const service = labServiceOptions.find((s) => s.value === selectedServiceId);
     if (!service) return;
 
-    setValue('step1LabTestInformation.labService', value as LabService);
+    const currentSubPlans = watch('step1LabTestInformation.subPlans') || [];
 
-    // Set default sub-plans based on service type, then sync total from those
-    let newSubPlanIds: string[];
-    if (service.value === LabService.EXPORT_TO_CHINA) {
-      newSubPlanIds = service.subPlans.map((p) => p.id);
-    } else if (service.subPlans.length > 0) {
-      newSubPlanIds = [service.subPlans[0].id];
-    } else {
-      newSubPlanIds = [];
+    // Check if current sub-plans are valid for the selected service
+    const validSubPlans = currentSubPlans.filter((planId) =>
+      service.subPlans.some((p) => p.id === planId)
+    );
+
+    // If no valid sub-plans or service changed, set defaults
+    if (validSubPlans.length === 0) {
+      let newSubPlanIds: string[];
+      if (service.value === LabService.EXPORT_TO_CHINA) {
+        newSubPlanIds = service.subPlans.map((p) => p.id);
+      } else if (service.subPlans.length > 0) {
+        newSubPlanIds = [service.subPlans[0].id];
+      } else {
+        newSubPlanIds = [];
+      }
+      setValue('step1LabTestInformation.subPlans', newSubPlanIds, {
+        shouldValidate: false,
+      });
+    } else if (validSubPlans.length !== currentSubPlans.length) {
+      // If some sub-plans are invalid, update to only valid ones
+      setValue('step1LabTestInformation.subPlans', validSubPlans, {
+        shouldValidate: false,
+      });
     }
-    setValue('step1LabTestInformation.subPlans', newSubPlanIds);
-    const newTotal = getTotalPriceForSubPlans(service, newSubPlanIds);
-    setValue('step1LabTestInformation.serviceTotalPrice', newTotal);
-  };
+  }, [selectedServiceId, setValue, watch]);
 
   const totalPrice =
     currentService?.subPlans
@@ -338,10 +385,7 @@ export const ServiceSection = () => {
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-8'>
         {/* Left Column */}
         <div className='lg:col-span-4 space-y-4'>
-          <ServiceList
-            selectedServiceId={selectedServiceId}
-            onServiceChange={handleServiceChange}
-          />
+          <ServiceList />
         </div>
 
         {/* Right Column */}
