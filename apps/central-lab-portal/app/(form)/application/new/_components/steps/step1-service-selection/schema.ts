@@ -14,7 +14,7 @@ export const step1ServiceSelectionSchema = z.object({
   subPlans: z.array(z.string()).min(1, 'Please select at least one sub-plan'),
   serviceTotalPrice: z.number().min(0),
   sampleName: z.string().trim().min(1, REQUIRED_MESSAGE),
-  sampleQuantity: z.number().min(1, REQUIRED_MESSAGE),
+  sampleQuantity: z.number().or(z.string()),
   gapNumber: z.string().trim().optional(),
   centralLabBranch: z.enum(enumToValues(CentralLabBranch), {
     message: 'Please select at least one Central Lab',

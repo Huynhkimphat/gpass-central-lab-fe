@@ -1,6 +1,18 @@
-import { Apple, Check, FlaskConical, Ship, Timer } from 'lucide-react';
+import {
+  Apple,
+  Check,
+  CheckCircle2,
+  FileText,
+  FlaskConical,
+  Globe,
+  Microscope,
+  Ship,
+  Star,
+  Timer,
+} from 'lucide-react';
 import { useController, useFormContext } from 'react-hook-form';
 
+import { FEATURED_INFO } from '@/app/(form)/application/new/_lib/dummy-data';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { labServiceOptions } from '@/app/(form)/application/new/_lib/utils';
 import {
@@ -32,6 +44,19 @@ const getTotalPriceForSubPlans = (service: ServiceInfo, subPlanIds: string[]): n
     .filter((p) => subPlanIds.includes(p.id))
     .reduce((sum, p) => sum + p.price, 0);
 
+const getServiceIcon = (service: LabService) => {
+  switch (service) {
+    case LabService.EXPORT_TO_CHINA:
+      return <Ship className='size-5 text-blue-600' />;
+    case LabService.CADMIUM:
+      return <FlaskConical className='size-5 text-purple-600' />;
+    case LabService.GENERAL_FRUITS:
+      return <Apple className='size-5 text-red-600' />;
+    default:
+      return null;
+  }
+};
+
 /**
  * ServiceList - Left column component for selecting the main lab service
  */
@@ -42,19 +67,6 @@ const ServiceList = ({
 }) => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
   const selectedServiceId = watch('step1ServiceSelection.labService');
-
-  const getServiceIcon = (service: LabService) => {
-    switch (service) {
-      case LabService.EXPORT_TO_CHINA:
-        return <Ship className='size-5 text-blue-600' />;
-      case LabService.CADMIUM:
-        return <FlaskConical className='size-5 text-purple-600' />;
-      case LabService.GENERAL_FRUITS:
-        return <Apple className='size-5 text-red-600' />;
-      default:
-        return null;
-    }
-  };
 
   return (
     <RadioGroupController
@@ -70,7 +82,7 @@ const ServiceList = ({
           className={cn(
             'relative w-full flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 hover:shadow-md',
             selectedServiceId === service.value
-              ? 'border-green-600 bg-green-50/50 shadow-sm'
+              ? 'border-primary bg-primary/20 shadow-sm'
               : 'border-slate-200 bg-white hover:border-slate-300'
           )}
         >
@@ -238,14 +250,79 @@ const SubPlanSelection = ({
 };
 
 /**
+ * FeaturedInfo - Displays highlight information for the selected service
+ */
+const FeaturedInfo = ({ serviceId }: { serviceId: LabService }) => {
+  const info = FEATURED_INFO[serviceId];
+  if (!info) return null;
+
+  return (
+    <div className='relative bg-accent/40 rounded-xl p-6 md:p-8 mb-8 border border-primary/20'>
+      {/* Badge */}
+      <div className='absolute -top-3 right-4 md:right-8 bg-secondary/80 text-white text-xs font-bold px-3 py-1 md:px-4 md:py-1.5 rounded-full flex items-center gap-1.5 shadow-lg border-2 border-white whitespace-nowrap'>
+        <Star className='size-3.5 fill-white' />
+        {info.percentage}
+      </div>
+
+      <div className='flex gap-4 md:gap-5 items-start mb-6 md:mb-8'>
+        <div className='bg-white p-3 md:p-4 rounded-xl md:rounded-2xl shadow-sm border border-primary/20 shrink-0'>
+          {getServiceIcon(serviceId)}
+        </div>
+        <div className='pt-1 '>
+          <h3 className='text-xl md:text-2xl font-bold text-primary leading-tight'>
+            {info.title}
+          </h3>
+          <p className='text-primary/80 text-sm mt-2 leading-relaxed'>
+            {info.description}
+          </p>
+        </div>
+      </div>
+
+      <div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6 md:mb-8'>
+        <div className='space-y-2 md:space-y-3'>
+          <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-primary uppercase tracking-widest'>
+            <Microscope className='size-4' />
+            WHY IT&apos;S NEEDED
+          </div>
+          <p className='text-primary/80 text-sm font-medium leading-relaxed'>
+            {info.whyNeeded}
+          </p>
+        </div>
+        <div className='space-y-2 md:space-y-3'>
+          <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-primary uppercase tracking-widest'>
+            <FileText className='size-4' />
+            WHAT YOU GET
+          </div>
+          <p className='text-primary/80 text-sm font-medium leading-relaxed'>
+            {info.whatYouGet}
+          </p>
+        </div>
+      </div>
+
+      <div className='bg-white rounded-xl md:rounded-2xl p-4 md:p-6 border border-primary/20 shadow-sm'>
+        <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-primary uppercase tracking-widest mb-2 md:mb-3'>
+          <CheckCircle2 className='size-4 text-primary' />
+          BENEFIT FOR YOU
+        </div>
+        <p className='text-primary/80 text-sm font-medium leading-relaxed'>
+          {info.benefit}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+/**
  * PlanSummary - The green summary card showing inputs and total cost
  */
 const PlanSummary = ({
+  serviceId,
   serviceLabel,
   totalPrice,
   selectedCount,
   unit = 'kg',
 }: {
+  serviceId: LabService;
   serviceLabel: string;
   totalPrice: number;
   selectedCount: number;
@@ -254,45 +331,50 @@ const PlanSummary = ({
   const { control } = useFormContext<CentralLabApplicationData>();
 
   return (
-    <Card className='border-2 border-primary/20 bg-green-50/30 overflow-hidden p-0 gap-0'>
+    <Card className='border-none shadow overflow-hidden p-0 gap-0'>
       <div className='bg-primary px-4 py-2'>
-        <h4 className='text-white text-sm font-bold flex items-center gap-2'>
-          <Check className='size-4' /> Plan Summary
+        <h4 className='text-white text-lg font-bold flex items-center gap-2'>
+          <Check className='size-6' /> Plan Summary
         </h4>
       </div>
       <CardContent className='p-6'>
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-6'>
+        <FeaturedInfo serviceId={serviceId} />
+        <div className='grid grid-cols-1 md:grid-cols-5 gap-6 mb-6'>
+          <div className='col-span-1 md:col-span-2'>
+            <InputController
+              name='step1ServiceSelection.sampleName'
+              control={control}
+              label='Sample Name'
+              placeholder='e.g. Durian'
+            />
+          </div>
           <InputController
-            name='step1ServiceSelection.sampleName'
-            control={control}
-            label='Sample Name'
-            placeholder='e.g. Durian'
-          />
-          <NumberFieldController
             name='step1ServiceSelection.sampleQuantity'
             control={control}
             label={`Quantity (${unit})`}
-            className='bg-white'
-            min={1}
+            className='bg-white text-center'
+            type='number'
           />
+          <div className='col-span-1 md:col-span-2'>
+            <MaskedInputController
+              name='step1ServiceSelection.gapNumber'
+              control={control}
+              component={MaskedGapNumberInput}
+              label='GAP Number'
+            />
+          </div>
         </div>
-        <MaskedInputController
-          name='step1ServiceSelection.gapNumber'
-          control={control}
-          component={MaskedGapNumberInput}
-          label='GAP Number'
-        />
 
-        <div className='mt-8 pt-6 border-t border-primary/10'>
+        <div className='mt-8 pt-6 border-t border-primary/10 flex items-center justify-between'>
           <div className='text-slate-800 text-sm'>
             <span className='font-medium'>{selectedCount}</span> sub-plans selected for
             <span className='font-bold text-slate-900 ml-1'>{serviceLabel}</span>
           </div>
-          <div className='flex items-baseline gap-2'>
+          <div className='flex items-center gap-2'>
             <span className='text-slate-800 text-sm font-medium'>
               Total Estimate Cost:
             </span>
-            <span className='text-3xl font-extrabold tracking-wider text-primary'>
+            <span className='text-3xl font-medium tracking-wider text-primary'>
               ฿{formatNumber(totalPrice)}
             </span>
           </div>
@@ -311,7 +393,7 @@ const ServiceDetails = ({
 }) => {
   return (
     <>
-      <Card className='overflow-hidden border-slate-200'>
+      <Card className='overflow-hidden border-none shadow'>
         <CardHeader className='pb-4'>
           <div className='flex justify-between items-start'>
             <div className='space-y-1'>
@@ -397,9 +479,9 @@ export const ServiceSection = () => {
         </h3>
       </div>
 
-      <div className='grid grid-cols-1 lg:grid-cols-12 gap-8'>
+      <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 bg-zinc-50 rounded-lg'>
         {/* Left Column */}
-        <div className='lg:col-span-4 space-y-4'>
+        <div className='lg:col-span-4 space-y-4 bg-white p-3 rounded-lg shadow'>
           <ServiceList onServiceChange={handleServiceChange} />
         </div>
 
@@ -409,7 +491,7 @@ export const ServiceSection = () => {
             <div
               className={cn(
                 'animate-in fade-in slide-in-from-right-4 duration-300',
-                'flex flex-col md:flex-col-reverse gap-6'
+                'flex flex-col md:flex-col-reverse gap-4'
               )}
             >
               <ServiceDetails
@@ -418,6 +500,7 @@ export const ServiceSection = () => {
               />
 
               <PlanSummary
+                serviceId={currentService.value}
                 serviceLabel={currentService.label}
                 totalPrice={totalPrice}
                 selectedCount={selectedSubPlans.length}
