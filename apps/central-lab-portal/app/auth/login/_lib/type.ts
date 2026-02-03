@@ -1,9 +1,2 @@
-export type LoginState = {
-  success?: boolean;
-  error?: string;
-  fieldErrors?: {
-    email?: string[];
-    password?: string[];
-  };
-  redirectTo?: string;
-};
+// Re-export types from @dt/auth for backward compatibility
+export type { EmailLoginState as LoginState, LoginResponse } from '@dt/auth';

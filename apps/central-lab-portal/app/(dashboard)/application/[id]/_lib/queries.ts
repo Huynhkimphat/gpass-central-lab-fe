@@ -3,28 +3,27 @@ import { cacheLife } from 'next/dist/server/use-cache/cache-life';
 import { ApplicationDetailResponse } from '@/app/(form)/application/new/_lib/type';
 import { getConfig } from '@/lib/config';
 import { apiCentralLab } from '@/utils/api.config';
-import { fetchApi } from '@/utils/fetch-api';
+import { CookieContext, fetchApi, getCookieContext } from '@/utils/fetch-api';
 
-import {
-  APPLICATION_DETAIL_CACHE_TAG,
-  COMMENT_CACHE_TAG,
-} from './config';
+import { APPLICATION_DETAIL_CACHE_TAG, COMMENT_CACHE_TAG } from './config';
 import type { Comment, CommentApiItem, CommentsApiResponse } from './type';
 
 /**
  * Get single application details by ID
  */
 export async function getApplicationById(id: string) {
-  return getApplicationDetailByIdCached(id);
+  const ctx = await getCookieContext();
+  return getApplicationDetailByIdCached(id, ctx);
 }
 
-async function getApplicationDetailByIdCached(id: string) {
+async function getApplicationDetailByIdCached(id: string, ctx: CookieContext) {
   'use cache';
   cacheLife('seconds');
 
   const url = apiCentralLab(`/applications/${id}`, 'v1');
   const response = await fetchApi<ApplicationDetailResponse>(url, {
     method: 'GET',
+    accessToken: ctx.accessToken,
     cacheTags: [`${APPLICATION_DETAIL_CACHE_TAG}-${id}`],
     logLabel: 'ApplicationDetail',
   });
@@ -61,10 +60,11 @@ function transformComment(item: CommentApiItem, assetDomain: string): Comment {
  * Get comments for an application
  */
 export async function getComments(applicationId: string) {
-  return getCommentsCached(applicationId);
+  const ctx = await getCookieContext();
+  return getCommentsCached(applicationId, ctx);
 }
 
-async function getCommentsCached(applicationId: string) {
+async function getCommentsCached(applicationId: string, ctx: CookieContext) {
   'use cache';
   cacheLife('minutes');
 
@@ -73,6 +73,7 @@ async function getCommentsCached(applicationId: string) {
 
   const response = await fetchApi<CommentsApiResponse>(url, {
     method: 'GET',
+    accessToken: ctx.accessToken,
     cacheTags: [`${COMMENT_CACHE_TAG}-${applicationId}`],
     logLabel: 'CommentList',
   });

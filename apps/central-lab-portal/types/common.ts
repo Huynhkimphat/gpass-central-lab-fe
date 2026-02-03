@@ -42,6 +42,9 @@ export interface AppConfig {
   // CSP Allowed Domain
   cspAllowedDomain: string;
 
+  // Auth configuration
+  authUrl: string;
+
   // API Configuration
   apiUrl: string;
 

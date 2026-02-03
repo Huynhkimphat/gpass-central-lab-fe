@@ -1,16 +1,10 @@
-export interface User {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email?: string;
+import { ProfileResponse } from '@dt/auth';
+
+export interface User extends ProfileResponse {
   name?: string;
   avatar?: string;
-  role: string;
   roleLabel?: {
     en: string;
     th: string;
-  };
-  profile: {
-    nickname?: string;
   };
 }

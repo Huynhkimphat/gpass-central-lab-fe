@@ -1,6 +1,2 @@
-import z from 'zod';
-
-export const loginSchema = z.object({
-  email: z.string().trim().email('Invalid email address'),
-  password: z.string().trim().min(1, 'Password is required'),
-});
+// Re-export schema from @dt/auth for backward compatibility
+export { emailLoginSchema as loginSchema } from '@dt/auth';

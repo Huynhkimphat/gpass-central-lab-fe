@@ -2,38 +2,35 @@
 
 import { cookies } from 'next/headers';
 
-import { HEADER_ACCESS_TOKEN, TOKEN_COOKIE_NAME } from './constants';
+import {
+  clearAuthCookies as baseClearAuthCookies,
+  getAccessToken,
+  getAuthToken as baseGetAuthToken,
+} from '@dt/auth';
 
 /**
  * Get authentication token from cookie
  * For server-side use
  */
-export const getAuthToken = async function () {
-  const cookieStore = await cookies();
-  return cookieStore.get(TOKEN_COOKIE_NAME)?.value || null;
-};
+export const getAuthToken = baseGetAuthToken;
 
 /**
  * Get header authorization from cookie
  * For fetch server API
  */
-export const getHeaderAccessToken = async function () {
-  const cookieStore = await cookies();
-  return cookieStore.get(HEADER_ACCESS_TOKEN)?.value || null;
-};
+export const getHeaderAccessToken = getAccessToken;
 
 /**
  * Clear authentication cookies
- * For server-side use
+ * For server-side use (includes app-specific cookies like 'sidebar')
  */
 export async function clearAuthCookies() {
+  // Clear base auth cookies
+  await baseClearAuthCookies();
+
+  // Clear app-specific cookies
   const cookieStore = await cookies();
-
-  const cookiesToClear = [TOKEN_COOKIE_NAME, HEADER_ACCESS_TOKEN, 'sidebar'];
-
-  cookiesToClear.forEach((cookieName) => {
-    if (cookieStore.has(cookieName)) {
-      cookieStore.delete(cookieName);
-    }
-  });
+  if (cookieStore.has('sidebar')) {
+    cookieStore.delete('sidebar');
+  }
 }

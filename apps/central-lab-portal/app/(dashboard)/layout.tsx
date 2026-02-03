@@ -13,11 +13,11 @@ import { getCurrentUserOrNull } from '../actions/auth';
 
 export default async function MainLayout({ children }: React.PropsWithChildren) {
   const user = await getCurrentUserOrNull();
-  const selectedBranch = await getSelectedBranch();
-
   if (!user) {
     redirect(`/auth/login` as Route);
   }
+
+  const selectedBranch = await getSelectedBranch();
 
   return (
     <SidebarProvider>

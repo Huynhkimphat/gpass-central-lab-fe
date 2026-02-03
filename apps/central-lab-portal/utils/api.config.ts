@@ -8,17 +8,15 @@ export type ApiVersion = 'v1' | 'v2';
  * @param path - The endpoint path (e.g., 'dashboard/chart/total-shipment')
  * @param version - The API version ('v1' or 'v2')
  * @returns Full API URL with version prefix
- *
- * @example
- * api('dashboard/chart/total-shipment', 'v1')
-    Returns: '<domain>/api/v1/dashboard/chart/total-shipment'
- *
- * api('doa/request-reset-password', 'v2')
-    Returns: '<domain>/api/v2/doa/request-reset-password'
  */
 const config = getConfig();
 
 export const apiCentralLab = (path: string, version: ApiVersion): string => {
   const cleanPath = path.replace(/^\//, '');
   return `${config.apiUrl}/${version}/${cleanPath}`;
+};
+
+export const apiOryAuth = (path: string, version: ApiVersion): string => {
+  const cleanPath = path.replace(/^\//, '');
+  return `${config.authUrl}/${version}/${cleanPath}`;
 };

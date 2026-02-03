@@ -4,7 +4,7 @@ import { cacheLife } from 'next/dist/server/use-cache/cache-life';
 
 import { QueryParamsFilter } from '@/types/common';
 import { apiCentralLab } from '@/utils/api.config';
-import { fetchApi } from '@/utils/fetch-api';
+import { CookieContext, fetchApi, getCookieContext } from '@/utils/fetch-api';
 
 import { APPLICATION_LIST_CACHE_TAG } from './config';
 import { ApplicationApiRequestParam, ApplicationTableResponse } from './type';
@@ -28,7 +28,8 @@ const EMPTY_RESPONSE: ApplicationTableResponse = {
  */
 export const getApplicationList = cache(
   async (reqParams?: Partial<ApplicationApiRequestParam>) => {
-    return getApplicationListCached(reqParams);
+    const ctx = await getCookieContext();
+    return getApplicationListCached(reqParams, ctx);
   }
 );
 
@@ -37,7 +38,10 @@ export const getApplicationList = cache(
  * Uses fetchApi which handles HTTP caching headers
  * Tag-based invalidation: Call revalidateApplicationList() to refresh
  */
-async function getApplicationListCached(params?: Partial<ApplicationApiRequestParam>) {
+async function getApplicationListCached(
+  params?: Partial<ApplicationApiRequestParam>,
+  ctx?: CookieContext
+) {
   'use cache';
   cacheLife('minutes');
   const url = apiCentralLab('/applications', 'v1');
@@ -45,6 +49,7 @@ async function getApplicationListCached(params?: Partial<ApplicationApiRequestPa
   try {
     const response = await fetchApi<ApplicationTableResponse>(url, {
       method: 'GET',
+      accessToken: ctx?.accessToken,
       params: params as unknown as QueryParamsFilter,
       cacheTags: [APPLICATION_LIST_CACHE_TAG],
       logLabel: 'ApplicationList',
