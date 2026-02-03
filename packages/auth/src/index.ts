@@ -65,10 +65,6 @@ export {
 // Server actions
 export { createEmailLoginAction } from './actions/login-email';
 export { createPinLoginAction } from './actions/login-pin';
-export {
-  clearAuthCookies,
-  createLogoutAction,
-  getAccessToken,
-  getAuthToken,
-  isAuthenticated,
-} from './actions/logout';
+export { createLogoutAction } from './actions/logout';
+
+export { clearAuthCookies, getAccessToken, getAuthToken, isAuthenticated } from './utils';
