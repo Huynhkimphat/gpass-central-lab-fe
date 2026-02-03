@@ -89,9 +89,10 @@ export const useFormSubmit = () => {
    */
   const handleNext = async () => {
     const stepFieldMap: Record<number, string[]> = {
-      1: ['step1LabTestInformation'],
-      2: ['step2Sample'],
-      3: ['step3SummaryAndSubmit'],
+      1: ['step1ServiceSelection'],
+      2: ['step2ApplicantInformation'],
+      3: ['step3Sample'],
+      4: ['step4SummaryAndSubmit'],
     };
 
     const fieldsToValidate = stepFieldMap[

@@ -17,7 +17,7 @@ import type {
   TestReportTransfer,
 } from '../../../../../types/central-lab-form';
 
-export interface Step1LabTestInformation {
+export interface Step1ServiceSelection {
   labService: LabService;
   subPlans: string[];
   serviceTotalPrice: number;
@@ -25,6 +25,9 @@ export interface Step1LabTestInformation {
   sampleQuantity: number;
   gapNumber?: string;
   centralLabBranch: CentralLabBranch;
+}
+
+export interface Step2ApplicantInformation {
   companyNameEn: string;
   companyNameTh: string;
   companyAddressEn: string;
@@ -48,7 +51,7 @@ export interface SampleListItem {
   testItem: string;
 }
 
-export interface Step2Sample {
+export interface Step3Sample {
   objectives: Objective[];
   objectivesOther: string;
   moreInformation: MoreInformation[];
@@ -68,14 +71,15 @@ export interface Step2Sample {
   trInform: TRInformChannel;
 }
 
-export interface Step3SummaryAndSubmit {
+export interface Step4SummaryAndSubmit {
   sendBy: string;
 }
 
 export interface ApplicationContent {
-  step1LabTestInformation: Step1LabTestInformation;
-  step2Sample: Step2Sample;
-  step3SummaryAndSubmit: Step3SummaryAndSubmit;
+  step1ServiceSelection: Step1ServiceSelection;
+  step2ApplicantInformation: Step2ApplicantInformation;
+  step3Sample: Step3Sample;
+  step4SummaryAndSubmit: Step4SummaryAndSubmit;
 }
 
 export interface ApplicationDetailResponse {

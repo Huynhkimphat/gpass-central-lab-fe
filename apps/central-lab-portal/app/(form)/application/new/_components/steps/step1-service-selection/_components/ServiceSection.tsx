@@ -41,7 +41,7 @@ const ServiceList = ({
   onServiceChange: (serviceId: string) => void;
 }) => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const selectedServiceId = watch('step1LabTestInformation.labService');
+  const selectedServiceId = watch('step1ServiceSelection.labService');
 
   const getServiceIcon = (service: LabService) => {
     switch (service) {
@@ -58,7 +58,7 @@ const ServiceList = ({
 
   return (
     <RadioGroupController
-      name='step1LabTestInformation.labService'
+      name='step1ServiceSelection.labService'
       control={control}
       required
       className='flex flex-col gap-3'
@@ -116,14 +116,14 @@ const SingleSelectSubPlans = ({
   onSubPlansChange: (subPlanIds: string[]) => void;
 }) => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const selectedSubPlans = watch('step1LabTestInformation.subPlans') || [];
+  const selectedSubPlans = watch('step1ServiceSelection.subPlans') || [];
   const selectedValue = selectedSubPlans[0] || '';
 
   const {
     field,
     fieldState: { error },
   } = useController({
-    name: 'step1LabTestInformation.subPlans' as const,
+    name: 'step1ServiceSelection.subPlans' as const,
     control,
   });
 
@@ -195,7 +195,7 @@ const SubPlanSelection = ({
       <div className='max-h-64 overflow-y-auto'>
         {service.selectionType === 'multi' ? (
           <CheckboxGroupController
-            name='step1LabTestInformation.subPlans'
+            name='step1ServiceSelection.subPlans'
             control={control}
             className='grid grid-cols-1 sm:grid-cols-2 gap-3'
             onAfterChange={onSubPlansChange}
@@ -263,13 +263,13 @@ const PlanSummary = ({
       <CardContent className='p-6'>
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-6'>
           <InputController
-            name='step1LabTestInformation.sampleName'
+            name='step1ServiceSelection.sampleName'
             control={control}
             label='Sample Name'
             placeholder='e.g. Durian'
           />
           <NumberFieldController
-            name='step1LabTestInformation.sampleQuantity'
+            name='step1ServiceSelection.sampleQuantity'
             control={control}
             label={`Quantity (${unit})`}
             className='bg-white'
@@ -277,7 +277,7 @@ const PlanSummary = ({
           />
         </div>
         <MaskedInputController
-          name='step1LabTestInformation.gapNumber'
+          name='step1ServiceSelection.gapNumber'
           control={control}
           component={MaskedGapNumberInput}
           label='GAP Number'
@@ -344,15 +344,15 @@ const ServiceDetails = ({
 export const ServiceSection = () => {
   const { watch, setValue } = useFormContext<CentralLabApplicationData>();
 
-  const selectedServiceId = watch('step1LabTestInformation.labService');
-  const selectedSubPlans = watch('step1LabTestInformation.subPlans') || [];
+  const selectedServiceId = watch('step1ServiceSelection.labService');
+  const selectedSubPlans = watch('step1ServiceSelection.subPlans') || [];
 
   const currentService = labServiceOptions.find((s) => s.value === selectedServiceId);
 
   const handleSubPlansChange = (subPlanIds: string[]) => {
     if (!currentService) return;
     const newTotal = getTotalPriceForSubPlans(currentService, subPlanIds);
-    setValue('step1LabTestInformation.serviceTotalPrice', newTotal, {
+    setValue('step1ServiceSelection.serviceTotalPrice', newTotal, {
       shouldValidate: false,
     });
   };
@@ -370,12 +370,12 @@ export const ServiceSection = () => {
       newSubPlanIds = [];
     }
 
-    setValue('step1LabTestInformation.subPlans', newSubPlanIds, {
+    setValue('step1ServiceSelection.subPlans', newSubPlanIds, {
       shouldValidate: false,
     });
 
     const newTotal = getTotalPriceForSubPlans(service, newSubPlanIds);
-    setValue('step1LabTestInformation.serviceTotalPrice', newTotal, {
+    setValue('step1ServiceSelection.serviceTotalPrice', newTotal, {
       shouldValidate: false,
     });
   };

@@ -1,4 +1,3 @@
-import { dummySubPlans } from '@/app/(form)/application/new/_components/steps/step1-lab-test-information/_lib/dummy-data';
 import { EMPTY_VALUE } from '@/lib/constants';
 import {
   ByPostOption,
@@ -17,6 +16,8 @@ import {
   TestMethod,
   TestReportTransfer,
 } from '@/types/central-lab-form';
+
+import { dummySubPlans } from './dummy-data';
 
 export const REQUIRED_MESSAGE = 'This field is required';
 
