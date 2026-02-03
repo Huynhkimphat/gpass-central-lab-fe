@@ -27,7 +27,7 @@ export const Stepper = ({ steps, currentStep, onStepClick, className }: StepperP
   return (
     <nav
       aria-label='Progress'
-      className={clsx('w-full border border-border bg-white rounded-none', className)}
+      className={clsx('w-full bg-white rounded-none', className)}
     >
       <ol className='flex items-stretch divide-x divide-border'>
         {steps.map((step) => {
