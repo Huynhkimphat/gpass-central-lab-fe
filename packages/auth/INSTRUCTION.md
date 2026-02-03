@@ -11,8 +11,6 @@ curl --location 'https://ory-oathkeeper.dt-dev.vnsilicon.cloud/api/v1/login/emai
 --header 'Authorization: Bearer ory_st_U0Wdb6EX14tcngNx3IINlR0EinKNyncz' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "email": "vien.pham@vnsilicon.net",
-    "password": "12345Aa@"
 }'
 ```
 
@@ -24,12 +22,7 @@ Response
   "code": 200,
   "message": "Success",
   "message_key": "SUCCESS",
-  "data": {
-    "session_id": "ff21c4e9-6b51-46dc-98e2-050d0a588d1a",
-    "session_token": "ory_st_T7NCqwDaHpKFRcYV19n3ji3RMN94i2pf",
-    "refresh_token": "6a6e41305612fba54a9e9ef968e0019dcb07e7a57a26a754c03907659875b501",
-    "identity_id": "605fc1ef-bae1-48aa-b9fd-06413073c9ca"
-  }
+  "data": {}
 }
 ```
 
@@ -50,12 +43,7 @@ Response
   "code": 200,
   "message": "Success",
   "message_key": "SUCCESS",
-  "data": {
-    "session_id": "386c6b33-35a5-44cf-a84a-7ab05bbe31a7",
-    "session_token": "ory_st_qrvTw6RWGYekCxfk4mVoKGaXg9kYGvOZ",
-    "refresh_token": "72c6e4aa55e4a3feb41f83dc2e709fd09dbb230ea19c3652cadc19d67057f3a7",
-    "identity_id": "6447481b-8e73-4e38-899f-e889637de565"
-  }
+  "data": {}
 }
 ```
 
@@ -65,7 +53,7 @@ Response
 
 ```curl
 curl --location 'https://ory-oathkeeper.dt-dev.vnsilicon.cloud/api/v1/profiles/me' \
---header 'Authorization: Bearer ory_st_U0Wdb6EX14tcngNx3IINlR0EinKNyncz'
+--header 'Authorization: Bearer ''
 
 ```
 
