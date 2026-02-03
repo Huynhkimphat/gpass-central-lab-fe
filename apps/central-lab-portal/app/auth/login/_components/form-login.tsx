@@ -53,14 +53,16 @@ export default function FormLogin() {
         <Info className='h-4 w-4' />
         <span>Demo environment:</span>
         <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
-          <PopoverTrigger>
-            <button
-              type='button'
-              className='text-sm font-semibold text-primary hover:underline'
-            >
-              View demo accounts
-            </button>
-          </PopoverTrigger>
+          <PopoverTrigger
+            render={
+              <button
+                type='button'
+                className='text-sm font-semibold text-primary hover:underline'
+              >
+                View demo accounts
+              </button>
+            }
+          ></PopoverTrigger>
           <PopoverContent className='w-80' align='center'>
             <div className='space-y-3'>
               <div>

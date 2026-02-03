@@ -75,6 +75,7 @@
     "unlazy": "^1.0.0",
     "@dt/eslint-config": "workspace:*",
     "@dt/typescript-config": "workspace:*",
+    "@dt/auth": "workspace:*",
     "@tailwindcss/postcss": "^4.1.9",
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",

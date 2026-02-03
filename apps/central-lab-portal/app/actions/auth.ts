@@ -5,10 +5,12 @@ import { revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 
+import { fetchProfile } from '@dt/auth';
+
 import { clearAuthCookies, getAuthToken } from '@/lib/auth';
 import { getConfig } from '@/lib/config';
 import { User } from '@/types/user';
-import { fetchMe, getDummyUser } from '@/utils/api.server';
+import { getDummyUser } from '@/utils/api.server';
 
 /**
  * Clear auth cookies and return redirect path
@@ -33,7 +35,7 @@ export const redirectToLogin = async function () {
  * Get current user without redirecting
  * Returns null if not authenticated
  */
-export const getCurrentUserOrNull = cache(async (): Promise<User | null> => {
+export const getCurrentUserOrNull = cache(async () => {
   const token = await getAuthToken();
 
   if (!token) {
@@ -46,5 +48,5 @@ export const getCurrentUserOrNull = cache(async (): Promise<User | null> => {
     return await getDummyUser();
   }
 
-  return await fetchMe();
+  return await fetchProfile(token, { authUrl: config.authUrl });
 });
