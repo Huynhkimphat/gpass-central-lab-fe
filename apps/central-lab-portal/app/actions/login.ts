@@ -3,20 +3,15 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { DUMMY_USER_TYPE_COOKIE_NAME, TOKEN_COOKIE_NAME } from '@/lib/constants';
+import {
+  DUMMY_USER_TYPE_COOKIE_NAME,
+  HEADER_ACCESS_TOKEN,
+  TOKEN_COOKIE_NAME,
+} from '@/lib/constants';
+import { apiOryAuth } from '@/utils/api.config';
 
 import { loginSchema } from '../auth/login/_lib/schema';
-import { LoginState } from '../auth/login/_lib/type';
-
-/**
- * Dummy login credentials for development testing
- * - Super Admin: super-admin@example.com / password
- * - Branch Admin: admin@example.com / password
- */
-const DUMMY_CREDENTIALS = {
-  super_admin: { email: 'super-admin@example.com', password: 'password' },
-  admin: { email: 'admin@example.com', password: 'password' },
-} as const;
+import { LoginResponse, LoginState } from '../auth/login/_lib/type';
 
 export async function loginAction(
   _prevState: LoginState | null,
@@ -40,80 +35,52 @@ export async function loginAction(
 
     const { email: validEmail, password: validPassword } = validationResult.data;
 
-    // Dummy login for testing - check credentials and set user type
+    const url = apiOryAuth('/login/email', 'v1');
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email: validEmail,
+        password: validPassword,
+      }),
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: 'Login failed. Please contact support if you believe this is an error.',
+      };
+    }
+
+    const res = (await response.json()) as LoginResponse;
     const cookieStore = await cookies();
+    cookieStore.set(TOKEN_COOKIE_NAME, res.data.session_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 24 * 7, // 1 week
+      path: '/',
+    });
+    cookieStore.set(HEADER_ACCESS_TOKEN, res.data.session_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 24 * 7, // 1 week
+      path: '/',
+    });
 
-    // Check Super Admin credentials
-    if (
-      validEmail === DUMMY_CREDENTIALS.super_admin.email &&
-      validPassword === DUMMY_CREDENTIALS.super_admin.password
-    ) {
-      cookieStore.set(TOKEN_COOKIE_NAME, 'dummy-token-super-admin', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        maxAge: 60 * 60 * 24 * 7, // 1 week
-        path: '/',
-      });
-      cookieStore.set(DUMMY_USER_TYPE_COOKIE_NAME, 'super_admin', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        maxAge: 60 * 60 * 24 * 7, // 1 week
-        path: '/',
-      });
+    // super_admin
+    // admin
+    cookieStore.set(DUMMY_USER_TYPE_COOKIE_NAME, 'admin', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 24 * 7, // 1 week
+      path: '/',
+    });
 
-      redirect('/auth/callback?action=login&is_super_admin=1');
-    }
-
-    // Check Branch Admin credentials
-    if (
-      validEmail === DUMMY_CREDENTIALS.admin.email &&
-      validPassword === DUMMY_CREDENTIALS.admin.password
-    ) {
-      cookieStore.set(TOKEN_COOKIE_NAME, 'dummy-token-admin', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        maxAge: 60 * 60 * 24 * 7, // 1 week
-        path: '/',
-      });
-      cookieStore.set(DUMMY_USER_TYPE_COOKIE_NAME, 'admin', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        maxAge: 60 * 60 * 24 * 7, // 1 week
-        path: '/',
-      });
-
-      redirect('/auth/callback?action=login');
-    }
-    // END dummy
-
-    // TODO: Replace with real API call
-    // const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-    // const response = await fetch(`${baseUrl}/api/auth/login`, {
-    //   method: 'POST',
-    //   headers: {
-    //     'Content-Type': 'application/json',
-    //   },
-    //   body: JSON.stringify({
-    //     email: validEmail,
-    //     password: validPassword,
-    //   }),
-    //   credentials: 'include',
-    // });
-
-    // const data = await response.json();
-
-    // if (!response.ok) {
-    //   return {
-    //     success: false,
-    //     error: data.error || 'Login failed. Please check your credentials.',
-    //   };
-    // }
-
-    return {
-      success: false,
-      error:
-        'Invalid credentials. Use super-admin@example.com or admin@example.com with password: password',
-    };
+    redirect('/auth/callback?action=login');
   } catch (error) {
     // Re-throw redirect errors - they're intentional, not actual errors
     if (

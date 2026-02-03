@@ -18,13 +18,13 @@ import { LoginState } from '../_lib/type';
 const DEMO_ACCOUNTS = [
   {
     role: 'Super Admin',
-    email: 'super-admin@example.com',
-    password: 'password',
+    email: 'vien.pham@vnsilicon.net',
+    password: '12345Aa@',
   },
   {
     role: 'Admin',
-    email: 'admin@example.com',
-    password: 'password',
+    email: 'vien.pham@vnsilicon.net',
+    password: '12345Aa@',
   },
 ];
 
@@ -103,7 +103,6 @@ export default function FormLogin() {
           type='email'
           placeholder={t('login.username-placeholder')}
           disabled={isPending}
-          defaultValue='admin@example.com'
           required
           className={fieldErrors?.email ? 'border-red-500' : ''}
         />
@@ -120,7 +119,6 @@ export default function FormLogin() {
           type='password'
           placeholder={t('login.password-placeholder')}
           disabled={isPending}
-          defaultValue='password'
           required
           className={fieldErrors?.password ? 'border-red-500' : ''}
         />

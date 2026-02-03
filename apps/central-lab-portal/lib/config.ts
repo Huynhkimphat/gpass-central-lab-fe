@@ -25,9 +25,11 @@ export function getConfig(): AppConfig {
     assetDomain: process.env.GPASS_CENTRAL_LAB_ASSET_DOMAIN || '',
     publicDomain: process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN || '',
     cspAllowedDomain: process.env.GPASS_CENTRAL_LAB_CSP_ALLOWED_DOMAIN || '',
+    authUrl:
+      `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN}/api` || 'http://localhost:3000/',
     apiUrl:
-      `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN}/central-lab` ||
-      'http://localhost:3000/central-lab',
+      `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN}/central-lab/api` ||
+      'http://localhost:3000/central-lab/api',
     featureFlags: {
       experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
     },

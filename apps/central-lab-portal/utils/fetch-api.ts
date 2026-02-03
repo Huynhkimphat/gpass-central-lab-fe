@@ -3,7 +3,6 @@
 import { cookies } from 'next/headers';
 
 import { getHeaderAccessToken } from '@/lib/auth';
-import { getConfig } from '@/lib/config';
 import { NEXT_LOCALE } from '@/lib/constants';
 import { QueryParamsFilter } from '@/types/common';
 
@@ -125,11 +124,11 @@ export async function fetchApi<T>(
     ...fetchOptions
   } = options;
 
-  // if (!accessToken) {
-  //   throw new Error(
-  //     "accessToken is required. Use getCookieContext() to get it, then pass it in options.",
-  //   );
-  // }
+  if (!accessToken) {
+    throw new Error(
+      'accessToken is required. Use getCookieContext() to get it, then pass it in options.'
+    );
+  }
 
   // Build URL with query parameters
   let url = path;
@@ -205,15 +204,6 @@ export async function fetchApi<T>(
 
     // Transform response to camelCase if enabled
     if (transformResponse) {
-      const config = getConfig();
-      if (config.appEnv === 'development') {
-        console.log(
-          logLabel,
-          'Response before transform:',
-          JSON.stringify(toCamel(result) as T, null, 2)
-        );
-      }
-
       return toCamel(result) as T;
     }
 
