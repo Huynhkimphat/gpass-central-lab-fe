@@ -4,7 +4,7 @@ import { revalidateTag } from 'next/cache';
 
 import { getConfig } from '@/lib/config';
 import { apiCentralLab } from '@/utils/api.config';
-import { fetchApi } from '@/utils/fetch-api';
+import { fetchApi, getCookieContext } from '@/utils/fetch-api';
 
 import { APPLICATION_DETAIL_CACHE_TAG, COMMENT_CACHE_TAG } from './config';
 import type {
@@ -47,12 +47,14 @@ export async function revalidateApplicationDetailById(id: string) {
  * Create a new comment
  */
 export async function createComment(payload: CreateCommentPayload) {
+  const ctx = await getCookieContext();
   const config = getConfig();
   const url = apiCentralLab('/test-comment', 'v1');
 
   const response = await fetchApi<CreateCommentApiResponse>(url, {
     method: 'POST',
     body: payload,
+    accessToken: ctx?.accessToken,
     logLabel: 'CreateComment',
   });
 
@@ -90,7 +92,7 @@ export async function uploadCommentFile(formData: FormData): Promise<string> {
   const response = await fetchApi<UploadFileApiResponse>(url, {
     method: 'POST',
     body: formData,
-    accessToken: config.token, // dummy token
+    accessToken: config.token, // TODO: update real token instead dummy token
     transformRequest: false,
     logLabel: 'UploadCommentFile',
   });
