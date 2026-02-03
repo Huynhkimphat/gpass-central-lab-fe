@@ -25,6 +25,7 @@ interface CheckboxGroupControllerProps<T extends FieldValues> {
         onChange: (value: string, checked: boolean) => void;
       }) => React.ReactNode);
   className?: string;
+  onAfterChange?: (value: string[]) => void;
 }
 
 /**
@@ -39,6 +40,7 @@ export const CheckboxGroupController = <T extends FieldValues>({
   description,
   children,
   className,
+  onAfterChange,
 }: CheckboxGroupControllerProps<T>) => {
   const {
     field,
@@ -55,7 +57,9 @@ export const CheckboxGroupController = <T extends FieldValues>({
       valueSet.delete(value);
     }
 
-    field.onChange(Array.from(valueSet));
+    const newValue = Array.from(valueSet);
+    field.onChange(newValue);
+    onAfterChange?.(newValue);
   };
 
   return (

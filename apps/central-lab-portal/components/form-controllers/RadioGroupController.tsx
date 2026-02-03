@@ -21,6 +21,7 @@ interface RadioGroupControllerProps<T extends FieldValues> {
   children: React.ReactNode;
   className?: string;
   readOnly?: boolean;
+  onAfterChange?: (value: string) => void;
 }
 
 /**
@@ -36,6 +37,7 @@ export const RadioGroupController = <T extends FieldValues>({
   children,
   className,
   readOnly,
+  onAfterChange,
 }: RadioGroupControllerProps<T>) => {
   const {
     field,
@@ -53,7 +55,10 @@ export const RadioGroupController = <T extends FieldValues>({
       <RadioGroup
         name={field.name}
         value={field.value}
-        onValueChange={(value) => field.onChange(value)}
+        onValueChange={(value) => {
+          field.onChange(value);
+          onAfterChange?.(value);
+        }}
         onBlur={field.onBlur}
         className={className}
         readOnly={readOnly}

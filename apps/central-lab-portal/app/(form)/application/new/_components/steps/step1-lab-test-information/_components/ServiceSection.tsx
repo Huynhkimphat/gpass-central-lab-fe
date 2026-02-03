@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 import { Apple, Check, FlaskConical, Ship, Timer } from 'lucide-react';
 import { useController, useFormContext } from 'react-hook-form';
 
@@ -37,7 +35,11 @@ const getTotalPriceForSubPlans = (service: ServiceInfo, subPlanIds: string[]): n
 /**
  * ServiceList - Left column component for selecting the main lab service
  */
-const ServiceList = () => {
+const ServiceList = ({
+  onServiceChange,
+}: {
+  onServiceChange: (serviceId: string) => void;
+}) => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
   const selectedServiceId = watch('step1LabTestInformation.labService');
 
@@ -58,9 +60,9 @@ const ServiceList = () => {
     <RadioGroupController
       name='step1LabTestInformation.labService'
       control={control}
-      label='Choose Service'
       required
       className='flex flex-col gap-3'
+      onAfterChange={onServiceChange}
     >
       {labServiceOptions.map((service) => (
         <FieldLabel
@@ -75,7 +77,7 @@ const ServiceList = () => {
           <div
             className={cn(
               'p-2.5 rounded-lg',
-              selectedServiceId === service.value ? 'bg-green-100' : 'bg-slate-100'
+              selectedServiceId === service.value ? 'bg-primary/20' : 'bg-slate-100'
             )}
           >
             {getServiceIcon(service.value)}
@@ -106,7 +108,13 @@ const ServiceList = () => {
  * SingleSelectSubPlans - Handles single-select sub-plans using RadioGroupController
  * Converts single string value to array format required by schema
  */
-const SingleSelectSubPlans = ({ service }: { service: ServiceInfo }) => {
+const SingleSelectSubPlans = ({
+  service,
+  onSubPlansChange,
+}: {
+  service: ServiceInfo;
+  onSubPlansChange: (subPlanIds: string[]) => void;
+}) => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
   const selectedSubPlans = watch('step1LabTestInformation.subPlans') || [];
   const selectedValue = selectedSubPlans[0] || '';
@@ -121,7 +129,9 @@ const SingleSelectSubPlans = ({ service }: { service: ServiceInfo }) => {
 
   const handleValueChange = (value: string) => {
     // Convert single value to array format
-    field.onChange([value]);
+    const newValue = [value];
+    field.onChange(newValue);
+    onSubPlansChange(newValue);
   };
 
   return (
@@ -160,17 +170,14 @@ const SingleSelectSubPlans = ({ service }: { service: ServiceInfo }) => {
 /**
  * SubPlanSelection - Displays sub-plans (checkboxes or radio buttons) for the current service
  */
-const SubPlanSelection = ({ service }: { service: ServiceInfo }) => {
-  const { control, watch, setValue } = useFormContext<CentralLabApplicationData>();
-  const selectedSubPlans = watch('step1LabTestInformation.subPlans') || [];
-
-  // Update serviceTotalPrice whenever subPlans change
-  useEffect(() => {
-    const newTotal = getTotalPriceForSubPlans(service, selectedSubPlans);
-    setValue('step1LabTestInformation.serviceTotalPrice', newTotal, {
-      shouldValidate: false,
-    });
-  }, [selectedSubPlans, service, setValue]);
+const SubPlanSelection = ({
+  service,
+  onSubPlansChange,
+}: {
+  service: ServiceInfo;
+  onSubPlansChange: (subPlanIds: string[]) => void;
+}) => {
+  const { control } = useFormContext<CentralLabApplicationData>();
 
   return (
     <>
@@ -191,6 +198,7 @@ const SubPlanSelection = ({ service }: { service: ServiceInfo }) => {
             name='step1LabTestInformation.subPlans'
             control={control}
             className='grid grid-cols-1 sm:grid-cols-2 gap-3'
+            onAfterChange={onSubPlansChange}
           >
             {({ value, onChange }) =>
               service.subPlans.map((plan) => (
@@ -222,7 +230,7 @@ const SubPlanSelection = ({ service }: { service: ServiceInfo }) => {
             }
           </CheckboxGroupController>
         ) : (
-          <SingleSelectSubPlans service={service} />
+          <SingleSelectSubPlans service={service} onSubPlansChange={onSubPlansChange} />
         )}
       </div>
     </>
@@ -236,10 +244,12 @@ const PlanSummary = ({
   serviceLabel,
   totalPrice,
   selectedCount,
+  unit = 'kg',
 }: {
   serviceLabel: string;
   totalPrice: number;
   selectedCount: number;
+  unit?: string;
 }) => {
   const { control } = useFormContext<CentralLabApplicationData>();
 
@@ -261,7 +271,7 @@ const PlanSummary = ({
           <NumberFieldController
             name='step1LabTestInformation.sampleQuantity'
             control={control}
-            label='Quantity (KG)'
+            label={`Quantity (${unit})`}
             className='bg-white'
             min={1}
           />
@@ -292,7 +302,13 @@ const PlanSummary = ({
   );
 };
 
-const ServiceDetails = ({ service }: { service: ServiceInfo }) => {
+const ServiceDetails = ({
+  service,
+  onSubPlansChange,
+}: {
+  service: ServiceInfo;
+  onSubPlansChange: (subPlanIds: string[]) => void;
+}) => {
   return (
     <>
       <Card className='overflow-hidden border-slate-200'>
@@ -315,7 +331,7 @@ const ServiceDetails = ({ service }: { service: ServiceInfo }) => {
           </div>
         </CardHeader>
         <CardContent className='pt-0'>
-          <SubPlanSelection service={service} />
+          <SubPlanSelection service={service} onSubPlansChange={onSubPlansChange} />
         </CardContent>
       </Card>
     </>
@@ -333,45 +349,44 @@ export const ServiceSection = () => {
 
   const currentService = labServiceOptions.find((s) => s.value === selectedServiceId);
 
-  // Handle service change and set default sub-plans
-  useEffect(() => {
-    if (!selectedServiceId) return;
+  const handleSubPlansChange = (subPlanIds: string[]) => {
+    if (!currentService) return;
+    const newTotal = getTotalPriceForSubPlans(currentService, subPlanIds);
+    setValue('step1LabTestInformation.serviceTotalPrice', newTotal, {
+      shouldValidate: false,
+    });
+  };
 
-    const service = labServiceOptions.find((s) => s.value === selectedServiceId);
+  const handleServiceChange = (serviceId: string) => {
+    const service = labServiceOptions.find((s) => s.value === serviceId);
     if (!service) return;
 
-    const currentSubPlans = watch('step1LabTestInformation.subPlans') || [];
-
-    // Check if current sub-plans are valid for the selected service
-    const validSubPlans = currentSubPlans.filter((planId) =>
-      service.subPlans.some((p) => p.id === planId)
-    );
-
-    // If no valid sub-plans or service changed, set defaults
-    if (validSubPlans.length === 0) {
-      let newSubPlanIds: string[];
-      if (service.value === LabService.EXPORT_TO_CHINA) {
-        newSubPlanIds = service.subPlans.map((p) => p.id);
-      } else if (service.subPlans.length > 0) {
-        newSubPlanIds = [service.subPlans[0].id];
-      } else {
-        newSubPlanIds = [];
-      }
-      setValue('step1LabTestInformation.subPlans', newSubPlanIds, {
-        shouldValidate: false,
-      });
-    } else if (validSubPlans.length !== currentSubPlans.length) {
-      // If some sub-plans are invalid, update to only valid ones
-      setValue('step1LabTestInformation.subPlans', validSubPlans, {
-        shouldValidate: false,
-      });
+    let newSubPlanIds: string[];
+    if (service.value === LabService.EXPORT_TO_CHINA) {
+      newSubPlanIds = service.subPlans.map((p) => p.id);
+    } else if (service.subPlans.length > 0) {
+      newSubPlanIds = [service.subPlans[0].id];
+    } else {
+      newSubPlanIds = [];
     }
-  }, [selectedServiceId, setValue, watch]);
+
+    setValue('step1LabTestInformation.subPlans', newSubPlanIds, {
+      shouldValidate: false,
+    });
+
+    const newTotal = getTotalPriceForSubPlans(service, newSubPlanIds);
+    setValue('step1LabTestInformation.serviceTotalPrice', newTotal, {
+      shouldValidate: false,
+    });
+  };
 
   const totalPrice =
     currentService?.subPlans
       .filter((p) => selectedSubPlans.includes(p.id))
       .reduce((sum, p) => sum + p.price, 0) || 0;
+
+  const selectedUnit =
+    currentService?.subPlans.find((p) => selectedSubPlans.includes(p.id))?.unit || 'kg';
 
   return (
     <div className='space-y-6'>
@@ -385,7 +400,7 @@ export const ServiceSection = () => {
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-8'>
         {/* Left Column */}
         <div className='lg:col-span-4 space-y-4'>
-          <ServiceList />
+          <ServiceList onServiceChange={handleServiceChange} />
         </div>
 
         {/* Right Column */}
@@ -397,12 +412,16 @@ export const ServiceSection = () => {
                 'flex flex-col md:flex-col-reverse gap-6'
               )}
             >
-              <ServiceDetails service={currentService} />
+              <ServiceDetails
+                service={currentService}
+                onSubPlansChange={handleSubPlansChange}
+              />
 
               <PlanSummary
                 serviceLabel={currentService.label}
                 totalPrice={totalPrice}
                 selectedCount={selectedSubPlans.length}
+                unit={selectedUnit}
               />
             </div>
           )}
