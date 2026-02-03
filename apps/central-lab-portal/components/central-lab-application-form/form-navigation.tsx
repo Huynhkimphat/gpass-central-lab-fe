@@ -14,9 +14,10 @@ interface FormNavigationProps {
 }
 
 const steps = [
-  { id: 1, label: 'Lab Test Info' },
-  { id: 2, label: 'Option' },
-  { id: 3, label: 'Summary' },
+  { id: 1, label: 'Service Selection' },
+  { id: 2, label: 'Customer Information' },
+  { id: 3, label: 'Additional Information' },
+  { id: 4, label: 'Summary' },
 ];
 
 export const FormNavigation = ({
@@ -73,7 +74,7 @@ export const FormNavigation = ({
 
   return (
     <div className='w-full pt-4 md:pt-0 md:sticky md:top-0 md:z-50 md:bg-white/80 md:backdrop-blur-md md:shadow-sm transition-all duration-300'>
-      <div className='max-w-7xl mx-auto px-4 md:px-6'>
+      <div className='mx-auto'>
         {/* Desktop/Tablet Stepper - hidden on mobile */}
         <div className='hidden md:block'>
           <Stepper steps={steps} currentStep={currentStep} onStepClick={onStepClick} />

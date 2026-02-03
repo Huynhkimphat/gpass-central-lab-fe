@@ -15,7 +15,7 @@ export const TestReportSection = ({}: TestReportSectionProps) => {
       <div className='space-y-4'>
         <FormGrid columns={2}>
           <InputController
-            name='step1LabTestInformation.companyNameTh'
+            name='step2ApplicantInformation.companyNameTh'
             control={control}
             label='Company Name (Thai)'
             required
@@ -23,14 +23,14 @@ export const TestReportSection = ({}: TestReportSectionProps) => {
           />
 
           <InputController
-            name='step1LabTestInformation.companyNameEn'
+            name='step2ApplicantInformation.companyNameEn'
             control={control}
             label='Company Name (English)'
             placeholder='Enter company name in English'
           />
 
           <InputController
-            name='step1LabTestInformation.companyAddressTh'
+            name='step2ApplicantInformation.companyAddressTh'
             control={control}
             label='Company Address (Thai)'
             required
@@ -38,7 +38,7 @@ export const TestReportSection = ({}: TestReportSectionProps) => {
           />
 
           <InputController
-            name='step1LabTestInformation.companyAddressEn'
+            name='step2ApplicantInformation.companyAddressEn'
             control={control}
             label='Company Address (English)'
             placeholder='Enter company address in English'

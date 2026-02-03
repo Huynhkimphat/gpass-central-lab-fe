@@ -2,24 +2,8 @@ import z from 'zod';
 
 import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/_lib/utils';
 import { phoneNumberRegex } from '@/lib/constants';
-import { CentralLabBranch, LabService } from '@/types/central-lab-form';
 
-// Helper to convert Enum to Zod-friendly tuple for z.enum()
-const enumToValues = <T extends Record<string, string>>(e: T) =>
-  Object.values(e) as [string, ...string[]];
-
-export const step1LabTestInformationSchema = z.object({
-  labService: z.enum(enumToValues(LabService), {
-    message: REQUIRED_MESSAGE,
-  }),
-  subPlans: z.array(z.string()).min(1, 'Please select at least one sub-plan'),
-  serviceTotalPrice: z.number().min(0),
-  sampleName: z.string().trim().min(1, REQUIRED_MESSAGE),
-  sampleQuantity: z.coerce.number().min(1, REQUIRED_MESSAGE),
-  gapNumber: z.string().trim().optional(),
-  centralLabBranch: z.enum(CentralLabBranch, {
-    message: 'Please select at least one Central Lab',
-  }),
+export const step2ApplicantInformationSchema = z.object({
   companyNameEn: z.string().trim().optional(),
   companyNameTh: z.string().trim().min(1, REQUIRED_MESSAGE),
   companyAddressEn: z.string().trim().optional(),
@@ -43,4 +27,6 @@ export const step1LabTestInformationSchema = z.object({
   contactPersonEmail: z.email('Invalid email address').optional().or(z.literal('')),
 });
 
-export type Step1LabTestInformationData = z.infer<typeof step1LabTestInformationSchema>;
+export type Step2ApplicantInformationData = z.infer<
+  typeof step2ApplicantInformationSchema
+>;

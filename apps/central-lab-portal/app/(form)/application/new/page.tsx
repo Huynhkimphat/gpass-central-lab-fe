@@ -8,13 +8,13 @@ export default function NewApplicationPage() {
     <main className='min-h-screen bg-gray-50'>
       <FormNavigation />
       <div className='py-4 px-4 md:py-8 md:px-6 mx-auto max-w-7xl'>
-        <div className='grid grid-cols-1 md:grid-cols-12 gap-8'>
-          <aside className='md:col-span-4'>
+        <div className='grid grid-cols-1 gap-8'>
+          {/* <aside className='md:col-span-4'>
             <div className='md:sticky top-28'>
               <FormHeader />
             </div>
-          </aside>
-          <div className='md:col-span-8'>
+          </aside> */}
+          <div className='shadow-md'>
             <FormMain />
           </div>
         </div>

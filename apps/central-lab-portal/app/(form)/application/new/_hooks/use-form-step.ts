@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useMemo } from 'react';
 
-const TOTAL_STEPS = 3;
+const TOTAL_STEPS = 4;
 const DEFAULT_STEP = 1;
 
 export const useFormStep = () => {

@@ -28,19 +28,19 @@ import {
 } from '../../../_lib/utils';
 import { TestReportDeliverySection } from './_components/TestReportDeliverySection';
 
-export const Step2Sample = () => {
+export const Step3Sample = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
   const [isAdding, setIsAdding] = useState(false);
 
   // Watch conditional fields
-  const objectives = watch('step2Sample.objectives');
-  const moreInformation = watch('step2Sample.moreInformation');
-  const sampleDeliveryMeans = watch('step2Sample.sampleDeliveryMeans');
+  const objectives = watch('step3Sample.objectives');
+  const moreInformation = watch('step3Sample.moreInformation');
+  const sampleDeliveryMeans = watch('step3Sample.sampleDeliveryMeans');
 
   // useFieldArray for sample list
   const { fields, append, remove } = useFieldArray({
     control,
-    name: 'step2Sample.sampleList',
+    name: 'step3Sample.sampleList',
   });
 
   const handleAddSample = () => {
@@ -77,7 +77,7 @@ export const Step2Sample = () => {
       <div className='space-y-7'>
         {/* Objective */}
         <CheckboxGroupController
-          name='step2Sample.objectives'
+          name='step3Sample.objectives'
           control={control}
           label='Objective'
           required
@@ -104,7 +104,7 @@ export const Step2Sample = () => {
 
         {objectives?.includes('other') && (
           <TextareaController
-            name='step2Sample.objectivesOther'
+            name='step3Sample.objectivesOther'
             control={control}
             label='Please specify'
             placeholder='Enter other objective (max 500 characters)'
@@ -114,7 +114,7 @@ export const Step2Sample = () => {
 
         {/* More Information */}
         <CheckboxGroupController
-          name='step2Sample.moreInformation'
+          name='step3Sample.moreInformation'
           control={control}
           label='More Information'
         >
@@ -139,7 +139,7 @@ export const Step2Sample = () => {
 
         {moreInformation?.includes('show-standard-limitation') && (
           <TextareaController
-            name='step2Sample.standardLimitation'
+            name='step3Sample.standardLimitation'
             control={control}
             label='Standard Limitation'
             placeholder='Enter standard limitation (max 500 characters)'
@@ -155,7 +155,7 @@ export const Step2Sample = () => {
 
         {/* Test Method (Moved from Step 3) */}
         <RadioGroupController
-          name='step2Sample.testMethod'
+          name='step3Sample.testMethod'
           control={control}
           label='Test Method'
           required
@@ -174,7 +174,7 @@ export const Step2Sample = () => {
 
         {/* Remark (Moved from Step 3) */}
         <TextareaController
-          name='step2Sample.remark'
+          name='step3Sample.remark'
           control={control}
           label='Note'
           placeholder='Enter any remarks (max 1000 characters)'
