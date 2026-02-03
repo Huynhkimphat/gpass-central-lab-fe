@@ -4,7 +4,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-import { ArrowLeft, ChevronDown, Home, RefreshCw, ServerCrash } from 'lucide-react';
+import {
+  ArrowLeft,
+  ChevronDown,
+  Home,
+  LogIn,
+  RefreshCw,
+  ServerCrash,
+} from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -108,6 +115,15 @@ export default function Error({ error, reset }: DefaultCatchBoundaryProps) {
         >
           <ArrowLeft className='size-5' />
           Go Back
+        </Button>
+        <Button
+          size='lg'
+          className='min-w-32'
+          variant='ghost'
+          render={<Link href='/auth/login' />}
+        >
+          <LogIn className='size-5' />
+          Back to Login
         </Button>
       </div>
     </div>
