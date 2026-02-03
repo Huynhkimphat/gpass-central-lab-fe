@@ -6,18 +6,20 @@ import type { CentralLabApplicationData } from '@/app/(form)/application/new/_li
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
 import { InputController } from '@/components/form-controllers';
 
-import { Step1LabTestInformationData } from '../step1-lab-test-information/schema';
-import { Step2SampleData } from '../step2-sample/schema';
+import { Step1ServiceSelectionData } from '../step1-service-selection/schema';
+import { Step2ApplicantInformationData } from '../step2-applicant-information/schema';
+import { Step3SampleData } from '../step3-sample/schema';
 import FormPreviewDialog from './form-preview-dialog';
 import { ImportantNotice } from './important-notice';
 import { SummaryStep1 } from './summary-step-1';
 import { SummaryStep2 } from './summary-step-2';
+import { SummaryStep3 } from './summary-step-3';
 
-interface Step3Props {
+interface Step4Props {
   onEditStep?: (step: number) => void;
 }
 
-export const Step3SummaryAndSubmit = ({ onEditStep }: Step3Props) => {
+export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
   const { control } = useFormContext<CentralLabApplicationData>();
 
   // Watch all form data for display
@@ -29,7 +31,7 @@ export const Step3SummaryAndSubmit = ({ onEditStep }: Step3Props) => {
     }
   };
 
-  const { step1LabTestInformation, step2Sample } = formData;
+  const { step1ServiceSelection, step2ApplicantInformation, step3Sample } = formData;
 
   return (
     <StepContainer
@@ -43,17 +45,24 @@ export const Step3SummaryAndSubmit = ({ onEditStep }: Step3Props) => {
 
         <SummaryStep1
           onHandleEdit={onHandleEdit}
-          step1LabTestInformation={step1LabTestInformation as Step1LabTestInformationData}
+          step1ServiceSelection={step1ServiceSelection as Step1ServiceSelectionData}
         />
 
         <SummaryStep2
           onHandleEdit={onHandleEdit}
-          step2Sample={step2Sample as Step2SampleData}
+          step2ApplicantInformation={
+            step2ApplicantInformation as Step2ApplicantInformationData
+          }
+        />
+
+        <SummaryStep3
+          onHandleEdit={onHandleEdit}
+          step3Sample={step3Sample as Step3SampleData}
         />
 
         {/* Send By Field */}
         <InputController
-          name='step3SummaryAndSubmit.sendBy'
+          name='step4SummaryAndSubmit.sendBy'
           control={control}
           label='Send By'
           required

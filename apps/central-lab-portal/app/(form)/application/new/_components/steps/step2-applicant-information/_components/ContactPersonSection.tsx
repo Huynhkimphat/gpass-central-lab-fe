@@ -16,7 +16,7 @@ export const ContactPersonSection = () => {
     <CollapsibleSection title='Contact Person' defaultOpen>
       <FormGrid columns={2}>
         <InputController
-          name='step1LabTestInformation.contactPersonName'
+          name='step2ApplicantInformation.contactPersonName'
           control={control}
           label='Name'
           required
@@ -24,14 +24,14 @@ export const ContactPersonSection = () => {
         />
 
         <InputController
-          name='step1LabTestInformation.contactPersonPotision'
+          name='step2ApplicantInformation.contactPersonPotision'
           control={control}
           label='Position'
           placeholder='Enter position (optional)'
         />
 
         <MaskedInputController
-          name='step1LabTestInformation.contactPersonTel'
+          name='step2ApplicantInformation.contactPersonTel'
           control={control}
           component={MaskedPhoneNumberInput}
           label='Tel'
@@ -40,7 +40,7 @@ export const ContactPersonSection = () => {
         />
 
         <MaskedInputController
-          name='step1LabTestInformation.contactPersonFax'
+          name='step2ApplicantInformation.contactPersonFax'
           control={control}
           component={MaskedFaxNumberInput}
           label='Fax'
@@ -48,7 +48,7 @@ export const ContactPersonSection = () => {
         />
 
         <MaskedInputController
-          name='step1LabTestInformation.contactPersonMobile'
+          name='step2ApplicantInformation.contactPersonMobile'
           control={control}
           component={MaskedPhoneNumberInput}
           label='Mobile'
@@ -56,14 +56,14 @@ export const ContactPersonSection = () => {
         />
 
         <InputController
-          name='step1LabTestInformation.contactPersonLineId'
+          name='step2ApplicantInformation.contactPersonLineId'
           control={control}
           label='LINE ID'
           placeholder='Enter LINE ID'
         />
 
         <InputController
-          name='step1LabTestInformation.contactPersonEmail'
+          name='step2ApplicantInformation.contactPersonEmail'
           control={control}
           label='E-mail'
           type='email'

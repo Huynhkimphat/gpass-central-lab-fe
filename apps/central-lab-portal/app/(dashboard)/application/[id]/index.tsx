@@ -23,9 +23,10 @@ export default function Index({
   data: ApplicationContent;
   className?: string;
 }) {
-  const step1 = data?.step1LabTestInformation;
-  const step2 = data?.step2Sample;
-  const step3 = data?.step3SummaryAndSubmit;
+  const step1 = data?.step1ServiceSelection;
+  const step2 = data?.step2ApplicantInformation;
+  const step3 = data?.step3Sample;
+  const step4 = data?.step4SummaryAndSubmit;
 
   return (
     <div id='printable-form' className='w-fit mx-auto'>
@@ -46,24 +47,24 @@ export default function Index({
                 <span>ต้องการในรายงานผลเป็น :</span>
                 <div className='flex gap-4'>
                   <DisplayCheckboxField
-                    isSelected={step2?.requiredReportIn?.includes(ReportLanguage.TH)}
+                    isSelected={step3?.requiredReportIn?.includes(ReportLanguage.TH)}
                     label='ไทย / Thai'
                   />
                   <DisplayCheckboxField
-                    isSelected={step2?.requiredReportIn?.includes(ReportLanguage.EN)}
+                    isSelected={step3?.requiredReportIn?.includes(ReportLanguage.EN)}
                     label='อังกฤษ / English'
                   />
                 </div>
               </div>
               <DisplayTextField
                 label='ชื่อ-ที่อยู่ (ภาษาไทย/Thai)'
-                value={`${step1?.companyNameTh || ''} ${step1?.companyAddressTh || ''}`}
+                value={`${step2?.companyNameTh || ''} ${step2?.companyAddressTh || ''}`}
               />
               <div className='border-b border-black border-dotted h-4 w-full' />
 
               <DisplayTextField
                 label='ชื่อ-ที่อยู่ (อังกฤษ/English)'
-                value={`${step1?.companyNameEn || ''} ${step1?.companyAddressEn || ''}`}
+                value={`${step2?.companyNameEn || ''} ${step2?.companyAddressEn || ''}`}
               />
               <div className='border-b border-black border-dotted h-4 w-full' />
             </div>
@@ -76,31 +77,31 @@ export default function Index({
           >
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayCheckboxField
-                isSelected={step2?.testReportTransfer === TestReportTransfer.BY_HAND}
+                isSelected={step3?.testReportTransfer === TestReportTransfer.BY_HAND}
                 label='มารับด้วยตัวเอง / By hand'
               />
               <p className='font-bold text-center mt-2'>ส่งทางไปรษณีย์ / By post</p>
               <div className='space-y-1'>
                 <DisplayCheckboxField
                   isSelected={
-                    step2?.testReportTransfer === TestReportTransfer.REPORT_ADDRESS
+                    step3?.testReportTransfer === TestReportTransfer.REPORT_ADDRESS
                   }
                   label='ตามที่อยู่ในรายงานผล'
                 />
                 <DisplayCheckboxField
                   isSelected={
-                    step2?.testReportTransfer === TestReportTransfer.INVOICE_ADDRESS
+                    step3?.testReportTransfer === TestReportTransfer.INVOICE_ADDRESS
                   }
                   label='ตามที่อยู่ในใบกำกับภาษี'
                 />
                 <div className='flex flex-col gap-1'>
                   <DisplayCheckboxField
-                    isSelected={step2?.testReportTransfer === TestReportTransfer.OTHER}
+                    isSelected={step3?.testReportTransfer === TestReportTransfer.OTHER}
                     label='ตามที่อยู่อื่นๆ (ระบุหมายเหตุ)'
                   />
-                  {step2?.testReportTransfer === TestReportTransfer.OTHER && (
+                  {step3?.testReportTransfer === TestReportTransfer.OTHER && (
                     <div className='pdf-text-underline text-[10px] ml-6'>
-                      {step2?.byPostAddress}
+                      {step3?.byPostAddress}
                     </div>
                   )}
                 </div>
@@ -138,15 +139,15 @@ export default function Index({
               )}
             >
               <DisplayCheckboxField
-                isSelected={step2?.trInform === TRInformChannel.EMAIL}
+                isSelected={step3?.trInform === TRInformChannel.EMAIL}
                 label='E-mail'
               />
               <DisplayCheckboxField
-                isSelected={step2?.trInform === TRInformChannel.FAX}
+                isSelected={step3?.trInform === TRInformChannel.FAX}
                 label='Fax'
               />
               <DisplayCheckboxField
-                isSelected={step2?.trInform === TRInformChannel.LINE}
+                isSelected={step3?.trInform === TRInformChannel.LINE}
                 label='LINE'
                 className='col-span-2'
               />
@@ -174,25 +175,25 @@ export default function Index({
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayTextField
                 label='ชื่อ-สกุล / Name'
-                value={step1?.contactPersonName}
+                value={step2?.contactPersonName}
               />
               <DisplayTextField
                 label='ตำแหน่ง / Position'
-                value={step1?.contactPersonPotision}
+                value={step2?.contactPersonPotision}
               />
-              <DisplayTextField label='โทรศัพท์ / Tel' value={step1?.contactPersonTel} />
-              <DisplayTextField label='โทรสาร / Fax' value={step1?.contactPersonFax} />
+              <DisplayTextField label='โทรศัพท์ / Tel' value={step2?.contactPersonTel} />
+              <DisplayTextField label='โทรสาร / Fax' value={step2?.contactPersonFax} />
               <DisplayTextField
                 label='มือถือ / Mobile'
-                value={step1?.contactPersonMobile}
+                value={step2?.contactPersonMobile}
               />
               <DisplayTextField
                 label='ไลน์ / LINE ID'
-                value={step1?.contactPersonLineId}
+                value={step2?.contactPersonLineId}
               />
               <DisplayTextField
                 label='อีเมล์ / E-mail'
-                value={step1?.contactPersonEmail}
+                value={step2?.contactPersonEmail}
               />
               <div className='border-b border-black border-dotted h-3 mt-1' />
               <div className='border-b border-black border-dotted h-3 mt-1' />
@@ -207,44 +208,44 @@ export default function Index({
               )}
             >
               <DisplayCheckboxField
-                isSelected={step2?.objectives?.includes(Objective.THAI_FDA_SUBMIT)}
+                isSelected={step3?.objectives?.includes(Objective.THAI_FDA_SUBMIT)}
                 label='เพื่อยื่น ขอ อย. / Thai FDA submit'
               />
               <DisplayCheckboxField
-                isSelected={step2?.objectives?.includes(Objective.GENERAL_INFORMATION)}
+                isSelected={step3?.objectives?.includes(Objective.GENERAL_INFORMATION)}
                 label='เพื่อทราบผล / General information'
               />
               <DisplayCheckboxField
-                isSelected={step2?.objectives?.includes(Objective.HEALTH_CERTIFICATE)}
+                isSelected={step3?.objectives?.includes(Objective.HEALTH_CERTIFICATE)}
                 label='ขอใบรับรองสุขอนามัย / Health Certificate'
               />
               <DisplayCheckboxField
-                isSelected={step2?.objectives?.includes(Objective.RESEARCH)}
+                isSelected={step3?.objectives?.includes(Objective.RESEARCH)}
                 label='งานวิจัย / Research'
               />
               <DisplayCheckboxField
-                isSelected={step2?.objectives?.includes(Objective.DOMESTIC_CONSUME)}
+                isSelected={step3?.objectives?.includes(Objective.DOMESTIC_CONSUME)}
                 label='จำหน่ายในประเทศ / Domestic Consume'
               />
               <div className='flex flex-col gap-1'>
                 <DisplayCheckboxField
-                  isSelected={step2?.objectives?.includes(Objective.OTHER)}
+                  isSelected={step3?.objectives?.includes(Objective.OTHER)}
                   label='อื่นๆ / Other :'
                 />
-                {step2?.objectives?.includes(Objective.OTHER) && (
+                {step3?.objectives?.includes(Objective.OTHER) && (
                   <div className='pdf-text-underline text-[10px] ml-6'>
-                    {step2?.objectivesOther}
+                    {step3?.objectivesOther}
                   </div>
                 )}
               </div>
               <div className='flex flex-col gap-1'>
                 <DisplayCheckboxField
-                  isSelected={step2?.objectives?.includes(Objective.EXPORT_TO_COUNTRY)}
+                  isSelected={step3?.objectives?.includes(Objective.EXPORT_TO_COUNTRY)}
                   label='ส่งออก / Export to Country :'
                 />
-                {step2?.objectives?.includes(Objective.EXPORT_TO_COUNTRY) && (
+                {step3?.objectives?.includes(Objective.EXPORT_TO_COUNTRY) && (
                   <div className='pdf-text-underline text-[10px] ml-6'>
-                    {step2?.objectivesOther}
+                    {step3?.objectivesOther}
                   </div>
                 )}
               </div>
@@ -275,27 +276,27 @@ export default function Index({
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <div className='flex flex-col gap-1'>
                 <DisplayCheckboxField
-                  isSelected={step2?.moreInformation?.includes(
+                  isSelected={step3?.moreInformation?.includes(
                     MoreInformation.SHOW_STANDARD_LIMITATION
                   )}
                   label='กรณีต้องการระบุค่ามาตรฐาน (โปรดระบุ) / Show Standard Limitation (please specify)'
                 />
-                {step2?.moreInformation?.includes(
+                {step3?.moreInformation?.includes(
                   MoreInformation.SHOW_STANDARD_LIMITATION
                 ) && (
                   <div className='pdf-text-underline min-h-3 ml-6'>
-                    {step2?.standardLimitation}
+                    {step3?.standardLimitation}
                   </div>
                 )}
               </div>
               <DisplayCheckboxField
-                isSelected={step2?.moreInformation?.includes(
+                isSelected={step3?.moreInformation?.includes(
                   MoreInformation.SHOW_STANDARD_VALUES_AND_STATEMENT_OF_CONFORMITY
                 )}
                 label='กรณีต้องการค่ามาตรฐานเพื่อตัดสินผลทดสอบ (คิดค่าธรรมเนียม) / Show Standard Values and Statement of Conformity (Charge)'
               />
               <DisplayCheckboxField
-                isSelected={step2?.moreInformation?.includes(
+                isSelected={step3?.moreInformation?.includes(
                   MoreInformation.THE_MEASUREMENT_UNCERTAINTY
                 )}
                 label='ค่าความไม่แน่นอนของผลทดสอบ (คิดค่าธรรมเนียม) / The measurement uncertainty (Charge)'
@@ -312,23 +313,23 @@ export default function Index({
               )}
             >
               <DisplayCheckboxField
-                isSelected={step2?.payment === PaymentMethod.CASH}
+                isSelected={step3?.payment === PaymentMethod.CASH}
                 label='เงินสด / Cash'
               />
               <DisplayCheckboxField
-                isSelected={step2?.payment === PaymentMethod.CREDIT}
+                isSelected={step3?.payment === PaymentMethod.CREDIT}
                 label='เครดิต / Credit'
               />
               <DisplayCheckboxField
-                isSelected={step2?.payment === PaymentMethod.CHEQUE}
+                isSelected={step3?.payment === PaymentMethod.CHEQUE}
                 label='เช็ค / Cheque'
               />
               <DisplayCheckboxField
-                isSelected={step2?.payment === PaymentMethod.TRANSFER}
+                isSelected={step3?.payment === PaymentMethod.TRANSFER}
                 label='เงินโอน / Transfer'
               />
               <DisplayCheckboxField
-                isSelected={step2?.payment === PaymentMethod.CREDIT_CARD}
+                isSelected={step3?.payment === PaymentMethod.CREDIT_CARD}
                 label='บัตรเครดิต / Credit Card'
                 className='col-span-2'
               />
@@ -343,19 +344,19 @@ export default function Index({
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayCheckboxField
                 isSelected={
-                  step2?.containerAfterTested === ContainerAfterTested.SAMPLE_RETURN
+                  step3?.containerAfterTested === ContainerAfterTested.SAMPLE_RETURN
                 }
                 label='ขอรับคืนตัวอย่าง / Sample return (ภายใน 15 วันหลังส่งตัวอย่าง)'
               />
               <DisplayCheckboxField
                 isSelected={
-                  step2?.containerAfterTested === ContainerAfterTested.CONTAINER_RETURN
+                  step3?.containerAfterTested === ContainerAfterTested.CONTAINER_RETURN
                 }
                 label='ขอรับคืนภาชนะบรรจุ / Container return only'
               />
               <DisplayCheckboxField
                 isSelected={
-                  step2?.containerAfterTested === ContainerAfterTested.NO_RETURN
+                  step3?.containerAfterTested === ContainerAfterTested.NO_RETURN
                 }
                 label='ไม่รับคืน / No return'
               />
@@ -369,18 +370,18 @@ export default function Index({
           >
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
               <DisplayCheckboxField
-                isSelected={step2?.temperatureAtSampleReceived === SampleTemperature.ROOM}
+                isSelected={step3?.temperatureAtSampleReceived === SampleTemperature.ROOM}
                 label='อุณหภูมิห้อง / Room temperature'
               />
               <DisplayCheckboxField
                 isSelected={
-                  step2?.temperatureAtSampleReceived === SampleTemperature.CHILLED
+                  step3?.temperatureAtSampleReceived === SampleTemperature.CHILLED
                 }
                 label='แช่เย็น / Chilled'
               />
               <DisplayCheckboxField
                 isSelected={
-                  step2?.temperatureAtSampleReceived === SampleTemperature.FROZEN
+                  step3?.temperatureAtSampleReceived === SampleTemperature.FROZEN
                 }
                 label='แช่แข็ง / Frozen'
               />
@@ -389,12 +390,12 @@ export default function Index({
 
           {/* Row 25-26: Sample Delivery Means */}
           <PrintView.SampleDeliveryMeans
-            deliveryMeans={step2?.sampleDeliveryMeans}
-            deliveryMeansOther={step2?.sampleDeliveryMeansOther}
+            deliveryMeans={step3?.sampleDeliveryMeans}
+            deliveryMeansOther={step3?.sampleDeliveryMeansOther}
           />
 
           {/* Row 6: Sample Table */}
-          <PrintView.SampleTable sampleList={step2?.sampleList} />
+          <PrintView.SampleTable sampleList={step3?.sampleList} />
 
           {/* Row 7: Method & Remark & Totals */}
           <PrintView.Section
@@ -410,11 +411,11 @@ export default function Index({
               )}
             >
               <DisplayCheckboxField
-                isSelected={step2?.testMethod === TestMethod.LAB}
+                isSelected={step3?.testMethod === TestMethod.LAB}
                 label='วิธีของห้องปฏิบัติการ / Laboratory method'
               />
               <DisplayCheckboxField
-                isSelected={step2?.testMethod === TestMethod.CUSTOMER}
+                isSelected={step3?.testMethod === TestMethod.CUSTOMER}
                 label='วิธีของลูกค้า / Customer method (โปรดระบุ)'
               />
             </div>
@@ -448,14 +449,14 @@ export default function Index({
             layout='horizontal'
           >
             <div className='flex-1 flex flex-col h-full justify-start px-1'>
-              {step2?.remark}
+              {step3?.remark}
               <div className='border-b border-black border-dotted w-full py-1' />
               <div className='border-b border-black border-dotted w-full py-1' />
             </div>
           </PrintView.Section>
 
           {/* Row 8: Footer */}
-          <PrintView.Footer sendBy={step3?.sendBy} tel={step1?.contactPersonTel} />
+          <PrintView.Footer sendBy={step4?.sendBy} tel={step2?.contactPersonTel} />
         </PrintView.InfoGrid>
         <PrintView.DocumentNumber />
       </PrintView>

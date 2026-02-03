@@ -20,14 +20,14 @@ import { TestReportTransfer } from '@/types/central-lab-form';
 
 export const TestReportDeliverySection = () => {
   const { control, watch } = useFormContext<CentralLabApplicationData>();
-  const testReportTransfer = watch('step2Sample.testReportTransfer');
+  const testReportTransfer = watch('step3Sample.testReportTransfer');
 
   return (
     <CollapsibleSection title='Test Report Delivery' defaultOpen>
       <div className='space-y-4'>
         <FormGrid columns={2}>
           <CheckboxGroupController
-            name='step2Sample.requiredReportIn'
+            name='step3Sample.requiredReportIn'
             control={control}
             label='Required Report In'
             description='(กรณีรายงานผล 2 ภาษา คิดค่าบริการ 100฿ / ฉลากโภชนาการ 100฿ (ไม่รวม VAT))'
@@ -59,7 +59,7 @@ export const TestReportDeliverySection = () => {
           </CheckboxGroupController>
 
           <RadioGroupController
-            name='step2Sample.trInform'
+            name='step3Sample.trInform'
             control={control}
             label='Test Report Inform via'
             required
@@ -77,7 +77,7 @@ export const TestReportDeliverySection = () => {
           </RadioGroupController>
 
           <RadioGroupController
-            name='step2Sample.testReportTransfer'
+            name='step3Sample.testReportTransfer'
             control={control}
             label='Test report transfer'
             required
@@ -110,7 +110,7 @@ export const TestReportDeliverySection = () => {
 
         {testReportTransfer === TestReportTransfer.OTHER && (
           <InputController
-            name='step2Sample.byPostAddress'
+            name='step3Sample.byPostAddress'
             control={control}
             label='Other Address'
             required

@@ -2,7 +2,6 @@ import z from 'zod';
 
 import { AUTO_FILLED } from '@/lib/constants';
 import {
-  ByPostOption,
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
@@ -18,20 +17,22 @@ import {
   TestReportTransfer,
 } from '@/types/central-lab-form';
 
-import { step1LabTestInformationSchema } from '../_components/steps/step1-lab-test-information/schema';
-import { step2SampleSchema } from '../_components/steps/step2-sample/schema';
-import { step3SummaryAndSubmitSchema } from '../_components/steps/step3-summary-and-submit/schema';
+import { step1ServiceSelectionSchema } from '../_components/steps/step1-service-selection/schema';
+import { step2ApplicantInformationSchema } from '../_components/steps/step2-applicant-information/schema';
+import { step3SampleSchema } from '../_components/steps/step3-sample/schema';
+import { step4SummaryAndSubmitSchema } from '../_components/steps/step4-summary-and-submit/schema';
 
 export const centralLabApplicationSchema = z.object({
-  step1LabTestInformation: step1LabTestInformationSchema,
-  step2Sample: step2SampleSchema,
-  step3SummaryAndSubmit: step3SummaryAndSubmitSchema,
+  step1ServiceSelection: step1ServiceSelectionSchema,
+  step2ApplicantInformation: step2ApplicantInformationSchema,
+  step3Sample: step3SampleSchema,
+  step4SummaryAndSubmit: step4SummaryAndSubmitSchema,
 });
 
 export type CentralLabApplicationData = z.infer<typeof centralLabApplicationSchema>;
 
 export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
-  step1LabTestInformation: {
+  step1ServiceSelection: {
     labService: LabService.EXPORT_TO_CHINA,
     subPlans: ['basic-yellow-2', 'cadmium'],
     serviceTotalPrice: 0,
@@ -39,6 +40,8 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     sampleQuantity: 1,
     gapNumber: '',
     centralLabBranch: CentralLabBranch.BANGKOK,
+  },
+  step2ApplicantInformation: {
     companyNameEn: '',
     companyNameTh: `ทุเรียนทองบางกอก ${AUTO_FILLED}`,
     companyAddressEn: '',
@@ -51,7 +54,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     contactPersonLineId: '',
     contactPersonEmail: `santichai@gmail.com`,
   },
-  step2Sample: {
+  step3Sample: {
     objectives: [Objective.GENERAL_INFORMATION, Objective.OTHER],
     objectivesOther: '',
     moreInformation: [MoreInformation.SHOW_STANDARD_LIMITATION],
@@ -80,7 +83,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     byPostAddress: '',
     trInform: TRInformChannel.EMAIL,
   },
-  step3SummaryAndSubmit: {
+  step4SummaryAndSubmit: {
     sendBy: `Mr. Johnathan ${AUTO_FILLED}`,
   },
 };

@@ -33,7 +33,7 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
 
     const payload = {
       content: validatedData,
-      contactLineId: validatedData.step1LabTestInformation.contactPersonLineId || '',
+      contactLineId: validatedData.step2ApplicantInformation.contactPersonLineId || '',
       status: 'waiting',
     };
 

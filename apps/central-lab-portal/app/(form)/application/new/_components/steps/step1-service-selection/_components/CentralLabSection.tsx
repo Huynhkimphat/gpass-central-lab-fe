@@ -13,7 +13,7 @@ export const CentralLabSection = () => {
   return (
     <CollapsibleSection title='Central Lab' defaultOpen>
       <RadioGroupController
-        name='step1LabTestInformation.centralLabBranch'
+        name='step1ServiceSelection.centralLabBranch'
         control={control}
         label='Select Central Lab'
         required

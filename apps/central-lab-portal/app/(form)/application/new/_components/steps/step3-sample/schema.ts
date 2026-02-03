@@ -2,11 +2,9 @@ import z from 'zod';
 
 import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/_lib/utils';
 import {
-  ByPostOption,
   ContainerAfterTested,
   DeliveryMeans,
   MoreInformation,
-  Objective,
   PaymentMethod,
   ReportLanguage,
   SampleCondition,
@@ -20,7 +18,7 @@ import {
 const enumToValues = <T extends Record<string, string>>(e: T) =>
   Object.values(e) as [string, ...string[]];
 
-export const step2SampleSchema = z
+export const step3SampleSchema = z
   .object({
     objectives: z.array(z.string()).min(1, REQUIRED_MESSAGE),
     objectivesOther: z.string().trim().optional(),
@@ -53,7 +51,7 @@ export const step2SampleSchema = z
       .min(1, 'At least one sample is required'),
 
     // Fields moved from Step 3
-    testMethod: z.enum(TestMethod, {
+    testMethod: z.enum(enumToValues(TestMethod), {
       message: REQUIRED_MESSAGE,
     }),
     remark: z
@@ -62,11 +60,11 @@ export const step2SampleSchema = z
       .max(1000, 'Remark must be less than 1000 characters')
       .optional()
       .or(z.literal('')),
-    payment: z.enum(PaymentMethod, {
+    payment: z.enum(enumToValues(PaymentMethod), {
       message: REQUIRED_MESSAGE,
     }),
     requiredReportIn: z
-      .array(z.enum(ReportLanguage), {
+      .array(z.enum(enumToValues(ReportLanguage)), {
         message: REQUIRED_MESSAGE,
       })
       .min(1, REQUIRED_MESSAGE),
@@ -74,7 +72,7 @@ export const step2SampleSchema = z
       message: REQUIRED_MESSAGE,
     }),
     byPostAddress: z.string().trim().optional(),
-    trInform: z.enum(TRInformChannel, {
+    trInform: z.enum(enumToValues(TRInformChannel), {
       message: REQUIRED_MESSAGE,
     }),
   })
@@ -91,4 +89,4 @@ export const step2SampleSchema = z
     }
   );
 
-export type Step2SampleData = z.infer<typeof step2SampleSchema>;
+export type Step3SampleData = z.infer<typeof step3SampleSchema>;
