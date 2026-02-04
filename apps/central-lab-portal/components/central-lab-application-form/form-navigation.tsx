@@ -39,12 +39,6 @@ export const FormNavigation = ({
   const [isSticky, setIsSticky] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  console.log('rs data: ', {
-    currentStep,
-    totalSteps,
-    onStepClick,
-  });
-
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {

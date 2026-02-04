@@ -3,10 +3,17 @@
 import Image from 'next/image';
 import * as React from 'react';
 
-import { IconX } from '@tabler/icons-react';
-import { Check, ShieldCheck } from 'lucide-react';
+import { ClockIcon, CreditCard, QrCode, ShieldCheck } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +21,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Field, FieldContent, FieldLabel } from '@/components/ui/field';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 
 interface PaymentDialogProps {
@@ -26,6 +36,29 @@ interface PaymentDialogProps {
   serviceFee?: number;
 }
 
+const supportedBanks = [
+  {
+    id: 'scb',
+    name: 'SCB Easy',
+    logo: '/central-lab/bank-logos/scb.png',
+  },
+  {
+    id: 'kbank',
+    name: 'KBank',
+    logo: '/central-lab/bank-logos/kbank.png',
+  },
+  {
+    id: 'krungthai-next',
+    name: 'Krungthai NEXT',
+    logo: '/central-lab/bank-logos/krungthai-next.png',
+  },
+  {
+    id: 'bangkok-bank',
+    name: 'Bangkok Bank',
+    logo: '/central-lab/bank-logos/bangkok-bank.png',
+  },
+];
+
 export const PaymentDialog = ({
   open,
   onOpenChange,
@@ -33,9 +66,11 @@ export const PaymentDialog = ({
   totalAmount = 26.0,
   serviceFee = 1.0,
 }: PaymentDialogProps) => {
+  const [selectedBank, setSelectedBank] = React.useState<string>('');
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className='p-0 border-none rounded-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl '>
+      <DialogContent className='p-0 border-none rounded-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-4xl '>
         <div className='bg-white'>
           {/* Header */}
           <div className='flex items-start justify-between p-4 sm:p-6 pb-2'>
@@ -49,35 +84,131 @@ export const PaymentDialog = ({
             </DialogHeader>
           </div>
 
-          <div className='grid grid-cols-1 gap-6 sm:gap-8 p-4 sm:p-6 md:grid-cols-2'>
+          <div className='grid grid-cols-1 gap-6 sm:gap-8 p-4 sm:p-6 md:grid-cols-3'>
             {/* Left: QR Code Section */}
-            <div className='flex flex-col items-center justify-center space-y-4'>
-              <div className='relative p-4 bg-white border border-gray-100 rounded-2xl shadow-2xl'>
-                <div className='relative w-40 h-40 sm:w-48 sm:h-48 overflow-hidden rounded-xl'>
-                  {/* Placeholder for QR Code */}
-                  <div className='flex items-center justify-center w-full h-full bg-gray-50'>
-                    <Image
-                      src='/central-lab/qr-app.png'
-                      alt='Payment QR Code'
-                      width={200}
-                      height={200}
-                      className='object-contain'
-                    />
-                  </div>
-                </div>
-              </div>
-              <div className='text-center'>
-                <p className='text-sm font-bold tracking-wider text-primary uppercase'>
-                  SCAN WITH BANKING APP
-                </p>
-                <p className='mt-1 text-xs italic text-gray-400'>
-                  Scan will expire in 14:59
-                </p>
-              </div>
+            <div className='flex flex-col items-center justify-center space-y-4 col-span-1 md:col-span-2'>
+              <Tabs defaultValue='promptpay' className='w-full'>
+                <TabsList className='grid w-full grid-cols-2 h-14 py-1 px-2 mb-6'>
+                  <TabsTrigger
+                    value='promptpay'
+                    className='text-base font-semibold py-2 h-10'
+                  >
+                    <QrCode className='mr-2 h-5 w-5' />
+                    E-wallet Payment
+                  </TabsTrigger>
+                  <TabsTrigger value='card' className='text-base font-semibold py-2 h-10'>
+                    <CreditCard className='mr-2 h-5 w-5' />
+                    Bank Account Payment
+                  </TabsTrigger>
+                </TabsList>
+                <TabsContent value='promptpay' className='mt-0'>
+                  <Card className='border-2 border-primary/10 shadow-sm overflow-hidden pt-0'>
+                    <CardHeader className='bg-primary/5 pb-2 pt-2'>
+                      <CardTitle className='text-lg flex items-center gap-2'>
+                        <Image
+                          src='/central-lab/qr-app.png'
+                          alt='PromptPay'
+                          width={24}
+                          height={24}
+                          className='rounded'
+                        />
+                        E-wallet Payment
+                      </CardTitle>
+                      <CardDescription>
+                        Scan this QR code with any mobile banking app to pay securely.
+                        (PromptPay, TrueMoney, etc.)
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className='flex flex-col items-center py-2'>
+                      <div className='relative p-2 bg-white border-2 border-gray-100 rounded-2xl shadow-xl mb-6'>
+                        <div className='relative w-56 h-56 sm:w-64 sm:h-64 overflow-hidden rounded-xl bg-white'>
+                          <Image
+                            src='/central-lab/qr-app.png'
+                            alt='Payment QR Code'
+                            fill
+                            className='object-contain'
+                          />
+                        </div>
+                        <div className='absolute inset-0 bg-primary/5 pointer-events-none' />
+                      </div>
+                      <div className='text-center space-y-2'>
+                        <div className='inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-full font-bold text-sm'>
+                          <span className='flex h-2 w-2 rounded-full bg-blue-600 animate-pulse' />
+                          WAITING FOR SCAN
+                        </div>
+                      </div>
+                    </CardContent>
+                    <CardFooter className='bg-gray-50 flex flex-col gap-3 py-4'>
+                      <div className='flex items-center gap-2 text-xs text-gray-500'>
+                        <ShieldCheck className='h-4 w-4 text-green-600' />
+                        Your transaction is encrypted and secure.
+                      </div>
+                    </CardFooter>
+                  </Card>
+                </TabsContent>
+
+                <TabsContent value='card' className='mt-0'>
+                  <Card className='border-2 border-primary/10 shadow-sm overflow-hidden pt-0'>
+                    <CardHeader className='bg-primary/5 pb-2 pt-2'>
+                      <CardTitle className='text-lg'>Bank Account Payment</CardTitle>
+                      <CardDescription>
+                        Select a supported bank below to pay securely.
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className='p-4'>
+                      <RadioGroup
+                        value={selectedBank}
+                        onValueChange={setSelectedBank}
+                        className='w-full'
+                      >
+                        <div className='grid grid-cols-2 gap-4'>
+                          {supportedBanks.map((bank) => (
+                            <FieldLabel htmlFor={bank.id} className='w-full'>
+                              <Field orientation='horizontal' className='w-full'>
+                                <FieldContent
+                                  className={cn(
+                                    'w-full',
+                                    selectedBank === bank.id
+                                      ? 'border-primary/50 bg-primary/5'
+                                      : 'border-gray-200'
+                                  )}
+                                >
+                                  <div
+                                    className={cn(
+                                      'w-full border-none h-20 flex items-center justify-center p-3 rounded-lg border-2 transition-all cursor-pointer'
+                                    )}
+                                  >
+                                    <Image
+                                      src={bank.logo}
+                                      alt={bank.name}
+                                      width={100}
+                                      height={50}
+                                      className='object-contain'
+                                    />
+                                  </div>
+                                </FieldContent>
+                                <RadioGroupItem value={bank.id} id={bank.id} />
+                              </Field>
+                            </FieldLabel>
+                          ))}
+                        </div>
+                      </RadioGroup>
+                    </CardContent>
+                    <CardFooter className='border-t border-gray-200 flex justify-end pt-4'>
+                      <Button
+                        disabled={!selectedBank}
+                        className='h-10 px-6 font-semibold rounded-lg'
+                      >
+                        Proceed
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </TabsContent>
+              </Tabs>
             </div>
 
             {/* Right: Payment Info Section */}
-            <div className='flex flex-col space-y-4 sm:space-y-6'>
+            <div className='flex flex-col space-y-4 sm:space-y-6 col-span-1 md:col-span-1'>
               <div className='space-y-3 sm:space-y-4'>
                 <h3 className='text-base font-bold tracking-widest text-gray-800 uppercase'>
                   PAYMENT INFORMATION
@@ -112,18 +243,13 @@ export const PaymentDialog = ({
                   </span>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Footer Actions */}
-          <div className='p-4 sm:p-6 pt-2 bg-gray-50/50'>
-            <div className='flex flex-col items-center gap-4'>
               <Button
                 onClick={onPaymentSuccess}
-                className='w-full h-12 sm:h-14 text-base sm:text-lg font-semibold bg-primary hover:bg-primary/80 text-white rounded-xl shadow-[0_4px_14px_rgba(6,78,59,0.3)] transition-all active:scale-[0.98]'
+                variant='ghost'
+                className='w-full h-12 text-base sm:text-lg font-semibold rounded-xl border-2 border-neutral-200 text-neutral-500'
               >
-                <Check className='mr-2' size={20} />
-                Payment Successful
+                <ClockIcon className='mr-2 size-6' />
+                I&apos;ll pay later
               </Button>
             </div>
           </div>
