@@ -2,15 +2,12 @@
 
 import { FileText, Image, Table2 } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
+// import { ApplicationStatus } from '@/app/(dashboard)/application/_lib/type';
+// import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import type {
-  DocumentFileType,
-  DocumentStatus,
-  ReviewDocument,
-} from '../../../_lib/type';
+import type { DocumentFileType, ReviewDocument } from '../../../_lib/type';
 
 interface FileItemProps {
   document: ReviewDocument;
@@ -31,18 +28,18 @@ function getFileIcon(fileType: DocumentFileType) {
   }
 }
 
-function getStatusBadge(status: DocumentStatus) {
-  switch (status) {
-    case 'pending':
-      return <Badge variant='warning'>Pending</Badge>;
-    case 'verified':
-      return <Badge variant='success'>Verified</Badge>;
-    case 'rejected':
-      return <Badge variant='destructive'>Rejected</Badge>;
-    default:
-      return null;
-  }
-}
+// function getStatusBadge(status: ApplicationStatus) {
+//   switch (status) {
+//     case 'waiting':
+//       return <Badge variant='warning'>Pending</Badge>;
+//     case 'completed':
+//       return <Badge variant='success'>Completed</Badge>;
+//     case 'rejected':
+//       return <Badge variant='destructive'>Rejected</Badge>;
+//     default:
+//       return null;
+//   }
+// }
 
 export function FileItem({ document, isActive, onClick }: FileItemProps) {
   return (
@@ -57,7 +54,7 @@ export function FileItem({ document, isActive, onClick }: FileItemProps) {
     >
       {getFileIcon(document.fileType)}
       <span className='truncate text-sm font-medium'>{document.fileName}</span>
-      {getStatusBadge(document.status)}
+      {/* {getStatusBadge(document.status)} */}
     </Button>
   );
 }

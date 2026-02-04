@@ -13,7 +13,7 @@ import {
 import type { ReviewDocument } from '../../../_lib/type';
 import { CSVViewer } from './csv-viewer';
 import { ImageViewer } from './image-viewer';
-import { PDFViewer } from './pdf-viewer';
+import { PDFViewerIframe } from './pdf-viewer_iframe';
 
 interface DocumentViewerProps {
   document: ReviewDocument | null;
@@ -59,7 +59,7 @@ export function DocumentViewer({ document }: DocumentViewerProps) {
 
   switch (document.fileType) {
     case 'pdf':
-      return <PDFViewer fileUrl={document.fileUrl} />;
+      return <PDFViewerIframe fileUrl={document.fileUrl} />;
     case 'image':
       return <ImageViewer fileUrl={document.fileUrl} fileName={document.fileName} />;
     case 'csv':
