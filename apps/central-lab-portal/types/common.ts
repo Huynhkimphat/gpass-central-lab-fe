@@ -39,9 +39,6 @@ export interface AppConfig {
   // Public Domain
   publicDomain: string;
 
-  // CSP Allowed Domain
-  cspAllowedDomain: string;
-
   // Auth configuration
   authUrl: string;
 

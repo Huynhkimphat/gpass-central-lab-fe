@@ -24,7 +24,6 @@ export function getConfig(): AppConfig {
     appEnv: process.env.GPASS_CENTRAL_LAB_DEPLOYMENT_ENV || 'development',
     assetDomain: process.env.GPASS_CENTRAL_LAB_ASSET_DOMAIN || '',
     publicDomain: process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN || '',
-    cspAllowedDomain: process.env.GPASS_CENTRAL_LAB_CSP_ALLOWED_DOMAIN || '',
     authUrl:
       `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN}/api` || 'http://localhost:3000/',
     apiUrl:

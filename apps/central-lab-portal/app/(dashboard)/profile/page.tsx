@@ -1,4 +1,3 @@
-import { getCurrentUserOrNull } from '@/app/actions/auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -9,6 +8,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { getCurrentUserOrNull } from '@/utils/api.server';
 
 export default async function ProfilePage() {
   const user = await getCurrentUserOrNull();

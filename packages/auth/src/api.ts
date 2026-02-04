@@ -140,7 +140,8 @@ export async function fetchProfile(
     );
   }
 
-  return response.json();
+  const data = await response.json();
+  return data;
 }
 
 /**

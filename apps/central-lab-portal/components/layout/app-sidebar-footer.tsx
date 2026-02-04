@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 
+import { logoutAction } from '@dt/auth';
 import {
   Check,
   ChevronsUpDown,
@@ -19,7 +20,6 @@ import {
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
-import { logout } from '@/app/actions/auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -60,7 +60,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   const isCollapsed = state === 'collapsed';
 
   const handleLogout = async () => {
-    await logout();
+    await logoutAction('/auth/callback?action=logout');
   };
 
   const handleLocaleChange = (newLocale: Locale) => {
@@ -75,8 +75,11 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   };
 
   const userName =
-    user?.name || (user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User');
-  const userEmail = user?.email || 'user@example.com';
+    user?.name ||
+    (user?.data.firstName
+      ? `${user?.data.firstName} ${user?.data.lastName || ''}`
+      : 'User');
+  const userEmail = user?.data.email || 'user@example.com';
   const userInitial = getInitial(userName);
 
   return (

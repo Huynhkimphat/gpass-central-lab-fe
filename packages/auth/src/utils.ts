@@ -1,3 +1,5 @@
+'use server';
+
 import { cookies } from 'next/headers';
 
 import { ACCESS_TOKEN_COOKIE_NAME, TOKEN_COOKIE_NAME } from './constants';

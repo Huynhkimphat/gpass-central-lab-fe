@@ -3,28 +3,24 @@
 import { redirect } from 'next/navigation';
 
 import { DEFAULT_LOGOUT_REDIRECT } from '../constants';
-import type { AuthConfig } from '../types';
 import { clearAuthCookies } from '../utils';
 
 /**
- * Create a logout server action with custom configuration
+ * Logout server action that clears auth cookies and redirects
  *
  * @example
  * ```ts
- * // In your app's actions file
- * import { createLogoutAction } from '@dt/auth/actions/logout';
+ * // In your Client Component
+ * import { logoutAction } from '@dt/auth/actions/logout';
  *
- * export const logoutAction = createLogoutAction({
- *   authUrl: process.env.AUTH_URL!,
- *   logoutRedirectUrl: '/login',
- * });
+ * const handleLogout = async () => {
+ *   await logoutAction('/login');
+ * };
  * ```
  */
-export async function createLogoutAction(config: AuthConfig) {
-  return async function logoutAction(): Promise<void> {
-    await clearAuthCookies();
+export async function logoutAction(logoutRedirectUrl?: string): Promise<void> {
+  await clearAuthCookies();
 
-    // Redirect to login page
-    redirect((config.logoutRedirectUrl ?? DEFAULT_LOGOUT_REDIRECT) as '/');
-  };
+  // Redirect to login page
+  redirect((logoutRedirectUrl ?? DEFAULT_LOGOUT_REDIRECT) as '/');
 }

@@ -6,7 +6,7 @@ import { User } from '@/types/user';
  * Can be used on both client and server
  */
 export function isSuperAdmin(user?: User | null): boolean {
-  return user?.role === UserRole.SUPER_ADMIN;
+  return user?.data?.role === UserRole.SUPER_ADMIN;
 }
 
 /**

@@ -3,8 +3,7 @@ import { redirect } from 'next/navigation';
 
 import { isSuperAdmin } from '@/lib/auth-utils';
 import { getSelectedBranch } from '@/lib/cookies';
-
-import { getCurrentUserOrNull } from './actions/auth';
+import { getCurrentUserOrNull } from '@/utils/api.server';
 
 export async function GET() {
   const user = await getCurrentUserOrNull();

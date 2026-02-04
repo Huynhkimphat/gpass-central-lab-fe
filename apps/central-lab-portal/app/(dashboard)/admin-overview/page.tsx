@@ -1,20 +1,30 @@
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
-import { getCurrentUserOrNull } from '@/app/actions/auth';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  IconBuilding,
+  IconCheck,
+  IconClock,
+  IconCurrencyDollar,
+  IconUsers,
+} from '@tabler/icons-react';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { BranchApplicationsChart } from '@/features/branch/components/branch-details-analytics/branch-applications-chart';
 import { ProcessingTimeChart } from '@/features/branch/components/branch-details-analytics/processing-time-chart';
 import { RevenueChart } from '@/features/branch/components/branch-details-analytics/revenue-chart';
 import { StaffWorkloadChart } from '@/features/branch/components/branch-details-analytics/staff-workload-chart';
-import { BranchApplicationsChart } from '@/features/branch/components/branch-details-analytics/branch-applications-chart';
-import { StatusDistributionChart } from '@/features/branch/components/shared/status-distribution-chart';
 import { DateRangeFilter } from '@/features/branch/components/shared/date-range-filter';
+import { StatusDistributionChart } from '@/features/branch/components/shared/status-distribution-chart';
 import { getBranchLabel } from '@/features/branch/config';
-import { getAdminAssignedBranch, getBranchDetailsEnhanced } from '@/features/branch/queries';
+import {
+  getAdminAssignedBranch,
+  getBranchDetailsEnhanced,
+} from '@/features/branch/queries';
 import { BranchFilterParams } from '@/features/branch/type';
 import { isSuperAdmin } from '@/lib/auth-utils';
-import { IconBuilding, IconCheck, IconClock, IconCurrencyDollar, IconUsers } from '@tabler/icons-react';
+import { getCurrentUserOrNull } from '@/utils/api.server';
 
 type PageProps = {
   searchParams: Promise<{ startDate?: string; endDate?: string }>;
@@ -250,7 +260,10 @@ async function ProcessingTimeServer({
   const data = await getBranchDetailsEnhanced(branch as any, filters);
 
   return (
-    <ProcessingTimeChart data={data.applicationTrend} avgProcessingTime={data.avgProcessingTime} />
+    <ProcessingTimeChart
+      data={data.applicationTrend}
+      avgProcessingTime={data.avgProcessingTime}
+    />
   );
 }
 
@@ -274,7 +287,10 @@ async function StaffWorkloadServer({
   const data = await getBranchDetailsEnhanced(branch as any, filters);
 
   return (
-    <StaffWorkloadChart data={data.staffWorkload} averageWorkload={data.applicationsPerStaff} />
+    <StaffWorkloadChart
+      data={data.staffWorkload}
+      averageWorkload={data.applicationsPerStaff}
+    />
   );
 }
 

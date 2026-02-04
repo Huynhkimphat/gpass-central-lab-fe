@@ -5,7 +5,6 @@ import { useActionState, useState } from 'react';
 
 import { Info } from 'lucide-react';
 
-import { loginAction } from '@/app/actions/login';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useTranslation } from '@/providers/locale-context';
 
+import { loginAction } from '../_lib/actions';
 import { LoginState } from '../_lib/type';
 
 const DEMO_ACCOUNTS = [

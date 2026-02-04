@@ -4,17 +4,18 @@
  * @example
  * ```ts
  * // Server action setup
- * import { createEmailLoginAction, createPinLoginAction, createLogoutAction } from '@dt/auth';
+ * import { createEmailLoginAction, createPinLoginAction, logoutAction } from '@dt/auth';
  *
  * const authConfig = {
  *   authUrl: process.env.AUTH_URL!,
  *   loginRedirectUrl: '/dashboard',
- *   logoutRedirectUrl: '/login',
  * };
  *
  * export const loginAction = createEmailLoginAction(authConfig);
  * export const pinLoginAction = createPinLoginAction(authConfig);
- * export const logoutAction = createLogoutAction(authConfig);
+ *
+ * // Logout can be called directly from Client Components
+ * // await logoutAction('/login');
  * ```
  */
 
@@ -65,6 +66,6 @@ export {
 // Server actions
 export { createEmailLoginAction } from './actions/login-email';
 export { createPinLoginAction } from './actions/login-pin';
-export { createLogoutAction } from './actions/logout';
+export { logoutAction } from './actions/logout';
 
 export { clearAuthCookies, getAccessToken, getAuthToken, isAuthenticated } from './utils';
