@@ -2,11 +2,27 @@
 
 import React, { useState } from 'react';
 
+import { IconClipboardCheck, IconFiles } from '@tabler/icons-react';
+
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useConfig } from '@/providers/config-context';
 
@@ -132,41 +148,93 @@ export function ApplicationDocumentView({
     setSelectedDocumentId(documents[0].id);
   }
 
+  // Mobile: Sheet for files, Drawer for review actions
+  if (isMobile) {
+    return (
+      <div className='flex h-screen flex-col'>
+        {/* Mobile Toolbar */}
+        <div className='flex items-center justify-between rounded-t-xl border-b bg-background p-3'>
+          {/* Files - Right Sheet */}
+          <Sheet>
+            <SheetTrigger className='inline-flex h-8 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-xs hover:bg-accent hover:text-accent-foreground'>
+              <IconFiles className='size-4' />
+              Files ({documents.length})
+            </SheetTrigger>
+            <SheetContent side='right' className='w-[85vw] p-0'>
+              <div className='h-[calc(100%-60px)]'>
+                <FileExplorer
+                  documents={documents}
+                  selectedId={selectedDocument?.id ?? null}
+                  onSelect={setSelectedDocumentId}
+                />
+              </div>
+            </SheetContent>
+          </Sheet>
+
+          {/* Current Document Name */}
+          <span className='max-w-[40%] truncate px-2 text-sm font-medium'>
+            {selectedDocument?.fileName ?? 'No document'}
+          </span>
+
+          {/* Review Actions - Bottom Drawer */}
+          <Drawer>
+            <DrawerTrigger className='inline-flex h-8 items-center justify-center gap-2 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-xs hover:bg-primary/90'>
+              <IconClipboardCheck className='size-4' />
+              Review
+            </DrawerTrigger>
+            <DrawerContent className='max-h-[85vh]'>
+              <DrawerHeader className='border-b'>
+                <DrawerTitle>Review & Approve</DrawerTitle>
+              </DrawerHeader>
+              <div className='flex-1 h-full bg-background overflow-y-auto'>
+                <ReviewPanel applicationId={application.id} document={selectedDocument}>
+                  {commentSection}
+                </ReviewPanel>
+              </div>
+            </DrawerContent>
+          </Drawer>
+        </div>
+
+        {/* Full-screen Document Viewer */}
+        <div className='flex-1 overflow-hidden bg-background rounded-b-xl'>
+          <DocumentViewer document={selectedDocument} />
+        </div>
+      </div>
+    );
+  }
+
+  // Desktop: Resizable three-pane layout
   return (
-    <ResizablePanelGroup
-      direction={isMobile ? 'vertical' : 'horizontal'}
-      className='h-screen gap-2'
-    >
+    <ResizablePanelGroup direction='horizontal' className='h-screen gap-2'>
       {/* LEFT: File Explorer */}
-      {/* TODO: update isMobile will see as popover? is that make sense? */}
       <ResizablePanel defaultSize={15} maxSize={25}>
-        <FileExplorer
-          documents={documents}
-          selectedId={selectedDocument?.id ?? null}
-          onSelect={setSelectedDocumentId}
-        />
+        <div className='flex h-full flex-col border rounded-xl bg-background'>
+          <FileExplorer
+            documents={documents}
+            selectedId={selectedDocument?.id ?? null}
+            onSelect={setSelectedDocumentId}
+          />
+        </div>
       </ResizablePanel>
 
-      <ResizableHandle withHandle={!isMobile} />
+      <ResizableHandle withHandle />
 
       {/* CENTER: Document Viewer */}
       <ResizablePanel defaultSize={55}>
-        <div className='h-full bg-background border rounded-xl'>
+        <div className='h-full rounded-xl border bg-background'>
           <DocumentViewer document={selectedDocument} />
         </div>
       </ResizablePanel>
 
-      <ResizableHandle withHandle={!isMobile} />
+      <ResizableHandle withHandle />
 
       {/* RIGHT: Action & Comments */}
-      {/* TODO: update isMobile will see as popover? is that make sense? */}
       <ResizablePanel defaultSize={20} maxSize={25}>
-        <ReviewPanel
-          applicationId={'50c87eef-c49f-42df-9c2a-bb1864c6e876'}
-          document={selectedDocument}
-        >
-          {commentSection}
-        </ReviewPanel>
+        <div className='h-full bg-background border rounded-xl'>
+          <ReviewPanel applicationId={application.id} document={selectedDocument}>
+            {commentSection}
+          </ReviewPanel>
+        </div>
       </ResizablePanel>
     </ResizablePanelGroup>
   );

@@ -15,12 +15,10 @@ export function PDFViewer({ fileUrl }: PDFViewerProps) {
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
   return (
-    <ScrollArea className='h-full rounded-xl overflow-y-auto'>
-      <div>
-        <Worker workerUrl='https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'>
-          <Viewer fileUrl={fileUrl} plugins={[defaultLayoutPluginInstance]} />
-        </Worker>
-      </div>
+    <ScrollArea className='h-full rounded-xl bg-background overflow-y-auto'>
+      <Worker workerUrl='https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'>
+        <Viewer fileUrl={fileUrl} plugins={[defaultLayoutPluginInstance]} />
+      </Worker>
     </ScrollArea>
   );
 }

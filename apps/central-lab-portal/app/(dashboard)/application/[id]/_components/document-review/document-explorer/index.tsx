@@ -40,7 +40,7 @@ export function FileExplorer({ documents, selectedId, onSelect }: FileExplorerPr
   }
 
   return (
-    <div className='flex h-full flex-col border rounded-xl bg-background'>
+    <>
       <div className='p-4 border-b'>
         <h3 className='font-semibold'>Application Files</h3>
         <p className='text-sm text-muted-foreground'>{documents.length} document(s)</p>
@@ -57,6 +57,6 @@ export function FileExplorer({ documents, selectedId, onSelect }: FileExplorerPr
           ))}
         </div>
       </ScrollArea>
-    </div>
+    </>
   );
 }

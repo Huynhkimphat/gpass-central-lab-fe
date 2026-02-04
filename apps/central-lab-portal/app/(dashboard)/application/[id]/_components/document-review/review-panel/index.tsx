@@ -17,8 +17,8 @@ interface ReviewPanelProps {
 
 export function ReviewPanel({ applicationId, document }: ReviewPanelProps) {
   return (
-    <ScrollArea className='h-full bg-background border rounded-xl overflow-y-auto'>
-      <div className='flex h-full flex-col p-6'>
+    <ScrollArea className='overflow-y-auto'>
+      <div className='flex h-full flex-col p-3 md:p-6'>
         {/* Review Actions */}
         <ReviewActions applicationId={applicationId} document={document} />
 
