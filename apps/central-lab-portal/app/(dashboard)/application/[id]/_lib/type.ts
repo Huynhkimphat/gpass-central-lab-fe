@@ -1,15 +1,25 @@
 import { PaginationData } from '@/types/common';
 
+import { ApplicationStatus } from '../../_lib/type';
+
 // Document Review types
-export type DocumentStatus = 'pending' | 'verified' | 'rejected';
+// export type DocumentStatus = 'pending' | 'verified' | 'rejected';
 export type DocumentFileType = 'pdf' | 'image' | 'csv' | 'unknown';
 
+// API response type for documents in application
+export interface ApplicationDocument {
+  fileId: string;
+  filenameDownload: string;
+  filenameDisk: string;
+}
+
+// UI representation of a review document
 export interface ReviewDocument {
   id: string;
   fileName: string;
   fileUrl: string;
   fileType: DocumentFileType;
-  status: DocumentStatus;
+  status: ApplicationStatus;
   uploadedBy?: string;
   uploadedAt?: string;
   fileSize?: number;

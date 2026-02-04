@@ -2,6 +2,8 @@ import { ApplicationContent } from '@/app/(form)/application/new/_lib/type';
 import { AppImage, PaginationData, SearchParamsAsString, Sort } from '@/types/common';
 import { User } from '@/types/user';
 
+import type { ApplicationDocument } from '../[id]/_lib/type';
+
 export enum ApplicationType {
   LAB_TEST = 'lab_test',
   REVIEW_DOC = 'review_doc',
@@ -35,6 +37,7 @@ export interface ApplicationData {
   labBranch: string;
   result: string;
   resultFile: AppImage;
+  documents: ApplicationDocument[];
   userCreated: User;
   assignee: User;
   createdAt: string;

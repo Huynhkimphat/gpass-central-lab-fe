@@ -2,16 +2,17 @@ import path from 'node:path';
 
 // https://nextjs.org/docs/app/guides/content-security-policy#without-nonces
 const cspHeader = `
-    default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline';
+    default-src 'self' https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js;
+    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js;
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data:;
+    img-src 'self' blob: data: https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com;
     font-src 'self';
     object-src 'none';
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
     frame-src 'self' https://www.google.com/;
+    connect-src 'self' https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com blob:;
     upgrade-insecure-requests;
 `;
 

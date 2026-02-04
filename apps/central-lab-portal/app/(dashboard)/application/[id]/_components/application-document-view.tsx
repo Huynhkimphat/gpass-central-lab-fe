@@ -71,61 +71,55 @@ function detectFileType(mimeOrName?: string): DocumentFileType {
 /**
  * Transform application data to review documents
  */
-function getReviewDocuments(
-  application: ApplicationData,
-  assetDomain: string
-): ReviewDocument[] {
-  const documents: ReviewDocument[] = [];
-
-  // Add resultFile if exists
-  if (application?.resultFile) {
-    const file = application.resultFile;
-    documents.push({
-      id: file.id,
-      fileName: file.filenameDownload,
-      fileUrl: `${assetDomain}/${file.filenameDisk}`,
-      fileType: detectFileType(file.type || file.filenameDownload),
-      status: 'pending',
+function getReviewDocuments(application: ApplicationData): ReviewDocument[] {
+  const config = useConfig();
+  // Map documents from API response to ReviewDocument format
+  if (application?.documents?.length > 0) {
+    return application.documents.map((doc) => ({
+      id: doc.fileId,
+      fileName: doc.filenameDownload,
+      fileUrl: `${config.assetDomain}/${doc.filenameDisk}`,
+      fileType: detectFileType(doc.filenameDownload),
+      status: application.status,
       uploadedBy: application.userCreated?.name,
       uploadedAt: application.createdAt,
-      fileSize: file.filesize,
-    });
+    }));
   }
 
-  // Add mock files for development
-  if (process.env.NODE_ENV === 'development' && documents.length === 0) {
-    documents.push(
-      {
-        id: 'mock-pdf',
-        fileName: 'Draft_COA.pdf',
-        fileUrl: '/mock/sample.pdf',
-        fileType: 'pdf',
-        status: 'pending',
-        uploadedBy: 'Dr. Anniar Chaka',
-        uploadedAt: new Date().toISOString(),
-      },
-      {
-        id: 'mock-csv',
-        fileName: 'Lab_Raw_Data.csv',
-        fileUrl: '/mock/data.csv',
-        fileType: 'csv',
-        status: 'verified',
-        uploadedBy: 'Lab Technician',
-        uploadedAt: new Date().toISOString(),
-      },
-      {
-        id: 'mock-img',
-        fileName: 'Sample_Photo.jpg',
-        fileUrl: '/mock/photo.jpg',
-        fileType: 'image',
-        status: 'pending',
-        uploadedBy: 'Field Inspector',
-        uploadedAt: new Date().toISOString(),
-      }
-    );
-  }
+  // Add mock files for development when no documents exist
+  // if (process.env.NODE_ENV === 'development') {
+  //   return [
+  //     {
+  //       id: 'mock-pdf',
+  //       fileName: 'Draft_COA.pdf',
+  //       fileUrl: '/mock/sample.pdf',
+  //       fileType: 'pdf',
+  //       status: 'pending',
+  //       uploadedBy: 'Dr. Anniar Chaka',
+  //       uploadedAt: new Date().toISOString(),
+  //     },
+  //     {
+  //       id: 'mock-csv',
+  //       fileName: 'Lab_Raw_Data.csv',
+  //       fileUrl: '/mock/data.csv',
+  //       fileType: 'csv',
+  //       status: 'verified',
+  //       uploadedBy: 'Lab Technician',
+  //       uploadedAt: new Date().toISOString(),
+  //     },
+  //     {
+  //       id: 'mock-img',
+  //       fileName: 'Sample_Photo.jpg',
+  //       fileUrl: '/mock/photo.jpg',
+  //       fileType: 'image',
+  //       status: 'pending',
+  //       uploadedBy: 'Field Inspector',
+  //       uploadedAt: new Date().toISOString(),
+  //     },
+  //   ];
+  // }
 
-  return documents;
+  return [];
 }
 
 export function ApplicationDocumentView({
@@ -134,10 +128,9 @@ export function ApplicationDocumentView({
 }: ApplicationDocumentViewProps) {
   const isMobile = useIsMobile();
   const [selectedDocumentId, setSelectedDocumentId] = useState<string | null>(null);
-  const config = useConfig();
 
   // Transform application data to review documents
-  const documents = getReviewDocuments(application, config.assetDomain);
+  const documents = getReviewDocuments(application);
 
   // Get selected document or default to first
   const selectedDocument =
