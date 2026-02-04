@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useController, useFormContext } from 'react-hook-form';
 
+import { SectionTitle } from '@/app/(form)/application/new/_components/section-title';
 import { FEATURED_INFO } from '@/app/(form)/application/new/_lib/dummy-data';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { labServiceOptions } from '@/app/(form)/application/new/_lib/utils';
@@ -35,7 +36,7 @@ import { FieldLabel } from '@/components/ui/field';
 import { MaskedGapNumberInput } from '@/components/ui/masked-input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { cn } from '@/lib/utils';
-import { LabService, type ServiceInfo } from '@/types/central-lab-form';
+import { LabService, type ServiceInfo, SubPlan } from '@/types/central-lab-form';
 import { formatNumber } from '@/utils/number';
 
 /** Sum of prices for selected sub-plan ids for a given service */
@@ -329,7 +330,6 @@ const PlanSummary = ({
   unit?: string;
 }) => {
   const { control } = useFormContext<CentralLabApplicationData>();
-
   return (
     <Card className='border-none shadow overflow-hidden p-0 gap-0'>
       <div className='bg-primary px-4 py-2'>
@@ -345,15 +345,17 @@ const PlanSummary = ({
               name='step1ServiceSelection.sampleName'
               control={control}
               label='Sample Name'
-              placeholder='e.g. Durian'
+              readOnly
+              className='bg-muted pointer-events-none'
             />
           </div>
           <InputController
             name='step1ServiceSelection.sampleQuantity'
             control={control}
             label={`Quantity (${unit})`}
-            className='bg-white text-center'
+            className='bg-muted pointer-events-none text-center'
             type='number'
+            readOnly
           />
           <div className='col-span-1 md:col-span-2'>
             <MaskedInputController
@@ -431,12 +433,30 @@ export const ServiceSection = () => {
 
   const currentService = labServiceOptions.find((s) => s.value === selectedServiceId);
 
+  const populateSampleData = (selectedSubPlan: SubPlan, currentService: ServiceInfo) => {
+    if (!selectedSubPlan) return;
+    setValue('step1ServiceSelection.sampleQuantity', selectedSubPlan.sampleQuantity);
+    setValue(
+      'step1ServiceSelection.sampleName',
+      currentService.value === LabService.EXPORT_TO_CHINA
+        ? 'Durian'
+        : selectedSubPlan.name
+    );
+  };
+
   const handleSubPlansChange = (subPlanIds: string[]) => {
     if (!currentService) return;
     const newTotal = getTotalPriceForSubPlans(currentService, subPlanIds);
     setValue('step1ServiceSelection.serviceTotalPrice', newTotal, {
       shouldValidate: false,
     });
+
+    const selectedSubPlan = currentService.subPlans.find((p) =>
+      subPlanIds.includes(p.id)
+    );
+    if (selectedSubPlan) {
+      populateSampleData(selectedSubPlan, currentService);
+    }
   };
 
   const handleServiceChange = (serviceId: string) => {
@@ -460,6 +480,11 @@ export const ServiceSection = () => {
     setValue('step1ServiceSelection.serviceTotalPrice', newTotal, {
       shouldValidate: false,
     });
+
+    const selectedSubPlan = service.subPlans.find((p) => newSubPlanIds.includes(p.id));
+    if (selectedSubPlan) {
+      populateSampleData(selectedSubPlan, service);
+    }
   };
 
   const totalPrice =
@@ -467,21 +492,18 @@ export const ServiceSection = () => {
       .filter((p) => selectedSubPlans.includes(p.id))
       .reduce((sum, p) => sum + p.price, 0) || 0;
 
-  const selectedUnit =
-    currentService?.subPlans.find((p) => selectedSubPlans.includes(p.id))?.unit || 'kg';
+  const selectedSubPlan = currentService?.subPlans.find((p) =>
+    selectedSubPlans.includes(p.id)
+  );
+  const selectedUnit = selectedSubPlan?.unit || 'kg';
 
   return (
     <div className='space-y-6'>
-      <div className='flex items-center gap-3'>
-        <div className='w-1 h-6 bg-primary rounded-full' />
-        <h3 className='text-lg font-semibold text-slate-900'>
-          Service Selection <span className='text-destructive'>*</span>
-        </h3>
-      </div>
+      <SectionTitle title='Service Selection' />
 
-      <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 bg-zinc-50 rounded-lg'>
+      <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
         {/* Left Column */}
-        <div className='lg:col-span-4 space-y-4 bg-white p-3 rounded-lg shadow'>
+        <div className='lg:col-span-4 space-y-4 bg-background p-6 rounded-lg shadow'>
           <ServiceList onServiceChange={handleServiceChange} />
         </div>
 

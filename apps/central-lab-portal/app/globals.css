@@ -152,3 +152,7 @@
     @apply bg-background text-foreground w-full h-dvh overflow-y-auto;
   }
 }
+
+.cla-field-value {
+  @apply text-base font-normal;
+}

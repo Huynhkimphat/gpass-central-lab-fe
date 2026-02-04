@@ -61,10 +61,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
       if (children) {
         return (
           <div
-            className={cn(
-              'flex items-center justify-between',
-              !isStickyMode && 'pt-6 border-t border-gray-200'
-            )}
+            className={cn('flex items-center justify-between', !isStickyMode && 'pt-6 ')}
           >
             {children}
           </div>
@@ -75,7 +72,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
         <div
           className={cn(
             'flex items-center justify-between text-lg gap-6 md:gap-8',
-            !isStickyMode && 'pt-6 border-t border-gray-200'
+            !isStickyMode && 'pt-6 '
           )}
         >
           <button
