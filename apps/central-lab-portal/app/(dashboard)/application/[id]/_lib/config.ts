@@ -4,6 +4,14 @@ export const APPLICATION_DETAIL_CACHE_TAG = 'application-detail';
 // Cache tags for comment data
 export const COMMENT_CACHE_TAG = 'application-comments';
 
+// Cache tags for document review
+export const DOCUMENT_REVIEW_CACHE_TAG = 'document-review';
+
+// File type detection
+export const PDF_MIME_TYPES = ['application/pdf'];
+export const IMAGE_MIME_TYPES = ['image/png', 'image/jpeg', 'image/jpg'];
+export const CSV_MIME_TYPES = ['text/csv', 'application/vnd.ms-excel'];
+
 // Comment input constraints
 export const MAX_COMMENT_LENGTH = 2000;
 
