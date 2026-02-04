@@ -6,7 +6,11 @@ import { getConfig } from '@/lib/config';
 import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi, getCookieContext } from '@/utils/fetch-api';
 
-import { APPLICATION_DETAIL_CACHE_TAG, COMMENT_CACHE_TAG } from './config';
+import {
+  APPLICATION_DETAIL_CACHE_TAG,
+  COMMENT_CACHE_TAG,
+  DOCUMENT_REVIEW_CACHE_TAG,
+} from './config';
 import type {
   Comment,
   CommentApiItem,
@@ -102,4 +106,58 @@ export async function uploadCommentFile(formData: FormData): Promise<string> {
   }
 
   return response.data.id;
+}
+
+/**
+ * Approve a test result document
+ * @param testResultId - The test result ID to approve
+ * @param note - Optional approval note
+ */
+export async function approveTestResult(testResultId: string, note?: string) {
+  const ctx = await getCookieContext();
+  const url = apiCentralLab(`/test-result/${testResultId}/accept`, 'v1');
+
+  const response = await fetchApi(url, {
+    method: 'PATCH',
+    body: { note },
+    accessToken: ctx?.accessToken,
+    logLabel: 'ApproveTestResult',
+  });
+
+  if (!response) {
+    throw new Error('Failed to approve test result');
+  }
+
+  // Revalidate caches
+  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${testResultId}`, { expire: 0 });
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${testResultId}`, { expire: 0 });
+
+  return response;
+}
+
+/**
+ * Reject a test result document
+ * @param testResultId - The test result ID to reject
+ * @param reason - Required rejection reason
+ */
+export async function rejectTestResult(testResultId: string, reason: string) {
+  const ctx = await getCookieContext();
+  const url = apiCentralLab(`/test-result/${testResultId}/reject`, 'v1');
+
+  const response = await fetchApi(url, {
+    method: 'PATCH',
+    body: { reason },
+    accessToken: ctx?.accessToken,
+    logLabel: 'RejectTestResult',
+  });
+
+  if (!response) {
+    throw new Error('Failed to reject test result');
+  }
+
+  // Revalidate caches
+  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${testResultId}`, { expire: 0 });
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${testResultId}`, { expire: 0 });
+
+  return response;
 }

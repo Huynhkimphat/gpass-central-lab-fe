@@ -1,5 +1,26 @@
 import { PaginationData } from '@/types/common';
 
+// Document Review types
+export type DocumentStatus = 'pending' | 'verified' | 'rejected';
+export type DocumentFileType = 'pdf' | 'image' | 'csv' | 'unknown';
+
+export interface ReviewDocument {
+  id: string;
+  fileName: string;
+  fileUrl: string;
+  fileType: DocumentFileType;
+  status: DocumentStatus;
+  uploadedBy?: string;
+  uploadedAt?: string;
+  fileSize?: number;
+}
+
+export interface ReviewActionPayload {
+  testResultId: string;
+  note?: string;
+  reason?: string;
+}
+
 // API Response types (after camelCase transformation)
 export interface CommentFile {
   fileId: string;
