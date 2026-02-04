@@ -16,7 +16,12 @@ async function ApplicationDetailLoader({ id }: { id: string }) {
 
   // Render document review view for REVIEW_DOC type
   if (application.data.type === ApplicationType.REVIEW_DOC) {
-    return <ApplicationDocumentView application={application.data} />;
+    return (
+      <ApplicationDocumentView
+        application={application.data}
+        // commentSection={<CommentSection applicationId={id} />}
+      />
+    );
   }
 
   return (

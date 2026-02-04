@@ -2,12 +2,14 @@
 
 import { useState, useTransition } from 'react';
 
-import { CheckCircle, XCircle } from 'lucide-react';
+import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 
+import { ApplicationStatus } from '../../../../_lib/type';
 import { approveTestResult, rejectTestResult } from '../../../_lib/actions';
 import type { ReviewDocument } from '../../../_lib/type';
 
@@ -16,9 +18,25 @@ interface ReviewActionsProps {
   applicationId: string;
 }
 
+// Statuses that indicate the document has been reviewed
+const REVIEWED_STATUSES: ApplicationStatus[] = [
+  ApplicationStatus.COMPLETED,
+  ApplicationStatus.CANCELED,
+];
+
+// Statuses that allow review actions
+const REVIEWABLE_STATUSES: ApplicationStatus[] = [
+  ApplicationStatus.NEW,
+  ApplicationStatus.WAITING,
+  ApplicationStatus.PROCESSING,
+];
+
 export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
   const [comments, setComments] = useState('');
   const [isPending, startTransition] = useTransition();
+
+  const isReviewed = document?.status && REVIEWED_STATUSES.includes(document.status);
+  const isReviewable = document?.status && REVIEWABLE_STATUSES.includes(document.status);
 
   const handleApprove = () => {
     startTransition(async () => {
@@ -49,12 +67,53 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
     });
   };
 
-  const isDisabled = !document || isPending;
+  // Show reviewed status when document has been approved or rejected
+  if (isReviewed && document) {
+    const isApproved = document.status === ApplicationStatus.COMPLETED;
+
+    return (
+      <div className='space-y-4'>
+        <h3 className='font-semibold'>Review Status</h3>
+
+        <div className='flex flex-col items-center gap-3 rounded-lg border bg-muted/50 p-6'>
+          {isApproved ? (
+            <>
+              <CheckCircle className='size-12 text-green-600' />
+              <Badge className='bg-green-600 hover:bg-green-700 px-4 py-1 text-white'>
+                Approved
+              </Badge>
+            </>
+          ) : (
+            <>
+              <XCircle className='size-12 text-destructive' />
+              <Badge variant='destructive' className='px-4 py-1'>
+                Rejected
+              </Badge>
+            </>
+          )}
+        </div>
+
+        <p className='text-center text-xs text-muted-foreground'>
+          This document has already been reviewed
+        </p>
+      </div>
+    );
+  }
+
+  const isDisabled = !document || isPending || !isReviewable;
   const canReject = !isDisabled && comments.trim().length > 0;
 
   return (
     <div className='space-y-4'>
-      <h3 className='font-semibold'>Review Verdict</h3>
+      <div className='flex items-center justify-between'>
+        <h3 className='font-semibold'>Review Verdict</h3>
+        {document?.status && (
+          <Badge variant='outline' className='gap-1'>
+            <Clock className='size-3' />
+            {document.status}
+          </Badge>
+        )}
+      </div>
 
       <Textarea
         placeholder='Add notes or reason for rejection...'

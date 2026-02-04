@@ -5,13 +5,14 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data:;
+    img-src 'self' blob: data: https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com;
     font-src 'self';
     object-src 'none';
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    frame-src 'self' https://www.google.com/;
+    frame-src 'self' https://www.google.com/ https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com;
+    connect-src 'self' https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com blob:;
     upgrade-insecure-requests;
 `;
 

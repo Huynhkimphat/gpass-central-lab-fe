@@ -15,7 +15,7 @@ interface ReviewPanelProps {
   children?: React.ReactNode;
 }
 
-export function ReviewPanel({ applicationId, document }: ReviewPanelProps) {
+export function ReviewPanel({ applicationId, document, children }: ReviewPanelProps) {
   return (
     <ScrollArea className='overflow-y-auto'>
       <div className='flex h-full flex-col p-3 md:p-6'>
@@ -31,7 +31,7 @@ export function ReviewPanel({ applicationId, document }: ReviewPanelProps) {
         {/* <Separator className='my-6' /> */}
 
         {/* Comments Section */}
-        {/* <div className='min-h-0 flex-1'>{children}</div> */}
+        <div className='min-h-0 flex-1'>{children}</div>
       </div>
     </ScrollArea>
   );
