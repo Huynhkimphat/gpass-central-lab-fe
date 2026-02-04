@@ -11,8 +11,8 @@ export const Step1ServiceSelection = () => {
       title='Service Selection'
       description='Please select your service and central lab branch'
     >
-      <ServiceSection />
       <CentralLabSection />
+      <ServiceSection />
     </StepContainer>
   );
 };

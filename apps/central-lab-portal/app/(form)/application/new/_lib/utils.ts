@@ -30,8 +30,14 @@ export const labServiceOptions: ServiceInfo[] = [
     price: 5885,
     selectionType: 'multi',
     subPlans: [
-      { id: 'basic-yellow-2', name: 'Basic yellow 2', price: 3785, unit: 'kg' },
-      { id: 'cadmium', name: 'Cadmium', price: 2100, unit: 'kg' },
+      {
+        id: 'basic-yellow-2',
+        name: 'Basic yellow 2',
+        price: 3785,
+        unit: 'kg',
+        sampleQuantity: 5,
+      },
+      { id: 'cadmium', name: 'Cadmium', price: 2100, unit: 'kg', sampleQuantity: 5 },
     ],
   },
   {
@@ -42,11 +48,11 @@ export const labServiceOptions: ServiceInfo[] = [
     price: 500,
     selectionType: 'single',
     subPlans: [
-      { id: 'water', name: 'Water', price: 500, unit: 'ml' },
-      { id: 'soil', name: 'Soil', price: 500, unit: 'kg' },
-      { id: 'leaves', name: 'Leaves', price: 500, unit: 'g' },
-      { id: 'flowers', name: 'Flowers', price: 500, unit: 'g' },
-      { id: 'fertilizer', name: 'Fertilizer', price: 500, unit: 'g' },
+      { id: 'water', name: 'Water', price: 500, unit: 'ml', sampleQuantity: 10 },
+      { id: 'soil', name: 'Soil', price: 500, unit: 'kg', sampleQuantity: 15 },
+      { id: 'leaves', name: 'Leaves', price: 500, unit: 'g', sampleQuantity: 25 },
+      { id: 'flowers', name: 'Flowers', price: 500, unit: 'g', sampleQuantity: 35 },
+      { id: 'fertilizer', name: 'Fertilizer', price: 500, unit: 'g', sampleQuantity: 45 },
     ],
   },
   {

@@ -43,6 +43,7 @@ export type SubPlan = {
   name: string;
   price: number;
   unit: string;
+  sampleQuantity: number;
 };
 
 export type ServiceInfo = {

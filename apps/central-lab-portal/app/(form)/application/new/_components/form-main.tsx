@@ -70,7 +70,7 @@ export default function FormMain() {
         onPrevious={prevStep}
         onNext={handleNext}
         isSubmitting={isSubmitting}
-        className='bg-white rounded-lg shadow-sm p-5 md:p-6'
+        className='bg-background rounded-lg shadow-sm p-5 md:p-6'
       >
         <CentralLabForm.Content>
           {currentStep === 1 && <Step1ServiceSelection />}

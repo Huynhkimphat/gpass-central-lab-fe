@@ -5,7 +5,7 @@ import FormMain from './_components/form-main';
 
 export default function NewApplicationPage() {
   return (
-    <main className='min-h-screen bg-gray-50'>
+    <main className='min-h-screen bg-background'>
       <FormNavigation />
       <div className='py-4 px-4 md:py-8 md:px-6 mx-auto max-w-7xl'>
         <div className='grid grid-cols-1 gap-8'>

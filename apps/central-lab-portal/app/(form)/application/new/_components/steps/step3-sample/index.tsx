@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Loader2, Plus } from 'lucide-react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
+import { SectionTitle } from '@/app/(form)/application/new/_components/section-title';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { SampleListItem } from '@/components/central-lab-application-form/sample-list-item';
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
@@ -76,111 +77,91 @@ export const Step3Sample = () => {
     >
       <div className='space-y-7'>
         {/* Objective */}
-        <CheckboxGroupController
-          name='step3Sample.objectives'
-          control={control}
-          label='Objective'
-          required
-          className='md:grid md:grid-cols-2 md:gap-x-4'
-        >
-          {({ value, onChange }) =>
-            objectivesOptions.map((option) => (
-              <FieldLabel
-                key={option.value}
-                className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-              >
-                <Checkbox
-                  value={option.value}
-                  checked={value?.includes(option.value)}
-                  onCheckedChange={(checked) =>
-                    onChange(option.value, checked as boolean)
-                  }
-                />
-                {option.label}
-              </FieldLabel>
-            ))
-          }
-        </CheckboxGroupController>
+        <SectionTitle title='Objective' className='mb-6' />
+        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
+          <div className='bg-white rounded-lg p-4'>
+            <CheckboxGroupController
+              name='step3Sample.objectives'
+              control={control}
+              required
+              className='md:grid md:grid-cols-2 md:gap-x-4 mb-6'
+            >
+              {({ value, onChange }) =>
+                objectivesOptions.map((option) => (
+                  <FieldLabel
+                    key={option.value}
+                    className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+                  >
+                    <Checkbox
+                      value={option.value}
+                      checked={value?.includes(option.value)}
+                      onCheckedChange={(checked) =>
+                        onChange(option.value, checked as boolean)
+                      }
+                    />
+                    {option.label}
+                  </FieldLabel>
+                ))
+              }
+            </CheckboxGroupController>
 
-        {objectives?.includes('other') && (
-          <TextareaController
-            name='step3Sample.objectivesOther'
-            control={control}
-            label='Please specify'
-            placeholder='Enter other objective (max 500 characters)'
-            maxLength={500}
-          />
-        )}
+            {objectives?.includes('other') && (
+              <TextareaController
+                name='step3Sample.objectivesOther'
+                control={control}
+                label='Please specify'
+                placeholder='Enter other objective (max 500 characters)'
+                maxLength={500}
+              />
+            )}
+          </div>
+        </div>
 
         {/* More Information */}
-        <CheckboxGroupController
-          name='step3Sample.moreInformation'
-          control={control}
-          label='More Information'
-        >
-          {({ value, onChange }) =>
-            moreInformationOptions.map((option) => (
-              <FieldLabel
-                key={option.value}
-                className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-              >
-                <Checkbox
-                  value={option.value}
-                  checked={value?.includes(option.value)}
-                  onCheckedChange={(checked) =>
-                    onChange(option.value, checked as boolean)
-                  }
-                />
-                {option.label}
-              </FieldLabel>
-            ))
-          }
-        </CheckboxGroupController>
+        <SectionTitle title='More Information' className='mb-6' />
+        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
+          <div className='bg-white rounded-lg p-4'>
+            <CheckboxGroupController
+              name='step3Sample.moreInformation'
+              control={control}
+              className='mb-6'
+            >
+              {({ value, onChange }) =>
+                moreInformationOptions.map((option) => (
+                  <FieldLabel
+                    key={option.value}
+                    className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+                  >
+                    <Checkbox
+                      value={option.value}
+                      checked={value?.includes(option.value)}
+                      onCheckedChange={(checked) =>
+                        onChange(option.value, checked as boolean)
+                      }
+                    />
+                    {option.label}
+                  </FieldLabel>
+                ))
+              }
+            </CheckboxGroupController>
 
-        {moreInformation?.includes('show-standard-limitation') && (
-          <TextareaController
-            name='step3Sample.standardLimitation'
-            control={control}
-            label='Standard Limitation'
-            placeholder='Enter standard limitation (max 500 characters)'
-            maxLength={500}
-          />
-        )}
+            {moreInformation?.includes('show-standard-limitation') && (
+              <TextareaController
+                name='step3Sample.standardLimitation'
+                control={control}
+                label='Standard Limitation'
+                placeholder='Enter standard limitation (max 500 characters)'
+                maxLength={500}
+              />
+            )}
+          </div>
+        </div>
 
         {/* Fixed fields: Container After Tested, Temperature at Sample Received, Sample Delivery Means, Payment */}
         {/* These fields are now fixed to default values and displayed only in the summary step */}
 
         {/* Test Report Delivery Section (Moved from Step 3) */}
         <TestReportDeliverySection />
-
-        {/* Test Method (Moved from Step 3) */}
-        <RadioGroupController
-          name='step3Sample.testMethod'
-          control={control}
-          label='Test Method'
-          required
-          className='sm:flex-row sm:gap-4'
-        >
-          {testMethodOptions.map((option) => (
-            <FieldLabel
-              key={option.value}
-              className='cla-field-value flex items-center cursor-pointer font-normal'
-            >
-              <RadioGroupItem value={option.value} />
-              {option.label}
-            </FieldLabel>
-          ))}
-        </RadioGroupController>
-
-        {/* Remark (Moved from Step 3) */}
-        <TextareaController
-          name='step3Sample.remark'
-          control={control}
-          label='Note'
-          placeholder='Enter any remarks (max 1000 characters)'
-          maxLength={1000}
-          rows={6}
-        />
 
         {/* Sample List */}
         {/* Sample list: hidden for now since we keep the default value */}

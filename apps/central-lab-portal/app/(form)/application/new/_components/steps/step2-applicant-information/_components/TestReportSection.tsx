@@ -3,7 +3,8 @@ import { useFormContext } from 'react-hook-form';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { InputController } from '@/components/form-controllers';
 import { FormGrid } from '@/components/form-grid';
-import { CollapsibleSection } from '@/components/ui/collapsible-section';
+
+import { SectionTitle } from '../../../section-title';
 
 interface TestReportSectionProps {}
 
@@ -11,40 +12,41 @@ export const TestReportSection = ({}: TestReportSectionProps) => {
   const { control } = useFormContext<CentralLabApplicationData>();
 
   return (
-    <CollapsibleSection title='Applicant Information' defaultOpen>
-      <div className='space-y-4'>
-        <FormGrid columns={2}>
+    <>
+      <SectionTitle title='Farm Information' className='mb-6' />
+      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
+        <FormGrid columns={2} className='bg-white rounded-lg p-4'>
           <InputController
             name='step2ApplicantInformation.companyNameTh'
             control={control}
-            label='Company Name (Thai)'
+            label='Farm Name (Thai)'
             required
-            placeholder='Enter company name in Thai'
+            placeholder='Enter farm name in Thai'
           />
 
           <InputController
             name='step2ApplicantInformation.companyNameEn'
             control={control}
-            label='Company Name (English)'
-            placeholder='Enter company name in English'
+            label='Farm Name (English)'
+            placeholder='Enter farm name in English'
           />
 
           <InputController
             name='step2ApplicantInformation.companyAddressTh'
             control={control}
-            label='Company Address (Thai)'
+            label='Farm Address (Thai)'
             required
-            placeholder='Enter company address in Thai'
+            placeholder='Enter farm address in Thai'
           />
 
           <InputController
             name='step2ApplicantInformation.companyAddressEn'
             control={control}
-            label='Company Address (English)'
-            placeholder='Enter company address in English'
+            label='Farm Address (English)'
+            placeholder='Enter farm address in English'
           />
         </FormGrid>
       </div>
-    </CollapsibleSection>
+    </>
   );
 };
