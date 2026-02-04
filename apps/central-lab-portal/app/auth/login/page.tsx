@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 import { serverTranslation } from '@/lib/i18n';
 
-import FormLogin from './_components/form-login';
+import LoginWithEmail from './_components/login-email';
 
 export default async function LoginPage() {
   const { t } = await serverTranslation();
@@ -40,7 +40,7 @@ export default async function LoginPage() {
           </div>
           <div className='mb-8' />
 
-          <FormLogin />
+          <LoginWithEmail />
         </div>
       </div>
     </div>

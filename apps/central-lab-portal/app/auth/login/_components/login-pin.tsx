@@ -3,6 +3,7 @@
 import Form from 'next/form';
 import { useActionState, useState } from 'react';
 
+import { PinLoginState } from '@dt/auth';
 import { Info } from 'lucide-react';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -12,8 +13,7 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useTranslation } from '@/providers/locale-context';
 
-import { loginAction } from '../_lib/actions';
-import { LoginState } from '../_lib/type';
+import { loginPinAction } from '../_lib/actions';
 
 const DEMO_ACCOUNTS = [
   {
@@ -28,28 +28,28 @@ const DEMO_ACCOUNTS = [
   },
 ];
 
-export default function FormLogin() {
+export default function LoginWithPIN() {
   const { t } = useTranslation();
-  const [state, formAction, isPending] = useActionState<LoginState | null, FormData>(
-    loginAction,
+  const [state, formAction, isPending] = useActionState<PinLoginState | null, FormData>(
+    loginPinAction,
     null
   );
-  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  // const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const fieldErrors = state?.fieldErrors;
 
-  const fillCredentials = (email: string, password: string) => {
-    const emailInput = document.getElementById('email') as HTMLInputElement;
-    const passwordInput = document.getElementById('password') as HTMLInputElement;
-    if (emailInput) emailInput.value = email;
-    if (passwordInput) passwordInput.value = password;
-    setIsPopoverOpen(false);
-  };
+  // const fillCredentials = (email: string, password: string) => {
+  //   const emailInput = document.getElementById('email') as HTMLInputElement;
+  //   const passwordInput = document.getElementById('password') as HTMLInputElement;
+  //   if (emailInput) emailInput.value = email;
+  //   if (passwordInput) passwordInput.value = password;
+  //   setIsPopoverOpen(false);
+  // };
 
   return (
     <Form action={formAction} className='space-y-4'>
       {/* Demo Account Hint */}
-      <div className='flex items-center justify-center gap-2 text-sm text-muted-foreground'>
+      {/* <div className='flex items-center justify-center gap-2 text-sm text-muted-foreground'>
         <Info className='h-4 w-4' />
         <span>Demo environment:</span>
         <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
@@ -89,7 +89,7 @@ export default function FormLogin() {
             </div>
           </PopoverContent>
         </Popover>
-      </div>
+      </div> */}
 
       {state?.error && !fieldErrors && (
         <Alert variant='destructive'>
@@ -98,35 +98,33 @@ export default function FormLogin() {
       )}
 
       <div className='space-y-2'>
-        <Label htmlFor='email'>{t('login.email-label')}</Label>
+        <Label htmlFor='phone'>Phone</Label>
         <Input
-          id='email'
-          name='email'
-          type='email'
-          placeholder={t('login.username-placeholder')}
+          id='phone'
+          name='phone'
+          type='text'
+          placeholder={'Enter your phone number'}
           disabled={isPending}
           required
-          className={fieldErrors?.email ? 'border-red-500' : ''}
+          className={fieldErrors?.phone ? 'border-red-500' : ''}
         />
-        {fieldErrors?.email && (
-          <p className='text-sm text-red-500'>{fieldErrors.email[0]}</p>
+        {fieldErrors?.phone && (
+          <p className='text-sm text-red-500'>{fieldErrors.phone[0]}</p>
         )}
       </div>
 
       <div className='space-y-2'>
-        <Label htmlFor='password'>{t('login.password-label')}</Label>
+        <Label htmlFor='pin'>PIN</Label>
         <Input
-          id='password'
-          name='password'
-          type='password'
-          placeholder={t('login.password-placeholder')}
+          id='pin'
+          name='pin'
+          type='pin'
+          placeholder={'Enter your PIN'}
           disabled={isPending}
           required
-          className={fieldErrors?.password ? 'border-red-500' : ''}
+          className={fieldErrors?.pin ? 'border-red-500' : ''}
         />
-        {fieldErrors?.password && (
-          <p className='text-sm text-red-500'>{fieldErrors.password[0]}</p>
-        )}
+        {fieldErrors?.pin && <p className='text-sm text-red-500'>{fieldErrors.pin[0]}</p>}
       </div>
 
       <Button type='submit' size='lg' className='w-full h-12' disabled={isPending}>
