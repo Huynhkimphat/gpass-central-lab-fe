@@ -9,6 +9,9 @@ import {
 } from '@tabler/icons-react';
 import { User2 } from 'lucide-react';
 
+import { isSuperAdmin } from '@/lib/auth-utils';
+import { User } from '@/types/user';
+
 export interface NavigationItem {
   title: string;
   href: string;
@@ -141,3 +144,13 @@ export const userMenuItems = [
     href: '/logout',
   },
 ];
+
+export function shouldShowItem(item: NavigationItem, user?: User): boolean {
+  if (item.excludedRole === 'super_admin' && isSuperAdmin(user)) {
+    return false;
+  }
+  if (item.requiredRole === 'super_admin') {
+    return isSuperAdmin(user);
+  }
+  return true;
+}

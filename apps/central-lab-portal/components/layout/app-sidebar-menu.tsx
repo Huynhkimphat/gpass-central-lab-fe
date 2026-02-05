@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
+import { IconSearch } from '@tabler/icons-react';
 import { ChevronRight, MessageSquarePlus } from 'lucide-react';
 
+import { CommandPalette } from '@/components/layout/command-palette';
 import { NavigationSubmenu } from '@/components/layout/navigation-submenu';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -26,7 +28,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { isSuperAdmin } from '@/lib/auth-utils';
-import { NavigationItem, sidebarNavigationSections } from '@/lib/sidebar.config';
+import { NavigationItem, shouldShowItem, sidebarNavigationSections } from '@/lib/sidebar.config';
 import { cn } from '@/lib/utils';
 import { User } from '@/types/user';
 
@@ -38,27 +40,8 @@ export function AppSidebarMenu({ user }: { user?: User }) {
   const { state } = useSidebar();
   const [openItems, setOpenItems] = useState<Set<string>>(new Set());
   const [openPopovers, setOpenPopovers] = useState<Set<string>>(new Set());
+  const [commandOpen, setCommandOpen] = useState(false);
   const isCollapsed = state === 'collapsed';
-
-  const shouldShowItem = (item: NavigationItem): boolean => {
-    // Check if item is excluded for this user's role
-    if (item.excludedRole) {
-      if (item.excludedRole === 'super_admin' && isSuperAdmin(user)) {
-        return false; // Hide from super admin
-      }
-      // Add other exclusion checks if needed in the future
-    }
-
-    // Check if item requires a specific role
-    if (item.requiredRole) {
-      if (item.requiredRole === 'super_admin') {
-        return isSuperAdmin(user);
-      }
-      // Add other role checks if needed in the future
-    }
-
-    return true; // No restrictions, show by default
-  };
 
   const getPathname = (url: string) => {
     try {
@@ -117,6 +100,45 @@ export function AppSidebarMenu({ user }: { user?: User }) {
 
   return (
     <SidebarContent className='overflow-x-hidden overflow-y-auto'>
+      {/* Search trigger */}
+      <SidebarGroup className='py-2'>
+        <SidebarGroupContent>
+          {isCollapsed ? (
+            <div className='flex justify-center'>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      variant='ghost'
+                      size='icon'
+                      className='size-10 rounded-lg'
+                      onClick={() => setCommandOpen(true)}
+                    />
+                  }
+                >
+                  <IconSearch className='size-5' />
+                </TooltipTrigger>
+                <TooltipContent side='right'>Search (⌘K)</TooltipContent>
+              </Tooltip>
+            </div>
+          ) : (
+            <Button
+              variant='outline'
+              className='w-full justify-start gap-2 text-muted-foreground font-normal border-input/50 hover:bg-accent/50'
+              onClick={() => setCommandOpen(true)}
+            >
+              <IconSearch className='size-4' />
+              <span>Search...</span>
+              <kbd className='ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground'>
+                <span className='text-xs'>⌘</span>K
+              </kbd>
+            </Button>
+          )}
+        </SidebarGroupContent>
+      </SidebarGroup>
+
+      <CommandPalette user={user} open={commandOpen} onOpenChange={setCommandOpen} />
+
       {/* New application submit */}
       {!isSuperAdmin(user) && <NewApplicationItem isCollapsed={isCollapsed} />}
 
@@ -134,7 +156,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <div className='flex flex-col gap-1'>
-                {section.items.filter(shouldShowItem).map((item) => {
+                {section.items.filter((item) => shouldShowItem(item, user)).map((item) => {
                   const isActive = isItemActive(item);
                   const isOpen = openItems.has(item.href) || hasActiveChild(item);
                   const hasChildren = item.children && item.children.length > 0;
