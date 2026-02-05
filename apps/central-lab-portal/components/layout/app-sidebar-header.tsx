@@ -27,7 +27,7 @@ interface AppSidebarHeaderProps {
 
 export function AppSidebarHeader({ user, selectedBranch }: AppSidebarHeaderProps) {
   const searchParams = useSearchParams();
-  const showBranchSelector = !isSuperAdmin(user);
+  const showBranchSelector = isSuperAdmin(user);
 
   return (
     <SidebarHeader className='p-2 pt-3'>
