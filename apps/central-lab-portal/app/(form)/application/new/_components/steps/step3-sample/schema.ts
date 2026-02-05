@@ -4,7 +4,6 @@ import { REQUIRED_MESSAGE } from '@/app/(form)/application/new/_lib/utils';
 import {
   ContainerAfterTested,
   DeliveryMeans,
-  MoreInformation,
   PaymentMethod,
   ReportLanguage,
   SampleCondition,
@@ -22,8 +21,6 @@ export const step3SampleSchema = z
   .object({
     objectives: z.array(z.string()).min(1, REQUIRED_MESSAGE),
     objectivesOther: z.string().trim().optional(),
-    moreInformation: z.array(z.string()).min(1, REQUIRED_MESSAGE).optional(),
-    standardLimitation: z.string().trim().optional(),
     containerAfterTested: z.enum(enumToValues(ContainerAfterTested), {
       message: REQUIRED_MESSAGE,
     }),
@@ -51,9 +48,7 @@ export const step3SampleSchema = z
       .min(1, 'At least one sample is required'),
 
     // Fields moved from Step 3
-    testMethod: z.enum(enumToValues(TestMethod), {
-      message: REQUIRED_MESSAGE,
-    }),
+    testMethod: z.string().trim().optional(),
     remark: z
       .string()
       .trim()

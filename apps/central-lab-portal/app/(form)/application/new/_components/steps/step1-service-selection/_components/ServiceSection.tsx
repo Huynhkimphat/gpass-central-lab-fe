@@ -530,11 +530,11 @@ export const ServiceSection = () => {
     <div className='space-y-6'>
       <SectionTitle title='Service Selection' />
 
-      <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
+      <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
         {/* Left Column */}
         <div
           className={cn(
-            'lg:col-span-4 space-y-4 bg-background p-6 rounded-lg shadow',
+            'lg:col-span-4 space-y-4 bg-background p-6 rounded-xl shadow',
             'animate-in fade-in slide-in-from-left-4 duration-300'
           )}
         >

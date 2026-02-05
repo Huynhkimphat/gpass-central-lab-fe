@@ -20,7 +20,6 @@ import { SampleCondition } from '@/types/central-lab-form';
 
 import {
   containerAfterTestedOptions,
-  moreInformationOptions,
   objectivesOptions,
   paymentOptions,
   sampleDeliveryMeansOptions,
@@ -35,7 +34,6 @@ export const Step3Sample = () => {
 
   // Watch conditional fields
   const objectives = watch('step3Sample.objectives');
-  const moreInformation = watch('step3Sample.moreInformation');
   const sampleDeliveryMeans = watch('step3Sample.sampleDeliveryMeans');
 
   // useFieldArray for sample list
@@ -78,13 +76,13 @@ export const Step3Sample = () => {
       <div className='space-y-7'>
         {/* Objective */}
         <SectionTitle title='Objective' className='mb-6' />
-        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
-          <div className='bg-background rounded-lg p-4'>
+        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
+          <div className='bg-background rounded-xl p-4'>
             <CheckboxGroupController
               name='step3Sample.objectives'
               control={control}
               required
-              className='md:grid md:grid-cols-2 md:gap-x-4 mb-6'
+              className='md:grid md:grid-cols-2 md:gap-x-4 mb-6 pt-2'
             >
               {({ value, onChange }) =>
                 objectivesOptions.map((option) => (
@@ -111,46 +109,6 @@ export const Step3Sample = () => {
                 control={control}
                 label='Please specify'
                 placeholder='Enter other objective (max 500 characters)'
-                maxLength={500}
-              />
-            )}
-          </div>
-        </div>
-
-        {/* More Information */}
-        <SectionTitle title='More Information' className='mb-6' />
-        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
-          <div className='bg-background rounded-lg p-4'>
-            <CheckboxGroupController
-              name='step3Sample.moreInformation'
-              control={control}
-              className='mb-6'
-            >
-              {({ value, onChange }) =>
-                moreInformationOptions.map((option) => (
-                  <FieldLabel
-                    key={option.value}
-                    className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-                  >
-                    <Checkbox
-                      value={option.value}
-                      checked={value?.includes(option.value)}
-                      onCheckedChange={(checked) =>
-                        onChange(option.value, checked as boolean)
-                      }
-                    />
-                    {option.label}
-                  </FieldLabel>
-                ))
-              }
-            </CheckboxGroupController>
-
-            {moreInformation?.includes('show-standard-limitation') && (
-              <TextareaController
-                name='step3Sample.standardLimitation'
-                control={control}
-                label='Standard Limitation'
-                placeholder='Enter standard limitation (max 500 characters)'
                 maxLength={500}
               />
             )}

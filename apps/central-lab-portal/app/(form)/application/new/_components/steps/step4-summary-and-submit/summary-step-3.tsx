@@ -4,7 +4,6 @@ import {
   containerAfterTestedOptions,
   formatRequiredReportIn,
   getDisplayNameFromOptions,
-  moreInformationOptions,
   objectivesOptions,
   paymentOptions,
   sampleConditionOptions,
@@ -26,7 +25,7 @@ interface SummaryStep3Props {
 
 export const SummaryStep3 = ({ onHandleEdit, step3Sample }: SummaryStep3Props) => {
   return (
-    <div className='border rounded-lg p-8 w-full'>
+    <div className='border rounded-xl p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
         <h3 className='text-xl font-semibold text-primary'>Sample and Options</h3>
         {onHandleEdit && (
@@ -59,27 +58,6 @@ export const SummaryStep3 = ({ onHandleEdit, step3Sample }: SummaryStep3Props) =
                 />
               )}
             </SummarySection>
-
-            {/* More Information */}
-            {step3Sample.moreInformation && step3Sample.moreInformation.length > 0 && (
-              <SummarySection title='More Information'>
-                <SummaryField
-                  label='Selected Option'
-                  value={step3Sample.moreInformation}
-                  formatter={(value) =>
-                    getDisplayNameFromOptions(moreInformationOptions, value)
-                  }
-                />
-                {step3Sample.moreInformation?.includes('show-standard-limitation') && (
-                  <SummaryField
-                    label='Standard Limitation'
-                    value={step3Sample.standardLimitation}
-                    isOptional
-                    className='mt-2'
-                  />
-                )}
-              </SummarySection>
-            )}
 
             {/* Container After Tested */}
             <SummarySection title='Container After Tested'>
@@ -189,7 +167,7 @@ export const SummaryStep3 = ({ onHandleEdit, step3Sample }: SummaryStep3Props) =
               {step3Sample.sampleList?.map((sample, index) => (
                 <div
                   key={`${sample.sampleName}-${sample.customerCode}-${index}`}
-                  className='border border-border rounded-lg p-3 bg-background not-first:mt-4'
+                  className='border border-border rounded-xl p-3 bg-background not-first:mt-4'
                 >
                   <h5 className='font-medium text-gray-800 mb-2'>Sample {index + 1}</h5>
                   <div className='grid grid-cols-1 md:grid-cols-2 gap-2 text-sm'>

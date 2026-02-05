@@ -79,7 +79,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
             type='button'
             onClick={onPrevious}
             className={cn(
-              'flex items-center justify-center gap-2 px-3 py-2 w-[50%] text-muted-foreground bg-background border-2 rounded-lg hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
+              'flex items-center justify-center gap-2 px-3 py-2 w-[30%] text-muted-foreground bg-background border-2 rounded-lg hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
               isFirstStep && 'invisible'
             )}
           >
@@ -90,7 +90,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
           {!isLastStep ? (
             <button
               type='submit'
-              className='flex items-center justify-center gap-2 px-3 py-2 w-[50%] border-2 border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
+              className='flex items-center justify-center gap-2 px-3 py-2 w-[30%] border-2 border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
             >
               Next
               <ArrowRight className='size-5' />
@@ -99,7 +99,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
             <button
               type='submit'
               disabled={isSubmitting}
-              className='p-3 bg-primary border border-primary justify-center text-primary-foreground w-[50%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm'
+              className='p-3 bg-primary border border-primary justify-center text-primary-foreground w-[30%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm'
             >
               {isSubmitting ? 'Submitting...' : 'Submit'}
             </button>
@@ -135,7 +135,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
             : 'translate-y-full opacity-0 invisible pointer-events-none'
         )}
       >
-        <div className='mx-auto max-w-4xl px-4 md:px-6'>{renderButtons(true)}</div>
+        <div className='mx-auto px-4 md:px-6'>{renderButtons(true)}</div>
       </div>
     </>
   );
