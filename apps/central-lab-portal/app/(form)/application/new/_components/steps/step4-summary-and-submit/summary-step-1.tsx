@@ -22,7 +22,7 @@ export const SummaryStep1 = ({
   step1ServiceSelection,
 }: SummaryStep1Props) => {
   return (
-    <div className='border rounded-lg p-8 w-full'>
+    <div className='border rounded-xl p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
         <h3 className='text-xl font-semibold text-primary'>Service Selection</h3>
         {onHandleEdit && (

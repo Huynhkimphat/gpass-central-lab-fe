@@ -6,7 +6,6 @@ import {
   ContainerAfterTested,
   DeliveryMeans,
   LabService,
-  MoreInformation,
   Objective,
   PaymentMethod,
   ReportLanguage,
@@ -57,8 +56,6 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step3Sample: {
     objectives: [Objective.GENERAL_INFORMATION, Objective.OTHER],
     objectivesOther: '',
-    moreInformation: [MoreInformation.SHOW_STANDARD_LIMITATION],
-    standardLimitation: '',
     containerAfterTested: ContainerAfterTested.NO_RETURN,
     temperatureAtSampleReceived: SampleTemperature.ROOM,
     sampleDeliveryMeans: DeliveryMeans.CLT_STAFF_PICKUP,
@@ -75,7 +72,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
       },
     ],
     // Fields moved from Step 3
-    testMethod: TestMethod.LAB,
+    testMethod: '',
     remark: '',
     payment: PaymentMethod.TRANSFER,
     requiredReportIn: [ReportLanguage.TH],

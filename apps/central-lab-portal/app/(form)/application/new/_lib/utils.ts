@@ -82,7 +82,6 @@ export const requiredReportInOptions = [
 
 export const trInformOptions = [
   { value: TRInformChannel.EMAIL, label: 'Email' },
-  { value: TRInformChannel.FAX, label: 'Fax' },
   { value: TRInformChannel.LINE, label: 'LINE' },
 ];
 
@@ -94,12 +93,7 @@ export const testReportTransferOptions = [
 ];
 
 export const objectivesOptions = [
-  { value: Objective.THAI_FDA_SUBMIT, label: 'Thai FDA Submit' },
   { value: Objective.GENERAL_INFORMATION, label: 'General Information' },
-  { value: Objective.RESEARCH, label: 'Research' },
-  { value: Objective.HEALTH_CERTIFICATE, label: 'Health Certificate' },
-  { value: Objective.DOMESTIC_CONSUME, label: 'Domestic Consume' },
-  { value: Objective.EXPORT_TO_COUNTRY, label: 'Export to Country' },
   { value: Objective.OTHER, label: 'Other' },
 ];
 

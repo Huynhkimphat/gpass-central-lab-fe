@@ -14,8 +14,8 @@ export const TestReportSection = ({}: TestReportSectionProps) => {
   return (
     <>
       <SectionTitle title='Farm Information' className='mb-6' />
-      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
-        <FormGrid columns={2} className='bg-background rounded-lg p-4'>
+      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
+        <FormGrid columns={2} className='bg-background rounded-xl p-4'>
           <InputController
             name='step2ApplicantInformation.companyNameTh'
             control={control}

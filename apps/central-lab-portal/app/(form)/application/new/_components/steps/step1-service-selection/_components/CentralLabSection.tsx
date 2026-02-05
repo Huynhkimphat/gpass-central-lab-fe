@@ -14,12 +14,12 @@ export const CentralLabSection = () => {
   return (
     <>
       <SectionTitle title='Central Lab Branch' className='mb-6' />
-      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
+      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
         <RadioGroupController
           name='step1ServiceSelection.centralLabBranch'
           control={control}
           required
-          className='md:grid md:grid-cols-2 md:gap-x-4 bg-background rounded-lg p-4'
+          className='md:grid md:grid-cols-2 md:gap-x-4 bg-background rounded-xl p-4'
         >
           {centralLabBranchOptions.map((option) => (
             <FieldLabel

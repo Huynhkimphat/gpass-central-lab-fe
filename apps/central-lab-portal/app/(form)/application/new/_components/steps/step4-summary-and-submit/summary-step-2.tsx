@@ -14,7 +14,7 @@ export const SummaryStep2 = ({
   step2ApplicantInformation,
 }: SummaryStep2Props) => {
   return (
-    <div className='border rounded-lg p-8 w-full'>
+    <div className='border rounded-xl p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
         <h3 className='text-xl font-semibold text-primary'>Applicant Information</h3>
         {onHandleEdit && (
