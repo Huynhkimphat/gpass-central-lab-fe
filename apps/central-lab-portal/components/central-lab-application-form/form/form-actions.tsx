@@ -79,7 +79,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
             type='button'
             onClick={onPrevious}
             className={cn(
-              'flex items-center justify-center gap-2 p-3 w-[50%] text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
+              'flex items-center justify-center gap-2 px-3 py-2 w-[50%] text-muted-foreground bg-background border-2 rounded-lg hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
               isFirstStep && 'invisible'
             )}
           >
@@ -90,7 +90,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
           {!isLastStep ? (
             <button
               type='submit'
-              className='flex items-center justify-center gap-2 p-3 w-[50%] border border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
+              className='flex items-center justify-center gap-2 px-3 py-2 w-[50%] border-2 border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
             >
               Next
               <ArrowRight className='size-5' />
@@ -128,7 +128,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
       <div
         className={cn(
           'fixed bottom-0 left-0 right-0 z-50 p-4 pb-6 md:pb-4 ',
-          'bg-white border-none shadow-[0_0_6px_10px_rgba(255,255,255,0.8)]',
+          'bg-background border-none shadow-[0_0_6px_10px_rgba(255,255,255,0.8)] dark:shadow-[0_0_6px_10px_rgba(0,0,0,0.2)]',
           'transition-all duration-300 ease-in-out',
           isSticky
             ? 'translate-y-0 opacity-100 visible'

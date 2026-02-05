@@ -30,7 +30,7 @@ export const TestReportDeliverySection = () => {
     <>
       <SectionTitle title='Test Report Delivery' className='mb-6' />
       <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
-        <div className='bg-white rounded-lg p-4'>
+        <div className='bg-background rounded-lg p-4'>
           <FormGrid columns={2}>
             <CheckboxGroupController
               name='step3Sample.requiredReportIn'

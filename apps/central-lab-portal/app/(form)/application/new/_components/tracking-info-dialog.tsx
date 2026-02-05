@@ -31,13 +31,13 @@ export const TrackingInfoDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          'p-0 border-none rounded-3xl bg-white shadow-xl',
+          'p-0 border-none rounded-3xl bg-background shadow-xl',
           'max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl'
         )}
       >
         {/* Header */}
-        <div className='relative flex items-center justify-center p-4 border-b border-gray-100'>
-          <DialogTitle className='text-lg font-bold text-gray-800'>
+        <div className='relative flex items-center justify-center p-4 border-b border-border'>
+          <DialogTitle className='text-lg font-bold text-foreground'>
             Labeling Instructions
           </DialogTitle>
         </div>
@@ -56,12 +56,12 @@ export const TrackingInfoDialog = ({
 
           {/* Text Content */}
           <div className='space-y-2 sm:space-y-3'>
-            <h2 className='text-2xl sm:text-3xl font-extrabold text-gray-800 tracking-tight'>
+            <h2 className='text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight'>
               Label Your Sample
             </h2>
-            <p className='text-sm sm:text-base text-gray-600 leading-relaxed px-2 sm:px-4'>
+            <p className='text-sm sm:text-base text-muted-foreground leading-relaxed px-2 sm:px-4'>
               Please write the Application ID clearly on your sample package before
-              shipping to <span className='font-bold text-gray-700'>Central Lab</span>.
+              shipping to <span className='font-bold text-foreground'>Central Lab</span>.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export const TrackingInfoDialog = ({
             role='button'
             tabIndex={0}
           >
-            <span className='text-xs font-semibold text-gray-600 uppercase tracking-widest'>
+            <span className='text-xs font-semibold text-muted-foreground uppercase tracking-widest'>
               APPLICATION ID
             </span>
             <div className='flex items-center justify-center gap-2 w-full'>

@@ -17,19 +17,7 @@ import {
 
 import { Step3SampleData } from '../step3-sample/schema';
 import { SummaryField } from './summary-field';
-
-interface SummarySectionProps {
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-}
-
-const SummarySection = ({ title, children, className = '' }: SummarySectionProps) => (
-  <div className={className}>
-    <h4 className='text-lg font-medium text-gray-900 mb-2'>{title}</h4>
-    <div>{children}</div>
-  </div>
-);
+import { SummarySection } from './summary-section';
 
 interface SummaryStep3Props {
   onHandleEdit?: (step: number) => void;
@@ -38,7 +26,7 @@ interface SummaryStep3Props {
 
 export const SummaryStep3 = ({ onHandleEdit, step3Sample }: SummaryStep3Props) => {
   return (
-    <div className='border border-gray-200 rounded-lg p-8 w-full'>
+    <div className='border rounded-lg p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
         <h3 className='text-xl font-semibold text-primary'>Sample and Options</h3>
         {onHandleEdit && (
@@ -201,7 +189,7 @@ export const SummaryStep3 = ({ onHandleEdit, step3Sample }: SummaryStep3Props) =
               {step3Sample.sampleList?.map((sample, index) => (
                 <div
                   key={`${sample.sampleName}-${sample.customerCode}-${index}`}
-                  className='border border-gray-100 rounded-lg p-3 bg-gray-50 not-first:mt-4'
+                  className='border border-border rounded-lg p-3 bg-background not-first:mt-4'
                 >
                   <h5 className='font-medium text-gray-800 mb-2'>Sample {index + 1}</h5>
                   <div className='grid grid-cols-1 md:grid-cols-2 gap-2 text-sm'>

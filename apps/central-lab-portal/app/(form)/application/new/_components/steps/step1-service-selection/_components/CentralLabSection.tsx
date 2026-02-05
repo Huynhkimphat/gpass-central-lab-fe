@@ -19,7 +19,7 @@ export const CentralLabSection = () => {
           name='step1ServiceSelection.centralLabBranch'
           control={control}
           required
-          className='md:grid md:grid-cols-2 md:gap-x-4 bg-white rounded-lg p-4'
+          className='md:grid md:grid-cols-2 md:gap-x-4 bg-background rounded-lg p-4'
         >
           {centralLabBranchOptions.map((option) => (
             <FieldLabel

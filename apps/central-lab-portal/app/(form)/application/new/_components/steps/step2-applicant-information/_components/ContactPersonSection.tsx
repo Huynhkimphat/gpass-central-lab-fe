@@ -17,7 +17,7 @@ export const ContactPersonSection = () => {
     <>
       <SectionTitle title='Contact Person' className='mb-6' />
       <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
-        <FormGrid columns={2} className='bg-white rounded-lg p-4'>
+        <FormGrid columns={2} className='bg-background rounded-lg p-4'>
           <InputController
             name='step2ApplicantInformation.contactPersonName'
             control={control}
