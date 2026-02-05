@@ -82,10 +82,8 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
         <div className='flex flex-col items-center gap-3 rounded-lg border bg-muted/50 p-6'>
           {isApproved ? (
             <>
-              <CheckCircle className='size-12 text-green-600' />
-              <Badge className='bg-green-600 hover:bg-green-700 px-4 py-1 text-white'>
-                Approved
-              </Badge>
+              <CheckCircle className='size-12 bg-accent' />
+              <Badge className='bg-primary px-4 py-1 text-white'>Approved</Badge>
             </>
           ) : (
             <>
@@ -128,11 +126,7 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
       />
 
       <div className='grid grid-cols-2 gap-2'>
-        <Button
-          className='bg-green-600 hover:bg-green-700'
-          onClick={handleApprove}
-          disabled={isDisabled}
-        >
+        <Button className='bg-primary' onClick={handleApprove} disabled={isDisabled}>
           <CheckCircle className='mr-2 size-4' />
           {isPending ? 'Approving...' : 'Approve'}
         </Button>

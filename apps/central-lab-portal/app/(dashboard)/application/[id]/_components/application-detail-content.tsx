@@ -7,6 +7,7 @@ import {
   ApplicationStatus,
 } from '@/app/(dashboard)/application/_lib/type';
 import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
+import { HeaderActions } from '@/components/layout/header-actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -38,23 +39,28 @@ export function ApplicationDetailContent({
   const [viewMode, setViewMode] = useState<'wizard' | 'print'>('print');
 
   return (
-    <div className='w-full'>
-      {/* Action Buttons */}
-      <div className='flex pb-3'>
-        <div className='ml-auto flex space-x-1 gap-2'>
-          <div>
-            <Button variant='ghost' className='text-red-500 bg-red-50/50 flex-1'>
-              {application.status === ApplicationStatus.CANCELED && 'Failed Test'}
+    <div className='flex w-full flex-1 flex-col min-h-0'>
+      <HeaderActions>
+        <div className='flex items-center gap-2'>
+          {application.status === ApplicationStatus.CANCELED && (
+            <Button variant='ghost' className='text-red-500 bg-red-50/50'>
+              Failed Test
             </Button>
-          </div>
+          )}
+          {/*
+          FIXME:
+          The DownloadPdfButton does not smoth action when downloading.
+          Replica Down load pdf with simply view pdf file and let browser support download?
+          or Propose new one
+          */}
           <DownloadPdfButton />
           <SubmitResultDialog application={application} />
           <RequestRetestDialog applicationId={application.id} />
         </div>
-      </div>
+      </HeaderActions>
       <ResizablePanelGroup
         direction={isMobile ? 'vertical' : 'horizontal'}
-        className='h-full w-full'
+        className='min-h-0 w-full flex-1 pt-2'
       >
         {/* Left Column */}
         <ResizablePanel defaultSize={70} minSize={50}>

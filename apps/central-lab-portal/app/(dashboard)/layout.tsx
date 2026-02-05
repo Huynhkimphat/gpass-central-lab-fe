@@ -28,6 +28,7 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
             <PathBreadcrumbs />
           </div>
           <div className='flex items-center gap-3'>
+            <div id='header-actions' />
             <Notifications />
           </div>
         </header>

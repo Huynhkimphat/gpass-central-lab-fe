@@ -8,6 +8,7 @@ import {
   IconFileSpark,
   IconPackages,
   IconProgress,
+  IconTimelineEventText,
   IconTir,
   IconWallet,
 } from '@tabler/icons-react';
@@ -205,10 +206,15 @@ export function ApplicationTimeline({ application }: { application: ApplicationD
   return (
     <Card size='sm'>
       <CardHeader>
-        <CardTitle className='text-xl'>Application Timeline</CardTitle>
-        <CardDescription className='text-lg font-medium text-foreground'>
-          # {application?.number}
-        </CardDescription>
+        <CardTitle className='text-lg inline-flex gap-1 items-center'>
+          <IconTimelineEventText className='size-5 text-muted-foreground' />
+          <div className='flex flex-1 items-center'>
+            <h3>Application Timeline</h3>
+            <span className='ml-auto text-sm font-medium text-muted-foreground'>
+              {application?.number}
+            </span>
+          </div>
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <div className='relative'>

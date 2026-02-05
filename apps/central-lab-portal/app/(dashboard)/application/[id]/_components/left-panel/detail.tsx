@@ -1,3 +1,5 @@
+import { IconHash } from '@tabler/icons-react';
+
 import { AssigneeSelector } from '@/app/(dashboard)/application/[id]/_components/left-panel/assignee';
 import { StatusConfig } from '@/app/(dashboard)/application/_lib/config';
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
@@ -41,7 +43,10 @@ export default function ApplicationDetailView({
   return (
     <Card size='sm'>
       <CardHeader>
-        <CardTitle className='text-xl'>Application Details</CardTitle>
+        <CardTitle className='text-lg inline-flex gap-1 items-center'>
+          <IconHash className='size-4 text-muted-foreground' />
+          Application Details
+        </CardTitle>
       </CardHeader>
       <CardContent className='space-y-4'>
         <DetailList

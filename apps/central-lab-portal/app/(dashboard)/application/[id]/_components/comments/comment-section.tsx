@@ -27,7 +27,7 @@ export function CommentSection({ applicationId }: CommentSectionProps) {
       <CardHeader className='border-b py-0!'>
         <CardTitle className='flex items-center gap-2'>
           <MessageSquare className='size-5' />
-          <span className='text-xl'>Comments</span>
+          <h3>Comments</h3>
         </CardTitle>
       </CardHeader>
       <CardContent className='min-h-0 flex-1'>
