@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react';
 
 import { createPortal } from 'react-dom';
 
@@ -36,6 +36,15 @@ export function HeaderActions({ children }: { children: React.ReactNode }) {
     getScrollSnapshot,
     () => false
   );
+
+  useLayoutEffect(() => {
+    if (!headerEl) return;
+    if (isScrolled) {
+      headerEl.setAttribute('data-active', '');
+    } else {
+      headerEl.removeAttribute('data-active');
+    }
+  }, [headerEl, isScrolled]);
 
   return (
     <>

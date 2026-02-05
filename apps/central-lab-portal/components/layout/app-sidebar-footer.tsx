@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { UserAvatar } from '@/components/layout/user-avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,6 +46,8 @@ import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
 
+import { Notifications } from '../notifications';
+
 interface AppSidebarFooterProps {
   user?: User;
 }
@@ -70,49 +72,43 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
     });
   };
 
-  const getInitial = (name: string) => {
-    return name.charAt(0).toUpperCase();
-  };
-
-  const userName =
-    user?.name ||
-    (user?.data.firstName
-      ? `${user?.data.firstName} ${user?.data.lastName || ''}`
-      : 'User');
-  const userEmail = user?.data.email || 'user@example.com';
-  const userInitial = getInitial(userName);
+  const userName = user?.data?.displayName ?? 'vien pham';
+  const userEmail = user?.data?.email;
 
   return (
     <SidebarFooter className='border-t border-sidebar-border'>
       <SidebarMenu>
         <SidebarMenuItem className={cn(isCollapsed && 'flex justify-center')}>
           <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <SidebarMenuButton
-                  size='lg'
-                  className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+            <div className='inline-flex items-center'>
+              <DropdownMenuTrigger
+                render={
+                  <SidebarMenuButton
+                    size='lg'
+                    className='pr-1 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                  />
+                }
+              >
+                <UserAvatar
+                  src={user?.avatar}
+                  name={userName}
                 />
-              }
-            >
-              <Avatar className='size-8 rounded-lg'>
-                <AvatarImage src={user?.avatar} alt={userName} />
-                <AvatarFallback className='rounded-lg bg-sidebar-primary text-sidebar-primary-foreground text-sm font-semibold'>
-                  {userInitial}
-                </AvatarFallback>
-              </Avatar>
-              {!isCollapsed && (
-                <>
-                  <div className='grid flex-1 text-left text-sm leading-tight'>
-                    <span className='truncate font-semibold'>{userName}</span>
-                    <span className='truncate text-xs text-sidebar-foreground/60'>
-                      {userEmail}
-                    </span>
-                  </div>
-                  <ChevronsUpDown className='ml-auto size-4 text-sidebar-foreground/50' />
-                </>
-              )}
-            </DropdownMenuTrigger>
+                {!isCollapsed && (
+                  <>
+                    <div className='grid flex-1 text-left text-sm leading-tight'>
+                      <span className='truncate font-semibold'>{userName}</span>
+                      <span className='truncate text-xs text-sidebar-foreground/60'>
+                        {user?.data?.email}
+                      </span>
+                    </div>
+                    <ChevronsUpDown className='ml-auto size-4 text-sidebar-foreground/50' />
+                  </>
+                )}
+              </DropdownMenuTrigger>
+              <div className={isCollapsed ? 'hidden' : 'block'}>
+                <Notifications />
+              </div>
+            </div>
             <DropdownMenuContent
               className='w-[--radix-dropdown-menu-trigger-width] border min-w-64 rounded-lg'
               side={isCollapsed ? 'right' : 'top'}
@@ -123,12 +119,12 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               <DropdownMenuGroup>
                 <DropdownMenuLabel className='p-0 font-normal'>
                   <div className='flex items-center gap-3 px-2 py-2.5'>
-                    <Avatar className='size-10 rounded-lg ring-2 ring-primary/20'>
-                      <AvatarImage src={user?.avatar} alt={userName} />
-                      <AvatarFallback className='rounded-lg bg-primary text-primary-foreground text-base font-semibold'>
-                        {userInitial}
-                      </AvatarFallback>
-                    </Avatar>
+                    <UserAvatar
+                      src={user?.avatar}
+                      name={userName}
+                      size='lg'
+                      className='ring-2 ring-primary/20'
+                    />
                     <div className='grid flex-1 text-left leading-tight'>
                       <span className='truncate font-semibold text-sm'>{userName}</span>
                       <span className='truncate text-xs text-muted-foreground'>
