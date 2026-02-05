@@ -73,7 +73,7 @@ function detectFileType(mimeOrName?: string): DocumentFileType {
  */
 function getReviewDocuments(application: ApplicationData): ReviewDocument[] {
   const config = useConfig();
-  // Map documents from API response to ReviewDocument format
+
   if (application?.documents?.length > 0) {
     return application.documents.map((doc) => ({
       id: doc.fileId,
@@ -85,39 +85,6 @@ function getReviewDocuments(application: ApplicationData): ReviewDocument[] {
       uploadedAt: application.createdAt,
     }));
   }
-
-  // Add mock files for development when no documents exist
-  // if (process.env.NODE_ENV === 'development') {
-  //   return [
-  //     {
-  //       id: 'mock-pdf',
-  //       fileName: 'Draft_COA.pdf',
-  //       fileUrl: '/mock/sample.pdf',
-  //       fileType: 'pdf',
-  //       status: 'pending',
-  //       uploadedBy: 'Dr. Anniar Chaka',
-  //       uploadedAt: new Date().toISOString(),
-  //     },
-  //     {
-  //       id: 'mock-csv',
-  //       fileName: 'Lab_Raw_Data.csv',
-  //       fileUrl: '/mock/data.csv',
-  //       fileType: 'csv',
-  //       status: 'verified',
-  //       uploadedBy: 'Lab Technician',
-  //       uploadedAt: new Date().toISOString(),
-  //     },
-  //     {
-  //       id: 'mock-img',
-  //       fileName: 'Sample_Photo.jpg',
-  //       fileUrl: '/mock/photo.jpg',
-  //       fileType: 'image',
-  //       status: 'pending',
-  //       uploadedBy: 'Field Inspector',
-  //       uploadedAt: new Date().toISOString(),
-  //     },
-  //   ];
-  // }
 
   return [];
 }
