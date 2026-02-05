@@ -36,7 +36,7 @@ export default function ApplicationDetailView({
 }) {
   const { formatDate } = useFormatDate();
 
-  const { data: userData } = application?.userCreated;
+  const user = application?.userCreated?.data;
 
   return (
     <Card size='sm'>
@@ -54,7 +54,7 @@ export default function ApplicationDetailView({
             { label: 'Transaction ID', value: application?.paymentId },
             {
               label: 'Created By',
-              value: userData?.firstName,
+              value: user?.firstName,
             },
             {
               label: 'Created Date',

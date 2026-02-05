@@ -26,7 +26,7 @@ async function ApplicationDetailLoader({ id }: { id: string }) {
 
   return (
     <ApplicationDetailContent
-      application={application.data}
+      application={application?.data}
       commentSection={<CommentSection applicationId={id} />}
     />
   );

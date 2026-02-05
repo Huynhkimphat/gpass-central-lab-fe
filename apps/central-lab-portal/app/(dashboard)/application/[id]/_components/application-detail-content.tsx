@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 
-import { Send, TestTube } from 'lucide-react';
-
 import {
   ApplicationData,
   ApplicationStatus,
@@ -23,7 +21,9 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import ApplicationDetailView from './left-panel/detail';
 import { PrintViewContent } from './left-panel/print-view-content';
 import { WizardViewContent } from './left-panel/wizard-view/wizard-view-content';
+import { RequestRetestDialog } from './request-retest-dialog';
 import { ApplicationTimeline } from './right-panel/timeline';
+import { SubmitResultDialog } from './submit-result-dialog';
 
 interface ApplicationDetailContentProps {
   application: ApplicationData;
@@ -48,14 +48,8 @@ export function ApplicationDetailContent({
             </Button>
           </div>
           <DownloadPdfButton />
-          <Button className='flex-1'>
-            <Send className='size-5' />
-            Submit Result
-          </Button>
-          <Button className='flex-1' variant='destructive'>
-            <TestTube className='size-5' />
-            Request Re-test
-          </Button>
+          <SubmitResultDialog application={application} />
+          <RequestRetestDialog applicationId={application.id} />
         </div>
       </div>
       <ResizablePanelGroup

@@ -161,3 +161,30 @@ export async function rejectTestResult(testResultId: string, reason: string) {
 
   return response;
 }
+
+/**
+ * Request a re-test for a test result
+ * @param testResultId - The test result ID to request re-test
+ * @param reason - Required reason for re-test request
+ */
+export async function requestRetest(testResultId: string, reason: string) {
+  const ctx = await getCookieContext();
+  const url = apiCentralLab(`/test-result/${testResultId}/retest`, 'v1');
+
+  const response = await fetchApi(url, {
+    method: 'PATCH',
+    body: { reason },
+    accessToken: ctx?.accessToken,
+    logLabel: 'RequestRetest',
+  });
+
+  if (!response) {
+    throw new Error('Failed to request re-test');
+  }
+
+  // Revalidate caches
+  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${testResultId}`, { expire: 0 });
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${testResultId}`, { expire: 0 });
+
+  return response;
+}

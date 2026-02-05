@@ -1,12 +1,26 @@
 'use client';
 
+import {
+  IconArrowRight,
+  IconBell,
+  IconDetails,
+  IconSignRight,
+  IconViewfinder,
+} from '@tabler/icons-react';
 import { ColumnDef } from '@tanstack/react-table';
-import { Eye } from 'lucide-react';
+import { CheckCircle, Download, Eye, MoreVertical, XCircle } from 'lucide-react';
 
 import { DataTableColumnHeader } from '@/components/data-table/data-table-column-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import useFormatDate from '@/hooks/use-format-date';
 import { useNavigation } from '@/hooks/use-navigation';
 
@@ -123,7 +137,7 @@ export function useColumns() {
       ),
       cell: ({ row }) => {
         const user = row.getValue('userCreated') as ApplicationData['userCreated'];
-        return <div>{user?.firstName || DEFAULT_VALUE}</div>;
+        return <div>{user?.data?.firstName || DEFAULT_VALUE}</div>;
       },
       enableSorting: false,
     },
@@ -152,21 +166,80 @@ export function useColumns() {
     {
       id: 'actions',
       header: () => <div className='text-center'>Actions</div>,
-      cell: ({ row }) => (
-        <div className='flex justify-center'>
-          <Button
-            variant='ghost'
-            size='sm'
-            onClick={(e) => {
-              e.stopPropagation();
-              handleViewClick(row.original);
-            }}
-          >
-            <Eye className='mr-2 h-4 w-4' />
-            View
-          </Button>
-        </div>
-      ),
+      cell: ({ row }) => {
+        const status = row.original.status;
+
+        if (status === ApplicationStatus.COMPLETED) {
+          return (
+            <div className='flex justify-center'>
+              <Button
+                variant='link'
+                size='sm'
+                onClick={(e) => {
+                  e.stopPropagation();
+                  // TODO: implement download document
+                }}
+              >
+                <Download className='mr-2 h-4 w-4' />
+                Download
+              </Button>
+            </div>
+          );
+        }
+
+        if (status === ApplicationStatus.CANCELED) {
+          return (
+            <div className='flex justify-center' onClick={(e) => e.stopPropagation()}>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button variant='ghost' size='icon'>
+                      <MoreVertical className='h-4 w-4' />
+                      <span className='sr-only'>Open menu</span>
+                    </Button>
+                  }
+                />
+                <DropdownMenuContent align='end'>
+                  <DropdownMenuItem onClick={() => handleViewClick(row.original)}>
+                    <Eye className='mr-2 h-4 w-4' />
+                    View
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>
+                    <XCircle className='mr-2 h-4 w-4' />
+                    Cancel
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <CheckCircle className='mr-2 h-4 w-4' />
+                    Confirm
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <IconBell className='mr-2 h-4 w-4' />
+                    Alert Customer
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          );
+        }
+
+        // Default: waiting, processing, new, accepted → view button
+        return (
+          <div className='flex justify-center'>
+            <Button
+              variant='ghost'
+              size='sm'
+              onClick={(e) => {
+                e.stopPropagation();
+                handleViewClick(row.original);
+              }}
+            >
+              <IconArrowRight />
+              View
+            </Button>
+          </div>
+        );
+      },
       enableSorting: false,
       enableHiding: false,
     },

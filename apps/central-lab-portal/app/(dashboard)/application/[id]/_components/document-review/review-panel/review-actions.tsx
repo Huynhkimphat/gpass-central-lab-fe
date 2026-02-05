@@ -71,7 +71,6 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
   };
 
   // Show reviewed status when document has been approved or rejected
-  // Consider status ACCEPTED. It should only COMPLETED
   if (isReviewed && document) {
     const isApproved =
       document.status === ApplicationStatus.COMPLETED || ApplicationStatus.ACCEPTED;
@@ -113,7 +112,7 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
       <div className='flex items-center justify-between'>
         <h3 className='font-semibold'>Review Verdict</h3>
         {document?.status && (
-          <Badge variant='outline' className='gap-1'>
+          <Badge variant='outline' className='gap-1 leading-none'>
             <Clock className='size-3' />
             {document.status}
           </Badge>
@@ -122,7 +121,7 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
 
       <Textarea
         placeholder='Add notes or reason for rejection...'
-        className='min-h-[120px] resize-none'
+        className='min-h-30 resize-none'
         value={comments}
         onChange={(e) => setComments(e.target.value)}
         disabled={isDisabled}
