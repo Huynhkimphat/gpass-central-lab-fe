@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 
 import { IconUserPlus } from '@tabler/icons-react';
 
+import { HeaderActions } from '@/components/layout/header-actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -37,13 +38,15 @@ export default async function CustomersPage({ searchParams }: CustomerPageProps)
             Manage customers and view their lab test applications
           </p>
         </div>
-        <div className='flex gap-2'>
-          <CustomerRefreshButton />
-          <Button>
-            <IconUserPlus className='mr-2 h-4 w-4' />
-            Add Customer
-          </Button>
-        </div>
+        <HeaderActions>
+          <div className='flex gap-2'>
+            <CustomerRefreshButton />
+            <Button>
+              <IconUserPlus className='mr-2 h-4 w-4' />
+              Add Customer
+            </Button>
+          </div>
+        </HeaderActions>
       </div>
 
       <Suspense fallback={<CustomerStatsSkeleton />}>

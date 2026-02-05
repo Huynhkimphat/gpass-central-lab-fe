@@ -65,7 +65,11 @@ export function ExportExcelButton({
             .map((cell) => {
               // Escape cells that contain commas, quotes, or newlines
               const cellStr = String(cell ?? '');
-              if (cellStr.includes(',') || cellStr.includes('"') || cellStr.includes('\n')) {
+              if (
+                cellStr.includes(',') ||
+                cellStr.includes('"') ||
+                cellStr.includes('\n')
+              ) {
                 return `"${cellStr.replace(/"/g, '""')}"`;
               }
               return cellStr;
@@ -99,15 +103,19 @@ export function ExportExcelButton({
   };
 
   return (
-    <Button variant='outline' onClick={handleExport} disabled={isExporting || data.length === 0}>
+    <Button
+      variant='outline'
+      onClick={handleExport}
+      disabled={isExporting || data.length === 0}
+    >
       {isExporting ? (
         <>
-          <IconLoader2 className='mr-2 size-4 animate-spin' />
+          <IconLoader2 className='size-4 animate-spin' />
           Exporting...
         </>
       ) : (
         <>
-          <IconDownload className='mr-2 size-4' />
+          <IconDownload className='size-4' />
           Export
         </>
       )}

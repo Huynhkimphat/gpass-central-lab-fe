@@ -42,7 +42,7 @@ export function HeaderActions({ children }: { children: React.ReactNode }) {
       {headerEl &&
         createPortal(
           <div
-            className='transition-opacity duration-200'
+            className='transition-opacity duration-300'
             style={{
               opacity: isScrolled ? 1 : 0,
               pointerEvents: isScrolled ? 'auto' : 'none',
@@ -53,7 +53,7 @@ export function HeaderActions({ children }: { children: React.ReactNode }) {
           headerEl
         )}
       <div
-        className='ml-auto transition-opacity duration-200'
+        className='ml-auto transition-opacity duration-300'
         style={{ opacity: isScrolled ? 0 : 1 }}
       >
         {children}

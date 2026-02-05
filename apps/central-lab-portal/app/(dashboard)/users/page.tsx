@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 
+import { HeaderActions } from '@/components/layout/header-actions';
 import { Card, CardContent } from '@/components/ui/card';
 
 import { InviteMemberDialog } from './_components/invite-member-dialog';
@@ -35,10 +36,12 @@ export default async function UsersPage({ searchParams }: UserPageProps) {
             Manage users, roles, and access permissions
           </p>
         </div>
-        <div className='flex items-center gap-2'>
-          <UserRefreshButton />
-          <InviteMemberDialog />
-        </div>
+        <HeaderActions>
+          <div className='flex items-center gap-2'>
+            <UserRefreshButton />
+            <InviteMemberDialog />
+          </div>
+        </HeaderActions>
       </div>
 
       {/* Statistics - Streams independently */}

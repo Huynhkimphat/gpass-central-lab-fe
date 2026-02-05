@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 
+import { HeaderActions } from '@/components/layout/header-actions';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -40,12 +41,14 @@ export default async function TransactionsPage({ searchParams }: TransactionPage
             View and manage payment transactions and invoices
           </p>
         </div>
-        <div className='flex gap-2'>
-          <TransactionRefreshButton />
-          <Suspense fallback={<Skeleton className='h-9 w-24' />}>
-            <ExportButtonServer query={apiParams} />
-          </Suspense>
-        </div>
+        <HeaderActions>
+          <div className='flex gap-2'>
+            <TransactionRefreshButton />
+            <Suspense fallback={<Skeleton className='h-9 w-24' />}>
+              <ExportButtonServer query={apiParams} />
+            </Suspense>
+          </div>
+        </HeaderActions>
       </div>
 
       {/* Stats */}
