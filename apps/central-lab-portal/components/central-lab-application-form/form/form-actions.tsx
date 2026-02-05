@@ -135,7 +135,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
             : 'translate-y-full opacity-0 invisible pointer-events-none'
         )}
       >
-        <div className='mx-auto px-4 md:px-6'>{renderButtons(true)}</div>
+        <div className='mx-auto max-w-7xl px-4 md:px-6'>{renderButtons(true)}</div>
       </div>
     </>
   );
