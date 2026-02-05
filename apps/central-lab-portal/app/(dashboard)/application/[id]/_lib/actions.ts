@@ -110,12 +110,12 @@ export async function uploadCommentFile(formData: FormData): Promise<string> {
 
 /**
  * Approve a test result document
- * @param testResultId - The test result ID to approve
+ * @param applicationId - The test result ID to approve
  * @param note - Optional approval note
  */
-export async function approveTestResult(testResultId: string, note?: string) {
+export async function approveTestResult(applicationId: string, note?: string) {
   const ctx = await getCookieContext();
-  const url = apiCentralLab(`/test-result/${testResultId}/accept`, 'v1');
+  const url = apiCentralLab(`/applications/${applicationId}/accept`, 'v1');
 
   const response = await fetchApi(url, {
     method: 'PATCH',
@@ -129,20 +129,20 @@ export async function approveTestResult(testResultId: string, note?: string) {
   }
 
   // Revalidate caches
-  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${testResultId}`, { expire: 0 });
-  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${testResultId}`, { expire: 0 });
+  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${applicationId}`, { expire: 0 });
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${applicationId}`, { expire: 0 });
 
   return response;
 }
 
 /**
  * Reject a test result document
- * @param testResultId - The test result ID to reject
+ * @param applicationId - The test result ID to reject
  * @param reason - Required rejection reason
  */
-export async function rejectTestResult(testResultId: string, reason: string) {
+export async function rejectTestResult(applicationId: string, reason: string) {
   const ctx = await getCookieContext();
-  const url = apiCentralLab(`/test-result/${testResultId}/reject`, 'v1');
+  const url = apiCentralLab(`/applications/${applicationId}/reject`, 'v1');
 
   const response = await fetchApi(url, {
     method: 'PATCH',
@@ -156,20 +156,20 @@ export async function rejectTestResult(testResultId: string, reason: string) {
   }
 
   // Revalidate caches
-  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${testResultId}`, { expire: 0 });
-  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${testResultId}`, { expire: 0 });
+  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${applicationId}`, { expire: 0 });
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${applicationId}`, { expire: 0 });
 
   return response;
 }
 
 /**
  * Request a re-test for a test result
- * @param testResultId - The test result ID to request re-test
+ * @param applicationId - The test result ID to request re-test
  * @param reason - Required reason for re-test request
  */
-export async function requestRetest(testResultId: string, reason: string) {
+export async function requestRetest(applicationId: string, reason: string) {
   const ctx = await getCookieContext();
-  const url = apiCentralLab(`/test-result/${testResultId}/retest`, 'v1');
+  const url = apiCentralLab(`/applications/${applicationId}/retest`, 'v1');
 
   const response = await fetchApi(url, {
     method: 'PATCH',
@@ -183,8 +183,8 @@ export async function requestRetest(testResultId: string, reason: string) {
   }
 
   // Revalidate caches
-  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${testResultId}`, { expire: 0 });
-  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${testResultId}`, { expire: 0 });
+  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${applicationId}`, { expire: 0 });
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${applicationId}`, { expire: 0 });
 
   return response;
 }
