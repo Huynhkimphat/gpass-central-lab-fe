@@ -1,9 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useTransition } from 'react';
 
 import html2canvas from 'html2canvas-pro';
 import { jsPDF } from 'jspdf';
-import { Download, Loader2 } from 'lucide-react';
+import { FileText, Loader2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
@@ -126,16 +126,14 @@ const applyHtml2CanvasFixes = (clonedDoc: Document) => {
 };
 
 export default function DownloadPdfButton() {
-  const [isGenerating, setIsGenerating] = useState(false);
+  'use memo';
+  const [isPending, startTransition] = useTransition();
 
   const handleDownloadPdf = async () => {
     const element = document.getElementById('printable-form');
-    if (!element) return;
+    if (!element || isPending) return;
 
-    try {
-      setIsGenerating(true);
-
-      // Ensure all fonts are loaded before capture
+    startTransition(async () => {
       await document.fonts.ready;
 
       // Capture the element using html2canvas
@@ -179,28 +177,25 @@ export default function DownloadPdfButton() {
         // Center vertically if it's shorter than A4
         yOffset = (pdfHeight - imgHeight) / 2;
       }
-
       pdf.addImage(imgData, 'PNG', xOffset, yOffset, finalWidth, finalHeight);
 
+      // const blobUrl = pdf.output('bloburl');
+      // window.open(blobUrl, '_blank');
       // Download the PDF
       pdf.save(`application-detail-${new Date().toISOString().split('T')[0]}.pdf`);
-    } catch (error) {
-      console.error('Error generating PDF:', error);
-    } finally {
-      setIsGenerating(false);
-    }
+    });
   };
 
   return (
-    <Button onClick={handleDownloadPdf} disabled={isGenerating} variant='outline'>
-      {isGenerating ? (
+    <Button onClick={handleDownloadPdf} disabled={isPending} variant='outline'>
+      {isPending ? (
         <>
           <Loader2 className='size-5 animate-spin' />
           <span>Generating PDF...</span>
         </>
       ) : (
         <>
-          <Download className='size-5' />
+          <FileText className='size-5' />
           <span>Download PDF</span>
         </>
       )}

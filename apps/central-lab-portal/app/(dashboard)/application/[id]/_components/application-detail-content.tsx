@@ -6,7 +6,7 @@ import {
   ApplicationData,
   ApplicationStatus,
 } from '@/app/(dashboard)/application/_lib/type';
-import DownloadPdfButton from '@/components/application-detail/download-pdf-button';
+import ViewPdfButton from '@/components/application-detail/view-pdf-button';
 import { HeaderActions } from '@/components/layout/header-actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -47,13 +47,7 @@ export function ApplicationDetailContent({
               Failed Test
             </Button>
           )}
-          {/*
-          FIXME:
-          The DownloadPdfButton does not smoth action when downloading.
-          Replica Down load pdf with simply view pdf file and let browser support download?
-          or Propose new one
-          */}
-          <DownloadPdfButton />
+          <ViewPdfButton />
           <SubmitResultDialog application={application} />
           <RequestRetestDialog applicationId={application.id} />
         </div>

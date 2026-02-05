@@ -1,0 +1,182 @@
+'use client';
+
+import { useCallback, useTransition } from 'react';
+
+import html2canvas from 'html2canvas-pro';
+import { jsPDF } from 'jspdf';
+import { FileText, Loader2 } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+
+const applyHtml2CanvasFixes = (clonedDoc: Document) => {
+  const clonedElement = clonedDoc.getElementById('printable-form');
+  if (!clonedElement) return;
+
+  clonedElement.style.width = '1280px';
+  clonedElement.style.margin = '0';
+
+  const shadowElements = clonedElement.querySelectorAll('.shadow-lg');
+  for (const el of shadowElements) {
+    el.classList.remove('shadow-lg');
+  }
+
+  const baselineFlexElements = clonedElement.querySelectorAll('.items-baseline');
+  for (const el of baselineFlexElements) {
+    (el as HTMLElement).style.alignItems = 'flex-cent';
+  }
+
+  const styleEl = clonedDoc.createElement('style');
+  styleEl.textContent = `
+		/* Force all text to render with consistent metrics */
+		#printable-form * {
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+			text-rendering: geometricPrecision;
+		}
+
+		/* Fix line-height for small text classes */
+		#printable-form .leading-tight {
+			line-height: 1.25 !important;
+		}
+
+		#printable-form .text-xs,
+		#printable-form .cla-review-form-section-field-label {
+			line-height: 1.3 !important;
+		}
+
+		#printable-form .text-sm {
+			line-height: 1.3 !important;
+		}
+
+		/* Fix PDF text underline elements - shift text up */
+		#printable-form .pdf-text-underline {
+			position: relative;
+			top: -2px;
+			padding-bottom: 4px !important;
+			line-height: 1.2 !important;
+		}
+
+		/* Fix grid items alignment - align to start instead of stretch */
+		#printable-form .grid > .border-dotted,
+		#printable-form .grid > [class*="border-dotted"],
+		#printable-form .grid > .pdf-text-underline {
+			align-self: start;
+		}
+
+		/* Fix flex containers with dotted borders */
+		#printable-form .pdf-display-field {
+			align-items: flex-start !important;
+		}
+
+		#printable-form .pdf-display-field > div {
+			position: relative;
+			top: -2px;
+			padding-bottom: 4px !important;
+		}
+
+		/* Ensure min-height elements don't cause overflow */
+		#printable-form .min-h-5,
+		#printable-form [class*="min-h-"] {
+			padding-top: 0;
+		}
+
+		/* Fix h-4 containers (16px height) with text */
+		#printable-form .h-4.border-dotted,
+		#printable-form .h-3.border-dotted,
+		#printable-form .min-h-4.pdf-text-underline {
+			overflow: visible;
+		}
+
+		/* Global fix: all elements with dotted bottom borders containing text */
+		#printable-form [class*="border-dotted"]:not(:empty) {
+			position: relative;
+			top: -1px;
+		}
+
+        #printable-form .cla-review-form-section-title {
+            margin-top: -4px;
+            margin-bottom: 12px;
+        }
+
+        #printable-form .display-checkbox-field {
+            margin-top: 8px !important;
+        }
+
+		#printable-form .application-root {
+			border: none;
+		}
+
+
+	`;
+  clonedDoc.head.appendChild(styleEl);
+};
+
+export default function ViewPdfButton() {
+  const [isPending, startTransition] = useTransition();
+
+  const handleViewPdf = useCallback(() => {
+    const element = document.getElementById('printable-form');
+    if (!element || isPending) return;
+
+    startTransition(async () => {
+      await document.fonts.ready;
+
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: '#ffffff',
+        width: 1280,
+        onclone: applyHtml2CanvasFixes,
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+      });
+
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      const imgProps = pdf.getImageProperties(imgData);
+      const imgWidth = pdfWidth;
+      const imgHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+      let finalWidth = imgWidth;
+      let finalHeight = imgHeight;
+      let xOffset = 0;
+      let yOffset = 0;
+
+      if (imgHeight > pdfHeight) {
+        finalHeight = pdfHeight;
+        finalWidth = (imgProps.width * pdfHeight) / imgProps.height;
+        xOffset = (pdfWidth - finalWidth) / 2;
+      } else {
+        yOffset = (pdfHeight - imgHeight) / 2;
+      }
+
+      pdf.addImage(imgData, 'PNG', xOffset, yOffset, finalWidth, finalHeight);
+
+      const blobUrl = pdf.output('bloburl');
+      window.open(blobUrl, '_blank');
+    });
+  }, [isPending, startTransition]);
+
+  return (
+    <Button onClick={handleViewPdf} disabled={isPending} variant='outline'>
+      {isPending ? (
+        <>
+          <Loader2 className='size-5 animate-spin' />
+          <span>Generating...</span>
+        </>
+      ) : (
+        <>
+          <FileText className='size-5' />
+          <span>View PDF</span>
+        </>
+      )}
+    </Button>
+  );
+}
