@@ -5,13 +5,15 @@ import { useState, useTransition } from 'react';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
+import {
+  approveTestResult,
+  rejectTestResult,
+} from '@/app/(dashboard)/application/[id]/_lib/actions';
+import { ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
+import { ApplicationStatus } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-
-import { ApplicationStatus } from '../../../../_lib/type';
-import { approveTestResult, rejectTestResult } from '../../../_lib/actions';
-import type { ReviewDocument } from '../../../_lib/type';
 
 interface ReviewActionsProps {
   document: ReviewDocument | null;
@@ -22,6 +24,7 @@ interface ReviewActionsProps {
 const REVIEWED_STATUSES: ApplicationStatus[] = [
   ApplicationStatus.COMPLETED,
   ApplicationStatus.CANCELED,
+  ApplicationStatus.ACCEPTED, // FIXME: verify this status
 ];
 
 // Statuses that allow review actions
@@ -35,6 +38,7 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
   const [comments, setComments] = useState('');
   const [isPending, startTransition] = useTransition();
 
+  console.log('document.status', document?.status);
   const isReviewed = document?.status && REVIEWED_STATUSES.includes(document.status);
   const isReviewable = document?.status && REVIEWABLE_STATUSES.includes(document.status);
 
@@ -68,8 +72,10 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
   };
 
   // Show reviewed status when document has been approved or rejected
+  // Consider status ACCEPTED. It should only COMPLETED
   if (isReviewed && document) {
-    const isApproved = document.status === ApplicationStatus.COMPLETED;
+    const isApproved =
+      document.status === ApplicationStatus.COMPLETED || ApplicationStatus.ACCEPTED;
 
     return (
       <div className='space-y-4'>

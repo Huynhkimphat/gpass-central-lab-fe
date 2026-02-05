@@ -25,23 +25,17 @@ interface AppSidebarHeaderProps {
   onOrganizationChange?: (org: Organization) => void;
 }
 
-const defaultOrganization: Organization = {
-  id: 'default',
-  name: 'Central Lab',
-  plan: 'Enterprise',
-};
-
 export function AppSidebarHeader({ user, selectedBranch }: AppSidebarHeaderProps) {
   const searchParams = useSearchParams();
-  const showBranchSelector = isSuperAdmin(user);
+  const showBranchSelector = !isSuperAdmin(user);
 
   return (
     <SidebarHeader className='p-2 pt-3'>
-      <div className='flex h-10 items-center justify-between gap-2 px-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0'>
+      <div className='flex h-10 items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0'>
         {showBranchSelector ? (
           <BranchSelector
             selectedBranch={selectedBranch}
-            className='group-data-[collapsible=icon]:hidden'
+            className='group-data-[collapsible=icon]:hidden w-[190px]'
           />
         ) : (
           <Link
