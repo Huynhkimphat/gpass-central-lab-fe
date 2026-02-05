@@ -47,37 +47,109 @@ export const FEATURED_INFO: Record<
   {
     title: string;
     description: string;
-    whyNeeded: string;
-    whatYouGet: string;
-    benefit: string;
     percentage: string;
+    featuredItems: {
+      title: string;
+      description: string | string[];
+    }[];
   }
 > = {
   [LabService.EXPORT_TO_CHINA]: {
     title: 'Unlock Global Markets',
     description:
       'Ensure your durians meet international standards for seamless export to China',
-    whyNeeded: 'Required for exporting durian to China and other countries',
-    whatYouGet: 'Official lab result to show buyers and customs',
-    benefit: 'Helps your durian pass customs, avoid being rejected, and sell for export',
     percentage: '45% SELECTED',
+    featuredItems: [
+      {
+        title: "WHY IT'S NEEDED",
+        description: 'Required for exporting durian to China and other countries',
+      },
+      {
+        title: 'WHAT YOU GET',
+        description: 'Official lab result to show buyers and customs',
+      },
+      {
+        title: 'PROS',
+        description: [
+          'Specifically designed for durian exports',
+          'Covers key safety risks required by export markets',
+          'Reduces rejection risk at destination countries',
+          'Builds buyer confidence',
+        ],
+      },
+      {
+        title: 'CONS',
+        description: [
+          'Only applicable to durian',
+          'Higher cost than general tests',
+          'Limited value for domestic sales',
+        ],
+      },
+    ],
   },
   [LabService.CADMIUM]: {
     title: 'Cadmium Testing',
     description:
       'Test the cadmium level in your durians to ensure they meet international standards',
-    whyNeeded: 'Too much cadmium means the product cannot be sold or exported',
-    whatYouGet: 'Clear result: Pass or Fail',
-    benefit:
-      'Keeps your produce safe, protects consumers, and avoids sales or export bans',
     percentage: '30% SELECTED',
+    featuredItems: [
+      {
+        title: "WHY IT'S NEEDED",
+        description: 'Too much cadmium means the product cannot be sold or exported',
+      },
+      {
+        title: 'WHAT YOU GET',
+        description: 'Clear result: Pass or Fail',
+      },
+      {
+        title: 'PROS',
+        description: [
+          'Detects cadmium contamination accurately',
+          'Required by some importing countries',
+          'Protects consumers from heavy metal exposure',
+          'Useful for risk assessment of soil and crops',
+        ],
+      },
+      {
+        title: 'CONS',
+        description: [
+          'Tests only one parameter (Cd)',
+          'May require additional tests for full compliance',
+          'Extra cost if combined with other services',
+        ],
+      },
+    ],
   },
   [LabService.GENERAL_FRUITS]: {
     title: 'General Fruits Testing',
     description: 'Test the general fruits to ensure they meet international standards',
-    whyNeeded: 'Buyers and supermarkets require safe produce',
-    whatYouGet: 'Lab report showing if pesticide levels are safe',
-    benefit: 'Helps your produce enter markets, supermarkets, and sell more easily',
     percentage: '25% SELECTED',
+    featuredItems: [
+      {
+        title: "WHY IT'S NEEDED",
+        description: 'Buyers and supermarkets require safe produce',
+      },
+      {
+        title: 'WHAT YOU GET',
+        description: 'Lab report showing if pesticide levels are safe',
+      },
+      {
+        title: 'PROS',
+        description: [
+          'Suitable for many crop types',
+          'Lower cost compared to specialized tests',
+          'Good for basic safety and quality checks',
+          'Flexible for domestic and some export uses',
+        ],
+      },
+      {
+        title: 'CONS',
+        description: [
+          'Not tailored to specific high-risk crops',
+          'May not meet strict export requirements',
+          'Limited coverage of advanced contaminants',
+        ],
+      },
+    ],
   },
 };

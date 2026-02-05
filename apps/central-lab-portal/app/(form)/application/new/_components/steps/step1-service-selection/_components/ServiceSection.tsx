@@ -1,5 +1,6 @@
 import {
   Apple,
+  BadgeCheck,
   Check,
   CheckCircle2,
   FileText,
@@ -9,6 +10,7 @@ import {
   Ship,
   Star,
   Timer,
+  X,
 } from 'lucide-react';
 import { useController, useFormContext } from 'react-hook-form';
 
@@ -258,12 +260,54 @@ const SubPlanSelection = ({
 /**
  * FeaturedInfo - Displays highlight information for the selected service
  */
+
+const FeaturedItem = ({
+  icon,
+  title,
+  description,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string | string[];
+}) => {
+  return (
+    <div className='space-y-2 md:space-y-3'>
+      <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-foreground uppercase tracking-widest'>
+        {icon}
+        {title}
+      </div>
+      {Array.isArray(description) ? (
+        <div className='ml-7'>
+          <ul className='list-disc list-outside text-muted-foreground text-sm leading-relaxed space-y-1'>
+            {description.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className='text-muted-foreground text-sm leading-relaxed'>{description}</p>
+      )}
+    </div>
+  );
+};
+
+const mapFeaturedItemIcon = (index: number) => {
+  switch (index) {
+    case 0:
+    case 1:
+      return <Microscope className='size-4' />;
+    case 2:
+      return <BadgeCheck className='size-4 text-primary' />;
+    case 3:
+      return <X className='size-4 text-destructive' />;
+  }
+};
 const FeaturedInfo = ({ serviceId }: { serviceId: LabService }) => {
   const info = FEATURED_INFO[serviceId];
   if (!info) return null;
 
   return (
-    <div className='relative rounded-xl p-6 md:p-8 mb-8 border-2 border-primary/50'>
+    <div className='relative rounded-xl p-6 mb-8 border-2 border-primary/50'>
       {/* Badge */}
       <div className='absolute -top-3 right-4 md:right-8 bg-secondary text-white text-xs font-bold px-3 py-1 md:px-4 md:py-1.5 rounded-full flex items-center gap-1.5 shadow-lg border-2 border-white whitespace-nowrap'>
         <Star className='size-3.5 fill-white' />
@@ -284,44 +328,24 @@ const FeaturedInfo = ({ serviceId }: { serviceId: LabService }) => {
         </div>
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-1 gap-6 md:gap-8 mb-6 md:mb-8'>
-        <div className='space-y-2 md:space-y-3'>
-          <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-foreground uppercase tracking-widest'>
-            <Microscope className='size-4' />
-            WHY IT&apos;S NEEDED
-          </div>
-          <p className='text-muted-foreground text-sm font-medium leading-relaxed'>
-            {info.whyNeeded}
-          </p>
-        </div>
-        <div className='space-y-2 md:space-y-3'>
-          <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-foreground uppercase tracking-widest'>
-            <FileText className='size-4' />
-            WHAT YOU GET
-          </div>
-          <p className='text-muted-foreground text-sm font-medium leading-relaxed'>
-            {info.whatYouGet}
-          </p>
-        </div>
-      </div>
-
-      <div className='bg-background rounded-xl md:rounded-2xl p-4 md:p-6 border border-primary/20 shadow-sm'>
-        <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-foreground uppercase tracking-widest mb-2 md:mb-3'>
-          <CheckCircle2 className='size-4 text-foreground' />
-          BENEFIT FOR YOU
-        </div>
-        <p className='text-muted-foreground text-base font-medium leading-relaxed'>
-          {info.benefit}
-        </p>
+      <div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6 md:mb-8'>
+        {info.featuredItems.map((item, index) => (
+          <FeaturedItem
+            key={item.title}
+            icon={mapFeaturedItemIcon(index)}
+            title={item.title}
+            description={item.description}
+          />
+        ))}
       </div>
     </div>
   );
 };
 
 /**
- * PlanSummary - The green summary card showing inputs and total cost
+ * ServiceSummary - The green summary card showing inputs and total cost
  */
-const PlanSummary = ({
+const ServiceSummary = ({
   serviceId,
   serviceLabel,
   totalPrice,
@@ -339,7 +363,7 @@ const PlanSummary = ({
     <Card className='border-none shadow overflow-hidden p-0 gap-0'>
       <div className='bg-primary px-4 py-2'>
         <h4 className='text-primary-foreground text-lg font-bold flex items-center gap-2'>
-          <Check className='size-6' /> Plan Summary
+          <Check className='size-6' /> Service Summary
         </h4>
       </div>
       <CardContent className='p-6'>
@@ -508,7 +532,12 @@ export const ServiceSection = () => {
 
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
         {/* Left Column */}
-        <div className='lg:col-span-4 space-y-4 bg-background p-6 rounded-lg shadow'>
+        <div
+          className={cn(
+            'lg:col-span-4 space-y-4 bg-background p-6 rounded-lg shadow',
+            'animate-in fade-in slide-in-from-left-4 duration-300'
+          )}
+        >
           <ServiceList onServiceChange={handleServiceChange} />
         </div>
 
@@ -526,7 +555,7 @@ export const ServiceSection = () => {
                 onSubPlansChange={handleSubPlansChange}
               />
 
-              <PlanSummary
+              <ServiceSummary
                 serviceId={currentService.value}
                 serviceLabel={currentService.label}
                 totalPrice={totalPrice}
