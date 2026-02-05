@@ -11,10 +11,12 @@ import { Separator } from '@/components/ui/separator';
 import { getCurrentUserOrNull } from '@/utils/api.server';
 
 export default async function ProfilePage() {
-  const user = await getCurrentUserOrNull();
-  if (!user) {
+  const res = await getCurrentUserOrNull();
+  if (!res?.data) {
     return null;
   }
+
+  const user = res?.data;
 
   const getInitials = (name?: string) => {
     if (!name) return 'U';
@@ -46,14 +48,17 @@ export default async function ProfilePage() {
           <CardContent className='space-y-6'>
             <div className='flex items-center gap-4'>
               <Avatar className='h-20 w-20'>
-                <AvatarImage src={user.avatar} alt={user.name || user.email} />
+                <AvatarImage
+                  src={user?.avatarUrl}
+                  alt={user?.displayName || user.email}
+                />
                 <AvatarFallback className='text-lg'>
-                  {getInitials(user.name || `${user.firstName} ${user.lastName}`)}
+                  {getInitials(user?.displayName || `${user.firstName} ${user.lastName}`)}
                 </AvatarFallback>
               </Avatar>
               <div>
                 <h3 className='text-xl font-semibold'>
-                  {user.name || `${user.firstName} ${user.lastName}`}
+                  {user?.displayName || `${user?.firstName} ${user?.lastName}`}
                 </h3>
                 <p className='text-sm text-muted-foreground'>{user.email}</p>
                 {user.role && (
