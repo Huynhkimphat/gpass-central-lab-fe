@@ -27,7 +27,7 @@ export const Stepper = ({ steps, currentStep, onStepClick, className }: StepperP
   return (
     <nav
       aria-label='Progress'
-      className={clsx('w-full bg-white rounded-none', className)}
+      className={clsx('w-full bg-background rounded-none', className)}
     >
       <ol className='flex items-stretch divide-x divide-border'>
         {steps.map((step) => {
@@ -46,7 +46,7 @@ export const Stepper = ({ steps, currentStep, onStepClick, className }: StepperP
                   'flex w-full h-full items-center gap-4 p-5 text-left transition-all duration-200 relative',
                   {
                     'bg-primary text-primary-foreground': isCurrent,
-                    'bg-white text-muted-foreground': !isCurrent,
+                    'bg-background text-muted-foreground': !isCurrent,
                     'cursor-pointer hover:bg-muted/50': isClickable && !isCurrent,
                     'cursor-not-allowed': !isClickable && !isCurrent,
                   }
@@ -61,7 +61,7 @@ export const Stepper = ({ steps, currentStep, onStepClick, className }: StepperP
                         isCurrent,
                       'border-primary bg-primary text-primary-foreground':
                         isCompleted && !isCurrent,
-                      'border-border bg-white text-muted-foreground': isPending,
+                      'border-border bg-background text-muted-foreground': isPending,
                     }
                   )}
                 >

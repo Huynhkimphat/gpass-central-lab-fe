@@ -2,19 +2,7 @@ import { Edit2 } from 'lucide-react';
 
 import { Step2ApplicantInformationData } from '../step2-applicant-information/schema';
 import { SummaryField } from './summary-field';
-
-interface SummarySectionProps {
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-}
-
-const SummarySection = ({ title, children, className = '' }: SummarySectionProps) => (
-  <div className={className}>
-    <h4 className='text-lg font-medium text-gray-900 mb-2'>{title}</h4>
-    <div>{children}</div>
-  </div>
-);
+import { SummarySection } from './summary-section';
 
 interface SummaryStep2Props {
   onHandleEdit?: (step: number) => void;
@@ -26,7 +14,7 @@ export const SummaryStep2 = ({
   step2ApplicantInformation,
 }: SummaryStep2Props) => {
   return (
-    <div className='border border-gray-200 rounded-lg p-8 w-full'>
+    <div className='border rounded-lg p-8 w-full'>
       <div className='flex items-center justify-between mb-6'>
         <h3 className='text-xl font-semibold text-primary'>Applicant Information</h3>
         {onHandleEdit && (

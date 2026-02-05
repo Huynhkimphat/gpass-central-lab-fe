@@ -1,5 +1,6 @@
 import {
   Apple,
+  BadgeCheck,
   Check,
   CheckCircle2,
   FileText,
@@ -9,6 +10,7 @@ import {
   Ship,
   Star,
   Timer,
+  X,
 } from 'lucide-react';
 import { useController, useFormContext } from 'react-hook-form';
 
@@ -84,13 +86,15 @@ const ServiceList = ({
             'relative w-full flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200 hover:shadow-md',
             selectedServiceId === service.value
               ? 'border-primary bg-primary/20 shadow-sm'
-              : 'border-slate-200 bg-white hover:border-slate-300'
+              : 'bg-background hover:border-primary'
           )}
         >
           <div
             className={cn(
               'p-2.5 rounded-lg',
-              selectedServiceId === service.value ? 'bg-primary/20' : 'bg-slate-100'
+              selectedServiceId === service.value
+                ? 'bg-primary/20 dark:bg-primary'
+                : 'bg-accent dark:bg-accent'
             )}
           >
             {getServiceIcon(service.value)}
@@ -99,7 +103,9 @@ const ServiceList = ({
             <span
               className={cn(
                 'block font-bold',
-                selectedServiceId === service.value ? 'text-green-900' : 'text-slate-900'
+                selectedServiceId === service.value
+                  ? 'text-primary'
+                  : 'text-accent-foreground'
               )}
             >
               {service.label}
@@ -163,12 +169,12 @@ const SingleSelectSubPlans = ({
               'w-full md:w-[48%] flex items-center justify-between p-3 rounded-lg border-2 transition-all cursor-pointer',
               selectedSubPlans.includes(plan.id)
                 ? 'border-green-600 bg-green-50'
-                : 'border-slate-200 bg-white hover:border-slate-300'
+                : 'border-border bg-background hover:border-slate-300'
             )}
           >
             <div className='flex items-center gap-3'>
               <RadioGroupItem value={plan.id} className='size-4' />
-              <span className='text-sm font-medium text-slate-700'>{plan.name}</span>
+              <span className='text-sm font-medium text-foreground'>{plan.name}</span>
             </div>
             <span className='text-sm font-bold text-primary'>
               ฿{formatNumber(plan.price)}
@@ -195,10 +201,10 @@ const SubPlanSelection = ({
   return (
     <>
       <div className='flex items-center justify-between mb-2 mt-3'>
-        <h4 className='text-sm font-bold text-slate-900 uppercase tracking-wide'>
+        <h4 className='text-sm font-bold text-foreground uppercase tracking-wide'>
           Available Plans
         </h4>
-        <span className='text-xs text-slate-500 italic'>
+        <span className='text-xs text-muted-foreground italic'>
           {service.selectionType === 'multi'
             ? 'You can select multiple'
             : 'Select only one'}
@@ -220,8 +226,8 @@ const SubPlanSelection = ({
                   className={cn(
                     'flex items-center justify-between p-3 rounded-lg border-2 transition-all cursor-pointer',
                     value?.includes(plan.id)
-                      ? 'border-green-600 bg-green-50'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-primary bg-green-50 dark:bg-background'
+                      : 'border-border bg-background hover:border-primary'
                   )}
                   onClick={() => onChange(plan.id, !value?.includes(plan.id))}
                 >
@@ -230,8 +236,9 @@ const SubPlanSelection = ({
                       value={plan.id}
                       checked={value?.includes(plan.id)}
                       onCheckedChange={(checked) => onChange(plan.id, checked as boolean)}
+                      className='data-checked:bg-primary data-checked:text-primary-foreground'
                     />
-                    <span className='text-sm font-medium text-slate-700'>
+                    <span className='text-sm font-medium text-foreground'>
                       {plan.name}
                     </span>
                   </div>
@@ -253,70 +260,92 @@ const SubPlanSelection = ({
 /**
  * FeaturedInfo - Displays highlight information for the selected service
  */
+
+const FeaturedItem = ({
+  icon,
+  title,
+  description,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string | string[];
+}) => {
+  return (
+    <div className='space-y-2 md:space-y-3'>
+      <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-foreground uppercase tracking-widest'>
+        {icon}
+        {title}
+      </div>
+      {Array.isArray(description) ? (
+        <div className='ml-7'>
+          <ul className='list-disc list-outside text-muted-foreground text-sm leading-relaxed space-y-1'>
+            {description.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className='text-muted-foreground text-sm leading-relaxed'>{description}</p>
+      )}
+    </div>
+  );
+};
+
+const mapFeaturedItemIcon = (index: number) => {
+  switch (index) {
+    case 0:
+    case 1:
+      return <Microscope className='size-4' />;
+    case 2:
+      return <BadgeCheck className='size-4 text-primary' />;
+    case 3:
+      return <X className='size-4 text-destructive' />;
+  }
+};
 const FeaturedInfo = ({ serviceId }: { serviceId: LabService }) => {
   const info = FEATURED_INFO[serviceId];
   if (!info) return null;
 
   return (
-    <div className='relative bg-accent/40 rounded-xl p-6 md:p-8 mb-8 border border-primary/20'>
+    <div className='relative rounded-xl p-6 mb-8 border-2 border-primary/50'>
       {/* Badge */}
-      <div className='absolute -top-3 right-4 md:right-8 bg-secondary/80 text-white text-xs font-bold px-3 py-1 md:px-4 md:py-1.5 rounded-full flex items-center gap-1.5 shadow-lg border-2 border-white whitespace-nowrap'>
+      <div className='absolute -top-3 right-4 md:right-8 bg-secondary text-white text-xs font-bold px-3 py-1 md:px-4 md:py-1.5 rounded-full flex items-center gap-1.5 shadow-lg border-2 border-white whitespace-nowrap'>
         <Star className='size-3.5 fill-white' />
         {info.percentage}
       </div>
 
-      <div className='flex gap-4 md:gap-5 items-start mb-6 md:mb-8'>
-        <div className='bg-white p-3 md:p-4 rounded-xl md:rounded-2xl shadow-sm border border-primary/20 shrink-0'>
+      <div className='flex gap-4 md:gap-5 items-center mb-6 md:mb-8'>
+        <div className='bg-background p-3 md:p-4 rounded-xl md:rounded-2xl shadow-sm border border-primary/20 shrink-0'>
           {getServiceIcon(serviceId)}
         </div>
-        <div className='pt-1 '>
-          <h3 className='text-xl md:text-2xl font-bold text-primary leading-tight'>
+        <div className=''>
+          <h3 className='text-xl md:text-2xl font-bold text-foreground leading-tight'>
             {info.title}
           </h3>
-          <p className='text-primary/80 text-sm mt-2 leading-relaxed'>
+          <p className='text-muted-foreground text-base mt-2 leading-relaxed'>
             {info.description}
           </p>
         </div>
       </div>
 
       <div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6 md:mb-8'>
-        <div className='space-y-2 md:space-y-3'>
-          <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-primary uppercase tracking-widest'>
-            <Microscope className='size-4' />
-            WHY IT&apos;S NEEDED
-          </div>
-          <p className='text-primary/80 text-sm font-medium leading-relaxed'>
-            {info.whyNeeded}
-          </p>
-        </div>
-        <div className='space-y-2 md:space-y-3'>
-          <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-primary uppercase tracking-widest'>
-            <FileText className='size-4' />
-            WHAT YOU GET
-          </div>
-          <p className='text-primary/80 text-sm font-medium leading-relaxed'>
-            {info.whatYouGet}
-          </p>
-        </div>
-      </div>
-
-      <div className='bg-white rounded-xl md:rounded-2xl p-4 md:p-6 border border-primary/20 shadow-sm'>
-        <div className='flex items-center gap-2 md:gap-2.5 text-xs font-black text-primary uppercase tracking-widest mb-2 md:mb-3'>
-          <CheckCircle2 className='size-4 text-primary' />
-          BENEFIT FOR YOU
-        </div>
-        <p className='text-primary/80 text-sm font-medium leading-relaxed'>
-          {info.benefit}
-        </p>
+        {info.featuredItems.map((item, index) => (
+          <FeaturedItem
+            key={item.title}
+            icon={mapFeaturedItemIcon(index)}
+            title={item.title}
+            description={item.description}
+          />
+        ))}
       </div>
     </div>
   );
 };
 
 /**
- * PlanSummary - The green summary card showing inputs and total cost
+ * ServiceSummary - The green summary card showing inputs and total cost
  */
-const PlanSummary = ({
+const ServiceSummary = ({
   serviceId,
   serviceLabel,
   totalPrice,
@@ -333,8 +362,8 @@ const PlanSummary = ({
   return (
     <Card className='border-none shadow overflow-hidden p-0 gap-0'>
       <div className='bg-primary px-4 py-2'>
-        <h4 className='text-white text-lg font-bold flex items-center gap-2'>
-          <Check className='size-6' /> Plan Summary
+        <h4 className='text-primary-foreground text-lg font-bold flex items-center gap-2'>
+          <Check className='size-6' /> Service Summary
         </h4>
       </div>
       <CardContent className='p-6'>
@@ -367,13 +396,13 @@ const PlanSummary = ({
           </div>
         </div>
 
-        <div className='mt-8 pt-6 border-t border-primary/10 flex items-center justify-between'>
-          <div className='text-slate-800 text-sm'>
+        <div className='mt-8 pt-6 border-t border-primary/10 flex items-end justify-between'>
+          <div className='text-muted-foreground text-sm'>
             <span className='font-medium'>{selectedCount}</span> sub-plans selected for
-            <span className='font-bold text-slate-900 ml-1'>{serviceLabel}</span>
+            <span className='font-bold text-primary ml-1'>{serviceLabel}</span>
           </div>
-          <div className='flex items-center gap-2'>
-            <span className='text-slate-800 text-sm font-medium'>
+          <div className='flex items-end gap-2'>
+            <span className='text-muted-foreground text-sm font-medium'>
               Total Estimate Cost:
             </span>
             <span className='text-3xl font-medium tracking-wider text-primary'>
@@ -399,15 +428,15 @@ const ServiceDetails = ({
         <CardHeader className='pb-4'>
           <div className='flex justify-between items-start'>
             <div className='space-y-1'>
-              <CardTitle className='text-2xl font-bold text-slate-900'>
+              <CardTitle className='text-2xl font-bold text-foreground'>
                 {service.label}
               </CardTitle>
-              <CardDescription className='text-slate-800 max-w-md'>
+              <CardDescription className='text-accent-foreground max-w-md'>
                 {service.description}
               </CardDescription>
             </div>
             <div className='flex flex-col items-end'>
-              <div className='flex items-center gap-2 text-primary bg-green-50 px-3 py-1.5 rounded-full border border-primary/50'>
+              <div className='flex items-center gap-2 text-primary bg-green-50 dark:bg-primary/20 px-3 py-1.5 rounded-full border border-primary/50'>
                 <Timer className='size-4' />
                 <span className='text-sm font-bold'>{service.testingTime}</span>
               </div>
@@ -503,7 +532,12 @@ export const ServiceSection = () => {
 
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
         {/* Left Column */}
-        <div className='lg:col-span-4 space-y-4 bg-background p-6 rounded-lg shadow'>
+        <div
+          className={cn(
+            'lg:col-span-4 space-y-4 bg-background p-6 rounded-lg shadow',
+            'animate-in fade-in slide-in-from-left-4 duration-300'
+          )}
+        >
           <ServiceList onServiceChange={handleServiceChange} />
         </div>
 
@@ -521,7 +555,7 @@ export const ServiceSection = () => {
                 onSubPlansChange={handleSubPlansChange}
               />
 
-              <PlanSummary
+              <ServiceSummary
                 serviceId={currentService.value}
                 serviceLabel={currentService.label}
                 totalPrice={totalPrice}

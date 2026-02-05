@@ -71,14 +71,14 @@ export const PaymentDialog = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='p-0 border-none rounded-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-4xl '>
-        <div className='bg-white'>
+        <div className='bg-background'>
           {/* Header */}
           <div className='flex items-start justify-between p-4 sm:p-6 pb-2'>
             <DialogHeader className='gap-1'>
-              <DialogTitle className='text-xl sm:text-2xl font-bold text-gray-800'>
+              <DialogTitle className='text-xl sm:text-2xl font-bold text-foreground'>
                 Make Your Payment
               </DialogTitle>
-              <DialogDescription className='text-xs sm:text-base text-gray-500'>
+              <DialogDescription className='text-xs sm:text-base text-muted-foreground'>
                 Please scan the QR code to complete your transaction
               </DialogDescription>
             </DialogHeader>
@@ -120,8 +120,8 @@ export const PaymentDialog = ({
                       </CardDescription>
                     </CardHeader>
                     <CardContent className='flex flex-col items-center py-2'>
-                      <div className='relative p-2 bg-white border-2 border-gray-100 rounded-2xl shadow-xl mb-6'>
-                        <div className='relative w-56 h-56 sm:w-64 sm:h-64 overflow-hidden rounded-xl bg-white'>
+                      <div className='relative p-2 bg-background border-2 border-border rounded-2xl shadow-xl mb-6'>
+                        <div className='relative w-56 h-56 sm:w-64 sm:h-64 overflow-hidden rounded-xl shadow-lg'>
                           <Image
                             src='/central-lab/qr-app.png'
                             alt='Payment QR Code'
@@ -129,18 +129,17 @@ export const PaymentDialog = ({
                             className='object-contain'
                           />
                         </div>
-                        <div className='absolute inset-0 bg-primary/5 pointer-events-none' />
                       </div>
                       <div className='text-center space-y-2'>
-                        <div className='inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-full font-bold text-sm'>
-                          <span className='flex h-2 w-2 rounded-full bg-blue-600 animate-pulse' />
+                        <div className='inline-flex items-center gap-2 px-4 py-2 bg-primary/5 text-primary rounded-full font-bold text-sm'>
+                          <span className='flex h-2 w-2 rounded-full bg-primary animate-pulse' />
                           WAITING FOR SCAN
                         </div>
                       </div>
                     </CardContent>
-                    <CardFooter className='bg-gray-50 flex flex-col gap-3 py-4'>
-                      <div className='flex items-center gap-2 text-xs text-gray-500'>
-                        <ShieldCheck className='h-4 w-4 text-green-600' />
+                    <CardFooter className='bg-background flex flex-col gap-3 py-4'>
+                      <div className='flex items-center gap-2 text-xs text-muted-foreground'>
+                        <ShieldCheck className='h-4 w-4 text-primary' />
                         Your transaction is encrypted and secure.
                       </div>
                     </CardFooter>
@@ -170,7 +169,7 @@ export const PaymentDialog = ({
                                     'w-full',
                                     selectedBank === bank.id
                                       ? 'border-primary/50 bg-primary/5'
-                                      : 'border-gray-200'
+                                      : 'border-border'
                                   )}
                                 >
                                   <div
@@ -194,7 +193,7 @@ export const PaymentDialog = ({
                         </div>
                       </RadioGroup>
                     </CardContent>
-                    <CardFooter className='border-t border-gray-200 flex justify-end pt-4'>
+                    <CardFooter className='border-t border-border flex justify-end pt-4'>
                       <Button
                         disabled={!selectedBank}
                         className='h-10 px-6 font-semibold rounded-lg'
@@ -210,32 +209,34 @@ export const PaymentDialog = ({
             {/* Right: Payment Info Section */}
             <div className='flex flex-col space-y-4 sm:space-y-6 col-span-1 md:col-span-1'>
               <div className='space-y-3 sm:space-y-4'>
-                <h3 className='text-base font-bold tracking-widest text-gray-800 uppercase'>
+                <h3 className='text-base font-bold tracking-widest text-foreground uppercase'>
                   PAYMENT INFORMATION
                 </h3>
                 <div className='space-y-2 sm:space-y-3'>
                   <div className='flex justify-between text-base'>
-                    <span className='text-gray-500'>Item</span>
-                    <span className='font-semibold text-gray-800'>Lab test service</span>
+                    <span className='text-muted-foreground'>Item</span>
+                    <span className='font-semibold text-foreground'>
+                      Lab test service
+                    </span>
                   </div>
                   <div className='flex justify-between text-base'>
-                    <span className='text-gray-500'>Service Fee</span>
-                    <span className='font-semibold text-gray-800'>฿ 25.00</span>
+                    <span className='text-muted-foreground'>Service Fee</span>
+                    <span className='font-semibold text-foreground'>฿ 25.00</span>
                   </div>
                   <div className='flex justify-between text-base'>
-                    <span className='text-gray-500'>Discount</span>
-                    <span className='font-semibold text-red-500'>- ฿2.00</span>
+                    <span className='text-muted-foreground'>Discount</span>
+                    <span className='font-semibold text-destructive'>- ฿2.00</span>
                   </div>
                   <div className='flex justify-between text-base'>
-                    <span className='text-gray-500'>Tax</span>
-                    <span className='font-semibold text-gray-800'>฿ 1.00</span>
+                    <span className='text-muted-foreground'>Tax</span>
+                    <span className='font-semibold text-foreground'>฿ 1.00</span>
                   </div>
                 </div>
               </div>
 
-              <div className='pt-4 border-t border-gray-200'>
+              <div className='pt-4 border-t border-border'>
                 <div className='flex items-center justify-between'>
-                  <span className='text-base sm:text-lg font-bold text-gray-800'>
+                  <span className='text-base sm:text-lg font-bold text-foreground'>
                     Total Amount
                   </span>
                   <span className='text-xl sm:text-2xl font-bold text-primary'>
@@ -245,8 +246,8 @@ export const PaymentDialog = ({
               </div>
               <Button
                 onClick={onPaymentSuccess}
-                variant='ghost'
-                className='w-full h-12 text-base sm:text-lg font-semibold rounded-xl border-2 border-neutral-200 text-neutral-500'
+                variant='outline'
+                className='w-full h-12 text-base sm:text-lg font-semibold rounded-xl'
               >
                 <ClockIcon className='mr-2 size-6' />
                 I&apos;ll pay later

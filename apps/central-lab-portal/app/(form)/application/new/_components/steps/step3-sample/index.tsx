@@ -79,7 +79,7 @@ export const Step3Sample = () => {
         {/* Objective */}
         <SectionTitle title='Objective' className='mb-6' />
         <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
-          <div className='bg-white rounded-lg p-4'>
+          <div className='bg-background rounded-lg p-4'>
             <CheckboxGroupController
               name='step3Sample.objectives'
               control={control}
@@ -120,7 +120,7 @@ export const Step3Sample = () => {
         {/* More Information */}
         <SectionTitle title='More Information' className='mb-6' />
         <div className='bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4'>
-          <div className='bg-white rounded-lg p-4'>
+          <div className='bg-background rounded-lg p-4'>
             <CheckboxGroupController
               name='step3Sample.moreInformation'
               control={control}
