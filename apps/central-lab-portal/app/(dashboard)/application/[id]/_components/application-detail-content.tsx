@@ -21,7 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 import ApplicationDetailView from './left-panel/detail';
-import { PrintViewContent } from './left-panel/print-view/print-view-content';
+import { PrintViewContent } from './left-panel/print-view-content';
 import { WizardViewContent } from './left-panel/wizard-view/wizard-view-content';
 import { ApplicationTimeline } from './right-panel/timeline';
 

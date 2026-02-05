@@ -9,13 +9,13 @@ import {
   IconUsers,
 } from '@tabler/icons-react';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BranchApplicationsChart } from '@/features/branch/components/branch-details-analytics/branch-applications-chart';
 import { ProcessingTimeChart } from '@/features/branch/components/branch-details-analytics/processing-time-chart';
 import { RevenueChart } from '@/features/branch/components/branch-details-analytics/revenue-chart';
 import { StaffWorkloadChart } from '@/features/branch/components/branch-details-analytics/staff-workload-chart';
-import { DateRangeFilter } from '@/features/branch/components/shared/date-range-filter';
 import { StatusDistributionChart } from '@/features/branch/components/shared/status-distribution-chart';
 import { getBranchLabel } from '@/features/branch/config';
 import {

@@ -1,6 +1,3 @@
-import type { ApplicationContent } from '@/app/(form)/application/new/_lib/type';
-import DisplayCheckboxField from '@/components/application-detail/display-checkbox-field';
-import DisplayTextField from '@/components/application-detail/display-text-field';
 import { cn } from '@/lib/utils';
 import {
   ContainerAfterTested,
@@ -14,23 +11,23 @@ import {
   TestReportTransfer,
 } from '@/types/central-lab-form';
 
-import PrintView from './_components/left-panel/print-view';
+import { ApplicationContent } from '../app/(form)/application/new/_lib/type';
+import DisplayCheckboxField from './application-detail/display-checkbox-field';
+import DisplayTextField from './application-detail/display-text-field';
+import PrintView from './print-view';
 
-export default function Index({
-  data,
-  className,
+export default function FormPrintViewContent({
+  application,
 }: {
-  data: ApplicationContent;
-  className?: string;
+  application: ApplicationContent;
 }) {
-  const step1 = data?.step1ServiceSelection;
-  const step2 = data?.step2ApplicantInformation;
-  const step3 = data?.step3Sample;
-  const step4 = data?.step4SummaryAndSubmit;
-
+  const step1 = application?.step1ServiceSelection;
+  const step2 = application?.step2ApplicantInformation;
+  const step3 = application?.step3Sample;
+  const step4 = application?.step4SummaryAndSubmit;
   return (
     <div id='printable-form' className='w-fit mx-auto'>
-      <PrintView className={className}>
+      <PrintView className='shadow-none border-none'>
         <PrintView.Header />
         <PrintView.Title />
         <PrintView.Branches selectedBranch={step1?.centralLabBranch} />

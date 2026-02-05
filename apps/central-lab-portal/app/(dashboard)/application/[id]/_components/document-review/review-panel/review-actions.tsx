@@ -38,7 +38,6 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
   const [comments, setComments] = useState('');
   const [isPending, startTransition] = useTransition();
 
-  console.log('document.status', document?.status);
   const isReviewed = document?.status && REVIEWED_STATUSES.includes(document.status);
   const isReviewable = document?.status && REVIEWABLE_STATUSES.includes(document.status);
 

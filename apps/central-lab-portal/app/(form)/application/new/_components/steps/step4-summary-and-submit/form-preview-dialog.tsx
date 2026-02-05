@@ -1,9 +1,9 @@
 import { useFormContext } from 'react-hook-form';
 
-import ApplicationDetail from '@/app/(dashboard)/application/[id]';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import type { ApplicationContent } from '@/app/(form)/application/new/_lib/type';
 import ScalableFormContainer from '@/components/application-detail/scalable-form-container';
+import FormPrintViewContent from '@/components/form-print-view-content';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -31,10 +31,7 @@ const FormPreviewDialog = () => {
               render={
                 <div className='p-0 sm:p-6'>
                   <ScalableFormContainer baseWidth={1280}>
-                    <ApplicationDetail
-                      data={formData}
-                      className='shadow-none border-none'
-                    />
+                    <FormPrintViewContent application={formData} />
                   </ScalableFormContainer>
                 </div>
               }

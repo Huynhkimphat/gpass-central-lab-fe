@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 
 import { IconArrowLeft } from '@tabler/icons-react';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CentralLabBranch } from '@/types/central-lab-form';
@@ -10,7 +11,6 @@ import { CentralLabBranch } from '@/types/central-lab-form';
 import { getBranchLabel } from '../../config';
 import { getBranchDetailsEnhanced } from '../../queries';
 import { BranchFilterParams } from '../../type';
-import { DateRangeFilter } from '../shared/date-range-filter';
 import { StatusDistributionChart } from '../shared/status-distribution-chart';
 import {
   BranchApplicationsChart,

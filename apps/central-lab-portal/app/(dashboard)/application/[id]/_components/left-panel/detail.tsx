@@ -1,16 +1,20 @@
 import { AssigneeSelector } from '@/app/(dashboard)/application/[id]/_components/left-panel/assignee';
-import { StatusConfig, getStatusConfig } from '@/app/(dashboard)/application/_lib/config';
+import { StatusConfig } from '@/app/(dashboard)/application/_lib/config';
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import useFormatDate from '@/hooks/use-format-date';
-
-const DEFAULT_VALUE = '--';
+import { EMPTY_VALUE } from '@/lib/constants';
 
 interface DetailListItem {
   label: string;
   value?: string | React.ReactNode;
 }
+
+const statusInfo = {
+  label: 'Completed',
+  variant: 'success',
+} as StatusConfig;
 
 function DetailList({ items }: { items: DetailListItem[] }) {
   return (
@@ -18,7 +22,7 @@ function DetailList({ items }: { items: DetailListItem[] }) {
       {items.map((item) => (
         <div key={item.label}>
           <dt className='text-sm text-muted-foreground'>{item.label}</dt>
-          <dd className='text-sm font-medium mt-0.5'>{item.value || DEFAULT_VALUE}</dd>
+          <dd className='text-sm font-medium mt-0.5'>{item.value || EMPTY_VALUE}</dd>
         </div>
       ))}
     </dl>
@@ -32,17 +36,8 @@ export default function ApplicationDetailView({
 }) {
   const { formatDate } = useFormatDate();
 
-  const handleSubmitTestResult = () => {
-    // TODO: Implement submit test result logic
-    console.log('Submit test result for application:', application.id);
-  };
+  const { data: userData } = application?.userCreated;
 
-  // TODO: Remove this after demo 29/01
-  // const statusInfo = getStatusConfig(application?.status);
-  const statusInfo = {
-    label: 'Completed',
-    variant: 'success',
-  } as StatusConfig;
   return (
     <Card size='sm'>
       <CardHeader>
@@ -59,7 +54,7 @@ export default function ApplicationDetailView({
             { label: 'Transaction ID', value: application?.paymentId },
             {
               label: 'Created By',
-              value: application?.userCreated?.firstName,
+              value: userData?.firstName,
             },
             {
               label: 'Created Date',
