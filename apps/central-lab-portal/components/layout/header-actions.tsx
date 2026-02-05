@@ -28,13 +28,13 @@ export function HeaderActions({ children }: { children: React.ReactNode }) {
   const headerEl = useSyncExternalStore(
     () => () => {},
     getHeaderSnapshot,
-    () => null,
+    () => null
   );
 
   const isScrolled = useSyncExternalStore(
     subscribeScroll,
     getScrollSnapshot,
-    () => false,
+    () => false
   );
 
   return (
@@ -50,7 +50,7 @@ export function HeaderActions({ children }: { children: React.ReactNode }) {
           >
             {children}
           </div>,
-          headerEl,
+          headerEl
         )}
       <div
         className='ml-auto transition-opacity duration-200'
