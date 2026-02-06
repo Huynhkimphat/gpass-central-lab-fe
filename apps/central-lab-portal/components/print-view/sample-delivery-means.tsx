@@ -49,7 +49,7 @@ export default function PrintViewSampleDeliveryMeans({
             isSelected={deliveryMeans === DeliveryMeans.OTHER}
             label='อื่นๆ / Other :'
           />
-          <div className='border-b border-black w-32 h-4 flex-1'>
+          <div className='border-b border-foreground w-32 h-4 flex-1'>
             {deliveryMeansOther}
           </div>
         </div>
