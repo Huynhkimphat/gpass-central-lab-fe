@@ -3,15 +3,11 @@
 import * as React from 'react';
 
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
-import {
-  IconCheck,
-  IconChevronRight,
-  IconPointFilled,
-  IconSquare,
-  IconSquareCheck,
-} from '@tabler/icons-react';
+import { IconChevronRight, IconPointFilled } from '@tabler/icons-react';
 
 import { cn } from '@/lib/utils';
+
+import { Checkbox } from './checkbox';
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot='dropdown-menu' {...props} />;
@@ -165,7 +161,7 @@ function DropdownMenuCheckboxItem({
     <MenuPrimitive.CheckboxItem
       data-slot='dropdown-menu-checkbox-item'
       className={cn(
-        "group/dropdown-menu-custom-checkbox focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2.5 rounded-md py-2 px-3 text-sm [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "group/dropdown-menu-custom-checkbox focus:bg-primary/5 focus:text-foreground gap-2.5 rounded-md py-2 px-3 text-sm [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       checked={checked}
@@ -177,10 +173,10 @@ function DropdownMenuCheckboxItem({
       >
         {checked ? (
           <MenuPrimitive.CheckboxItemIndicator>
-            <IconSquareCheck className='size-5' />
+            <Checkbox checked className='border-2' />
           </MenuPrimitive.CheckboxItemIndicator>
         ) : (
-          <IconSquare className='size-5' />
+          <Checkbox className='border-2' />
         )}
       </span>
       {children}

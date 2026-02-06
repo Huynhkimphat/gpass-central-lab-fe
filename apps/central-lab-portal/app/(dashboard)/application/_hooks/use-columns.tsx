@@ -110,11 +110,7 @@ export function useColumns() {
           );
         }
 
-        return (
-          <span className='text-base text-foreground font-medium'>
-            {typeConfig.label}
-          </span>
-        );
+        return <Badge variant={typeConfig.variant}>{typeConfig.label}</Badge>;
       },
       enableSorting: false,
     },

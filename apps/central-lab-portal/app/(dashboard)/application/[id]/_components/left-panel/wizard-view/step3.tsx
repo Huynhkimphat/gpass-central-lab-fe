@@ -1,4 +1,4 @@
-import { ClipboardList, Package, Settings2, Truck } from 'lucide-react';
+import { Package, Settings2, Truck } from 'lucide-react';
 
 import { Step3Sample } from '@/app/(form)/application/new/_lib/type';
 import {
@@ -8,23 +8,29 @@ import {
   moreInformationOptions,
   objectivesOptions,
   paymentOptions,
-  sampleConditionOptions,
   sampleDeliveryMeansOptions,
   temperatureAtSampleReceivedOptions,
   testMethodOptions,
   testReportTransferOptions,
   trInformOptions,
 } from '@/app/(form)/application/new/_lib/utils';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import { CollapsibleSection } from '@/components/ui/collapsible-section';
 import { cn } from '@/lib/utils';
 import { MoreInformation, TestReportTransfer } from '@/types/central-lab-form';
 
 import { InfoItem } from './info-item';
 import { SectionHeader } from './section-header';
 
+export interface Step3SectionProps {
+  sample: { open: boolean; onOpenChange: (open: boolean) => void };
+  delivery: { open: boolean; onOpenChange: (open: boolean) => void };
+  options: { open: boolean; onOpenChange: (open: boolean) => void };
+}
+
 interface Step3Props {
   data: Step3Sample;
+  sectionProps?: Step3SectionProps;
 }
 
 const SampleCardField = ({
@@ -44,82 +50,96 @@ const SampleCardField = ({
   </div>
 );
 
-export function Step3({ data }: Step3Props) {
+export function Step3({ data, sectionProps }: Step3Props) {
   if (!data) return null;
 
   return (
     <div className='flex flex-col gap-4'>
       {/* Sample Information */}
-      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
-        <Card className='shadow-none border-none bg-white rounded-xl'>
-          <CardContent className='p-6'>
-            <SectionHeader icon={Package} title='Sample Information' />
-            <div className='grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12'>
-              <div className='flex flex-col gap-1'>
-                <span className='text-sm font-semibold text-slate-400 uppercase'>
-                  Objective
-                </span>
-                <span className='text-base font-medium text-slate-700'>
-                  {getDisplayNameFromOptions(objectivesOptions, data.objectives)}
-                </span>
-                {data.moreInformation && data.moreInformation.length > 0 && (
-                  <div className='mt-1 flex flex-col'>
-                    <span className='text-sm text-slate-400 italic'>
-                      {`More Info:
+      <CollapsibleSection
+        title={
+          <SectionHeader icon={Package} title='Sample Information' className='mb-0' />
+        }
+        defaultOpen={true}
+        {...sectionProps?.sample}
+        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+      >
+        <div className='p-0'>
+          <Card className='shadow-none border-none bg-background rounded-xl'>
+            <CardContent className='p-6'>
+              <div className='grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12'>
+                <div className='flex flex-col gap-1'>
+                  <span className='text-sm font-semibold text-slate-400 uppercase'>
+                    Objective
+                  </span>
+                  <span className='text-base font-medium text-slate-700'>
+                    {getDisplayNameFromOptions(objectivesOptions, data.objectives)}
+                  </span>
+                  {data.moreInformation && data.moreInformation.length > 0 && (
+                    <div className='mt-1 flex flex-col'>
+                      <span className='text-sm text-slate-400 italic'>
+                        {`More Info:
                     ${getDisplayNameFromOptions(
                       moreInformationOptions,
                       data.moreInformation
                     )}`}
-                    </span>
-                    {data.moreInformation.includes(
-                      MoreInformation.SHOW_STANDARD_LIMITATION
-                    ) &&
-                      data.standardLimitation && (
-                        <span className='text-sm text-slate-500 italic mt-0.5'>
-                          "{data.standardLimitation}"
-                        </span>
-                      )}
-                  </div>
-                )}
-              </div>
-
-              <div className='space-y-8'>
-                <InfoItem
-                  label='Sample Delivery Means'
-                  value={getDisplayNameFromOptions(
-                    sampleDeliveryMeansOptions,
-                    data.sampleDeliveryMeans
+                      </span>
+                      {data.moreInformation.includes(
+                        MoreInformation.SHOW_STANDARD_LIMITATION
+                      ) &&
+                        data.standardLimitation && (
+                          <span className='text-sm text-slate-500 italic mt-0.5'>
+                            "{data.standardLimitation}"
+                          </span>
+                        )}
+                    </div>
                   )}
-                />
-                <InfoItem
-                  label='After Testing'
-                  value={getDisplayNameFromOptions(
-                    containerAfterTestedOptions,
-                    data.containerAfterTested
-                  )}
-                />
-              </div>
+                </div>
 
-              <div>
-                <InfoItem
-                  label='Temp. at Sample Received'
-                  value={getDisplayNameFromOptions(
-                    temperatureAtSampleReceivedOptions,
-                    data.temperatureAtSampleReceived
-                  )}
-                />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+                <div className='space-y-8'>
+                  <InfoItem
+                    label='Sample Delivery Means'
+                    value={getDisplayNameFromOptions(
+                      sampleDeliveryMeansOptions,
+                      data.sampleDeliveryMeans
+                    )}
+                  />
+                  <InfoItem
+                    label='After Testing'
+                    value={getDisplayNameFromOptions(
+                      containerAfterTestedOptions,
+                      data.containerAfterTested
+                    )}
+                  />
+                </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-        {/* Test Report Delivery */}
-        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
-          <Card className='col-span-1 shadow-none border-none bg-white rounded-xl'>
+                <div>
+                  <InfoItem
+                    label='Temp. at Sample Received'
+                    value={getDisplayNameFromOptions(
+                      temperatureAtSampleReceivedOptions,
+                      data.temperatureAtSampleReceived
+                    )}
+                  />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </CollapsibleSection>
+
+      {/* Test Report Delivery */}
+      <CollapsibleSection
+        title={
+          <SectionHeader icon={Truck} title='Test Report Delivery' className='mb-0' />
+        }
+        defaultOpen={true}
+        {...sectionProps?.delivery}
+        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+      >
+        <div className='p-0'>
+          <Card className='col-span-1 shadow-none border-none bg-background rounded-xl'>
             <CardContent className='p-6'>
-              <SectionHeader icon={Truck} title='Test Report Delivery' />
               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-12'>
                 <InfoItem
                   label='Language'
@@ -151,12 +171,24 @@ export function Step3({ data }: Step3Props) {
             </CardContent>
           </Card>
         </div>
+      </CollapsibleSection>
 
-        {/* Test Options & Remarks */}
-        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
-          <Card className='col-span-1 shadow-none border-none bg-white rounded-xl'>
+      {/* Test Options & Remarks */}
+      <CollapsibleSection
+        title={
+          <SectionHeader
+            icon={Settings2}
+            title='Test Options & Remarks'
+            className='mb-0'
+          />
+        }
+        defaultOpen={true}
+        {...sectionProps?.options}
+        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+      >
+        <div className='p-0'>
+          <Card className='col-span-1 shadow-none border-none bg-background rounded-xl'>
             <CardContent className='p-6'>
-              <SectionHeader icon={Settings2} title='Test Options & Remarks' />
               <div className='grid grid-cols-1 md:grid-cols-12 gap-6 items-start'>
                 <div className='md:col-span-3'>
                   <InfoItem
@@ -186,7 +218,7 @@ export function Step3({ data }: Step3Props) {
             </CardContent>
           </Card>
         </div>
-      </div>
+      </CollapsibleSection>
     </div>
   );
 }
