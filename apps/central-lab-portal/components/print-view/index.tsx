@@ -20,7 +20,7 @@ export default function PrintView({
   return (
     <div
       className={cn(
-        'application-root mx-auto p-8 bg-white shadow-lg border border-black text-sm font-sans min-h-[1414px]',
+        'application-root mx-auto p-8 bg-background shadow-lg border border-foreground text-sm font-sans min-h-[1414px]',
         className
       )}
     >

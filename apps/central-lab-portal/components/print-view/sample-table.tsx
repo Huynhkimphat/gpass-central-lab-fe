@@ -7,14 +7,15 @@ export default function PrintViewSampleTable({
   sampleList?: SampleListItem[];
 }) {
   const headerClass =
-    'border-b border-r border-black flex items-center justify-center p-1 text-center font-bold';
+    'border-b border-r border-foreground flex items-center justify-center p-1 text-center font-bold';
   const subHeaderStaffClass =
-    'border-b border-r border-black flex flex-col items-center justify-center p-1 text-center font-bold';
+    'border-b border-r border-foreground flex flex-col items-center justify-center p-1 text-center font-bold';
   const conditionHeaderClass =
-    'border-b border-r border-black flex items-center justify-center p-0.5 text-center font-normal';
+    'border-b border-r border-foreground flex items-center justify-center p-0.5 text-center font-normal';
   const cellClass =
-    'border-b border-r border-black h-8 flex items-center justify-center px-1 text-center overflow-hidden';
-  const lastCellInRowClass = 'border-b border-black h-8 flex items-center justify-center';
+    'border-b border-r border-foreground h-8 flex items-center justify-center px-1 text-center overflow-hidden';
+  const lastCellInRowClass =
+    'border-b border-foreground h-8 flex items-center justify-center';
 
   // Ensure we always show at least 10 rows
   const displayRows = [...sampleList];
@@ -23,7 +24,7 @@ export default function PrintViewSampleTable({
   }
 
   return (
-    <div className='col-span-12 border-r border-black'>
+    <div className='col-span-12 border-r border-foreground'>
       <div
         className={cn(
           'grid grid-cols-[0.5fr_1.5fr_0.5fr_0.5fr_2.5fr_0.5fr_1fr_0.5fr_0.5fr_1fr]',
@@ -47,7 +48,7 @@ export default function PrintViewSampleTable({
         <div className={cn(headerClass, 'row-span-3')}>
           หน่วย <br /> ทดสอบ / <br /> Unit of <br /> Testing
         </div>
-        <div className='border-b border-black flex items-center justify-center p-1 text-center font-bold col-span-4'>
+        <div className='border-b border-foreground flex items-center justify-center p-1 text-center font-bold col-span-4'>
           สำหรับเจ้าหน้าที่ / Staff Only
         </div>
 
@@ -64,7 +65,7 @@ export default function PrintViewSampleTable({
         </div>
         <div
           className={cn(
-            'border-b border-r border-black flex items-center justify-center p-1 text-center font-bold col-span-2 col-start-8 row-start-2',
+            'border-b border-r border-foreground flex items-center justify-center p-1 text-center font-bold col-span-2 col-start-8 row-start-2',
             'cla-review-form-section-field-label'
           )}
         >
@@ -72,7 +73,7 @@ export default function PrintViewSampleTable({
         </div>
         <div
           className={cn(
-            'border-b border-black flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2',
+            'border-b border-foreground flex items-center justify-center p-1 text-center font-bold row-span-2 col-start-10 row-start-2',
             'cla-review-form-section-field-label'
           )}
         >

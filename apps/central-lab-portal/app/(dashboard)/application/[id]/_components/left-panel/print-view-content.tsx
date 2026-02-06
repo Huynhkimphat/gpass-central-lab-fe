@@ -8,7 +8,7 @@ export const PrintViewContent = ({
   application: ApplicationContent;
 }) => {
   return (
-    <div className='flex h-full min-h-[400px] items-center justify-center border-2 border-dashed rounded-lg'>
+    <div className='flex h-full min-h-[400px] items-center justify-center border-2 border-dashed rounded-lg bg-background'>
       <ScalableFormContainer>
         <div id='printable-form' className='w-fit mx-auto'>
           <FormPrintViewContent application={application} />

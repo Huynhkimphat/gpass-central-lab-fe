@@ -46,7 +46,7 @@ export default function PrintViewSection({
     return (
       <div
         className={cn(
-          'border-r border-b border-black flex items-stretch',
+          'border-r border-b border-foreground flex items-stretch',
           colSpanClasses[colSpan] || 'col-span-12',
           rowSpanClasses[rowSpan] || 'row-span-1',
           className
@@ -68,7 +68,7 @@ export default function PrintViewSection({
   return (
     <div
       className={cn(
-        'border-r border-b border-black p-1',
+        'border-r border-b border-foreground p-1',
         colSpanClasses[colSpan] || 'col-span-12',
         rowSpanClasses[rowSpan] || 'row-span-1',
         className

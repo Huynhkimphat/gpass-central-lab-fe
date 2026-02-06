@@ -19,19 +19,19 @@ export default function PrintViewHeader() {
           <p className='text-xs'>เลขประจำตัวผู้เสียภาษี / TAX ID 0105546096453</p>
         </div>
       </div>
-      <div className='border border-black p-2 text-xs min-w-[200px]'>
-        <div className='text-center font-bold border-b border-black mb-1 pb-1'>
+      <div className='border border-foreground p-2 text-xs min-w-[200px]'>
+        <div className='text-center font-bold border-b border-foreground mb-1 pb-1'>
           สำหรับเจ้าหน้าที่ / Staff only
         </div>
         <div className='grid grid-cols-[auto,1fr] gap-x-2 gap-y-1'>
           <span>TA :</span>
-          <span className='border-b border-black border-dotted h-3 w-full'></span>
+          <span className='border-b border-foreground border-dotted h-3 w-full'></span>
           <span>วันที่รับตัวอย่าง :</span>
-          <span className='border-b border-black border-dotted h-3 w-full'></span>
+          <span className='border-b border-foreground border-dotted h-3 w-full'></span>
           <span>วันที่นัดรับผล :</span>
-          <span className='border-b border-black border-dotted h-3 w-full'></span>
+          <span className='border-b border-foreground border-dotted h-3 w-full'></span>
           <span>SO :</span>
-          <span className='border-b border-black border-dotted h-3 w-full'></span>
+          <span className='border-b border-foreground border-dotted h-3 w-full'></span>
         </div>
       </div>
     </div>

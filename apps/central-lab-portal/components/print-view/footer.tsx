@@ -2,7 +2,7 @@ import DisplayCheckboxField from '@/components/application-detail/display-checkb
 import { cn } from '@/lib/utils';
 
 const BlackEmptyLine = () => {
-  return <div className='border-b border-black w-10 h-4' />;
+  return <div className='border-b border-foreground w-10 h-4' />;
 };
 
 export default function PrintViewFooter({
@@ -13,22 +13,22 @@ export default function PrintViewFooter({
   tel?: string;
 }) {
   return (
-    <div className='col-span-12 border-r border-b border-black bg-white'>
+    <div className='col-span-12 border-r border-b border-foreground'>
       {/* Top Banner */}
-      <div className='text-center font-bold text-xs py-1 border-b border-black bg-white'>
+      <div className='text-center font-bold text-xs py-1 border-b border-foreground'>
         หากสงสัยเกี่ยวกับผลการทดสอบ กรุณาติดต่อกลับภายใน 7 วัน
         หลังจากได้รับใบรายงานผลทดสอบ
       </div>
 
       <div className={cn('cla-review-form-section-field-label', 'flex')}>
         {/* Column 1: Sent by - 30% width */}
-        <div className='w-[30%] px-2 py-2 flex flex-col justify-between border-r border-black'>
+        <div className='w-[30%] px-2 py-2 flex flex-col justify-between border-r border-foreground'>
           <div className='space-y-1 mt-6'>
             <div className='flex items-center gap-1'>
               <span className='whitespace-nowrap'>ผู้ส่งตัวอย่าง / Sent by :</span>
               <div className='flex-1 flex items-center'>
                 (
-                <div className='flex-1 border-b border-black h-4 text-center'>
+                <div className='flex-1 border-b border-foreground h-4 text-center'>
                   {sendBy}
                 </div>
                 )
@@ -69,7 +69,7 @@ export default function PrintViewFooter({
           <div className='space-y-2 flex-1 flex flex-col'>
             <div className='flex items-center gap-1'>
               <span className='whitespace-nowrap'>ผู้รับตัวอย่าง / Received by : (</span>
-              <div className='flex-1 border-b border-black h-4' />
+              <div className='flex-1 border-b border-foreground h-4' />
               <span>)</span>
             </div>
             <div className='mt-1'>

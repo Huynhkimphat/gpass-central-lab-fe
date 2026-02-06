@@ -57,13 +57,13 @@ export default function FormPrintViewContent({
                 label='ชื่อ-ที่อยู่ (ภาษาไทย/Thai)'
                 value={`${step2?.companyNameTh || ''} ${step2?.companyAddressTh || ''}`}
               />
-              <div className='border-b border-black border-dotted h-4 w-full' />
+              <div className='border-b border-foreground border-dotted h-4 w-full' />
 
               <DisplayTextField
                 label='ชื่อ-ที่อยู่ (อังกฤษ/English)'
                 value={`${step2?.companyNameEn || ''} ${step2?.companyAddressEn || ''}`}
               />
-              <div className='border-b border-black border-dotted h-4 w-full' />
+              <div className='border-b border-foreground border-dotted h-4 w-full' />
             </div>
           </PrintView.Section>
 
@@ -159,7 +159,7 @@ export default function FormPrintViewContent({
               )}
             >
               <span>Quotation no.:</span>
-              <span className='flex-1 border-b border-black border-dotted'></span>
+              <span className='flex-1 border-b border-foreground border-dotted'></span>
             </div>
           </PrintView.Section>
 
@@ -192,8 +192,8 @@ export default function FormPrintViewContent({
                 label='อีเมล์ / E-mail'
                 value={step2?.contactPersonEmail}
               />
-              <div className='border-b border-black border-dotted h-3 mt-1' />
-              <div className='border-b border-black border-dotted h-3 mt-1' />
+              <div className='border-b border-foreground border-dotted h-3 mt-1' />
+              <div className='border-b border-foreground border-dotted h-3 mt-1' />
             </div>
           </PrintView.Section>
 
@@ -261,7 +261,7 @@ export default function FormPrintViewContent({
               )}
             >
               <span>Name:</span>
-              <span className='flex-1 border-b border-black border-dotted'></span>
+              <span className='flex-1 border-b border-foreground border-dotted'></span>
             </div>
           </PrintView.Section>
 
@@ -426,10 +426,10 @@ export default function FormPrintViewContent({
               )}
             >
               <div className='flex flex-col'>
-                <div className='border-b border-black p-1 flex justify-between items-center'>
+                <div className='border-b border-foreground p-1 flex justify-between items-center'>
                   <span>ราคา / Price</span>
                 </div>
-                <div className='border-b border-black p-1 flex justify-between items-center'>
+                <div className='border-b border-foreground p-1 flex justify-between items-center'>
                   <span>Vat 7%</span>
                 </div>
                 <div className='p-1 flex justify-between font-bold items-center'>
@@ -447,8 +447,8 @@ export default function FormPrintViewContent({
           >
             <div className='flex-1 flex flex-col h-full justify-start px-1'>
               {step3?.remark}
-              <div className='border-b border-black border-dotted w-full py-1' />
-              <div className='border-b border-black border-dotted w-full py-1' />
+              <div className='border-b border-foreground border-dotted w-full py-1' />
+              <div className='border-b border-foreground border-dotted w-full py-1' />
             </div>
           </PrintView.Section>
 
