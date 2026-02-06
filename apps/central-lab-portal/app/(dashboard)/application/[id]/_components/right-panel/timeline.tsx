@@ -13,7 +13,10 @@ import {
   IconWallet,
 } from '@tabler/icons-react';
 
-import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
+import {
+  ApplicationData,
+  ApplicationStatus,
+} from '@/app/(dashboard)/application/_lib/type';
 import {
   Card,
   CardContent,
@@ -36,6 +39,7 @@ import { SampleReceived } from './timeline-details/sample-received';
 // TODO: Replace with actual data when API is ready
 const data = [
   {
+    status: ApplicationStatus.WAITING,
     title: 'Waiting for payment',
     date: '2025-03-01',
     time: '10:15 AM',
@@ -45,6 +49,7 @@ const data = [
     detailType: 'payment' as const,
   },
   {
+    status: ApplicationStatus.NEW,
     title: 'New',
     date: '2025-03-01',
     time: '02:14 PM',
@@ -52,6 +57,7 @@ const data = [
     completed: true,
   },
   {
+    status: ApplicationStatus.PROCESSING,
     title: 'Processing',
     date: '2025-04-01',
     time: '09:58 AM',
@@ -59,6 +65,7 @@ const data = [
     completed: true,
   },
   {
+    status: ApplicationStatus.PROCESSING,
     title: 'Waiting for sample',
     date: '2025-04-01',
     time: '09:58 AM',
@@ -68,6 +75,7 @@ const data = [
     detailType: 'delivery' as const,
   },
   {
+    status: ApplicationStatus.PROCESSING,
     title: 'Sample received',
     date: '2025-10-01',
     time: '04:43 PM',
@@ -77,6 +85,7 @@ const data = [
     detailType: 'sample' as const,
   },
   {
+    status: ApplicationStatus.COMPLETED,
     title: 'Completed',
     date: '2025-10-15',
     time: '05:12 PM',
@@ -86,6 +95,15 @@ const data = [
     detailType: 'completed' as const,
   },
 ];
+
+const STATUS_TO_COMPLETED_STEP_INDEX: Record<ApplicationStatus, number> = {
+  [ApplicationStatus.WAITING]: 0,
+  [ApplicationStatus.NEW]: 1,
+  [ApplicationStatus.PROCESSING]: 4,
+  [ApplicationStatus.COMPLETED]: 5,
+  [ApplicationStatus.CANCELED]: -1,
+  [ApplicationStatus.ACCEPTED]: 5,
+};
 
 function TimelineNode({
   date,
@@ -203,6 +221,7 @@ function TimelineNode({
 }
 
 export function ApplicationTimeline({ application }: { application: ApplicationData }) {
+  const currentStepIndex = STATUS_TO_COMPLETED_STEP_INDEX[application.status] ?? -1;
   return (
     <Card size='sm'>
       <CardHeader>
@@ -223,8 +242,10 @@ export function ApplicationTimeline({ application }: { application: ApplicationD
               key={index}
               {...item}
               isLast={index === data.length - 1}
-              hasNextCompleted={
-                index < data.length - 1 ? data[index + 1].completed : false
+              hasNextCompleted={index + 1 <= currentStepIndex}
+              completed={index <= currentStepIndex}
+              hasDetails={
+                index < currentStepIndex || currentStepIndex === data.length - 1
               }
             />
           ))}

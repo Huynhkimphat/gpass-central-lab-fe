@@ -28,36 +28,41 @@ export function Step1({ data }: Step1Props) {
   return (
     <div className='flex flex-col gap-4'>
       {/* Service & Sample */}
-      <Card className='shadow-none border-slate-200 bg-white rounded-xl'>
-        <CardContent className='p-6'>
-          <SectionHeader icon={FlaskConical} title='Service Selection' />
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
-            <InfoItem
-              label='Lab Service'
-              value={getDisplayNameFromOptions(labServiceOptions, data.labService ?? '')}
-            />
-            <InfoItem label='Estimate Time' value={serviceOption?.testingTime ?? '-'} />
-            <InfoItem
-              label='Central Lab Branch'
-              value={getDisplayNameFromOptions(
-                centralLabBranchOptions,
-                data.centralLabBranch ?? ''
-              )}
-            />
-            <InfoItem label='Selected Sub-plans' value={subPlanNames} />
-            <InfoItem label='Sample Name' value={data.sampleName ?? '-'} />
-            <InfoItem
-              label='Quantity (KG)'
-              value={data.sampleQuantity != null ? String(data.sampleQuantity) : '-'}
-            />
-            <InfoItem label='GAP Number' value={data.gapNumber ?? '-'} />
-            <InfoItem
-              label='Total Estimate Cost'
-              value={totalPrice != null ? `฿${totalPrice}` : '-'}
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
+        <Card className='shadow-none border-none bg-white rounded-xl'>
+          <CardContent className='p-6'>
+            <SectionHeader icon={FlaskConical} title='Service Selection' />
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
+              <InfoItem
+                label='Lab Service'
+                value={getDisplayNameFromOptions(
+                  labServiceOptions,
+                  data.labService ?? ''
+                )}
+              />
+              <InfoItem label='Estimate Time' value={serviceOption?.testingTime ?? '-'} />
+              <InfoItem
+                label='Central Lab Branch'
+                value={getDisplayNameFromOptions(
+                  centralLabBranchOptions,
+                  data.centralLabBranch ?? ''
+                )}
+              />
+              <InfoItem label='Selected Sub-plans' value={subPlanNames} />
+              <InfoItem label='Sample Name' value={data.sampleName ?? '-'} />
+              <InfoItem
+                label='Quantity (KG)'
+                value={data.sampleQuantity != null ? String(data.sampleQuantity) : '-'}
+              />
+              <InfoItem label='GAP Number' value={data.gapNumber ?? '-'} />
+              <InfoItem
+                label='Total Estimate Cost'
+                value={totalPrice != null ? `฿${totalPrice}` : '-'}
+              />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

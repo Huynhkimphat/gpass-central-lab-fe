@@ -6,6 +6,7 @@ import { SortingState } from '@tanstack/react-table';
 
 import { DataTable } from '@/components/data-table/data-table';
 import { useNavigation } from '@/hooks/use-navigation';
+import { LabService } from '@/types/central-lab-form';
 
 import { useColumns } from '../_hooks/use-columns';
 import { ApplicationData } from '../_lib/type';
