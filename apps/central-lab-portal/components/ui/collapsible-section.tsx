@@ -43,28 +43,26 @@ export const CollapsibleSection = ({
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={cn(!isInline && 'border border-gray-200 rounded-lg', className)}
+      className={cn(!isInline && 'border rounded-lg', className)}
     >
       <CollapsibleTrigger
         className={cn(
           'flex items-center justify-between transition-colors',
-          isInline
-            ? 'p-0'
-            : 'w-full bg-neutral-100 dark:bg-neutral-900 px-5 py-3 text-left hover:bg-neutral-100 rounded-lg'
+          isInline ? 'p-0' : 'w-full  px-5 py-3 text-left rounded-lg'
         )}
       >
         {!isInline &&
           title !== undefined &&
           title !== null &&
           (typeof title === 'string' ? (
-            <h3 className='text-lg font-semibold text-foreground'>{title}</h3>
+            <h3 className='text-lg font-semibold'>{title}</h3>
           ) : (
             title
           ))}
         <ChevronDown
           className={cn(
             'transition-transform duration-300',
-            isInline ? 'size-4 text-muted-foreground' : 'size-6 text-muted-foreground',
+            isInline ? 'size-4' : 'size-6',
             open && 'rotate-180'
           )}
           aria-hidden='true'

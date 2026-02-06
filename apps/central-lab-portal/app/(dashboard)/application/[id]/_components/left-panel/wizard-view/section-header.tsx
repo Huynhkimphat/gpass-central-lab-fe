@@ -11,10 +11,10 @@ export function SectionHeader({
 }) {
   return (
     <div className={cn('flex items-center gap-3 mb-6', className)}>
-      <div className='p-2 bg-primary/10 border border-slate-100 rounded-lg'>
-        <Icon className='size-5 text-primary' />
+      <div className='p-2 bg-accent dark:bg-primary border rounded-lg'>
+        <Icon className='size-5' />
       </div>
-      <h3 className='font-bold text-slate-800 text-xl'>{title}</h3>
+      <h3 className='font-bold'>{title}</h3>
     </div>
   );
 }

@@ -62,70 +62,66 @@ export function Step3({ data, sectionProps }: Step3Props) {
         }
         defaultOpen={true}
         {...sectionProps?.sample}
-        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+        className='bg-neutral-100 dark:bg-background rounded-xl border-0'
       >
-        <div className='p-0'>
-          <Card className='shadow-none border-none bg-background rounded-xl'>
-            <CardContent className='p-6'>
-              <div className='grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12'>
-                <div className='flex flex-col gap-1'>
-                  <span className='text-sm font-semibold text-slate-400 uppercase'>
-                    Objective
-                  </span>
-                  <span className='text-base font-medium text-slate-700'>
-                    {getDisplayNameFromOptions(objectivesOptions, data.objectives)}
-                  </span>
-                  {data.moreInformation && data.moreInformation.length > 0 && (
-                    <div className='mt-1 flex flex-col'>
-                      <span className='text-sm text-slate-400 italic'>
-                        {`More Info:
+        <Card className='shadow-none border-none bg-background dark:bg-white/10 rounded-xl'>
+          <CardContent className='p-6'>
+            <div className='grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12'>
+              <div className='flex flex-col gap-1'>
+                <span className='text-sm font-semibold uppercase'>Objective</span>
+                <span className='text-base font-medium'>
+                  {getDisplayNameFromOptions(objectivesOptions, data.objectives)}
+                </span>
+                {data.moreInformation && data.moreInformation.length > 0 && (
+                  <div className='mt-1 flex flex-col'>
+                    <span className='text-sm italic'>
+                      {`More Info:
                     ${getDisplayNameFromOptions(
                       moreInformationOptions,
                       data.moreInformation
                     )}`}
-                      </span>
-                      {data.moreInformation.includes(
-                        MoreInformation.SHOW_STANDARD_LIMITATION
-                      ) &&
-                        data.standardLimitation && (
-                          <span className='text-sm text-slate-500 italic mt-0.5'>
-                            "{data.standardLimitation}"
-                          </span>
-                        )}
-                    </div>
-                  )}
-                </div>
-
-                <div className='space-y-8'>
-                  <InfoItem
-                    label='Sample Delivery Means'
-                    value={getDisplayNameFromOptions(
-                      sampleDeliveryMeansOptions,
-                      data.sampleDeliveryMeans
-                    )}
-                  />
-                  <InfoItem
-                    label='After Testing'
-                    value={getDisplayNameFromOptions(
-                      containerAfterTestedOptions,
-                      data.containerAfterTested
-                    )}
-                  />
-                </div>
-
-                <div>
-                  <InfoItem
-                    label='Temp. at Sample Received'
-                    value={getDisplayNameFromOptions(
-                      temperatureAtSampleReceivedOptions,
-                      data.temperatureAtSampleReceived
-                    )}
-                  />
-                </div>
+                    </span>
+                    {data.moreInformation.includes(
+                      MoreInformation.SHOW_STANDARD_LIMITATION
+                    ) &&
+                      data.standardLimitation && (
+                        <span className='text-sm italic mt-0.5'>
+                          "{data.standardLimitation}"
+                        </span>
+                      )}
+                  </div>
+                )}
               </div>
-            </CardContent>
-          </Card>
-        </div>
+
+              <div className='space-y-8'>
+                <InfoItem
+                  label='Sample Delivery Means'
+                  value={getDisplayNameFromOptions(
+                    sampleDeliveryMeansOptions,
+                    data.sampleDeliveryMeans
+                  )}
+                />
+                <InfoItem
+                  label='After Testing'
+                  value={getDisplayNameFromOptions(
+                    containerAfterTestedOptions,
+                    data.containerAfterTested
+                  )}
+                />
+              </div>
+
+              <div>
+                <InfoItem
+                  label='Temp. at Sample Received'
+                  value={getDisplayNameFromOptions(
+                    temperatureAtSampleReceivedOptions,
+                    data.temperatureAtSampleReceived
+                  )}
+                />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </CollapsibleSection>
 
       {/* Test Report Delivery */}
@@ -135,42 +131,39 @@ export function Step3({ data, sectionProps }: Step3Props) {
         }
         defaultOpen={true}
         {...sectionProps?.delivery}
-        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+        className='bg-neutral-100 dark:bg-background rounded-xl border-0'
       >
-        <div className='p-0'>
-          <Card className='col-span-1 shadow-none border-none bg-background rounded-xl'>
-            <CardContent className='p-6'>
-              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-12'>
-                <InfoItem
-                  label='Language'
-                  value={formatRequiredReportIn(data.requiredReportIn)}
-                />
-                <InfoItem
-                  label='Method'
-                  value={
-                    <div className='flex items-center gap-2'>
-                      <div className='size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' />
-                      <span>
-                        {getDisplayNameFromOptions(trInformOptions, data.trInform)}{' '}
-                        Delivery
-                      </span>
-                    </div>
-                  }
-                />
-                <InfoItem
-                  label='Test Report Transfer'
-                  value={getDisplayNameFromOptions(
-                    testReportTransferOptions,
-                    data.testReportTransfer
-                  )}
-                />
-                {data.testReportTransfer === TestReportTransfer.OTHER && (
-                  <InfoItem label='Postal Address' value={data.byPostAddress} />
+        <Card className='shadow-none border-none bg-background dark:bg-white/10 rounded-xl'>
+          <CardContent className='p-6'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-12'>
+              <InfoItem
+                label='Language'
+                value={formatRequiredReportIn(data.requiredReportIn)}
+              />
+              <InfoItem
+                label='Method'
+                value={
+                  <div className='flex items-center gap-2'>
+                    <div className='size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' />
+                    <span>
+                      {getDisplayNameFromOptions(trInformOptions, data.trInform)} Delivery
+                    </span>
+                  </div>
+                }
+              />
+              <InfoItem
+                label='Test Report Transfer'
+                value={getDisplayNameFromOptions(
+                  testReportTransferOptions,
+                  data.testReportTransfer
                 )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              />
+              {data.testReportTransfer === TestReportTransfer.OTHER && (
+                <InfoItem label='Postal Address' value={data.byPostAddress} />
+              )}
+            </div>
+          </CardContent>
+        </Card>
       </CollapsibleSection>
 
       {/* Test Options & Remarks */}
@@ -184,40 +177,36 @@ export function Step3({ data, sectionProps }: Step3Props) {
         }
         defaultOpen={true}
         {...sectionProps?.options}
-        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+        className='bg-neutral-100 dark:bg-background rounded-xl border-0'
       >
-        <div className='p-0'>
-          <Card className='col-span-1 shadow-none border-none bg-background rounded-xl'>
-            <CardContent className='p-6'>
-              <div className='grid grid-cols-1 md:grid-cols-12 gap-6 items-start'>
-                <div className='md:col-span-3'>
-                  <InfoItem
-                    label='Test Method'
-                    value={getDisplayNameFromOptions(testMethodOptions, data?.testMethod)}
-                  />
-                </div>
-                <div className='md:col-span-3'>
-                  <InfoItem
-                    label='Payment'
-                    value={getDisplayNameFromOptions(paymentOptions, data?.payment)}
-                  />
-                </div>
-                <div className='md:col-span-6'>
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-sm font-semibold text-slate-400 uppercase'>
-                      Remarks
+        <Card className='shadow-none border-none bg-background dark:bg-white/10 rounded-xl'>
+          <CardContent className='p-6'>
+            <div className='grid grid-cols-1 md:grid-cols-12 gap-6 items-start'>
+              <div className='md:col-span-3'>
+                <InfoItem
+                  label='Test Method'
+                  value={getDisplayNameFromOptions(testMethodOptions, data?.testMethod)}
+                />
+              </div>
+              <div className='md:col-span-3'>
+                <InfoItem
+                  label='Payment'
+                  value={getDisplayNameFromOptions(paymentOptions, data?.payment)}
+                />
+              </div>
+              <div className='md:col-span-6'>
+                <div className='flex flex-col gap-1'>
+                  <span className='text-sm font-semibold uppercase'>Remarks</span>
+                  <div className='mt-1 px-4 py-3 bg-primary/5 border  rounded-xl min-h-[48px] flex items-center'>
+                    <span className='text-base italic font-medium'>
+                      {data?.remark ? `"${data.remark}"` : '-'}
                     </span>
-                    <div className='mt-1 px-4 py-3 bg-primary/5 border border-slate-100 rounded-xl min-h-[48px] flex items-center'>
-                      <span className='text-base text-slate-600 italic font-medium'>
-                        {data?.remark ? `"${data.remark}"` : '-'}
-                      </span>
-                    </div>
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
       </CollapsibleSection>
     </div>
   );

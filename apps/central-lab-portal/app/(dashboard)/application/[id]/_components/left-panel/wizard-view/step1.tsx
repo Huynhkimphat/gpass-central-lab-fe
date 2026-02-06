@@ -41,45 +41,40 @@ export function Step1({ data, sectionProps }: Step1Props) {
         }
         defaultOpen={true}
         {...sectionProps}
-        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+        className='rounded-xl border-0 bg-neutral-100 dark:bg-background'
       >
-        <div className='p-0'>
-          <Card className='shadow-none border-none bg-background rounded-xl'>
-            <CardContent className='p-6'>
-              <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
-                <InfoItem
-                  label='Lab Service'
-                  value={getDisplayNameFromOptions(
-                    labServiceOptions,
-                    data.labService ?? ''
-                  )}
-                />
-                <InfoItem
-                  label='Estimate Time'
-                  value={serviceOption?.testingTime ?? '-'}
-                />
-                <InfoItem
-                  label='Central Lab Branch'
-                  value={getDisplayNameFromOptions(
-                    centralLabBranchOptions,
-                    data.centralLabBranch ?? ''
-                  )}
-                />
-                <InfoItem label='Selected Sub-plans' value={subPlanNames} />
-                <InfoItem label='Sample Name' value={data.sampleName ?? '-'} />
-                <InfoItem
-                  label='Quantity (KG)'
-                  value={data.sampleQuantity != null ? String(data.sampleQuantity) : '-'}
-                />
-                <InfoItem label='GAP Number' value={data.gapNumber ?? '-'} />
-                <InfoItem
-                  label='Total Estimate Cost'
-                  value={totalPrice != null ? `฿${totalPrice}` : '-'}
-                />
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <Card className='shadow-none border-none bg-background dark:bg-white/10 rounded-xl'>
+          <CardContent className='p-6'>
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12'>
+              <InfoItem
+                label='Lab Service'
+                value={getDisplayNameFromOptions(
+                  labServiceOptions,
+                  data.labService ?? ''
+                )}
+              />
+              <InfoItem label='Estimate Time' value={serviceOption?.testingTime ?? '-'} />
+              <InfoItem
+                label='Central Lab Branch'
+                value={getDisplayNameFromOptions(
+                  centralLabBranchOptions,
+                  data.centralLabBranch ?? ''
+                )}
+              />
+              <InfoItem label='Selected Sub-plans' value={subPlanNames} />
+              <InfoItem label='Sample Name' value={data.sampleName ?? '-'} />
+              <InfoItem
+                label='Quantity (KG)'
+                value={data.sampleQuantity != null ? String(data.sampleQuantity) : '-'}
+              />
+              <InfoItem label='GAP Number' value={data.gapNumber ?? '-'} />
+              <InfoItem
+                label='Total Estimate Cost'
+                value={totalPrice != null ? `฿${totalPrice}` : '-'}
+              />
+            </div>
+          </CardContent>
+        </Card>
       </CollapsibleSection>
     </div>
   );

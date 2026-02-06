@@ -25,23 +25,21 @@ export function Step4({ data, sectionProps }: Step4Props) {
         title={<SectionHeader icon={UserCheck} title='Submitted by' className='mb-0' />}
         defaultOpen={true}
         {...sectionProps}
-        className='bg-neutral-100 dark:bg-neutral-900 rounded-xl border-0'
+        className='bg-neutral-100 dark:bg-background rounded-xl border-0'
       >
-        <div className='p-0'>
-          <Card className='shadow-none border-none bg-background rounded-xl'>
-            <CardContent className='p-6'>
-              <div className='grid grid-cols-1 md:grid-cols-12 gap-6 items-start'>
-                <div className='md:col-span-3'>
-                  <InfoItem
-                    label='Submitted by'
-                    value={data?.sendBy}
-                    valueClassName='text-slate-900 font-bold'
-                  />
-                </div>
+        <Card className='shadow-none border-none bg-background dark:bg-white/10 rounded-xl'>
+          <CardContent className='p-6'>
+            <div className='grid grid-cols-1 md:grid-cols-12 gap-6 items-start'>
+              <div className='md:col-span-3'>
+                <InfoItem
+                  label='Submitted by'
+                  value={data?.sendBy}
+                  valueClassName='font-bold'
+                />
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
       </CollapsibleSection>
     </div>
   );

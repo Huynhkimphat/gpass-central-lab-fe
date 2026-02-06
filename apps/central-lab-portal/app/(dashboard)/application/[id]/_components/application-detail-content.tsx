@@ -2,7 +2,19 @@
 
 import { useState } from 'react';
 
-import { IconFileDescription, IconMessage, IconTimeline } from '@tabler/icons-react';
+import {
+  IconFileDescription,
+  IconFolderExclamation,
+  IconHash,
+  IconInfoCircle,
+  IconInfoHexagon,
+  IconInfoSquare,
+  IconMessage,
+  IconSubmarine,
+  IconSum,
+  IconSumOff,
+  IconTimeline,
+} from '@tabler/icons-react';
 
 import {
   ApplicationData,
@@ -19,8 +31,8 @@ import {
 } from '@/components/ui/resizable';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { cn } from '@/lib/utils';
 
 import ApplicationDetailView from './left-panel/detail';
 import { PrintViewContent } from './left-panel/print-view-content';
@@ -165,10 +177,7 @@ export function ApplicationDetailContent({
   return (
     <div className='flex w-full flex-1 flex-col min-h-0'>
       {headerActions}
-      <ResizablePanelGroup
-        direction='horizontal'
-        className='min-h-0 w-full flex-1 pt-2'
-      >
+      <ResizablePanelGroup direction='horizontal' className='min-h-0 w-full flex-1 pt-2'>
         {/* Left Column */}
         <ResizablePanel defaultSize={70} minSize={50}>
           <ScrollArea className='h-full w-full pr-2'>
@@ -180,7 +189,10 @@ export function ApplicationDetailContent({
             >
               <Card size='sm' className='mt-4'>
                 <CardHeader className='flex items-center'>
-                  <CardTitle className='text-lg'>{application?.number}</CardTitle>
+                  <CardTitle className='text-lg inline-flex gap-1 items-center'>
+                    <IconHash className='size-4 text-muted-foreground' />
+                    Summary view
+                  </CardTitle>
                   <div className='ml-auto'>
                     <TabsList variant='line'>
                       <TabsTrigger value='wizard'>Wizard View</TabsTrigger>
