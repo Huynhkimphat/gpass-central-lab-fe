@@ -28,7 +28,11 @@ import {
 } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { isSuperAdmin } from '@/lib/auth-utils';
-import { NavigationItem, shouldShowItem, sidebarNavigationSections } from '@/lib/sidebar.config';
+import {
+  NavigationItem,
+  shouldShowItem,
+  sidebarNavigationSections,
+} from '@/lib/sidebar.config';
 import { cn } from '@/lib/utils';
 import { User } from '@/types/user';
 
@@ -156,188 +160,194 @@ export function AppSidebarMenu({ user }: { user?: User }) {
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <div className='flex flex-col gap-1'>
-                {section.items.filter((item) => shouldShowItem(item, user)).map((item) => {
-                  const isActive = isItemActive(item);
-                  const isOpen = openItems.has(item.href) || hasActiveChild(item);
-                  const hasChildren = item.children && item.children.length > 0;
+                {section.items
+                  .filter((item) => shouldShowItem(item, user))
+                  .map((item) => {
+                    const isActive = isItemActive(item);
+                    const isOpen = openItems.has(item.href) || hasActiveChild(item);
+                    const hasChildren = item.children && item.children.length > 0;
 
-                  if (hasChildren) {
-                    const isPopoverOpen = openPopovers.has(item.href);
+                    if (hasChildren) {
+                      const isPopoverOpen = openPopovers.has(item.href);
 
-                    return (
-                      <Collapsible
-                        key={item.href}
-                        open={isOpen}
-                        onOpenChange={() => toggleItem(item.href)}
-                      >
-                        {isCollapsed ? (
-                          <Popover
-                            open={isPopoverOpen}
-                            onOpenChange={(open) => {
-                              setOpenPopovers((prev) => {
-                                const newSet = new Set(prev);
-                                if (open) {
-                                  newSet.add(item.href);
-                                } else {
-                                  newSet.delete(item.href);
-                                }
-                                return newSet;
-                              });
-                            }}
-                          >
-                            <div className='flex justify-center'>
-                              <Tooltip>
-                                <TooltipTrigger
+                      return (
+                        <Collapsible
+                          key={item.href}
+                          open={isOpen}
+                          onOpenChange={() => toggleItem(item.href)}
+                        >
+                          {isCollapsed ? (
+                            <Popover
+                              open={isPopoverOpen}
+                              onOpenChange={(open) => {
+                                setOpenPopovers((prev) => {
+                                  const newSet = new Set(prev);
+                                  if (open) {
+                                    newSet.add(item.href);
+                                  } else {
+                                    newSet.delete(item.href);
+                                  }
+                                  return newSet;
+                                });
+                              }}
+                            >
+                              <div className='flex justify-center'>
+                                <Tooltip>
+                                  <TooltipTrigger
+                                    render={
+                                      <PopoverTrigger
+                                        render={
+                                          <Button
+                                            variant={isActive ? 'outline' : 'ghost'}
+                                            size='icon'
+                                            onClick={(e) =>
+                                              handleNavigationClick(e, item)
+                                            }
+                                            className={cn(
+                                              'size-10',
+                                              baseNavClass,
+                                              isActive && activeNavClass
+                                            )}
+                                          />
+                                        }
+                                      />
+                                    }
+                                  >
+                                    <item.icon className='size-5' />
+                                  </TooltipTrigger>
+                                  <TooltipContent side='right'>
+                                    {item.title}
+                                  </TooltipContent>
+                                </Tooltip>
+                              </div>
+                              <PopoverContent
+                                side='right'
+                                align='start'
+                                sideOffset={8}
+                                className='w-full p-2'
+                              >
+                                <div className='text-sm font-medium mb-2 px-2'>
+                                  {item.title}
+                                </div>
+                                <NavigationSubmenu
+                                  items={item.children!}
+                                  isCurrentPage={isCurrentPage}
+                                  onItemClick={() => {
+                                    setOpenPopovers((prev) => {
+                                      const newSet = new Set(prev);
+                                      newSet.delete(item.href);
+                                      return newSet;
+                                    });
+                                  }}
+                                />
+                              </PopoverContent>
+                            </Popover>
+                          ) : (
+                            <>
+                              <div className='flex items-center gap-1'>
+                                <Button
+                                  variant={isActive ? 'outline' : 'ghost'}
+                                  onClick={(e) => handleNavigationClick(e, item)}
+                                  className={cn(
+                                    'flex-1 justify-start gap-2',
+                                    baseNavClass,
+                                    isActive && activeNavClass
+                                  )}
+                                >
+                                  <item.icon className='size-5' />
+                                  <span>{item.title}</span>
+                                </Button>
+                                <CollapsibleTrigger
                                   render={
-                                    <PopoverTrigger
-                                      render={
-                                        <Button
-                                          variant={isActive ? 'outline' : 'ghost'}
-                                          size='icon'
-                                          onClick={(e) => handleNavigationClick(e, item)}
-                                          className={cn(
-                                            'size-10',
-                                            baseNavClass,
-                                            isActive && activeNavClass
-                                          )}
-                                        />
-                                      }
+                                    <Button
+                                      variant='ghost'
+                                      size='icon'
+                                      className='size-9 shrink-0'
                                     />
                                   }
                                 >
-                                  <item.icon className='size-6' />
-                                </TooltipTrigger>
-                                <TooltipContent side='right'>{item.title}</TooltipContent>
-                              </Tooltip>
-                            </div>
-                            <PopoverContent
-                              side='right'
-                              align='start'
-                              sideOffset={8}
-                              className='w-full p-2'
-                            >
-                              <div className='text-sm font-medium mb-2 px-2'>
-                                {item.title}
-                              </div>
-                              <NavigationSubmenu
-                                items={item.children!}
-                                isCurrentPage={isCurrentPage}
-                                onItemClick={() => {
-                                  setOpenPopovers((prev) => {
-                                    const newSet = new Set(prev);
-                                    newSet.delete(item.href);
-                                    return newSet;
-                                  });
-                                }}
-                              />
-                            </PopoverContent>
-                          </Popover>
-                        ) : (
-                          <>
-                            <div className='flex items-center gap-1'>
-                              <Button
-                                variant={isActive ? 'outline' : 'ghost'}
-                                onClick={(e) => handleNavigationClick(e, item)}
-                                className={cn(
-                                  'flex-1 justify-start gap-2',
-                                  baseNavClass,
-                                  isActive && activeNavClass
-                                )}
-                              >
-                                <item.icon className='size-6' />
-                                <span>{item.title}</span>
-                              </Button>
-                              <CollapsibleTrigger
-                                render={
-                                  <Button
-                                    variant='ghost'
-                                    size='icon'
-                                    className='size-9 shrink-0'
+                                  <ChevronRight
+                                    className={cn(
+                                      'size-4 transition-transform duration-200',
+                                      isOpen && 'rotate-90'
+                                    )}
                                   />
-                                }
-                              >
-                                <ChevronRight
-                                  className={cn(
-                                    'size-4 transition-transform duration-200',
-                                    isOpen && 'rotate-90'
-                                  )}
+                                  <span className='sr-only'>Toggle</span>
+                                </CollapsibleTrigger>
+                              </div>
+                              <CollapsibleContent>
+                                <NavigationSubmenu
+                                  items={item.children!}
+                                  isCurrentPage={isCurrentPage}
                                 />
-                                <span className='sr-only'>Toggle</span>
-                              </CollapsibleTrigger>
-                            </div>
-                            <CollapsibleContent>
-                              <NavigationSubmenu
-                                items={item.children!}
-                                isCurrentPage={isCurrentPage}
-                              />
-                            </CollapsibleContent>
-                          </>
-                        )}
-                      </Collapsible>
-                    );
-                  }
+                              </CollapsibleContent>
+                            </>
+                          )}
+                        </Collapsible>
+                      );
+                    }
 
-                  // Regular navigation item (no children)
-                  if (isCollapsed) {
+                    // Regular navigation item (no children)
+                    if (isCollapsed) {
+                      return (
+                        <div key={item.href} className='flex justify-center'>
+                          <Tooltip>
+                            <TooltipTrigger
+                              render={
+                                <Button
+                                  variant={isActive ? 'outline' : 'ghost'}
+                                  size='icon'
+                                  className={cn(
+                                    'size-10',
+                                    baseNavClass,
+                                    isActive && activeNavClass
+                                  )}
+                                  render={<Link href={item.href as Route} />}
+                                  onClick={(e) => {
+                                    if (isCurrentPage(item.href)) {
+                                      e.preventDefault();
+                                    }
+                                  }}
+                                />
+                              }
+                            >
+                              <item.icon className='size-5' />
+                            </TooltipTrigger>
+                            <TooltipContent side='right'>{item.title}</TooltipContent>
+                          </Tooltip>
+                        </div>
+                      );
+                    }
+
                     return (
-                      <div key={item.href} className='flex justify-center'>
-                        <Tooltip>
-                          <TooltipTrigger
-                            render={
-                              <Button
-                                variant={isActive ? 'outline' : 'ghost'}
-                                size='icon'
-                                className={cn(
-                                  'size-10',
-                                  baseNavClass,
-                                  isActive && activeNavClass
-                                )}
-                                render={<Link href={item.href as Route} />}
-                                onClick={(e) => {
-                                  if (isCurrentPage(item.href)) {
-                                    e.preventDefault();
-                                  }
-                                }}
-                              />
-                            }
+                      <Button
+                        key={item.href}
+                        variant={isActive ? 'outline' : 'ghost'}
+                        className={cn(
+                          'w-full justify-start gap-2',
+                          baseNavClass,
+                          isActive && activeNavClass
+                        )}
+                        render={<Link href={item.href as Route} />}
+                        onClick={(e) => {
+                          if (isCurrentPage(item.href)) {
+                            e.preventDefault();
+                          }
+                        }}
+                      >
+                        <item.icon className='size-5' />
+                        <span>{item.title}</span>
+                        {item.badge && (
+                          <Badge
+                            variant='secondary'
+                            className='ml-auto bg-primary/10 text-primary'
                           >
-                            <item.icon className='size-6' />
-                          </TooltipTrigger>
-                          <TooltipContent side='right'>{item.title}</TooltipContent>
-                        </Tooltip>
-                      </div>
+                            {item.badge}
+                          </Badge>
+                        )}
+                      </Button>
                     );
-                  }
-
-                  return (
-                    <Button
-                      key={item.href}
-                      variant={isActive ? 'outline' : 'ghost'}
-                      className={cn(
-                        'w-full justify-start gap-2',
-                        baseNavClass,
-                        isActive && activeNavClass
-                      )}
-                      render={<Link href={item.href as Route} />}
-                      onClick={(e) => {
-                        if (isCurrentPage(item.href)) {
-                          e.preventDefault();
-                        }
-                      }}
-                    >
-                      <item.icon className='size-6' />
-                      <span>{item.title}</span>
-                      {item.badge && (
-                        <Badge
-                          variant='secondary'
-                          className='ml-auto bg-primary/10 text-primary'
-                        >
-                          {item.badge}
-                        </Badge>
-                      )}
-                    </Button>
-                  );
-                })}
+                  })}
               </div>
             </SidebarGroupContent>
           </SidebarGroup>
