@@ -3,21 +3,24 @@ import { Suspense } from 'react';
 
 import {
   IconBuilding,
+  IconChartPie,
   IconCheck,
   IconClock,
   IconCurrencyDollar,
-  IconUsers,
+  IconFlask,
 } from '@tabler/icons-react';
 
 import { DateRangeFilter } from '@/components/date-range-filter';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { BranchApplicationsChart } from '@/features/branch/components/branch-details-analytics/branch-applications-chart';
-import { ProcessingTimeChart } from '@/features/branch/components/branch-details-analytics/processing-time-chart';
-import { RevenueChart } from '@/features/branch/components/branch-details-analytics/revenue-chart';
-import { StaffWorkloadChart } from '@/features/branch/components/branch-details-analytics/staff-workload-chart';
+import { logAdminBranchOverviewView } from '@/features/audit/actions';
+import {
+  SamplesProcessedChart,
+  ThailandBranchMap,
+  TopTestingServicesChart,
+} from '@/features/branch/components/admin-analytics';
 import { StatusDistributionChart } from '@/features/branch/components/shared/status-distribution-chart';
-import { getBranchLabel } from '@/features/branch/config';
+import { BRANCH_OPTIONS, getBranchLabel } from '@/features/branch/config';
 import {
   getAdminAssignedBranch,
   getBranchDetailsEnhanced,
@@ -42,51 +45,61 @@ export default async function AdminOverviewPage({ searchParams }: PageProps) {
   const assignedBranch = await getAdminAssignedBranch();
   const branchLabel = getBranchLabel(assignedBranch, 'en');
 
+  // Log audit event (fire and forget - don't block rendering)
+  const params = await searchParams;
+  logAdminBranchOverviewView(assignedBranch, branchLabel, {
+    startDate: params.startDate,
+    endDate: params.endDate,
+  });
+
   return (
     <div className='flex flex-col gap-6'>
+      {/* Header */}
       <div className='flex items-start justify-between'>
         <div>
           <div className='flex items-center gap-2'>
-            <IconBuilding className='size-6 text-primary' />
-            <h1 className='text-2xl font-semibold'>{branchLabel} Overview</h1>
+            <IconChartPie className='size-6 text-primary' />
+            <h1 className='text-2xl font-semibold'>Admin Analytics</h1>
           </div>
           <p className='text-muted-foreground'>
-            Branch performance metrics and analytics
+            {branchLabel} - Performance metrics and analytics
           </p>
         </div>
         <DateRangeFilter />
       </div>
 
-      <Suspense fallback={<MetricsCardsSkeleton />}>
-        <MetricsCardsServer branch={assignedBranch} searchParams={searchParams} />
+      {/* KPI Cards Row */}
+      <Suspense fallback={<KPICardsSkeleton />}>
+        <KPICardsServer branch={assignedBranch} searchParams={searchParams} />
       </Suspense>
 
+      {/* Map and Bar Chart Row */}
       <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
-        <Suspense fallback={<Skeleton className='h-[350px]' />}>
-          <ApplicationsTrendServer branch={assignedBranch} searchParams={searchParams} />
+        <Suspense fallback={<Skeleton className='h-[340px]' />}>
+          <BranchMapServer branch={assignedBranch} searchParams={searchParams} />
         </Suspense>
 
-        <Suspense fallback={<Skeleton className='h-[350px]' />}>
-          <StatusDistributionServer branch={assignedBranch} searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<Skeleton className='h-[350px]' />}>
-          <RevenueChartServer branch={assignedBranch} searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<Skeleton className='h-[350px]' />}>
-          <ProcessingTimeServer branch={assignedBranch} searchParams={searchParams} />
+        <Suspense fallback={<Skeleton className='h-[340px]' />}>
+          <SamplesChartServer branch={assignedBranch} searchParams={searchParams} />
         </Suspense>
       </div>
 
-      <Suspense fallback={<Skeleton className='h-[350px]' />}>
-        <StaffWorkloadServer branch={assignedBranch} searchParams={searchParams} />
-      </Suspense>
+      {/* Pie Chart and Status Distribution Row */}
+      <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
+        <Suspense fallback={<Skeleton className='h-[340px]' />}>
+          <TestingServicesServer branch={assignedBranch} searchParams={searchParams} />
+        </Suspense>
+
+        <Suspense fallback={<Skeleton className='h-[340px]' />}>
+          <StatusDistributionServer branch={assignedBranch} searchParams={searchParams} />
+        </Suspense>
+      </div>
     </div>
   );
 }
 
-async function MetricsCardsServer({
+// KPI Cards matching the design: Total Revenue, Total Samples, Avg TAT, Pass/Fail Ratio
+async function KPICardsServer({
   branch,
   searchParams,
 }: {
@@ -105,62 +118,53 @@ async function MetricsCardsServer({
 
   const data = await getBranchDetailsEnhanced(branch as any, filters);
 
+  // Calculate pass/fail ratio from status distribution
+  const completed = data.statusDistribution.find((s) => s.status === 'completed');
+  const rejected = data.statusDistribution.find((s) => s.status === 'rejected');
+  const passRate = completed?.percentage || 0;
+  const failRate = rejected?.percentage || 0;
+
   const cards = [
     {
-      title: 'Total Applications',
-      value: data.totalApplications.toLocaleString(),
-      icon: IconBuilding,
-      color: 'text-blue-600',
-    },
-    {
-      title: 'Completed Applications',
-      value: data.completedApplications.toLocaleString(),
-      description: `${data.completionRate.toFixed(1)}% completion rate`,
-      icon: IconCheck,
-      color: 'text-green-600',
-    },
-    {
-      title: 'Pending Applications',
-      value: data.pendingApplications.toLocaleString(),
-      icon: IconClock,
-      color: 'text-amber-600',
-    },
-    {
-      title: 'Avg Processing Time',
-      value: `${data.avgProcessingTime.toFixed(1)}h`,
-      icon: IconClock,
-      color: 'text-purple-600',
-    },
-    {
       title: 'Total Revenue',
-      value: `฿${(data.totalRevenue / 1000).toFixed(0)}K`,
+      value: `฿${data.totalRevenue.toLocaleString()}`,
       icon: IconCurrencyDollar,
-      color: 'text-green-600',
+      color: 'text-green-600 bg-green-50',
     },
     {
-      title: 'Active Staff',
-      value: data.activeStaff.toString(),
-      description: `${data.applicationsPerStaff} apps/staff`,
-      icon: IconUsers,
-      color: 'text-blue-600',
+      title: 'Total Samples',
+      value: data.totalApplications.toLocaleString(),
+      icon: IconFlask,
+      color: 'text-blue-600 bg-blue-50',
+    },
+    {
+      title: 'Avg. TAT',
+      value: `${(data.avgProcessingTime / 24).toFixed(1)} Days`,
+      icon: IconClock,
+      color: 'text-amber-600 bg-amber-50',
+    },
+    {
+      title: 'Pass/Fail Ratio',
+      value: `${passRate.toFixed(0)}%/${failRate.toFixed(0)}%`,
+      icon: IconCheck,
+      color: 'text-emerald-600 bg-emerald-50',
     },
   ];
 
   return (
-    <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
+    <div className='grid grid-cols-2 gap-4 md:grid-cols-4'>
       {cards.map((card) => (
         <Card key={card.title} size='sm'>
           <CardHeader className='flex flex-row items-center justify-between pb-2'>
-            <CardTitle className='text-sm font-medium text-muted-foreground'>
+            <CardTitle className='text-xs font-medium text-muted-foreground'>
               {card.title}
             </CardTitle>
-            <card.icon className={`size-5 ${card.color}`} />
+            <div className={`p-1.5 rounded-md ${card.color}`}>
+              <card.icon className='size-4' />
+            </div>
           </CardHeader>
           <CardContent>
-            <div className='text-2xl font-bold'>{card.value}</div>
-            {card.description && (
-              <p className='text-xs text-muted-foreground'>{card.description}</p>
-            )}
+            <div className='text-xl font-bold'>{card.value}</div>
           </CardContent>
         </Card>
       ))}
@@ -168,7 +172,8 @@ async function MetricsCardsServer({
   );
 }
 
-async function ApplicationsTrendServer({
+// Thailand Branch Map
+async function BranchMapServer({
   branch,
   searchParams,
 }: {
@@ -187,9 +192,101 @@ async function ApplicationsTrendServer({
 
   const data = await getBranchDetailsEnhanced(branch as any, filters);
 
-  return <BranchApplicationsChart data={data.applicationTrend} />;
+  // Mock branch samples data for the map legend
+  const branchData = [{ branch: branch, samples: data.totalApplications }];
+
+  return <ThailandBranchMap branchData={branchData} />;
 }
 
+// Samples Processed Bar Chart
+async function SamplesChartServer({
+  branch,
+  searchParams,
+}: {
+  branch: string;
+  searchParams: Promise<{ startDate?: string; endDate?: string }>;
+}) {
+  const params = await searchParams;
+  const filters: BranchFilterParams = {};
+
+  if (params.startDate) {
+    filters.startDate = new Date(params.startDate);
+  }
+  if (params.endDate) {
+    filters.endDate = new Date(params.endDate);
+  }
+
+  const data = await getBranchDetailsEnhanced(branch as any, filters);
+
+  // Generate mock data for all branches for comparison
+  const branchOptions = BRANCH_OPTIONS.filter((b) => b.value !== 'all');
+  const samplesData = branchOptions.map((b) => {
+    if (b.value === branch) {
+      return {
+        branch: b.label,
+        samples: data.totalApplications,
+        revenue: data.totalRevenue,
+      };
+    }
+    // Mock data for other branches
+    const mockSamples = Math.floor(Math.random() * 3000) + 500;
+    return {
+      branch: b.label,
+      samples: mockSamples,
+      revenue: mockSamples * 150,
+    };
+  });
+
+  return (
+    <SamplesProcessedChart
+      data={samplesData}
+      title='Samples Processed'
+      description='Samples processed by branch'
+      showRevenue={false}
+    />
+  );
+}
+
+// Top Testing Services Pie Chart
+async function TestingServicesServer({
+  branch,
+  searchParams,
+}: {
+  branch: string;
+  searchParams: Promise<{ startDate?: string; endDate?: string }>;
+}) {
+  const params = await searchParams;
+  const filters: BranchFilterParams = {};
+
+  if (params.startDate) {
+    filters.startDate = new Date(params.startDate);
+  }
+  if (params.endDate) {
+    filters.endDate = new Date(params.endDate);
+  }
+
+  const data = await getBranchDetailsEnhanced(branch as any, filters);
+  const total = data.totalApplications;
+
+  // Mock testing services data based on total applications
+  const servicesData = [
+    { name: 'Pesticide Residue', value: Math.floor(total * 0.47), percentage: 47 },
+    { name: 'Microbiological', value: Math.floor(total * 0.17), percentage: 17 },
+    { name: 'Nutritional Analysis', value: Math.floor(total * 0.11), percentage: 11 },
+    { name: 'Heavy Metals', value: Math.floor(total * 0.15), percentage: 15 },
+    { name: 'Other', value: Math.floor(total * 0.1), percentage: 10 },
+  ];
+
+  return (
+    <TopTestingServicesChart
+      data={servicesData}
+      title='Top Testing Services'
+      description='Distribution of testing types'
+    />
+  );
+}
+
+// Status Distribution Chart
 async function StatusDistributionServer({
   branch,
   searchParams,
@@ -218,94 +315,17 @@ async function StatusDistributionServer({
   );
 }
 
-async function RevenueChartServer({
-  branch,
-  searchParams,
-}: {
-  branch: string;
-  searchParams: Promise<{ startDate?: string; endDate?: string }>;
-}) {
-  const params = await searchParams;
-  const filters: BranchFilterParams = {};
-
-  if (params.startDate) {
-    filters.startDate = new Date(params.startDate);
-  }
-  if (params.endDate) {
-    filters.endDate = new Date(params.endDate);
-  }
-
-  const data = await getBranchDetailsEnhanced(branch as any, filters);
-
-  return <RevenueChart data={data.revenueTrend} totalRevenue={data.totalRevenue} />;
-}
-
-async function ProcessingTimeServer({
-  branch,
-  searchParams,
-}: {
-  branch: string;
-  searchParams: Promise<{ startDate?: string; endDate?: string }>;
-}) {
-  const params = await searchParams;
-  const filters: BranchFilterParams = {};
-
-  if (params.startDate) {
-    filters.startDate = new Date(params.startDate);
-  }
-  if (params.endDate) {
-    filters.endDate = new Date(params.endDate);
-  }
-
-  const data = await getBranchDetailsEnhanced(branch as any, filters);
-
+function KPICardsSkeleton() {
   return (
-    <ProcessingTimeChart
-      data={data.applicationTrend}
-      avgProcessingTime={data.avgProcessingTime}
-    />
-  );
-}
-
-async function StaffWorkloadServer({
-  branch,
-  searchParams,
-}: {
-  branch: string;
-  searchParams: Promise<{ startDate?: string; endDate?: string }>;
-}) {
-  const params = await searchParams;
-  const filters: BranchFilterParams = {};
-
-  if (params.startDate) {
-    filters.startDate = new Date(params.startDate);
-  }
-  if (params.endDate) {
-    filters.endDate = new Date(params.endDate);
-  }
-
-  const data = await getBranchDetailsEnhanced(branch as any, filters);
-
-  return (
-    <StaffWorkloadChart
-      data={data.staffWorkload}
-      averageWorkload={data.applicationsPerStaff}
-    />
-  );
-}
-
-function MetricsCardsSkeleton() {
-  return (
-    <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
-      {[...Array(6)].map((_, i) => (
+    <div className='grid grid-cols-2 gap-4 md:grid-cols-4'>
+      {[...Array(4)].map((_, i) => (
         <Card key={i} size='sm'>
           <CardHeader className='flex flex-row items-center justify-between pb-2'>
-            <Skeleton className='h-4 w-32' />
-            <Skeleton className='size-5 rounded' />
+            <Skeleton className='h-3 w-20' />
+            <Skeleton className='size-7 rounded-md' />
           </CardHeader>
           <CardContent>
-            <Skeleton className='h-8 w-24' />
-            <Skeleton className='mt-1 h-3 w-32' />
+            <Skeleton className='h-6 w-24' />
           </CardContent>
         </Card>
       ))}
