@@ -93,9 +93,7 @@ export function PathBreadcrumbs() {
         <BreadcrumbList className='flex-nowrap'>
           {/* Home */}
           <BreadcrumbItem>
-            <BreadcrumbLink
-              render={<Link href={`/application?${searchParams.toString()}`} />}
-            >
+            <BreadcrumbLink render={<Link href={`/admin-overview`} />}>
               <Home className='size-4' />
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -146,9 +144,7 @@ export function PathBreadcrumbs() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink
-            render={<Link href={`/application?${searchParams.toString()}`} />}
-          >
+          <BreadcrumbLink render={<Link href={`/admin-overview`} />}>
             <Home className='size-5' />
           </BreadcrumbLink>
         </BreadcrumbItem>

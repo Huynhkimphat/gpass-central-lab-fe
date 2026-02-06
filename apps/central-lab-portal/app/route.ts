@@ -15,11 +15,14 @@ export async function GET() {
     redirect(loginUrl);
   }
 
-  // Redirect super admin to overview page when viewing all branches
-  const selectedBranch = await getSelectedBranch();
-  if (isSuperAdmin(user) && (!selectedBranch || selectedBranch === 'all')) {
-    redirect(`/central-lab/overview` as Route);
+  if (!isSuperAdmin(user)) {
+    redirect(`/central-lab/application` as Route);
   }
 
-  redirect(`/central-lab/application` as Route);
+  const selectedBranch = await getSelectedBranch();
+  if (!selectedBranch || selectedBranch === 'all') {
+    redirect(`/central-lab/overview` as Route);
+  } else {
+    redirect(`/central-lab/branch-details?branch=${selectedBranch}` as Route);
+  }
 }

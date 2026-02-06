@@ -33,7 +33,7 @@ export default async function LoginPage({
       </div>
 
       {/* Right side - Login form (7/10) */}
-      <div className='w-full lg:w-5/10 flex flex-col items-center justify-center bg-white dark:bg-gray-900 p-8 lg:p-16'>
+      <div className='w-full lg:w-5/10 flex flex-col items-center justify-center bg-sidebar-accent p-8 lg:p-16'>
         {/* Form centered */}
         <div className='w-full max-w-md'>
           <div className='flex items-center gap-4 mb-1'>

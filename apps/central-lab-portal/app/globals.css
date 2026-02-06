@@ -4,96 +4,103 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Background & Foreground */
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.28 0.01 30);
+  /* --- Material 3 Neutral System (True Grey - No Tints) --- */
 
-  /* Card - Clean white with subtle warmth */
+  /* Background: Soft Neutral Grey */
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.25 0 0); /* On Surface (Dark Grey) */
+
+  /* Surface Container Levels (Pure White) */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.28 0.01 30);
+  --card-foreground: oklch(0.25 0 0);
 
-  /* Popover */
-  --popover: oklch(0.995 0 0);
-  --popover-foreground: oklch(0.28 0.01 30);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0 0);
 
+  /* Primary, Secondary, Accent (Preserved as requested) */
   --primary: oklch(0.5062 0.1136 158.64);
   --primary-foreground: #ffffff;
 
   --secondary: oklch(0.7321 0.1849 52.51);
   --secondary-foreground: #ffffff;
 
-  --muted: oklch(0.95 0.005 90);
-  --muted-foreground: oklch(0.45 0.01 30);
-
   --accent: oklch(0.7926 0.1747 123.73 / 0.1);
   --accent-foreground: #6a6a6a;
   --accent-dark: oklch(0.7926 0.1747 123.73);
 
+  /* Muted / Surface Variant (Pure Grey) */
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+
   /* Destructive */
-  --destructive: oklch(0.62 0.2 25);
-  --destructive-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.55 0.18 27.33);
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.88 0.01 128);
-  --input: oklch(0.92 0.01 128);
-  --ring: oklch(0.5062 0.1136 158.64);
+  /* Borders & Inputs (No Tints) */
+  --border: oklch(0.9 0 0); /* Clean Grey Outline */
+  --input: oklch(0.85 0 0); /* Subtle Grey Input */
+  --ring: oklch(0.5062 0.1136 158.64); /* Focus ring matches Primary (Green) */
 
+  /* Sidebar (True Grey Layout) */
+  --sidebar: oklch(0.975 0 0);
+  --sidebar-foreground: oklch(0.25 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(1 0 0); /* White active state */
+  --sidebar-accent-foreground: oklch(0.25 0 0);
+  --sidebar-border: oklch(0.9 0 0);
+  --sidebar-ring: var(--primary);
+
+  /* Shape (M3 System) */
+  --radius: 0.75rem;
+
+  /* Charts */
   --chart-1: oklch(0.5062 0.1136 158.64);
   --chart-2: oklch(0.7321 0.1849 52.51);
   --chart-3: #a5cd39;
   --chart-4: #06b981;
   --chart-5: #f59e0b;
-
-  --radius: 0.625rem;
-
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
 }
 
 .dark {
-  /* Background: Lighter (0.28) for a "soft charcoal" feel */
-  --background: oklch(0.28 0.015 220);
-  --foreground: oklch(0.98 0.005 30);
+  /* --- Material 3 Dark Neutral (True Grey) --- */
 
-  /* Card & Popover: Elevated slightly further (0.32) */
-  --card: oklch(0.32 0.015 220);
-  --card-foreground: oklch(0.98 0.005 30);
-  --popover: oklch(0.31 0.015 220);
-  --popover-foreground: oklch(0.98 0.005 30);
+  --background: oklch(0.15 0 0);
+  --foreground: oklch(0.95 0 0);
 
-  /* Primary: Brightened slightly for contrast on the lighter background */
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.95 0 0);
+
+  --popover: oklch(0.25 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+
+  /* Primary, Secondary, Accent (Preserved) */
   --primary: oklch(0.72 0.13 158.64);
-  --primary-foreground: oklch(0.22 0.015 220);
+  --primary-foreground: oklch(0.2 0 0);
 
-  /* Muted: Subtle contrast for tabs or disabled states */
-  --muted: oklch(0.35 0.015 220);
-  --muted-foreground: oklch(0.78 0.01 30);
-
-  /* Accent: Specifically for bg-accent/10 usage */
   --accent: oklch(0.38 0.04 123.73);
   --accent-foreground: oklch(0.98 0.01 123.73);
 
-  /* Borders & Inputs: Crisp and visible (0.42) */
-  --border: oklch(0.42 0.015 220);
-  --input: oklch(0.42 0.015 220);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.75 0 0);
+
+  --destructive: oklch(0.65 0.22 27.33);
+  --destructive-foreground: oklch(0.1 0 0);
+
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.35 0 0);
   --ring: oklch(0.72 0.13 158.64);
 
-  /* Sidebar: Lighter than before but still provides hierarchy */
-  --sidebar: oklch(0.25 0.015 220);
-  --sidebar-foreground: oklch(0.98 0.005 30);
-  --sidebar-primary: oklch(0.72 0.13 158.64);
-  --sidebar-primary-foreground: oklch(0.22 0.015 220);
-  --sidebar-accent: oklch(0.32 0.015 220);
-  --sidebar-accent-foreground: oklch(0.98 0.015 220);
-  --sidebar-border: oklch(0.35 0.015 220);
-  --sidebar-ring: oklch(0.72 0.13 158.64);
+  --sidebar: oklch(0.18 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.3 0 0);
+  --sidebar-ring: var(--primary);
 
-  /* Charts: Shifted lightness for better pop */
+  /* Charts */
   --chart-1: oklch(0.72 0.13 158.64);
   --chart-2: oklch(0.65 0.15 52.51);
   --chart-3: oklch(0.78 0.14 134.6);
@@ -127,13 +134,15 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* M3 Shape System */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2rem;
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -150,6 +159,11 @@
   }
   body {
     @apply bg-background text-foreground w-full h-dvh overflow-y-auto;
+  }
+
+  /* Remove default blue focus rings from buttons/inputs */
+  :focus-visible {
+    @apply outline-primary outline-2 outline-offset-2;
   }
 }
 

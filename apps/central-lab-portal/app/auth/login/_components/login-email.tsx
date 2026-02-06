@@ -47,7 +47,7 @@ export default function LoginWithEmail() {
   };
 
   return (
-    <Form action={formAction} className='space-y-4'>
+    <Form action={formAction} className='space-y-4 bg-background p-3 rounded-xl'>
       {/* Demo Account Hint */}
       <div className='flex items-center justify-center gap-2 text-sm text-muted-foreground'>
         <Info className='h-4 w-4' />

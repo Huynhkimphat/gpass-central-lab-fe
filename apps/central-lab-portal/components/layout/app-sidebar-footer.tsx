@@ -80,20 +80,17 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
       <SidebarMenu>
         <SidebarMenuItem className={cn(isCollapsed && 'flex justify-center')}>
           <DropdownMenu>
-            <div className='inline-flex items-center'>
+            <div className='flex justify-between items-center'>
               <DropdownMenuTrigger
                 render={
                   <SidebarMenuButton
                     size='lg'
-                    className='pr-1 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                    className='w-auto pr-1 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
                   />
                 }
               >
-                <UserAvatar
-                  src={user?.avatar}
-                  name={userName}
-                />
-                {!isCollapsed && (
+                <UserAvatar src={user?.avatar} name={userName} />
+                {/*{!isCollapsed && (
                   <>
                     <div className='grid flex-1 text-left text-sm leading-tight'>
                       <span className='truncate font-semibold'>{userName}</span>
@@ -103,7 +100,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                     </div>
                     <ChevronsUpDown className='ml-auto size-4 text-sidebar-foreground/50' />
                   </>
-                )}
+                )}*/}
               </DropdownMenuTrigger>
               <div className={isCollapsed ? 'hidden' : 'block'}>
                 <Notifications />

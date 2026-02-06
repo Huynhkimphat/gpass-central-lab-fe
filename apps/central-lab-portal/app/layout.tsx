@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
+import { Public_Sans } from 'next/font/google';
 import { Suspense } from 'react';
 
 import { ThemeProvider } from '@/components/theme-provider';
@@ -9,11 +9,11 @@ import LocaleWrapper from '@/providers/locale-wrapper';
 
 import './globals.css';
 
-const poppins = Poppins({
+const publicSans = Public_Sans({
   weight: ['300', '400', '500', '700'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-poppins',
+  variable: '--font-public-sans',
 });
 
 export const metadata: Metadata = {
@@ -30,7 +30,12 @@ interface LayoutProps {
 
 export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
-    <html lang='en' translate='no' suppressHydrationWarning className={poppins.variable}>
+    <html
+      lang='en'
+      translate='no'
+      suppressHydrationWarning
+      className={publicSans.variable}
+    >
       <body className='antialiased'>
         <ThemeProvider
           attribute='class'

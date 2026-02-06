@@ -44,7 +44,7 @@ export function AppSidebarHeader({ user, selectedBranch }: AppSidebarHeaderProps
             aria-label='Home'
             tabIndex={0}
           >
-            Central lab
+            Central Lab
           </Link>
         )}
         <SidebarToggle />
