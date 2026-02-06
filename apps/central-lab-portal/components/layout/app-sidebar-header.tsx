@@ -6,7 +6,6 @@ import { useSearchParams } from 'next/navigation';
 import { SidebarHeader } from '@/components/ui/sidebar';
 import { BranchSelector } from '@/features/branch/components/branch-selector';
 import { isSuperAdmin } from '@/lib/auth-utils';
-import { cn } from '@/lib/utils';
 import { User } from '@/types/user';
 
 import { SidebarToggle } from '../sidebar-toggle';
@@ -31,7 +30,7 @@ export function AppSidebarHeader({ user, selectedBranch }: AppSidebarHeaderProps
   const showBranchSelector = isSuperAdmin(user);
 
   return (
-    <SidebarHeader className={cn('p-2', 'pt-3')}>
+    <SidebarHeader className='p-2 pt-3'>
       <div className='flex h-10 items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0'>
         {showBranchSelector ? (
           <BranchSelector

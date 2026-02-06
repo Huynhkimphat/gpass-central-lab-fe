@@ -4,7 +4,10 @@ import { useState } from 'react';
 
 import { Calendar, Hash, MapPin, Send, User } from 'lucide-react';
 
-import type { ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
+import type {
+  PendingAttachment,
+  ReviewDocument,
+} from '@/app/(dashboard)/application/[id]/_lib/type';
 import type { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,6 +22,7 @@ import { Separator } from '@/components/ui/separator';
 import useFormatDate from '@/hooks/use-format-date';
 
 import { ReviewActions } from './document-review/review-panel/review-actions';
+import { PdfFileUploader } from './pdf-file-uploader';
 
 interface SubmitResultDialogProps {
   application: ApplicationData;
@@ -61,6 +65,7 @@ function ApplicationMetadata({ application }: { application: ApplicationData }) 
 
 export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
   const [open, setOpen] = useState(false);
+  const [pdfFiles, setPdfFiles] = useState<PendingAttachment[]>([]);
 
   const reviewDocument: ReviewDocument = {
     id: application.id,
@@ -70,8 +75,16 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
     status: application.status,
   };
 
+  const handleOpenChange = (isOpen: boolean) => {
+    setOpen(isOpen);
+    // Clear files when dialog closes
+    if (!isOpen) {
+      setPdfFiles([]);
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
         render={
           <Button className='flex-1'>
@@ -82,7 +95,7 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
       />
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Submit Result</DialogTitle>
+          <DialogTitle className='text-lg'>Submit Result</DialogTitle>
           <DialogDescription>
             Review and submit the test result. Add optional notes or provide a reason for
             rejection.
@@ -93,7 +106,19 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
 
         <Separator />
 
-        <ReviewActions applicationId={application.id} document={reviewDocument} />
+        <div className='min-w-0 space-y-2 overflow-hidden'>
+          <h3 className='text-sm font-medium'>Attach Result Documents</h3>
+          <PdfFileUploader files={pdfFiles} onFilesChange={setPdfFiles} maxFiles={1} />
+        </div>
+
+        <Separator />
+
+        <ReviewActions
+          applicationId={application.id}
+          document={reviewDocument}
+          attachments={pdfFiles}
+          onSuccess={() => handleOpenChange(false)}
+        />
       </DialogContent>
     </Dialog>
   );

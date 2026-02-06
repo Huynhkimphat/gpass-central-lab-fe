@@ -112,14 +112,19 @@ export async function uploadCommentFile(formData: FormData): Promise<string> {
  * Approve a test result document
  * @param applicationId - The test result ID to approve
  * @param note - Optional approval note
+ * @param fileIds - Optional array of uploaded file IDs (PDF)
  */
-export async function approveTestResult(applicationId: string, note?: string) {
+export async function approveTestResult(
+  applicationId: string,
+  note?: string,
+  fileIds?: string[]
+) {
   const ctx = await getCookieContext();
   const url = apiCentralLab(`/applications/${applicationId}/accept`, 'v1');
 
   const response = await fetchApi(url, {
     method: 'PATCH',
-    body: { note },
+    body: { note, files: fileIds },
     accessToken: ctx?.accessToken,
     logLabel: 'ApproveTestResult',
   });
@@ -139,14 +144,19 @@ export async function approveTestResult(applicationId: string, note?: string) {
  * Reject a test result document
  * @param applicationId - The test result ID to reject
  * @param reason - Required rejection reason
+ * @param fileIds - Optional array of uploaded file IDs
  */
-export async function rejectTestResult(applicationId: string, reason: string) {
+export async function rejectTestResult(
+  applicationId: string,
+  reason: string,
+  fileIds?: string[]
+) {
   const ctx = await getCookieContext();
   const url = apiCentralLab(`/applications/${applicationId}/reject`, 'v1');
 
   const response = await fetchApi(url, {
     method: 'PATCH',
-    body: { reason },
+    body: { reason, files: fileIds },
     accessToken: ctx?.accessToken,
     logLabel: 'RejectTestResult',
   });

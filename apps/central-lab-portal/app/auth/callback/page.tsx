@@ -1,6 +1,6 @@
 import { Route } from 'next';
 
-import { RedirectPage } from '@/components/redirect-page';
+import { RedirectPage } from '@/components/layout/redirect-page';
 
 export default async function AuthCallbackPage({
   searchParams,

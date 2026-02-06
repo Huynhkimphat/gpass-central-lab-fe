@@ -8,8 +8,9 @@ import { toast } from 'sonner';
 import {
   approveTestResult,
   rejectTestResult,
+  uploadCommentFile,
 } from '@/app/(dashboard)/application/[id]/_lib/actions';
-import { ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
+import type { PendingAttachment, ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
 import { ApplicationStatus } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,8 @@ import { Textarea } from '@/components/ui/textarea';
 interface ReviewActionsProps {
   document: ReviewDocument | null;
   applicationId: string;
+  attachments?: PendingAttachment[];
+  onSuccess?: () => void;
 }
 
 // Statuses that indicate the document has been reviewed
@@ -34,23 +37,43 @@ const REVIEWABLE_STATUSES: ApplicationStatus[] = [
   ApplicationStatus.PROCESSING,
 ];
 
-export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
+export function ReviewActions({
+  document,
+  applicationId,
+  attachments = [],
+  onSuccess,
+}: ReviewActionsProps) {
   const [comments, setComments] = useState('');
   const [isPending, startTransition] = useTransition();
 
   const isReviewed = document?.status && REVIEWED_STATUSES.includes(document.status);
   const isReviewable = document?.status && REVIEWABLE_STATUSES.includes(document.status);
 
+  const uploadAttachments = async (): Promise<string[]> => {
+    if (attachments.length === 0) return [];
+
+    const uploadPromises = attachments.map(async (attachment) => {
+      const formData = new FormData();
+      formData.append('file', attachment.file);
+      return uploadCommentFile(formData);
+    });
+
+    return Promise.all(uploadPromises);
+  };
+
   const handleApprove = () => {
     startTransition(async () => {
       try {
-        await approveTestResult(applicationId, comments || undefined);
+        // Upload attachments first
+        const fileIds = await uploadAttachments();
+
+        await approveTestResult(applicationId, comments || undefined, fileIds);
         toast.success('Document approved successfully');
+        setComments('');
+        onSuccess?.();
       } catch {
         toast.error('Failed to approve document');
       }
-
-      setComments('');
     });
   };
 
@@ -60,13 +83,16 @@ export function ReviewActions({ document, applicationId }: ReviewActionsProps) {
     }
     startTransition(async () => {
       try {
-        await rejectTestResult(applicationId, comments);
+        // Upload attachments first
+        const fileIds = await uploadAttachments();
+
+        await rejectTestResult(applicationId, comments, fileIds);
         toast.success('Document rejected');
+        setComments('');
+        onSuccess?.();
       } catch {
         toast.error('Failed to reject document');
       }
-
-      setComments('');
     });
   };
 
