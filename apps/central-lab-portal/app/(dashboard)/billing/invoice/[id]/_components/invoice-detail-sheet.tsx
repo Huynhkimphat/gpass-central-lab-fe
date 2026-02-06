@@ -33,7 +33,7 @@ export function InvoiceDetailSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side='right' className='w-full overflow-y-auto'>
+      <SheetContent side='right' className='md:min-w-lg overflow-y-auto'>
         <SheetHeader className='pb-4'>
           <div className='flex items-center gap-2'>
             {isPaid && (

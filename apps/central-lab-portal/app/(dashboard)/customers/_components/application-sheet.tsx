@@ -56,7 +56,7 @@ export function ApplicationSheet({ application, children }: ApplicationSheetProp
           </Button>
         )}
       </SheetTrigger>
-      <SheetContent className='w-full p-3 overflow-y-auto'>
+      <SheetContent className='md:min-w-lg p-3 overflow-y-auto'>
         <SheetHeader className='p-0 py-2 pb-6'>
           <SheetTitle className='text-xl font-semibold'>
             Application Quick-View

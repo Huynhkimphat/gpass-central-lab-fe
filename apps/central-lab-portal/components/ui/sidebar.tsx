@@ -104,7 +104,8 @@ function SidebarProvider({
 
   // We add a state so that we can do data-state="expanded" or "collapsed".
   // This makes it easier to style the sidebar with Tailwind classes.
-  const state = open ? 'expanded' : 'collapsed';
+  // On mobile, always use 'expanded' when the sheet is open (mobile sidebar doesn't support collapsed mode)
+  const state = isMobile ? 'expanded' : open ? 'expanded' : 'collapsed';
 
   const contextValue = React.useMemo<SidebarContextProps>(
     () => ({

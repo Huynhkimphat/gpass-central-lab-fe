@@ -14,7 +14,9 @@ import { getCurrentUserWithError } from '@/utils/api.server';
 export default async function MainLayout({ children }: React.PropsWithChildren) {
   const { user, error } = await getCurrentUserWithError();
   if (!user) {
-    const loginUrl = error ? (`/auth/login?error=${error}` as Route) : (`/auth/login` as Route);
+    const loginUrl = error
+      ? (`/auth/login?error=${error}` as Route)
+      : (`/auth/login` as Route);
     redirect(loginUrl);
   }
 
@@ -24,19 +26,19 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
     <SidebarProvider>
       <AppSidebar user={user} selectedBranch={selectedBranch} />
       <SidebarInset>
-        <header className='sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between gap-2 bg-background/80 border-b border-muted backdrop-blur-sm px-4'>
-          <div className='flex items-center gap-3'>
-            <SidebarToggle className='md:hidden' />
+        <header className='sticky top-0 z-50 flex h-14 shrink-0 items-center gap-2 bg-background/80 border-b border-muted backdrop-blur-sm px-4'>
+          <div className='flex flex-1 items-center gap-3 min-w-0'>
+            <SidebarToggle className='md:hidden shrink-0' />
             <PathBreadcrumbs />
           </div>
-          <div className='flex items-center gap-3'>
-            {/* <Notifications /> */}
-            <div className='grid *:col-start-1 *:row-start-1 items-center justify-items-end'>
+          <div className='flex items-center gap-2 shrink-0'>
+            {/* Desktop: Grid overlay for header-actions */}
+            <div className='hidden md:grid *:col-start-1 *:row-start-1 items-center justify-items-end'>
               <div id='header-actions' className='peer' />
-              <div className='inline-flex gap-2 transition-opacity duration-300 peer-data-active:opacity-0 peer-data-active:pointer-events-none'>
+              <div className='inline-flex gap-2 items-center transition-opacity duration-300 peer-data-active:opacity-0 peer-data-active:pointer-events-none'>
                 <h4 className='whitespace-nowrap'>
                   <span className='text-muted-foreground'>Hi, </span>
-                  <span className='font-semibold'>
+                  <span className='font-semibold max-w-64 truncate inline-block align-bottom'>
                     {user?.data?.displayName || user?.data?.email}
                   </span>
                 </h4>
@@ -48,6 +50,13 @@ export default async function MainLayout({ children }: React.PropsWithChildren) 
                 />
               </div>
             </div>
+            {/* Mobile: Just avatar */}
+            <UserAvatar
+              src={user.data?.avatarUrl}
+              name={user?.data?.displayName || user?.data?.email}
+              size='sm'
+              className='md:hidden ring-2 ring-primary/20'
+            />
           </div>
         </header>
 

@@ -11,6 +11,7 @@ import {
   IconUser,
 } from '@tabler/icons-react';
 
+import { HeaderActions } from '@/components/layout/header-actions';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -78,10 +79,12 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
             </div>
           </div>
         </div>
-        <div className='flex gap-2'>
-          <Button variant='outline'>Edit</Button>
-          <Button>Create Application</Button>
-        </div>
+        <HeaderActions>
+          <div className='flex gap-2'>
+            <Button variant='outline'>Edit</Button>
+            <Button>Create Application</Button>
+          </div>
+        </HeaderActions>
       </div>
 
       <div className='grid gap-6 md:grid-cols-3'>

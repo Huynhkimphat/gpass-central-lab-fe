@@ -1,12 +1,9 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import {
-  ArrowLeft,
   Building2,
   Calendar,
-  ChevronRight,
   Clock,
   Mail,
   MapPin,
@@ -15,7 +12,7 @@ import {
   User,
 } from 'lucide-react';
 
-import { getUserDetail } from '../_lib/queries';
+import { HeaderActions } from '@/components/layout/header-actions';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -30,6 +27,7 @@ import { Separator } from '@/components/ui/separator';
 
 import { UserActivityLog } from '../_components/user-activity-log';
 import { UserDetailActions } from '../_components/user-detail-actions';
+import { getUserDetail } from '../_lib/queries';
 import {
   formatDate,
   formatDateTime,
@@ -70,35 +68,24 @@ export default async function UserDetailPage({ params }: UserDetailPageProps) {
       .slice(0, 2);
   };
 
-  const displayName = userData.name || `${userData.firstName} ${userData.lastName}`;
+  const displayName =
+    userData.name || `${userData?.data?.firstName} ${userData?.data?.lastName}`;
 
   return (
     <div className='space-y-6'>
-      {/* Breadcrumb Navigation */}
-      {/* <div className='flex items-center gap-2 text-sm text-muted-foreground'>
-        <Link href='/users' className='hover:text-foreground'>
-          User Management
-        </Link>
-        <ChevronRight className='h-4 w-4' />
-        <span className='text-foreground'>{displayName}</span>
-      </div> */}
-
       {/* Header */}
       <div className='flex items-center justify-between'>
         <div className='flex items-center gap-4'>
-          {/* <Link href='/users'>
-            <Button variant='outline' size='icon'>
-              <ArrowLeft className='h-4 w-4' />
-            </Button>
-          </Link> */}
           <div>
             <h1 className='text-3xl font-bold tracking-tight'>
               {`Hello, ${displayName}`}
             </h1>
-            <p className='text-muted-foreground'>{userData.email}</p>
+            <p className='text-muted-foreground'>{userData?.data?.email}</p>
           </div>
         </div>
-        <UserDetailActions userId={id} currentStatus={userData.status || 'active'} />
+        <HeaderActions>
+          <UserDetailActions userId={id} currentStatus={userData.status || 'active'} />
+        </HeaderActions>
       </div>
 
       {/* Main Content */}
