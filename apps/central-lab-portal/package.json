@@ -29,6 +29,7 @@
     "@base-ui/react": "latest",
     "@dt/auth": "workspace:*",
     "@dt/devtools": "workspace:*",
+    "@dt/pdf-upload": "workspace:*",
     "@dt/eslint-config": "workspace:*",
     "@dt/typescript-config": "workspace:*",
     "@hookform/resolvers": "^5.0.1",

@@ -3,33 +3,17 @@
 import { useCallback, useRef, useState } from 'react';
 
 import { FileText, Upload, X } from 'lucide-react';
-import { toast } from 'sonner';
 
-import type { PendingAttachment } from '@/app/(dashboard)/application/[id]/_lib/type';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-
+import { cn, formatFileSize } from '../lib/utils';
+import type { PdfFileUploaderProps, PendingPdfFile } from '../types';
 import {
   ACCEPTED_PDF_EXTENSIONS,
   ACCEPTED_PDF_TYPES,
   MAX_PDF_FILES,
   MAX_PDF_SIZE,
-} from '../_lib/config';
+} from '../lib/config';
 
-interface PdfFileUploaderProps {
-  files: PendingAttachment[];
-  onFilesChange: (files: PendingAttachment[]) => void;
-  disabled?: boolean;
-  maxFiles?: number;
-}
-
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-function createPendingAttachment(file: File): PendingAttachment {
+function createPendingFile(file: File): PendingPdfFile {
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
     file,
@@ -39,29 +23,36 @@ function createPendingAttachment(file: File): PendingAttachment {
 export function PdfFileUploader({
   files,
   onFilesChange,
+  onError,
+  onWarning,
   disabled,
   maxFiles = MAX_PDF_FILES,
+  maxSize = MAX_PDF_SIZE,
+  dropzoneText,
+  className,
 }: PdfFileUploaderProps) {
   const [isDragOver, setIsDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const allowMultiple = maxFiles > 1;
 
+  const maxSizeMB = Math.round(maxSize / (1024 * 1024));
+
   const validateAndAddFiles = useCallback(
     (newFiles: FileList | File[]) => {
       const fileArray = Array.from(newFiles);
-      const validFiles: PendingAttachment[] = [];
+      const validFiles: PendingPdfFile[] = [];
       const errors: string[] = [];
 
       // Check if adding these files would exceed the limit
       const remainingSlots = maxFiles - files.length;
       if (remainingSlots <= 0) {
-        toast.error(`Maximum ${maxFiles} file${maxFiles > 1 ? 's' : ''} allowed`);
+        onError?.(`Maximum ${maxFiles} file${maxFiles > 1 ? 's' : ''} allowed`);
         return;
       }
 
       const filesToProcess = fileArray.slice(0, remainingSlots);
       if (fileArray.length > remainingSlots && maxFiles > 1) {
-        toast.warning(`Only ${remainingSlots} more file(s) can be added`);
+        onWarning?.(`Only ${remainingSlots} more file(s) can be added`);
       }
 
       filesToProcess.forEach((file) => {
@@ -70,8 +61,8 @@ export function PdfFileUploader({
           return;
         }
 
-        if (file.size > MAX_PDF_SIZE) {
-          errors.push(`${file.name}: File size exceeds 10MB limit`);
+        if (file.size > maxSize) {
+          errors.push(`${file.name}: File size exceeds ${maxSizeMB}MB limit`);
           return;
         }
 
@@ -82,18 +73,18 @@ export function PdfFileUploader({
           return;
         }
 
-        validFiles.push(createPendingAttachment(file));
+        validFiles.push(createPendingFile(file));
       });
 
       if (errors.length > 0) {
-        errors.forEach((error) => toast.error(error));
+        errors.forEach((error) => onError?.(error));
       }
 
       if (validFiles.length > 0) {
         onFilesChange([...files, ...validFiles]);
       }
     },
-    [files, onFilesChange]
+    [files, onFilesChange, onError, onWarning, maxFiles, maxSize, maxSizeMB]
   );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
@@ -150,8 +141,15 @@ export function PdfFileUploader({
     inputRef.current?.click();
   };
 
+  const titleText =
+    dropzoneText?.title ?? `Drop PDF ${allowMultiple ? 'files' : 'file'} here or`;
+  const browseText = dropzoneText?.browse ?? 'browse';
+  const subtitleText =
+    dropzoneText?.subtitle ??
+    (allowMultiple ? `Max ${maxFiles} files, up to ${maxSizeMB}MB each` : `Max ${maxSizeMB}MB`);
+
   return (
-    <div className='w-full space-y-3 overflow-hidden'>
+    <div className={cn('w-full space-y-3 overflow-hidden', className)}>
       <input
         ref={inputRef}
         type='file'
@@ -177,12 +175,10 @@ export function PdfFileUploader({
       >
         <Upload className='mb-2 size-8 text-muted-foreground' />
         <p className='text-sm font-medium'>
-          Drop PDF {allowMultiple ? 'files' : 'file'} here or{' '}
-          <span className='text-primary underline-offset-2 hover:underline'>browse</span>
+          {titleText}{' '}
+          <span className='text-primary underline-offset-2 hover:underline'>{browseText}</span>
         </p>
-        <p className='mt-1 text-xs text-muted-foreground'>
-          {allowMultiple ? `Max ${maxFiles} files, up to 10MB each` : 'Max 10MB'}
-        </p>
+        <p className='mt-1 text-xs text-muted-foreground'>{subtitleText}</p>
       </div>
 
       {/* File list */}
@@ -200,16 +196,18 @@ export function PdfFileUploader({
                   {formatFileSize(attachment.file.size)}
                 </p>
               </div>
-              <Button
+              <button
                 type='button'
-                variant='ghost'
-                size='icon-sm'
                 onClick={() => handleRemoveFile(attachment.id)}
                 disabled={disabled}
-                className='shrink-0'
+                className={cn(
+                  'inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors',
+                  'hover:bg-muted hover:text-foreground',
+                  'disabled:pointer-events-none disabled:opacity-50'
+                )}
               >
                 <X className='size-4' />
-              </Button>
+              </button>
             </div>
           ))}
         </div>

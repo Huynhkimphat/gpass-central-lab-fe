@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 
+import type { PendingPdfFile } from '@dt/pdf-upload';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -10,7 +11,7 @@ import {
   rejectTestResult,
   uploadCommentFile,
 } from '@/app/(dashboard)/application/[id]/_lib/actions';
-import type { PendingAttachment, ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
+import type { ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
 import { ApplicationStatus } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,7 +20,7 @@ import { Textarea } from '@/components/ui/textarea';
 interface ReviewActionsProps {
   document: ReviewDocument | null;
   applicationId: string;
-  attachments?: PendingAttachment[];
+  attachments?: PendingPdfFile[];
   onSuccess?: () => void;
 }
 

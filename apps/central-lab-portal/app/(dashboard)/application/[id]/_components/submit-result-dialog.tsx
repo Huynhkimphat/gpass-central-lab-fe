@@ -2,12 +2,11 @@
 
 import { useState } from 'react';
 
+import { PdfFileUploader, type PendingPdfFile } from '@dt/pdf-upload';
 import { Calendar, Hash, MapPin, Send, User } from 'lucide-react';
+import { toast } from 'sonner';
 
-import type {
-  PendingAttachment,
-  ReviewDocument,
-} from '@/app/(dashboard)/application/[id]/_lib/type';
+import type { ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
 import type { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,7 +21,6 @@ import { Separator } from '@/components/ui/separator';
 import useFormatDate from '@/hooks/use-format-date';
 
 import { ReviewActions } from './document-review/review-panel/review-actions';
-import { PdfFileUploader } from './pdf-file-uploader';
 
 interface SubmitResultDialogProps {
   application: ApplicationData;
@@ -65,7 +63,7 @@ function ApplicationMetadata({ application }: { application: ApplicationData }) 
 
 export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
   const [open, setOpen] = useState(false);
-  const [pdfFiles, setPdfFiles] = useState<PendingAttachment[]>([]);
+  const [pdfFiles, setPdfFiles] = useState<PendingPdfFile[]>([]);
 
   const reviewDocument: ReviewDocument = {
     id: application.id,
@@ -108,7 +106,13 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
 
         <div className='min-w-0 space-y-2 overflow-hidden'>
           <h3 className='text-sm font-medium'>Attach Result Documents</h3>
-          <PdfFileUploader files={pdfFiles} onFilesChange={setPdfFiles} maxFiles={1} />
+          <PdfFileUploader
+            files={pdfFiles}
+            onFilesChange={setPdfFiles}
+            onError={toast.error}
+            onWarning={toast.warning}
+            maxFiles={1}
+          />
         </div>
 
         <Separator />
