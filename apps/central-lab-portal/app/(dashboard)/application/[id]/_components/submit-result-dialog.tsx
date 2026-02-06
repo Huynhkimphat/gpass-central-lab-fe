@@ -1,12 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 
 import { PdfFileUploader, type PendingPdfFile } from '@dt/pdf-upload';
-import { Calendar, Hash, MapPin, Send, User } from 'lucide-react';
+import { Calendar, Hash, MapPin, Send, User, X } from 'lucide-react';
 import { toast } from 'sonner';
 
-import type { ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
+import {
+  submitTestResult,
+  uploadCommentFile,
+} from '@/app/(dashboard)/application/[id]/_lib/actions';
 import type { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,9 +21,8 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
+import { Textarea } from '@/components/ui/textarea';
 import useFormatDate from '@/hooks/use-format-date';
-
-import { ReviewActions } from './document-review/review-panel/review-actions';
 
 interface SubmitResultDialogProps {
   application: ApplicationData;
@@ -64,22 +66,49 @@ function ApplicationMetadata({ application }: { application: ApplicationData }) 
 export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
   const [open, setOpen] = useState(false);
   const [pdfFiles, setPdfFiles] = useState<PendingPdfFile[]>([]);
-
-  const reviewDocument: ReviewDocument = {
-    id: application.id,
-    fileName: application.number,
-    fileUrl: '',
-    fileType: 'unknown',
-    status: application.status,
-  };
+  const [notes, setNotes] = useState('');
+  const [isPending, startTransition] = useTransition();
 
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen);
-    // Clear files when dialog closes
+    // Clear state when dialog closes
     if (!isOpen) {
       setPdfFiles([]);
+      setNotes('');
     }
   };
+
+  const uploadAttachments = async (): Promise<string[]> => {
+    if (pdfFiles.length === 0) return [];
+
+    const uploadPromises = pdfFiles.map(async (attachment) => {
+      const formData = new FormData();
+      formData.append('file', attachment.file);
+      return uploadCommentFile(formData);
+    });
+
+    return Promise.all(uploadPromises);
+  };
+
+  const handleSubmit = () => {
+    startTransition(async () => {
+      try {
+        const fileIds = await uploadAttachments();
+        await submitTestResult(application.id, fileIds, notes || undefined);
+        toast.success('Result submitted successfully');
+        handleOpenChange(false);
+      } catch {
+        toast.error('Failed to submit result');
+      }
+    });
+  };
+
+  const handleCancel = () => {
+    handleOpenChange(false);
+  };
+
+  const hasFiles = pdfFiles.length > 0;
+  const canSubmit = hasFiles && !isPending;
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -105,7 +134,9 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
         <Separator />
 
         <div className='min-w-0 space-y-2 overflow-hidden'>
-          <h3 className='text-sm font-medium'>Attach Result Documents</h3>
+          <h3 className='text-sm font-medium'>
+            Attach Result Documents <span className='text-destructive'>*</span>
+          </h3>
           <PdfFileUploader
             files={pdfFiles}
             onFilesChange={setPdfFiles}
@@ -117,12 +148,31 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
 
         <Separator />
 
-        <ReviewActions
-          applicationId={application.id}
-          document={reviewDocument}
-          attachments={pdfFiles}
-          onSuccess={() => handleOpenChange(false)}
-        />
+        <div className='space-y-4'>
+          <Textarea
+            placeholder='Add optional notes...'
+            className='min-h-20 resize-none'
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            disabled={isPending}
+          />
+
+          <div className='flex gap-2'>
+            <Button
+              variant='outline'
+              className='flex-1'
+              onClick={handleCancel}
+              disabled={isPending}
+            >
+              <X className='mr-2 size-4' />
+              Cancel
+            </Button>
+            <Button className='flex-1' onClick={handleSubmit} disabled={!canSubmit}>
+              <Send className='mr-2 size-4' />
+              {isPending ? 'Submitting...' : 'Submit'}
+            </Button>
+          </div>
+        </div>
       </DialogContent>
     </Dialog>
   );

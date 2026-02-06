@@ -2,14 +2,12 @@
 
 import { useState, useTransition } from 'react';
 
-import type { PendingPdfFile } from '@dt/pdf-upload';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
 import {
   approveTestResult,
   rejectTestResult,
-  uploadCommentFile,
 } from '@/app/(dashboard)/application/[id]/_lib/actions';
 import type { ReviewDocument } from '@/app/(dashboard)/application/[id]/_lib/type';
 import { ApplicationStatus } from '@/app/(dashboard)/application/_lib/type';
@@ -20,7 +18,6 @@ import { Textarea } from '@/components/ui/textarea';
 interface ReviewActionsProps {
   document: ReviewDocument | null;
   applicationId: string;
-  attachments?: PendingPdfFile[];
   onSuccess?: () => void;
 }
 
@@ -41,7 +38,6 @@ const REVIEWABLE_STATUSES: ApplicationStatus[] = [
 export function ReviewActions({
   document,
   applicationId,
-  attachments = [],
   onSuccess,
 }: ReviewActionsProps) {
   const [comments, setComments] = useState('');
@@ -50,25 +46,10 @@ export function ReviewActions({
   const isReviewed = document?.status && REVIEWED_STATUSES.includes(document.status);
   const isReviewable = document?.status && REVIEWABLE_STATUSES.includes(document.status);
 
-  const uploadAttachments = async (): Promise<string[]> => {
-    if (attachments.length === 0) return [];
-
-    const uploadPromises = attachments.map(async (attachment) => {
-      const formData = new FormData();
-      formData.append('file', attachment.file);
-      return uploadCommentFile(formData);
-    });
-
-    return Promise.all(uploadPromises);
-  };
-
   const handleApprove = () => {
     startTransition(async () => {
       try {
-        // Upload attachments first
-        const fileIds = await uploadAttachments();
-
-        await approveTestResult(applicationId, comments || undefined, fileIds);
+        await approveTestResult(applicationId, comments || undefined);
         toast.success('Document approved successfully');
         setComments('');
         onSuccess?.();
@@ -84,10 +65,7 @@ export function ReviewActions({
     }
     startTransition(async () => {
       try {
-        // Upload attachments first
-        const fileIds = await uploadAttachments();
-
-        await rejectTestResult(applicationId, comments, fileIds);
+        await rejectTestResult(applicationId, comments);
         toast.success('Document rejected');
         setComments('');
         onSuccess?.();

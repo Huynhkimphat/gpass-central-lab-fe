@@ -109,22 +109,55 @@ export async function uploadCommentFile(formData: FormData): Promise<string> {
 }
 
 /**
+ * Submit test result with attached documents
+ * @param applicationId - The application ID to submit result for
+ * @param fileIds - Array of uploaded file IDs (PDF)
+ * @param note - Optional submission note
+ */
+export async function submitTestResult(
+  applicationId: string,
+  fileIds: string[],
+  note?: string
+) {
+  const ctx = await getCookieContext();
+  const url = apiCentralLab(`/applications/${applicationId}/submit`, 'v1');
+
+  console.log({
+    applicationId,
+    fileIds,
+    note,
+  });
+
+  const response = await fetchApi(url, {
+    method: 'PATCH',
+    body: { files: fileIds, note },
+    accessToken: ctx?.accessToken,
+    logLabel: 'SubmitTestResult',
+  });
+
+  if (!response) {
+    throw new Error('Failed to submit test result');
+  }
+
+  // Revalidate caches
+  revalidateTag(`${DOCUMENT_REVIEW_CACHE_TAG}-${applicationId}`, { expire: 0 });
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${applicationId}`, { expire: 0 });
+
+  return response;
+}
+
+/**
  * Approve a test result document
  * @param applicationId - The test result ID to approve
  * @param note - Optional approval note
- * @param fileIds - Optional array of uploaded file IDs (PDF)
  */
-export async function approveTestResult(
-  applicationId: string,
-  note?: string,
-  fileIds?: string[]
-) {
+export async function approveTestResult(applicationId: string, note?: string) {
   const ctx = await getCookieContext();
   const url = apiCentralLab(`/applications/${applicationId}/accept`, 'v1');
 
   const response = await fetchApi(url, {
     method: 'PATCH',
-    body: { note, files: fileIds },
+    body: { note },
     accessToken: ctx?.accessToken,
     logLabel: 'ApproveTestResult',
   });
