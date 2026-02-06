@@ -1,4 +1,5 @@
 import { ApplicationContent } from '@/app/(form)/application/new/_lib/type';
+import { LabService } from '@/types/central-lab-form';
 import { AppImage, PaginationData, SearchParamsAsString, Sort } from '@/types/common';
 import { User } from '@/types/user';
 
@@ -11,10 +12,10 @@ export enum ApplicationType {
 
 export enum ApplicationStatus {
   WAITING = 'waiting',
+  NEW = 'new',
   PROCESSING = 'processing',
   COMPLETED = 'completed',
   CANCELED = 'canceled',
-  NEW = 'new',
   ACCEPTED = 'accepted',
 }
 
@@ -34,6 +35,7 @@ export interface ApplicationData {
   content: ApplicationContent;
   number: string;
   type: ApplicationType;
+  service: LabService;
   status: ApplicationStatus;
   labBranch: string;
   result: string;

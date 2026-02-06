@@ -1,16 +1,12 @@
 'use client';
 
-import {
-  IconArrowRight,
-  IconBell,
-  IconDetails,
-  IconSignRight,
-  IconViewfinder,
-} from '@tabler/icons-react';
+import { IconArrowRight, IconBell } from '@tabler/icons-react';
 import { ColumnDef } from '@tanstack/react-table';
 import { CheckCircle, Download, Eye, MoreVertical, XCircle } from 'lucide-react';
 
+import { getServiceIcon } from '@/app/(form)/application/new/_components/steps/step1-service-selection/_components/ServiceSection';
 import { DataTableColumnHeader } from '@/components/data-table/data-table-column-header';
+import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -23,9 +19,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import useFormatDate from '@/hooks/use-format-date';
 import { useNavigation } from '@/hooks/use-navigation';
+import { LabService } from '@/types/central-lab-form';
 
 import { AssigneeSelector } from '../[id]/_components/left-panel/assignee';
-import { getStatusConfig, getTypeConfig } from '../_lib/config';
+import { getServiceConfig, getStatusConfig, getTypeConfig } from '../_lib/config';
 import { ApplicationData, ApplicationStatus, ApplicationType } from '../_lib/type';
 
 const DEFAULT_VALUE = '--';
@@ -92,13 +89,28 @@ export function useColumns() {
       header: ({ column }) => <DataTableColumnHeader column={column} title='Type' />,
       cell: ({ row }) => {
         const type = row.getValue('type') as ApplicationType;
-        const config = getTypeConfig(type);
+        const service =
+          (row.original?.service as LabService) ?? LabService.EXPORT_TO_CHINA;
+        const typeConfig = getTypeConfig(type);
+        const serviceConfig = getServiceConfig(service);
 
-        return (
-          <Badge variant={config.variant} className='capitalize'>
-            {config.label}
-          </Badge>
-        );
+        if (type === ApplicationType.LAB_TEST) {
+          return (
+            <div className='flex items-center gap-3'>
+              <Avatar className='h-8 w-8 flex items-center justify-center bg-primary/5 border border-primary/20'>
+                {getServiceIcon(service)}
+              </Avatar>
+              <div className='flex flex-col items-start gap-2'>
+                <div className='font-medium'>{typeConfig.label}</div>
+                <Badge variant={serviceConfig.variant} className='capitalize'>
+                  {serviceConfig.label}
+                </Badge>
+              </div>
+            </div>
+          );
+        }
+
+        return <Badge variant={typeConfig.variant}>{typeConfig.label}</Badge>;
       },
       enableSorting: false,
     },

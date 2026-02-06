@@ -15,6 +15,7 @@ import { CalendarIcon } from 'lucide-react';
 import { DateRange, isDateRange } from 'react-day-picker';
 import { useDebouncedCallback } from 'use-debounce';
 
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
@@ -35,7 +36,8 @@ import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 
 import { useApplicationFilter } from '../_hooks/use-application-filter';
-import { AppStatusConfig, AppTypeConfig } from '../_lib/config';
+import { AppStatusConfig, AppTypeConfig, getStatusConfig } from '../_lib/config';
+import { ApplicationStatus } from '../_lib/type';
 
 // ============================================================================
 // Search Input Component
@@ -407,15 +409,20 @@ export function ApplicationFilters() {
             <IconFilter className='ml-2 size-4 shrink-0 opacity-50' />
           </DropdownMenuTrigger>
           <DropdownMenuContent className='w-56'>
-            {Object.entries(AppStatusConfig).map(([value, label]) => (
-              <DropdownMenuCheckboxItem
-                key={value}
-                checked={selectedStatuses.includes(value)}
-                onCheckedChange={() => handleStatusToggle(value)}
-              >
-                {label}
-              </DropdownMenuCheckboxItem>
-            ))}
+            {Object.entries(AppStatusConfig).map(([value, label]) => {
+              const config = getStatusConfig(value as ApplicationStatus);
+              return (
+                <DropdownMenuCheckboxItem
+                  key={value}
+                  checked={selectedStatuses.includes(value)}
+                  onCheckedChange={() => handleStatusToggle(value)}
+                >
+                  <Badge variant={config.variant} className='capitalize'>
+                    {config.label}
+                  </Badge>
+                </DropdownMenuCheckboxItem>
+              );
+            })}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

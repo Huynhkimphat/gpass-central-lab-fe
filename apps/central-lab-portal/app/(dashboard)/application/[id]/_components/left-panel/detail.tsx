@@ -1,7 +1,7 @@
 import { IconHash } from '@tabler/icons-react';
 
 import { AssigneeSelector } from '@/app/(dashboard)/application/[id]/_components/left-panel/assignee';
-import { StatusConfig } from '@/app/(dashboard)/application/_lib/config';
+import { StatusConfig, getStatusConfig } from '@/app/(dashboard)/application/_lib/config';
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,11 +12,6 @@ interface DetailListItem {
   label: string;
   value?: string | React.ReactNode;
 }
-
-const statusInfo = {
-  label: 'Completed',
-  variant: 'success',
-} as StatusConfig;
 
 function DetailList({ items }: { items: DetailListItem[] }) {
   return (
@@ -39,6 +34,7 @@ export default function ApplicationDetailView({
   const { formatDate } = useFormatDate();
 
   const user = application?.userCreated?.data;
+  const statusInfo = getStatusConfig(application?.status);
 
   return (
     <Card size='sm'>

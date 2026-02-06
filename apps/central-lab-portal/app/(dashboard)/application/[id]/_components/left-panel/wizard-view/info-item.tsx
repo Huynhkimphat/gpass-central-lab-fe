@@ -13,12 +13,10 @@ export function InfoItem({
 }) {
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <span className='text-sm font-semibold text-muted-foreground uppercase'>
-        {label}
-      </span>
+      <span className='text-sm text-muted-foreground capitalize'>{label}</span>
       <span
         className={cn(
-          'text-base font-medium text-slate-700 wrap-break-word',
+          'text-sm font-medium text-slate-700 wrap-break-word',
           valueClassName
         )}
       >

@@ -47,14 +47,14 @@ const getTotalPriceForSubPlans = (service: ServiceInfo, subPlanIds: string[]): n
     .filter((p) => subPlanIds.includes(p.id))
     .reduce((sum, p) => sum + p.price, 0);
 
-const getServiceIcon = (service: LabService) => {
+export const getServiceIcon = (service: LabService) => {
   switch (service) {
     case LabService.EXPORT_TO_CHINA:
-      return <Ship className='size-5 text-blue-600' />;
+      return <Ship className='size-5 text-green-600' />;
     case LabService.CADMIUM:
       return <FlaskConical className='size-5 text-purple-600' />;
     case LabService.GENERAL_FRUITS:
-      return <Apple className='size-5 text-red-600' />;
+      return <Apple className='size-5 text-blue-600' />;
     default:
       return null;
   }
@@ -468,7 +468,7 @@ export const ServiceSection = () => {
     setValue(
       'step1ServiceSelection.sampleName',
       currentService.value === LabService.EXPORT_TO_CHINA
-        ? 'Durian'
+        ? 'Durian check'
         : selectedSubPlan.name
     );
   };

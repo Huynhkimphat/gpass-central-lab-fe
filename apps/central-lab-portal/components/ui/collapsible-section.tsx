@@ -1,4 +1,4 @@
-import * as React from 'react';
+import { ReactNode, useState } from 'react';
 
 import { ChevronDown } from 'lucide-react';
 
@@ -10,9 +10,13 @@ import {
 import { cn } from '@/lib/utils';
 
 export interface CollapsibleSectionProps {
-  title?: string;
-  children: React.ReactNode;
+  /** Section header. Pass a string for plain text, or ReactNode (e.g. SectionHeader with icon) for rich title */
+  title?: ReactNode;
+  children: ReactNode;
   defaultOpen?: boolean;
+  /** When provided with onOpenChange, makes the section controlled */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   className?: string;
   variant?: 'default' | 'inline';
 }
@@ -21,10 +25,18 @@ export const CollapsibleSection = ({
   title,
   children,
   defaultOpen = true,
+  open: controlledOpen,
+  onOpenChange: controlledOnOpenChange,
   className,
   variant = 'default',
 }: CollapsibleSectionProps) => {
-  const [open, setOpen] = React.useState(defaultOpen);
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const isControlled =
+    controlledOpen !== undefined && controlledOnOpenChange !== undefined;
+  const open = isControlled ? controlledOpen : internalOpen;
+  const setOpen = isControlled
+    ? controlledOnOpenChange
+    : (value: boolean) => setInternalOpen(value);
   const isInline = variant === 'inline';
 
   return (
@@ -38,14 +50,21 @@ export const CollapsibleSection = ({
           'flex items-center justify-between transition-colors',
           isInline
             ? 'p-0'
-            : 'w-full bg-gray-50 px-5 py-3 text-left hover:bg-gray-100 rounded-t-lg'
+            : 'w-full bg-neutral-100 dark:bg-neutral-900 px-5 py-3 text-left hover:bg-neutral-100 rounded-lg'
         )}
       >
-        {!isInline && title && <h3 className='text-lg font-semibold text-gray-900'>{title}</h3>}
+        {!isInline &&
+          title !== undefined &&
+          title !== null &&
+          (typeof title === 'string' ? (
+            <h3 className='text-lg font-semibold text-foreground'>{title}</h3>
+          ) : (
+            title
+          ))}
         <ChevronDown
           className={cn(
             'transition-transform duration-300',
-            isInline ? 'size-4 text-muted-foreground' : 'size-6 text-gray-600',
+            isInline ? 'size-4 text-muted-foreground' : 'size-6 text-muted-foreground',
             open && 'rotate-180'
           )}
           aria-hidden='true'

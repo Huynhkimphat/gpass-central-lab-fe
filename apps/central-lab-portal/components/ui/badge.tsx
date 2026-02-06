@@ -21,6 +21,9 @@ const badgeVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
         warning:
           'bg-yellow-500/10 text-yellow-500 [a]:hover:bg-yellow-500/20 focus-visible:ring-yellow-500/20 dark:focus-visible:ring-yellow-500/40 text-yellow-700 dark:text-yellow-400 dark:bg-yellow-500/20',
+        purple:
+          'bg-purple-500/10 text-purple-500 [a]:hover:bg-purple-500/20 focus-visible:ring-purple-500/20 dark:focus-visible:ring-purple-500/40 text-purple-700 dark:text-purple-400 dark:bg-purple-500/20',
+        blue: 'bg-blue-500/10 text-blue-500 [a]:hover:bg-blue-500/20 focus-visible:ring-blue-500/20 dark:focus-visible:ring-blue-500/40 text-blue-700 dark:text-blue-400 dark:bg-blue-500/20',
       },
     },
     defaultVariants: {

@@ -1,3 +1,5 @@
+import { LabService } from '@/types/central-lab-form';
+
 import { ApplicationStatus, ApplicationType } from './type';
 
 /** Cache tag for application list data */
@@ -10,7 +12,7 @@ export const AppTypeConfig = {
 
 export const AppStatusConfig = {
   [ApplicationStatus.NEW]: 'New',
-  [ApplicationStatus.WAITING]: 'Waiting',
+  [ApplicationStatus.WAITING]: 'Waiting for payment',
   [ApplicationStatus.PROCESSING]: 'Processing',
   [ApplicationStatus.COMPLETED]: 'Completed',
   [ApplicationStatus.CANCELED]: 'Canceled',
@@ -24,7 +26,9 @@ type BadgeVariant =
   | 'ghost'
   | 'link'
   | 'success'
-  | 'warning';
+  | 'warning'
+  | 'purple'
+  | 'blue';
 
 interface TypeConfig {
   label: string;
@@ -47,13 +51,33 @@ export const typeConfigWithVariant: Record<ApplicationType, TypeConfig> = {
   },
 };
 
+interface ServiceConfig {
+  label: string;
+  variant: BadgeVariant;
+}
+
+export const serviceConfigWithVariant: Record<LabService, ServiceConfig> = {
+  [LabService.EXPORT_TO_CHINA]: {
+    label: 'Export to China',
+    variant: 'success',
+  },
+  [LabService.CADMIUM]: {
+    label: 'Cadmium',
+    variant: 'purple',
+  },
+  [LabService.GENERAL_FRUITS]: {
+    label: 'General Fruits',
+    variant: 'blue',
+  },
+};
+
 export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = {
   [ApplicationStatus.NEW]: {
     label: 'New',
     variant: 'secondary',
   },
   [ApplicationStatus.WAITING]: {
-    label: 'Waiting',
+    label: 'Waiting for payment',
     variant: 'outline',
   },
   [ApplicationStatus.PROCESSING]: {
@@ -77,5 +101,12 @@ export function getTypeConfig(type: ApplicationType): TypeConfig {
 export function getStatusConfig(status: ApplicationStatus): StatusConfig {
   return (
     statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.WAITING]
+  );
+}
+
+export function getServiceConfig(service: LabService): ServiceConfig {
+  return (
+    serviceConfigWithVariant[service] ||
+    serviceConfigWithVariant[LabService.EXPORT_TO_CHINA]
   );
 }
