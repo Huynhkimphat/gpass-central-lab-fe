@@ -18,7 +18,12 @@
     "password-placeholder": "Enter your password",
     "sign-in-button": "Sign In",
     "signing-in": "Signing in...",
-    "forgot-password": "Forgot Password?"
+    "forgot-password": "Forgot Password?",
+    "errors": {
+      "session_expired": "Your session has expired. Please sign in again.",
+      "unauthorized": "You are not authorized to access this resource.",
+      "auth_error": "An authentication error occurred. Please try again."
+    }
   },
   "features": {
     "application": {

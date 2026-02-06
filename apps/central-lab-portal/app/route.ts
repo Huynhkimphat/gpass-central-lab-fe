@@ -3,13 +3,16 @@ import { redirect } from 'next/navigation';
 
 import { isSuperAdmin } from '@/lib/auth-utils';
 import { getSelectedBranch } from '@/lib/cookies';
-import { getCurrentUserOrNull } from '@/utils/api.server';
+import { getCurrentUserWithError } from '@/utils/api.server';
 
 export async function GET() {
-  const user = await getCurrentUserOrNull();
+  const { user, error } = await getCurrentUserWithError();
 
   if (!user) {
-    redirect(`/central-lab/auth/login` as Route);
+    const loginUrl = error
+      ? (`/central-lab/auth/login?error=${error}` as Route)
+      : (`/central-lab/auth/login` as Route);
+    redirect(loginUrl);
   }
 
   // Redirect super admin to overview page when viewing all branches

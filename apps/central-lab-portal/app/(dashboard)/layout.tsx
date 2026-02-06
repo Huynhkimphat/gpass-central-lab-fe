@@ -9,12 +9,13 @@ import { PathBreadcrumbs } from '@/components/path-breadcrumbs';
 import { SidebarToggle } from '@/components/sidebar-toggle';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { getSelectedBranch } from '@/lib/cookies';
-import { getCurrentUserOrNull } from '@/utils/api.server';
+import { getCurrentUserWithError } from '@/utils/api.server';
 
 export default async function MainLayout({ children }: React.PropsWithChildren) {
-  const user = await getCurrentUserOrNull();
+  const { user, error } = await getCurrentUserWithError();
   if (!user) {
-    redirect(`/auth/login` as Route);
+    const loginUrl = error ? (`/auth/login?error=${error}` as Route) : (`/auth/login` as Route);
+    redirect(loginUrl);
   }
 
   const selectedBranch = await getSelectedBranch();

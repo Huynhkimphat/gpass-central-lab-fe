@@ -122,12 +122,6 @@ export async function submitTestResult(
   const ctx = await getCookieContext();
   const url = apiCentralLab(`/applications/${applicationId}/submit`, 'v1');
 
-  console.log({
-    applicationId,
-    fileIds,
-    note,
-  });
-
   const response = await fetchApi(url, {
     method: 'PATCH',
     body: { files: fileIds, note },

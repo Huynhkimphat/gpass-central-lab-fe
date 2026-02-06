@@ -1,11 +1,22 @@
 import Image from 'next/image';
 
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { serverTranslation } from '@/lib/i18n';
+import type { AuthErrorCode } from '@/utils/api.server';
 
 import LoginWithEmail from './_components/login-email';
 
-export default async function LoginPage() {
+type SearchParams = Promise<{
+  error?: AuthErrorCode;
+}>;
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const { t } = await serverTranslation();
+  const { error } = await searchParams;
 
   return (
     <div className='flex min-h-screen'>
@@ -39,6 +50,12 @@ export default async function LoginPage() {
             </div>
           </div>
           <div className='mb-8' />
+
+          {error && (
+            <Alert variant='destructive' className='mb-4'>
+              <AlertDescription>{t(`login.errors.${error}`)}</AlertDescription>
+            </Alert>
+          )}
 
           <LoginWithEmail />
         </div>
