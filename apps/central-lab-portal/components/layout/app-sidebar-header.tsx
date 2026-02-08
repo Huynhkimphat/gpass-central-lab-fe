@@ -39,7 +39,7 @@ export function AppSidebarHeader({ user, selectedBranch }: AppSidebarHeaderProps
           />
         ) : (
           <Link
-            className='text-primary text-xl md:text-2xl font-medium group-data-[collapsible=icon]:hidden'
+            className='text-primary text-xl font-medium group-data-[collapsible=icon]:hidden'
             href={`/application?${searchParams.toString()}`}
             aria-label='Home'
             tabIndex={0}

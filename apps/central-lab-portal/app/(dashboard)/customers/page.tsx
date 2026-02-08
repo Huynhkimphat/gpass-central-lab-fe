@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { IconUserPlus } from '@tabler/icons-react';
 
 import { HeaderActions } from '@/components/layout/header-actions';
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -32,12 +33,10 @@ export default async function CustomersPage({ searchParams }: CustomerPageProps)
     <div className='flex flex-col h-full gap-6'>
       {/* Header */}
       <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold tracking-tight'>Customer Management</h1>
-          <p className='text-sm text-muted-foreground mt-1'>
-            Manage customers and view their lab test applications
-          </p>
-        </div>
+        <PageHeaderText
+          title='Customer Management'
+          description='Manage customers and view their lab test applications'
+        />
         <HeaderActions>
           <div className='flex gap-2'>
             <CustomerRefreshButton />

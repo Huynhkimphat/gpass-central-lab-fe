@@ -2,6 +2,7 @@
 
 import { CheckCircle, Clock, Download, Eye } from 'lucide-react';
 
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -73,12 +74,10 @@ export default function TestsPage() {
     <div className='flex flex-col h-full gap-6'>
       {/* Header */}
       <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold tracking-tight'>Test Management</h1>
-          <p className='text-sm text-muted-foreground mt-1'>
-            Manage available test types and track their status
-          </p>
-        </div>
+        <PageHeaderText
+          title='Test Management'
+          description='Manage available test types and track their status'
+        />
       </div>
 
       {/* Main Content */}
@@ -97,7 +96,9 @@ export default function TestsPage() {
                     <div className='flex items-center justify-between'>
                       <div>
                         <CardTitle>{test.name}</CardTitle>
-                        <CardDescription>Routine testing for water samples</CardDescription>
+                        <CardDescription>
+                          Routine testing for water samples
+                        </CardDescription>
                       </div>
                       <Badge variant='success'>{test.status}</Badge>
                     </div>

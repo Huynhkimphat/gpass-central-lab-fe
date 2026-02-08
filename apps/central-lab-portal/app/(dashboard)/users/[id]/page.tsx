@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import { HeaderActions } from '@/components/layout/header-actions';
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -76,12 +77,10 @@ export default async function UserDetailPage({ params }: UserDetailPageProps) {
       {/* Header */}
       <div className='flex items-center justify-between'>
         <div className='flex items-center gap-4'>
-          <div>
-            <h1 className='text-3xl font-bold tracking-tight'>
-              {`Hello, ${displayName}`}
-            </h1>
-            <p className='text-muted-foreground'>{userData?.data?.email}</p>
-          </div>
+          <PageHeaderText
+            title={`Hello, ${displayName}`}
+            description={userData?.data?.email}
+          />
         </div>
         <HeaderActions>
           <UserDetailActions userId={id} currentStatus={userData.status || 'active'} />

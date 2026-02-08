@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 
 import { ArrowRight, Check, Download, Search } from 'lucide-react';
 
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -40,12 +41,10 @@ export default function PricingPage() {
     <div className='flex flex-col h-full gap-6'>
       {/* Header */}
       <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold tracking-tight'>Lab Test Pricing</h1>
-          <p className='text-sm text-muted-foreground mt-1'>
-            Browse available tests and their pricing information
-          </p>
-        </div>
+        <PageHeaderText
+          title='Lab Test Pricing'
+          description='Explore pricing details for various lab tests.'
+        />
         <div className='flex gap-2'>
           <Button variant='outline' className='gap-2'>
             <Download className='size-4' />

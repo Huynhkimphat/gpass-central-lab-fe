@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
@@ -44,13 +45,12 @@ export default function GeneralSettingsPage() {
   const { theme, setTheme } = useTheme();
   const { locale } = useTranslation();
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   const handleLocaleChange = (newLocale: Locale) => {
     startTransition(async () => {
       await setLocale(newLocale);
-      startTransition(() => {
-        window.location.reload();
-      });
+      router.refresh();
     });
   };
 

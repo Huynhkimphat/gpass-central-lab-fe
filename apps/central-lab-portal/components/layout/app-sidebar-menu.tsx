@@ -122,7 +122,12 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                 >
                   <IconSearch className='size-5' />
                 </TooltipTrigger>
-                <TooltipContent side='right'>Search (⌘K)</TooltipContent>
+                <TooltipContent
+                  side='right'
+                  className='**:data-[slot=tooltip-arrow]:hidden'
+                >
+                  Search (⌘K)
+                </TooltipContent>
               </Tooltip>
             </div>
           ) : (
@@ -215,7 +220,10 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                                   >
                                     <item.icon className='size-5' />
                                   </TooltipTrigger>
-                                  <TooltipContent side='right'>
+                                  <TooltipContent
+                                    side='right'
+                                    className='**:data-[slot=tooltip-arrow]:hidden'
+                                  >
                                     {item.title}
                                   </TooltipContent>
                                 </Tooltip>
@@ -313,7 +321,12 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                             >
                               <item.icon className='size-5' />
                             </TooltipTrigger>
-                            <TooltipContent side='right'>{item.title}</TooltipContent>
+                            <TooltipContent
+                              side='right'
+                              className='**:data-[slot=tooltip-arrow]:hidden'
+                            >
+                              {item.title}
+                            </TooltipContent>
                           </Tooltip>
                         </div>
                       );

@@ -12,6 +12,7 @@ import {
 } from '@tabler/icons-react';
 
 import { HeaderActions } from '@/components/layout/header-actions';
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -65,10 +66,7 @@ export default async function CustomerDetailPage({ params }: CustomerDetailPageP
             </AvatarFallback>
           </Avatar>
           <div>
-            <h1 className='text-3xl font-bold tracking-tight'>{customerData.name}</h1>
-            <p className='text-sm text-muted-foreground mt-1 font-mono'>
-              {customerData.customerId}
-            </p>
+            <PageHeaderText title={customerData.name} description={customerData.email} />
             <div className='flex items-center gap-2 mt-2'>
               <Badge variant={getCustomerStatusVariant(customerData.status)}>
                 {getCustomerStatusLabel(customerData.status)}

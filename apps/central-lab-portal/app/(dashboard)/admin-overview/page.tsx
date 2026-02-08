@@ -1,16 +1,10 @@
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 
-import {
-  IconBuilding,
-  IconChartPie,
-  IconCheck,
-  IconClock,
-  IconCurrencyDollar,
-  IconFlask,
-} from '@tabler/icons-react';
+import { IconCheck, IconClock, IconCurrencyDollar, IconFlask } from '@tabler/icons-react';
 
 import { DateRangeFilter } from '@/components/date-range-filter';
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { logAdminBranchOverviewView } from '@/features/audit/actions';
@@ -56,15 +50,12 @@ export default async function AdminOverviewPage({ searchParams }: PageProps) {
     <div className='flex flex-col gap-6'>
       {/* Header */}
       <div className='flex items-start justify-between'>
-        <div>
-          <div className='flex items-center gap-2'>
-            <IconChartPie className='size-6 text-primary' />
-            <h1 className='text-2xl font-semibold'>Admin Analytics</h1>
-          </div>
-          <p className='text-muted-foreground'>
-            {branchLabel} - Performance metrics and analytics
-          </p>
-        </div>
+        <PageHeaderText
+          title='Admin Analytics'
+          description={`${
+            branchLabel ? `${branchLabel} - ` : ''
+          }Performance metrics and analytics`}
+        />
         <DateRangeFilter />
       </div>
 
@@ -156,7 +147,7 @@ async function KPICardsServer({
       {cards.map((card) => (
         <Card key={card.title} size='sm'>
           <CardHeader className='flex flex-row items-center justify-between pb-2'>
-            <CardTitle className='text-xs font-medium text-muted-foreground'>
+            <CardTitle className='text-sm font-medium text-muted-foreground'>
               {card.title}
             </CardTitle>
             <div className={`p-1.5 rounded-md ${card.color}`}>

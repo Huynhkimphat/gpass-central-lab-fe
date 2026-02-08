@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 
 import { Bell, Settings, Shield } from 'lucide-react';
 
+import PageHeaderText from '@/components/layout/page-header-text';
 import { cn } from '@/lib/utils';
 
 const settingsNavItems = [
@@ -34,12 +35,10 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
 
   return (
     <div className='space-y-6'>
-      <div>
-        <h1 className='text-3xl font-bold tracking-tight'>Settings</h1>
-        <p className='text-muted-foreground'>
-          Manage your account settings and preferences
-        </p>
-      </div>
+      <PageHeaderText
+        title='Settings'
+        description='Manage your account settings and preferences'
+      />
 
       <div className='flex flex-col gap-8 md:flex-row'>
         {/* Settings Navigation */}

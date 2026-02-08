@@ -38,11 +38,11 @@ export function TotalApplication({
   return (
     <Card>
       <CardHeader className='flex  items-start justify-between'>
-        <CardTitle className='text-xl'>Total Applications</CardTitle>
-        <span className='font-medium'>
+        <CardTitle className='text-sm font-medium'>Total Applications</CardTitle>
+        <p>
           <span
             className={cn(
-              'text-xl font-bold flex items-center gap-2 justify-end',
+              'font-bold flex items-center gap-2 justify-end',
               isIncrease ? 'text-green-500' : 'text-red-500'
             )}
           >
@@ -54,7 +54,7 @@ export function TotalApplication({
             {formatNumber(thisMonth)}
           </span>
           from last month
-        </span>
+        </p>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className='h-[180px] mx-auto aspect-auto'>

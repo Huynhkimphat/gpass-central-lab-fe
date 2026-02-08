@@ -36,7 +36,7 @@ export default async function TransactionsPage({ searchParams }: TransactionPage
       {/* Header */}
       <div className='flex items-center justify-between'>
         <div>
-          <h1 className='text-3xl font-bold tracking-tight'>Transactions</h1>
+          <h3 className='text-xl font-bold tracking-tight'>Transactions</h3>
           <p className='text-sm text-muted-foreground mt-1'>
             View and manage payment transactions and invoices
           </p>

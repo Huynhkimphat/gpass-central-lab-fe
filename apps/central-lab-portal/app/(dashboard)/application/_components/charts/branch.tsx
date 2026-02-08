@@ -65,8 +65,10 @@ export function TotalBranchChart({ data }: { data: BranchChartData[] }) {
   return (
     <Card size='sm' className='flex flex-col max-h-full overflow-hidden'>
       <CardHeader className='shrink-0 pb-1'>
-        <CardTitle className='text-xl'>Branches</CardTitle>
-        <CardDescription>Applications per branch</CardDescription>
+        <CardTitle className='text-sm font-medium'>Branches</CardTitle>
+        <CardDescription className='text-sm text-muted-foreground'>
+          Applications per branch
+        </CardDescription>
       </CardHeader>
 
       <CardContent className='flex-1 min-h-0 overflow-auto pt-0'>

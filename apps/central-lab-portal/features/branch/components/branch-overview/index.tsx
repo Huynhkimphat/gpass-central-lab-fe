@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Skeleton } from '@/components/ui/skeleton';
 
 import { DateRangeFilter } from '../../../../components/date-range-filter';
@@ -23,12 +24,10 @@ export async function BranchOverviewDashboard({
   return (
     <div className='flex flex-col gap-6'>
       <div className='flex items-start justify-between'>
-        <div>
-          <h1 className='text-2xl font-semibold'>All Branches Overview</h1>
-          <p className='text-muted-foreground'>
-            Summary of all branch performance and statistics
-          </p>
-        </div>
+        <PageHeaderText
+          title='All Branch Overview'
+          description='Summary of all branch performance and statistics'
+        />
         <DateRangeFilter />
       </div>
 

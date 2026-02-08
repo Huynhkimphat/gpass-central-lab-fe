@@ -1,3 +1,4 @@
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -31,10 +32,7 @@ export default async function ProfilePage() {
   return (
     <div className='space-y-6'>
       <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold tracking-tight'>Profile</h1>
-          <p className='text-muted-foreground'>Manage your account information</p>
-        </div>
+        <PageHeaderText title='Profile' description='Manage your account information' />
       </div>
 
       <div className='grid gap-6 md:grid-cols-2'>

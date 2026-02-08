@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 
 import { HeaderActions } from '@/components/layout/header-actions';
+import PageHeaderText from '@/components/layout/page-header-text';
 import { Card, CardContent } from '@/components/ui/card';
 
 import { InviteMemberDialog } from './_components/invite-member-dialog';
@@ -28,14 +29,10 @@ export default async function UsersPage({ searchParams }: UserPageProps) {
     <div className='flex flex-col h-full gap-6 overflow-hidden'>
       {/* Header */}
       <div className='flex items-center justify-between'>
-        <div>
-          <h1 className='text-3xl font-bold tracking-tight'>
-            Central Lab Users Management
-          </h1>
-          <p className='text-muted-foreground'>
-            Manage users, roles, and access permissions
-          </p>
-        </div>
+        <PageHeaderText
+          title='User Management'
+          description='Manage users, roles, and permissions'
+        />
         <HeaderActions>
           <div className='flex items-center gap-2'>
             <UserRefreshButton />

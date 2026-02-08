@@ -1,7 +1,8 @@
 import { UserCheck, UserPlus, Users, Users2 } from 'lucide-react';
 
-import { getUserStats } from '../_lib/queries';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+import { getUserStats } from '../_lib/queries';
 
 export async function UserStats() {
   const stats = await getUserStats();
@@ -14,7 +15,7 @@ export async function UserStats() {
     <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-4'>
       <Card size='sm'>
         <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-          <CardTitle className='text-lg font-medium'>Total Users</CardTitle>
+          <CardTitle className='text-sm font-medium'>Total Users</CardTitle>
           <Users className='h-4 w-4 text-muted-foreground' />
         </CardHeader>
         <CardContent>
@@ -25,7 +26,7 @@ export async function UserStats() {
 
       <Card size='sm'>
         <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-          <CardTitle className='text-lg font-medium'>Active Users</CardTitle>
+          <CardTitle className='text-sm font-medium'>Active Users</CardTitle>
           <UserCheck className='h-4 w-4 text-muted-foreground' />
         </CardHeader>
         <CardContent>
@@ -39,7 +40,7 @@ export async function UserStats() {
 
       <Card size='sm'>
         <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-          <CardTitle className='text-lg font-medium'>Pending Invites</CardTitle>
+          <CardTitle className='text-sm font-medium'>Pending Invites</CardTitle>
           <UserPlus className='h-4 w-4 text-muted-foreground' />
         </CardHeader>
         <CardContent>
@@ -50,7 +51,7 @@ export async function UserStats() {
 
       <Card size='sm'>
         <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-          <CardTitle className='text-lg font-medium'>By Role</CardTitle>
+          <CardTitle className='text-sm font-medium'>By Role</CardTitle>
           <Users2 className='h-4 w-4 text-muted-foreground' />
         </CardHeader>
         <CardContent>

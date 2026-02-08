@@ -1,8 +1,9 @@
 import { IconBuildingStore, IconMapPin, IconUser, IconUsers } from '@tabler/icons-react';
 
-import { getCustomerStats } from '../_lib/queries';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+
+import { getCustomerStats } from '../_lib/queries';
 
 export async function CustomerStats() {
   const stats = await getCustomerStats();
@@ -47,9 +48,7 @@ export async function CustomerStats() {
             <CardContent className='p-6'>
               <div className='flex items-center justify-between'>
                 <div>
-                  <p className='text-lg font-medium text-muted-foreground'>
-                    {stat.title}
-                  </p>
+                  <p className='text-sm font-medium'>{stat.title}</p>
                   <p className='text-2xl font-bold mt-2'>{stat.value}</p>
                   <p className='text-xs text-muted-foreground mt-1'>{stat.description}</p>
                 </div>
