@@ -10,6 +10,7 @@ import {
   USER_LIST_CACHE_TAG,
   USER_STATS_CACHE_TAG,
 } from './config';
+import { type EditProfileFormData, editProfileSchema } from './schema';
 import { InviteUserPayload, InviteUserResponse } from './type';
 
 /**
@@ -122,4 +123,82 @@ export async function revalidateUserList() {
  */
 export async function revalidateUserDetail(userId: string) {
   revalidateTag(`${USER_DETAIL_CACHE_TAG}-${userId}`, { expire: 0 });
+}
+
+/**
+ * Update user profile
+ * Server action for form submission
+ */
+export async function updateUserProfile(
+  userId: string,
+  _prevState: unknown,
+  formData: FormData
+): Promise<{
+  success: boolean;
+  message: string;
+  error?: string;
+  fieldErrors?: Record<string, string>;
+}> {
+  try {
+    // Parse form data
+    const rawData: EditProfileFormData = {
+      firstName: formData.get('firstName') as string,
+      lastName: formData.get('lastName') as string,
+      phoneNumber: formData.get('phoneNumber') as string,
+      department: formData.get('department') as string,
+      position: formData.get('position') as string,
+      labBranch: formData.get('labBranch') as string,
+    };
+
+    // Validate with Zod
+    const result = editProfileSchema.safeParse(rawData);
+
+    if (!result.success) {
+      const fieldErrors: Record<string, string> = {};
+      const issues = result.error.issues;
+      for (const issue of issues) {
+        if (issue.path[0]) {
+          fieldErrors[issue.path[0] as string] = issue.message;
+        }
+      }
+      return {
+        success: false,
+        message: '',
+        error: 'Validation failed',
+        fieldErrors,
+      };
+    }
+
+    const url = apiCentralLab(`/users/${userId}`, 'v1');
+
+    const response = await fetchApi(url, {
+      method: 'PATCH',
+      body: JSON.stringify(result.data),
+      logLabel: 'UpdateUserProfile',
+    });
+
+    if (!response) {
+      return {
+        success: false,
+        message: '',
+        error: 'Failed to update profile',
+      };
+    }
+
+    // Revalidate caches
+    await revalidateUserList();
+    revalidateTag(`${USER_DETAIL_CACHE_TAG}-${userId}`, { expire: 0 });
+
+    return {
+      success: true,
+      message: 'Profile updated successfully',
+    };
+  } catch (error: any) {
+    console.error('Failed to update user profile:', error);
+    return {
+      success: false,
+      message: '',
+      error: error.message || 'Failed to update profile',
+    };
+  }
 }

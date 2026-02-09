@@ -1,29 +1,41 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { Activity, useState } from 'react';
 
 import { Edit, Lock, MoreVertical, Trash2, UserCheck, UserX } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { updateUserStatus } from '../_lib/actions';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+import { updateUserStatus } from '../_lib/actions';
+import type { UserData } from '../_lib/type';
+
+const EditProfileDialog = dynamic(() =>
+  import('./edit-profile-dialog').then((mod) => mod.EditProfileDialog)
+);
+
 interface UserDetailActionsProps {
   userId: string;
   currentStatus: string;
+  userData: UserData;
 }
 
-export function UserDetailActions({ userId, currentStatus }: UserDetailActionsProps) {
+export function UserDetailActions({
+  userId,
+  currentStatus,
+  userData,
+}: UserDetailActionsProps) {
   const [isLoading, setIsLoading] = useState(false);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const router = useRouter();
 
   const handleStatusChange = async (newStatus: string) => {
@@ -42,10 +54,19 @@ export function UserDetailActions({ userId, currentStatus }: UserDetailActionsPr
 
   return (
     <div className='flex items-center gap-2'>
-      <Button variant='outline' disabled={isLoading}>
+      <Button variant='outline' disabled={isLoading} onClick={() => setIsEditDialogOpen(true)}>
         <Edit className='h-4 w-4 mr-2' />
         Edit Profile
       </Button>
+
+      <Activity mode={isEditDialogOpen ? 'visible' : 'hidden'}>
+        <EditProfileDialog
+          open={isEditDialogOpen}
+          onOpenChange={setIsEditDialogOpen}
+          userId={userId}
+          userData={userData}
+        />
+      </Activity>
 
       <DropdownMenu>
         <DropdownMenuTrigger

@@ -83,7 +83,7 @@ export default async function UserDetailPage({ params }: UserDetailPageProps) {
           />
         </div>
         <HeaderActions>
-          <UserDetailActions userId={id} currentStatus={userData.status || 'active'} />
+          <UserDetailActions userId={id} currentStatus={userData.status || 'active'} userData={userData} />
         </HeaderActions>
       </div>
 

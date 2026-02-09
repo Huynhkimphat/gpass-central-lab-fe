@@ -13,7 +13,6 @@ import {
   SelectController,
 } from '@/components/form-controllers';
 import { FormGrid } from '@/components/form-grid';
-import { MaskedPhoneNumberInput } from '@/components/ui/masked-input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,6 +22,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { MaskedPhoneNumberInput } from '@/components/ui/masked-input';
 import { Separator } from '@/components/ui/separator';
 
 import { completeOnboarding } from '../_lib/actions';
@@ -36,9 +36,6 @@ interface OnboardingFormProps {
 }
 
 export function OnboardingForm({ token, tokenData }: OnboardingFormProps) {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
   // Create bound action with token
   const boundCompleteOnboarding = completeOnboarding.bind(null, token);
   const [state, formAction, isPending] = useActionState(boundCompleteOnboarding, null);
@@ -211,48 +208,22 @@ export function OnboardingForm({ token, tokenData }: OnboardingFormProps) {
                 name='password'
                 control={control}
                 label='Password'
-                type={showPassword ? 'text' : 'password'}
+                type={'password'}
                 required
                 placeholder='Enter your password'
                 disabled={isPending}
               />
-              <Button
-                type='button'
-                variant='ghost'
-                size='sm'
-                className='absolute right-0 top-6 h-10 px-3'
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? (
-                  <EyeOff className='h-4 w-4' />
-                ) : (
-                  <Eye className='h-4 w-4' />
-                )}
-              </Button>
             </div>
             <div className='relative'>
               <InputController
                 name='confirmPassword'
                 control={control}
                 label='Confirm Password'
-                type={showConfirmPassword ? 'text' : 'password'}
+                type={'password'}
                 required
                 placeholder='Confirm your password'
                 disabled={isPending}
               />
-              <Button
-                type='button'
-                variant='ghost'
-                size='sm'
-                className='absolute right-0 top-6 h-10 px-3'
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                {showConfirmPassword ? (
-                  <EyeOff className='h-4 w-4' />
-                ) : (
-                  <Eye className='h-4 w-4' />
-                )}
-              </Button>
             </div>
           </FormGrid>
         </CardContent>

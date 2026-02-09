@@ -59,7 +59,7 @@ export function InviteMemberDialog() {
       <DialogContent className='sm:max-w-[500px]'>
         <form action={formAction}>
           <DialogHeader>
-            <DialogTitle className='text-lg'>Invite New Member</DialogTitle>
+            <DialogTitle className='text-lg font-medium'>Invite New Member</DialogTitle>
             <DialogDescription>
               Send an invitation to a new user to join the Central Lab System.
             </DialogDescription>

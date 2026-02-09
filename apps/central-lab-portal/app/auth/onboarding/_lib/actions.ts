@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 
+import { getConfig } from '@/lib/config';
 import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi, getCookieContext } from '@/utils/fetch-api';
 
@@ -15,8 +16,9 @@ import type { OnboardingPayload, OnboardingResponse, OnboardingTokenData } from 
 export async function validateOnboardingToken(
   token: string
 ): Promise<{ success: boolean; data?: OnboardingTokenData; error?: string }> {
+  const config = getConfig();
   // DEV: Return dummy data since API doesn't exist yet
-  if (process.env.NODE_ENV === 'development' && token === '123') {
+  if (config.appEnv === 'development' && token === '123') {
     const dummyData: OnboardingTokenData = {
       email: 'invited.user@example.com',
       role: 'LAB_TECHNICIAN',
@@ -127,8 +129,9 @@ export async function completeOnboarding(
       labBranch: validationResult.data.labBranch,
     };
 
+    const config = getConfig();
     // DEV: Skip API call and simulate success since API doesn't exist yet
-    if (process.env.NODE_ENV === 'development' && token === '123') {
+    if (config.appEnv === 'development' && token === '123') {
       console.log(
         '[DEV] CompleteOnboarding dummy payload:',
         JSON.stringify(payload, null, 2)

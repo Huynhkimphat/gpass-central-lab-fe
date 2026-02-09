@@ -1,3 +1,9 @@
+import {
+  departmentOptions,
+  labBranchOptions,
+  positionOptions,
+} from '@/app/auth/onboarding/_lib/options';
+
 import { UserData, UserListResponse, UserRole, UserStats, UserStatus } from './type';
 
 /**
@@ -50,40 +56,10 @@ const lastNames = [
   'Amnuay',
 ];
 
-const departments = [
-  'Laboratory Analysis',
-  'Quality Control',
-  'Sample Processing',
-  'Research & Development',
-  'Administration',
-  'Field Operations',
-  'Technical Support',
-  'Compliance',
-];
-
-const labBranches = [
-  'Bangkok Central',
-  'Chiang Mai',
-  'Phuket',
-  'Khon Kaen',
-  'Rayong',
-  'Nakhon Ratchasima',
-  'Songkhla',
-  'Ubon Ratchathani',
-];
-
-const positions: Record<string, string[]> = {
-  [UserRole.SUPER_ADMIN]: ['Super Administrator', 'Chief Administrator', 'Director'],
-  [UserRole.ADMIN]: ['System Administrator', 'Senior Administrator', 'IT Manager'],
-  [UserRole.SCIENTIST]: [
-    'Senior Scientist',
-    'Lab Scientist',
-    'Research Scientist',
-    'Quality Analyst',
-  ],
-  [UserRole.CLT_ADMIN]: ['Lab Manager', 'Operations Manager', 'Quality Manager'],
-  [UserRole.MEMBER]: ['Auditor', 'Consultant', 'Observer'],
-};
+// Use onboarding options for consistent data
+const departments = departmentOptions.map((opt) => opt.value);
+const labBranches = labBranchOptions.map((opt) => opt.value);
+const positionValues = positionOptions.map((opt) => opt.value);
 
 /**
  * Generate a random date between start and end
@@ -132,7 +108,7 @@ export function generateDummyUser(index: number, role?: UserRole): UserData {
     status,
     phoneNumber: `+66 ${Math.floor(Math.random() * 90 + 10)} ${Math.floor(Math.random() * 900 + 100)} ${Math.floor(Math.random() * 9000 + 1000)}`,
     department: departments[index % departments.length],
-    position: positions[userRole][index % positions[userRole].length],
+    position: positionValues[index % positionValues.length],
     labBranch: labBranches[index % labBranches.length],
     permissions: [
       userRole === UserRole.ADMIN ? 'full_access' : '',
@@ -229,16 +205,10 @@ export function generateDummyUserStats(): UserStats {
       { role: UserRole.ADMIN, count: 5 },
       { role: UserRole.MEMBER, count: 7 },
     ],
-    byDepartment: [
-      { department: 'Laboratory Analysis', count: 25 },
-      { department: 'Quality Control', count: 18 },
-      { department: 'Sample Processing', count: 15 },
-      { department: 'Research & Development', count: 12 },
-      { department: 'Administration', count: 8 },
-      { department: 'Field Operations', count: 5 },
-      { department: 'Technical Support', count: 3 },
-      { department: 'Compliance', count: 1 },
-    ],
+    byDepartment: departmentOptions.map((dept, index) => ({
+      department: dept.value,
+      count: Math.max(1, 25 - index * 3),
+    })),
   };
 }
 
