@@ -214,6 +214,9 @@ importers:
       '@types/papaparse':
         specifier: ^5.5.2
         version: 5.5.2
+      framer-motion:
+        specifier: ^12.28.1
+        version: 12.28.1(@emotion/is-prop-valid@1.4.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
 
   apps/green-passport-web:
     dependencies:

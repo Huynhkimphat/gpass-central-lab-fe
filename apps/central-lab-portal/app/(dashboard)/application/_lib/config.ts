@@ -5,6 +5,21 @@ import { ApplicationStatus, ApplicationType } from './type';
 /** Cache tag for application list data */
 export const APPLICATION_LIST_CACHE_TAG = 'application-list';
 
+/** Statuses that indicate the application has been reviewed */
+export const REVIEWED_STATUSES: ApplicationStatus[] = [
+  ApplicationStatus.COMPLETED,
+  ApplicationStatus.CANCELED,
+  ApplicationStatus.ACCEPTED,
+  ApplicationStatus.REJECTED,
+];
+
+/** Statuses that allow review actions */
+export const REVIEWABLE_STATUSES: ApplicationStatus[] = [
+  ApplicationStatus.NEW,
+  ApplicationStatus.WAITING,
+  ApplicationStatus.PROCESSING,
+];
+
 export const AppTypeConfig = {
   [ApplicationType.LAB_TEST]: 'Lab Test',
   [ApplicationType.REVIEW_DOC]: 'Review Document',
@@ -90,6 +105,14 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
   },
   [ApplicationStatus.CANCELED]: {
     label: 'Canceled',
+    variant: 'destructive',
+  },
+  [ApplicationStatus.ACCEPTED]: {
+    label: 'Accepted',
+    variant: 'success',
+  },
+  [ApplicationStatus.REJECTED]: {
+    label: 'Rejected',
     variant: 'destructive',
   },
 };

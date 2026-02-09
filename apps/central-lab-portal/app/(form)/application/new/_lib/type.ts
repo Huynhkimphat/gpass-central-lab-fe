@@ -1,7 +1,5 @@
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
-
 import type {
-  ByPostOption,
   CentralLabBranch,
   ContainerAfterTested,
   DeliveryMeans,
@@ -15,7 +13,7 @@ import type {
   TRInformChannel,
   TestMethod,
   TestReportTransfer,
-} from '../../../../../types/central-lab-form';
+} from '@/types/central-lab-form';
 
 export interface Step1ServiceSelection {
   labService: LabService;

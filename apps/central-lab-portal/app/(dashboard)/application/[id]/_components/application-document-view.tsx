@@ -77,6 +77,7 @@ function getReviewDocuments(application: ApplicationData): ReviewDocument[] {
       status: application.status,
       uploadedBy: application.userCreated?.name,
       uploadedAt: application.createdAt,
+      updatedAt: application.updatedAt,
     }));
   }
 
@@ -141,7 +142,13 @@ export function ApplicationDocumentView({
                 <DrawerTitle>Review & Approve</DrawerTitle>
               </DrawerHeader>
               <div className='flex-1 h-full bg-background overflow-y-auto'>
-                <ReviewPanel applicationId={application.id} document={selectedDocument}>
+                <ReviewPanel
+                  applicationId={application.id}
+                  document={selectedDocument}
+                  testResults={application.content?.testResults}
+                  note={application.note}
+                  reason={application.reason}
+                >
                   {commentSection}
                 </ReviewPanel>
               </div>
@@ -185,7 +192,13 @@ export function ApplicationDocumentView({
       {/* RIGHT: Action & Comments */}
       <ResizablePanel defaultSize={20} maxSize={25}>
         <div className='h-full bg-background border rounded-xl'>
-          <ReviewPanel applicationId={application.id} document={selectedDocument}>
+          <ReviewPanel
+            applicationId={application.id}
+            document={selectedDocument}
+            testResults={application.content?.testResults}
+            note={application.note}
+            reason={application.reason}
+          >
             {commentSection}
           </ReviewPanel>
         </div>

@@ -1,34 +1,15 @@
 'use client';
 
-import { Calendar, File, FileType, User } from 'lucide-react';
+import { Calendar, CalendarCheck, File, FileType, User } from 'lucide-react';
 
-import type { ReviewDocument } from '../../../_lib/type';
+import { REVIEWED_STATUSES } from '@/app/(dashboard)/application/_lib/config';
+import useFormatDate from '@/hooks/use-format-date';
+import { formatFileSize } from '@/utils/number';
+
+import { ReviewDocument } from '../../../_lib/type';
 
 interface DocumentMetadataProps {
   document: ReviewDocument | null;
-}
-
-function formatFileSize(bytes?: number): string {
-  if (!bytes) return 'Unknown';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-function formatDate(dateString?: string): string {
-  if (!dateString) return 'Unknown';
-  try {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  } catch {
-    return 'Unknown';
-  }
 }
 
 function getFileTypeLabel(fileType: string): string {
@@ -45,19 +26,15 @@ function getFileTypeLabel(fileType: string): string {
 }
 
 export function DocumentMetadata({ document }: DocumentMetadataProps) {
+  const { formatDateTime } = useFormatDate();
+  const isReviewed = document?.status && REVIEWED_STATUSES.includes(document.status);
+
   if (!document) {
-    return (
-      <div className='text-sm text-muted-foreground'>
-        <p>No document selected</p>
-      </div>
-    );
+    return null;
   }
 
   return (
-    <div className='space-y-3'>
-      <h4 className='text-sm font-medium'>Document Details</h4>
-
-      <div className='space-y-2 text-sm'>
+    <div className='space-y-2 text-sm'>
         <div className='flex items-center gap-2 text-muted-foreground'>
           <File className='size-4' />
           <span className='truncate' title={document.fileName}>
@@ -83,10 +60,16 @@ export function DocumentMetadata({ document }: DocumentMetadataProps) {
         {document.uploadedAt && (
           <div className='flex items-center gap-2 text-muted-foreground'>
             <Calendar className='size-4' />
-            <span>{formatDate(document.uploadedAt)}</span>
+            <span>Uploaded: {formatDateTime(document.uploadedAt)}</span>
           </div>
         )}
-      </div>
+
+        {document.updatedAt && isReviewed && (
+          <div className='flex items-center gap-2 text-muted-foreground'>
+            <CalendarCheck className='size-4' />
+            <span>Reviewed: {formatDateTime(document.updatedAt)}</span>
+          </div>
+        )}
     </div>
   );
 }

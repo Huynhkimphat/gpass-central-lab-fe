@@ -22,6 +22,7 @@ export interface ReviewDocument {
   status: ApplicationStatus;
   uploadedBy?: string;
   uploadedAt?: string;
+  updatedAt?: string;
   fileSize?: number;
 }
 

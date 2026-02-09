@@ -5,18 +5,13 @@ import Image from 'next/image';
 import { X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { formatFileSize } from '@/utils/number';
 
 import type { PendingAttachment } from '../../_lib/type';
 
 interface CommentAttachmentsProps {
   attachments: PendingAttachment[];
   onRemove: (id: string) => void;
-}
-
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 export function CommentAttachments({ attachments, onRemove }: CommentAttachmentsProps) {

@@ -88,6 +88,7 @@
     "zod": "^4.1.13"
   },
   "devDependencies": {
-    "@types/papaparse": "^5.5.2"
+    "@types/papaparse": "^5.5.2",
+    "framer-motion": "^12.28.1"
   }
 }

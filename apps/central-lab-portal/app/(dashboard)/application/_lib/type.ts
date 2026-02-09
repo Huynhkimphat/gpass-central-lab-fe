@@ -1,6 +1,5 @@
-import { ApplicationContent } from '@/app/(form)/application/new/_lib/type';
 import { LabService } from '@/types/central-lab-form';
-import { AppImage, PaginationData, SearchParamsAsString, Sort } from '@/types/common';
+import { PaginationData, SearchParamsAsString, Sort } from '@/types/common';
 import { User } from '@/types/user';
 
 import type { ApplicationDocument } from '../[id]/_lib/type';
@@ -17,6 +16,32 @@ export enum ApplicationStatus {
   COMPLETED = 'completed',
   CANCELED = 'canceled',
   ACCEPTED = 'accepted',
+  REJECTED = 'rejected',
+}
+
+export interface TestResultItem {
+  testItem: string;
+  result: string;
+  unit: string;
+  lod: string;
+  loq: string;
+  method: string;
+}
+
+export interface ApplicationContentData {
+  createdFrom: string;
+  issueDateUnix: number;
+  pageNumber: string;
+  reportId: string;
+  reportIssueDate: string;
+  reportIssueDateFormatted: string;
+  reportPeriod: string;
+  reportTitle: string;
+  reportType: string;
+  sampleCode: string;
+  source: string;
+  testDate: string;
+  testResults: TestResultItem[];
 }
 
 export interface ApplicationSearchParams {
@@ -32,19 +57,21 @@ export interface ApplicationSearchParams {
 
 export interface ApplicationData {
   id: string;
-  content: ApplicationContent;
+  content: ApplicationContentData;
   number: string;
   type: ApplicationType;
   service: LabService;
   status: ApplicationStatus;
   labBranch: string;
-  result: string;
-  resultFile: AppImage;
   documents: ApplicationDocument[];
   userCreated: User;
   assignee: User;
   createdAt: string;
+  updatedAt: string;
+  resultId: string[];
   paymentId: string;
+  note?: string;
+  reason?: string;
 }
 
 export interface ApplicationTableResponse {

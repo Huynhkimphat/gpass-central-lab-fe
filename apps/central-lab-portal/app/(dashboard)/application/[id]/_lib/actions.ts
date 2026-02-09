@@ -173,17 +173,13 @@ export async function approveTestResult(applicationId: string, note?: string) {
  * @param reason - Required rejection reason
  * @param fileIds - Optional array of uploaded file IDs
  */
-export async function rejectTestResult(
-  applicationId: string,
-  reason: string,
-  fileIds?: string[]
-) {
+export async function rejectTestResult(applicationId: string, reason: string) {
   const ctx = await getCookieContext();
   const url = apiCentralLab(`/applications/${applicationId}/reject`, 'v1');
 
   const response = await fetchApi(url, {
     method: 'PATCH',
-    body: { reason, files: fileIds },
+    body: { reason },
     accessToken: ctx?.accessToken,
     logLabel: 'RejectTestResult',
   });

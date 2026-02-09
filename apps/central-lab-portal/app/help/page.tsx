@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 import { AlertCircle, BookOpen, FileText, FlaskConical, Search } from 'lucide-react';
 
 import {
@@ -16,10 +18,21 @@ export default function HelpPage() {
       {/* Header Section */}
       <header className='max-w-6xl mx-auto mb-12 space-y-6'>
         <div className='space-y-2'>
-          <h1 className='text-4xl font-bold tracking-tight'>Support Center</h1>
-          <p className='text-muted-foreground text-lg'>
-            Search our laboratory knowledge base or browse categories below.
-          </p>
+          <div className='flex items-center gap-4'>
+            <Image
+              src='/central-lab/central-lab-logo.png'
+              alt='Central Lab logo'
+              width={60}
+              height={60}
+            />
+
+            <div>
+              <h1 className='text-3xl font-bold tracking-tight'>Support Center</h1>
+              <p className='text-muted-foreground'>
+                Search our laboratory knowledge base or browse categories below.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className='relative max-w-2xl'>
