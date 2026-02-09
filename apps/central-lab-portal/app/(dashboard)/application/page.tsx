@@ -1,12 +1,12 @@
 import { Route } from 'next';
 import { redirect } from 'next/navigation';
+import { RedirectType } from 'next/navigation';
 import { Suspense } from 'react';
 
 import {
   ApplicationContentServer,
   ApplicationContentSkeleton,
 } from './_components/application-content-server';
-import { ApplicationRefreshButton } from './_components/application-filters';
 import ApplicationHeader from './_components/application-header';
 import { ApplicationHeaderSkeleton } from './_components/application-header-skeleton';
 import { ApplicationPageProps } from './_lib/type';
@@ -49,7 +49,7 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
 
   // Redirect to apply defaults on first visit
   if (Object.keys(params).length === 0) {
-    redirect(defaultUrl as Route);
+    redirect(defaultUrl as Route, RedirectType.replace);
   }
 
   return (
