@@ -49,7 +49,7 @@ export default async function ApplicationPage({ searchParams }: ApplicationPageP
 
   // Redirect to apply defaults on first visit
   if (Object.keys(params).length === 0) {
-    redirect(defaultUrl as Route, RedirectType.replace);
+    redirect(defaultUrl as Route);
   }
 
   return (

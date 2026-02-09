@@ -27,15 +27,18 @@ const THAILAND_CENTER = {
   lng: 100.9925,
 };
 
-// Dynamic import of Leaflet map to avoid SSR issues
-const LeafletMap = dynamic(() => import('./leaflet-map').then((mod) => mod.LeafletMap), {
-  ssr: false,
-  loading: () => (
-    <div className='flex items-center justify-center h-full'>
-      <Skeleton className='w-full h-full' />
-    </div>
-  ),
-});
+// Dynamic import of Google Map to avoid SSR issues
+const BranchGoogleMap = dynamic(
+  () => import('./google-map').then((mod) => mod.BranchGoogleMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className='flex items-center justify-center h-full'>
+        <Skeleton className='w-full h-full' />
+      </div>
+    ),
+  }
+);
 
 export function ThailandBranchMap({ branchData, className }: ThailandBranchMapProps) {
   // Generate Google Maps link for opening in new tab (centered on Thailand)
@@ -71,7 +74,7 @@ export function ThailandBranchMap({ branchData, className }: ThailandBranchMapPr
         <div className='space-y-3'>
           {/* Map display */}
           <div className='relative w-full h-[220px] rounded-lg overflow-hidden border bg-muted'>
-            <LeafletMap locations={branchLocationsWithSamples} />
+            <BranchGoogleMap locations={branchLocationsWithSamples} />
           </div>
 
           {/* Branch legend */}

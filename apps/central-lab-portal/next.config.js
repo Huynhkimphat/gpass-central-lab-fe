@@ -3,16 +3,17 @@ import path from 'node:path';
 // https://nextjs.org/docs/app/guides/content-security-policy#without-nonces
 const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline';
+    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://maps.googleapis.com;
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data: https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com;
-    font-src 'self';
+    img-src 'self' blob: data: https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com https://www.google.com https://*.googleapis.com https://*.gstatic.com https://*.ggpht.com;
+    font-src 'self' https://fonts.gstatic.com;
     object-src 'none';
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    frame-src 'self' https://www.google.com/ https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com;
-    connect-src 'self' https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com blob:;
+    frame-src 'self' https://www.google.com/maps https://www.google.com/ https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com;
+    connect-src 'self' https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com https://maps.googleapis.com https://*.googleapis.com blob:;
+    worker-src 'self' blob:;
     upgrade-insecure-requests;
 `;
 
