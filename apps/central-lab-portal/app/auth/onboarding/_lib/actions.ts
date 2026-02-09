@@ -122,6 +122,13 @@ export async function completeOnboarding(
       labBranch: validationResult.data.labBranch,
     };
 
+    // DEV: Skip API call and simulate success since API doesn't exist yet
+    if (process.env.NODE_ENV === 'development' && token === '123') {
+      console.log('[DEV] CompleteOnboarding dummy payload:', JSON.stringify(payload, null, 2));
+      console.log('[DEV] Simulating successful onboarding completion');
+      redirect('/auth/login?onboarding=success');
+    }
+
     const url = apiCentralLab('/users/onboarding/complete', 'v1');
 
     const response = await fetchApi<OnboardingResponse>(url, {
