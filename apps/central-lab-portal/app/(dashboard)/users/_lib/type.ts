@@ -7,10 +7,9 @@ import { User } from '@/types/user';
 export enum UserRole {
   SUPER_ADMIN = 'super_admin',
   ADMIN = 'admin',
-  // MEMBER = 'member',
+  MEMBER = 'member',
   SCIENTIST = 'scientist',
   CLT_ADMIN = 'clt_admin',
-  VIEWER = 'Member',
 }
 
 /**

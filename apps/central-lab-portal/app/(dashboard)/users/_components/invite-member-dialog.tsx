@@ -110,7 +110,7 @@ export function InviteMemberDialog() {
                 <SelectContent className='p-2'>
                   {/* <SelectItem value={UserRole.SCIENTIST}>Lab Scientist</SelectItem> */}
                   {/* <SelectItem value={UserRole.CLT_ADMIN}>CLT Admin</SelectItem> */}
-                  <SelectItem value={UserRole.VIEWER}>Member</SelectItem>
+                  <SelectItem value={UserRole.MEMBER}>Member</SelectItem>
                   {/* <SelectItem value={UserRole.VIEWER}>Viewer</SelectItem> */}
                   <SelectItem value={UserRole.ADMIN}>Administrator</SelectItem>
                 </SelectContent>

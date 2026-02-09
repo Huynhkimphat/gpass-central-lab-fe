@@ -11,7 +11,6 @@ import {
 } from '@tabler/icons-react';
 import { useDebouncedCallback } from 'use-debounce';
 
-import { revalidateUserList } from '../_lib/actions';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -27,6 +26,7 @@ import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 
 import { useUserFilter } from '../_hooks/use-user-filter';
+import { revalidateUserList } from '../_lib/actions';
 import { UserRole, UserStatus } from '../_lib/type';
 import { getUserRoleLabel, getUserStatusLabel } from '../_lib/utils';
 
@@ -204,8 +204,8 @@ export function UserFilters() {
               <DropdownMenuRadioItem value={UserRole.CLT_ADMIN}>
                 {getUserRoleLabel(UserRole.CLT_ADMIN)}
               </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value={UserRole.VIEWER}>
-                {getUserRoleLabel(UserRole.VIEWER)}
+              <DropdownMenuRadioItem value={UserRole.MEMBER}>
+                {getUserRoleLabel(UserRole.MEMBER)}
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>

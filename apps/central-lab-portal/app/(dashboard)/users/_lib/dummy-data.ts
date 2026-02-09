@@ -82,7 +82,7 @@ const positions: Record<string, string[]> = {
     'Quality Analyst',
   ],
   [UserRole.CLT_ADMIN]: ['Lab Manager', 'Operations Manager', 'Quality Manager'],
-  [UserRole.VIEWER]: ['Auditor', 'Consultant', 'Observer'],
+  [UserRole.MEMBER]: ['Auditor', 'Consultant', 'Observer'],
 };
 
 /**
@@ -102,12 +102,7 @@ export function generateDummyUser(index: number, role?: UserRole): UserData {
   const lastName = lastNames[Math.floor(index / firstNames.length) % lastNames.length];
   const userRole =
     role ||
-    [
-      UserRole.SCIENTIST,
-      UserRole.CLT_ADMIN,
-      UserRole.VIEWER,
-      UserRole.ADMIN,
-    ][index % 4];
+    [UserRole.SCIENTIST, UserRole.CLT_ADMIN, UserRole.MEMBER, UserRole.ADMIN][index % 4];
   const status = [
     UserStatus.ACTIVE,
     UserStatus.ACTIVE,
@@ -180,9 +175,9 @@ export function generateDummyUserList(
     users = users.filter(
       (user) =>
         user.name?.toLowerCase().includes(searchLower) ||
-        user.email?.toLowerCase().includes(searchLower) ||
-        user.firstName.toLowerCase().includes(searchLower) ||
-        user.lastName.toLowerCase().includes(searchLower)
+        user?.data.email?.toLowerCase().includes(searchLower) ||
+        user?.data.firstName?.toLowerCase().includes(searchLower) ||
+        user?.data.lastName?.toLowerCase().includes(searchLower)
     );
   }
 
@@ -232,7 +227,7 @@ export function generateDummyUserStats(): UserStats {
       { role: UserRole.SCIENTIST, count: 32 },
       { role: UserRole.CLT_ADMIN, count: 18 },
       { role: UserRole.ADMIN, count: 5 },
-      { role: UserRole.VIEWER, count: 7 },
+      { role: UserRole.MEMBER, count: 7 },
     ],
     byDepartment: [
       { department: 'Laboratory Analysis', count: 25 },
