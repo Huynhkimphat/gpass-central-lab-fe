@@ -32,6 +32,11 @@ export async function validateOnboardingToken(
       success: true,
       data: dummyData,
     };
+  } else if (token !== '123') {
+    return {
+      success: false,
+      error: 'Invalid or expired invitation token',
+    };
   }
 
   const ctx = await getCookieContext();
@@ -124,7 +129,10 @@ export async function completeOnboarding(
 
     // DEV: Skip API call and simulate success since API doesn't exist yet
     if (process.env.NODE_ENV === 'development' && token === '123') {
-      console.log('[DEV] CompleteOnboarding dummy payload:', JSON.stringify(payload, null, 2));
+      console.log(
+        '[DEV] CompleteOnboarding dummy payload:',
+        JSON.stringify(payload, null, 2)
+      );
       console.log('[DEV] Simulating successful onboarding completion');
       redirect('/auth/login?onboarding=success');
     }
