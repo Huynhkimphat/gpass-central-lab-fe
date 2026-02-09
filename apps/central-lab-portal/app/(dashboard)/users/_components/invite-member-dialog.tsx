@@ -6,7 +6,6 @@ import { useActionState, useState } from 'react';
 import { UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { inviteUser } from '../_lib/actions';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -27,6 +26,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
+import { inviteUser } from '../_lib/actions';
 import { UserRole } from '../_lib/type';
 
 export function InviteMemberDialog() {
@@ -59,14 +59,14 @@ export function InviteMemberDialog() {
       <DialogContent className='sm:max-w-[500px]'>
         <form action={formAction}>
           <DialogHeader>
-            <DialogTitle>Invite New Member</DialogTitle>
+            <DialogTitle className='text-lg'>Invite New Member</DialogTitle>
             <DialogDescription>
               Send an invitation to a new user to join the Central Lab System.
             </DialogDescription>
           </DialogHeader>
 
           <div className='grid gap-4 py-4'>
-            <div className='grid grid-cols-2 gap-4'>
+            {/* <div className='grid grid-cols-2 gap-4'>
               <div className='space-y-2'>
                 <Label htmlFor='firstName'>First Name *</Label>
                 <Input
@@ -87,7 +87,7 @@ export function InviteMemberDialog() {
                   disabled={isPending}
                 />
               </div>
-            </div>
+            </div> */}
 
             <div className='space-y-2'>
               <Label htmlFor='email'>Email Address *</Label>
@@ -107,16 +107,18 @@ export function InviteMemberDialog() {
                 <SelectTrigger>
                   <SelectValue placeholder='Select role' />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={UserRole.SCIENTIST}>Lab Scientist</SelectItem>
-                  <SelectItem value={UserRole.CLT_ADMIN}>CLT Admin</SelectItem>
-                  <SelectItem value={UserRole.VIEWER}>Viewer</SelectItem>
+                <SelectContent className='p-2'>
+                  {/* <SelectItem value={UserRole.SCIENTIST}>Lab Scientist</SelectItem> */}
+                  {/* <SelectItem value={UserRole.CLT_ADMIN}>CLT Admin</SelectItem> */}
+                  <SelectItem value={UserRole.VIEWER}>Member</SelectItem>
+                  {/* <SelectItem value={UserRole.VIEWER}>Viewer</SelectItem> */}
                   <SelectItem value={UserRole.ADMIN}>Administrator</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
-            <div className='grid grid-cols-2 gap-4'>
+            {/* Only for super admin: isSuperAdmin */}
+            {/* <div className='grid grid-cols-2 gap-4'>
               <div className='space-y-2'>
                 <Label htmlFor='department'>Department</Label>
                 <Input
@@ -135,7 +137,7 @@ export function InviteMemberDialog() {
                   disabled={isPending}
                 />
               </div>
-            </div>
+            </div> */}
 
             <div className='space-y-2'>
               <Label htmlFor='phoneNumber'>Phone Number</Label>

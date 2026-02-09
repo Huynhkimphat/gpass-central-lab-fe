@@ -7,9 +7,10 @@ import { User } from '@/types/user';
 export enum UserRole {
   SUPER_ADMIN = 'super_admin',
   ADMIN = 'admin',
+  // MEMBER = 'member',
   SCIENTIST = 'scientist',
   CLT_ADMIN = 'clt_admin',
-  VIEWER = 'viewer',
+  VIEWER = 'Member',
 }
 
 /**
@@ -84,8 +85,8 @@ export interface UserDetailResponse {
  */
 export interface InviteUserPayload {
   email: string;
-  firstName: string;
-  lastName: string;
+  firstName?: string;
+  lastName?: string;
   role: UserRole | string;
   department?: string;
   labBranch?: string;

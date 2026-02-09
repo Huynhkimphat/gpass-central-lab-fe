@@ -5,7 +5,11 @@ import { revalidateTag } from 'next/cache';
 import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi } from '@/utils/fetch-api';
 
-import { USER_DETAIL_CACHE_TAG, USER_LIST_CACHE_TAG, USER_STATS_CACHE_TAG } from './config';
+import {
+  USER_DETAIL_CACHE_TAG,
+  USER_LIST_CACHE_TAG,
+  USER_STATS_CACHE_TAG,
+} from './config';
 import { InviteUserPayload, InviteUserResponse } from './type';
 
 /**
@@ -19,15 +23,15 @@ export async function inviteUser(
   try {
     const payload: InviteUserPayload = {
       email: formData.get('email') as string,
-      firstName: formData.get('firstName') as string,
-      lastName: formData.get('lastName') as string,
+      // firstName: formData.get('firstName') as string,
+      // lastName: formData.get('lastName') as string,
       role: formData.get('role') as string,
-      department: formData.get('department') as string,
-      labBranch: formData.get('labBranch') as string,
+      // department: formData.get('department') as string,
+      // labBranch: formData.get('labBranch') as string,
       phoneNumber: formData.get('phoneNumber') as string,
-      permissions: formData.get('permissions')
-        ? JSON.parse(formData.get('permissions') as string)
-        : [],
+      // permissions: formData.get('permissions')
+      //   ? JSON.parse(formData.get('permissions') as string)
+      //   : [],
     };
 
     const url = apiCentralLab('/users/invite', 'v1');
