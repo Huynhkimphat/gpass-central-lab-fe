@@ -11,6 +11,8 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { getCurrentUserOrNull } from '@/utils/api.server';
 
+import { ProfileActions } from './_components/profile-actions';
+
 export default async function ProfilePage() {
   const res = await getCurrentUserOrNull();
   if (!res?.data) {
@@ -33,6 +35,17 @@ export default async function ProfilePage() {
     <div className='space-y-6'>
       <div className='flex items-center justify-between'>
         <PageHeaderText title='Profile' description='Manage your account information' />
+        <ProfileActions
+          user={{
+            id: user.id,
+            displayName: user.displayName,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            phone: user.phone,
+            avatarUrl: user.avatarUrl,
+            email: user.email,
+          }}
+        />
       </div>
 
       <div className='grid gap-6 md:grid-cols-2'>
@@ -75,14 +88,14 @@ export default async function ProfilePage() {
                 <p className='text-sm'>{user.email}</p>
               </div>
 
-              {/* {user?.phoneNumber && (
+              {user?.phone && (
                 <div>
                   <label className='text-sm font-medium text-muted-foreground'>
                     Phone
                   </label>
-                  <p className='text-sm'>{user.phoneNumber}</p>
+                  <p className='text-sm'>{user.phone}</p>
                 </div>
-              )} */}
+              )}
 
               {user.firstName && (
                 <div>
