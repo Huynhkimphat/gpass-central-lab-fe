@@ -1,7 +1,7 @@
 import { cache } from 'react';
 
+import { endOfMonth, format, startOfMonth, subDays } from 'date-fns';
 import { cacheLife } from 'next/dist/server/use-cache/cache-life';
-import { subDays, format, startOfMonth, endOfMonth } from 'date-fns';
 
 import { getConfig } from '@/lib/config';
 import { CentralLabBranch } from '@/types/central-lab-form';
@@ -10,10 +10,10 @@ import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi } from '@/utils/fetch-api';
 
 import {
+  BRANCH_FILTERS_CACHE_TAG,
+  BRANCH_METRICS_CACHE_TAG,
   BRANCH_OPTIONS,
   BRANCH_OVERVIEW_CACHE_TAG,
-  BRANCH_METRICS_CACHE_TAG,
-  BRANCH_FILTERS_CACHE_TAG,
 } from './config';
 import type {
   ApplicationStatus,
@@ -166,7 +166,9 @@ function generateStaffWorkload(totalApplications: number): StaffWorkload[] {
     workload.push({
       staffId: `STAFF-${i + 1}`,
       staffName: `${firstName} ${lastName}`,
-      applicationCount: Math.floor((totalApplications / staffCount) * (0.7 + Math.random() * 0.6)),
+      applicationCount: Math.floor(
+        (totalApplications / staffCount) * (0.7 + Math.random() * 0.6)
+      ),
     });
   }
 
@@ -178,7 +180,9 @@ function generateStaffWorkload(totalApplications: number): StaffWorkload[] {
  */
 function generateEnhancedBranchStats(branch: CentralLabBranch): EnhancedBranchStats {
   const totalApplications = Math.floor(Math.random() * 500) + 100;
-  const completedApplications = Math.floor(totalApplications * (0.6 + Math.random() * 0.3));
+  const completedApplications = Math.floor(
+    totalApplications * (0.6 + Math.random() * 0.3)
+  );
   const pendingApplications = totalApplications - completedApplications;
   const thisMonthApplications = Math.floor(Math.random() * 80) + 20;
   const lastMonthApplications = Math.floor(Math.random() * 80) + 20;
@@ -189,7 +193,9 @@ function generateEnhancedBranchStats(branch: CentralLabBranch): EnhancedBranchSt
   const avgProcessingTime = Math.floor(24 + Math.random() * 48);
   const activeStaff = Math.floor(5 + Math.random() * 10);
   const applicationsPerStaff = Math.floor(totalApplications / activeStaff);
-  const totalRevenue = Math.floor((50000 + Math.random() * 150000) * (totalApplications / 100));
+  const totalRevenue = Math.floor(
+    (50000 + Math.random() * 150000) * (totalApplications / 100)
+  );
   const completionRate = (completedApplications / totalApplications) * 100;
 
   return {
@@ -220,7 +226,9 @@ function generateDummyBranchOverview(): BranchOverviewData {
 
   const branches: BranchStats[] = branchValues.map((branch) => {
     const totalApplications = Math.floor(Math.random() * 500) + 100;
-    const completedApplications = Math.floor(totalApplications * (0.6 + Math.random() * 0.3));
+    const completedApplications = Math.floor(
+      totalApplications * (0.6 + Math.random() * 0.3)
+    );
     const pendingApplications = totalApplications - completedApplications;
     const thisMonthApplications = Math.floor(Math.random() * 80) + 20;
     const lastMonthApplications = Math.floor(Math.random() * 80) + 20;
@@ -258,7 +266,8 @@ function generateEnhancedOverview(): EnhancedBranchOverviewData {
   const totalAllBranches = branches.length;
   const totalApplications = branches.reduce((sum, b) => sum + b.totalApplications, 0);
   const totalRevenue = branches.reduce((sum, b) => sum + b.totalRevenue, 0);
-  const avgProcessingTime = branches.reduce((sum, b) => sum + b.avgProcessingTime, 0) / branches.length;
+  const avgProcessingTime =
+    branches.reduce((sum, b) => sum + b.avgProcessingTime, 0) / branches.length;
   const completionRate =
     branches.reduce((sum, b) => sum + b.completionRate, 0) / branches.length;
 
@@ -306,7 +315,7 @@ async function getBranchOverviewCached(): Promise<BranchOverviewData> {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -351,7 +360,7 @@ async function getBranchOverviewEnhancedCached(
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -367,10 +376,17 @@ async function getBranchOverviewEnhancedCached(
     if (filters?.endDate) params.endDate = filters.endDate.toISOString();
     if (filters?.status) params.status = filters.status.join(',');
 
-    const response = await fetchApi<{ message: string; data: EnhancedBranchOverviewData }>(url, {
+    const response = await fetchApi<{
+      message: string;
+      data: EnhancedBranchOverviewData;
+    }>(url, {
       method: 'GET',
       params,
-      cacheTags: [BRANCH_OVERVIEW_CACHE_TAG, BRANCH_METRICS_CACHE_TAG, BRANCH_FILTERS_CACHE_TAG],
+      cacheTags: [
+        BRANCH_OVERVIEW_CACHE_TAG,
+        BRANCH_METRICS_CACHE_TAG,
+        BRANCH_FILTERS_CACHE_TAG,
+      ],
       logLabel: 'EnhancedBranchOverview',
     });
 
@@ -400,7 +416,7 @@ async function getBranchDetailsCached(branch: CentralLabBranch): Promise<BranchS
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -453,7 +469,7 @@ async function getBranchDetailsEnhancedCached(
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -502,7 +518,7 @@ async function getAdminAssignedBranchCached(): Promise<CentralLabBranch> {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use default branch in development
   if (config.appEnv === 'development') {
@@ -513,7 +529,10 @@ async function getAdminAssignedBranchCached(): Promise<CentralLabBranch> {
   const url = apiCentralLab('/user/assigned-branch', 'v1');
 
   try {
-    const response = await fetchApi<{ message: string; data: { branch: CentralLabBranch } }>(url, {
+    const response = await fetchApi<{
+      message: string;
+      data: { branch: CentralLabBranch };
+    }>(url, {
       method: 'GET',
       cacheTags: ['user-branch-assignment'],
       logLabel: 'AdminBranchAssignment',

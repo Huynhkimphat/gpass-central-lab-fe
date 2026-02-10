@@ -1,35 +1,15 @@
-import { getLocale } from '@/lib/cookies';
-import { Dictionary, Locale } from '@/lib/i18n';
+import React from 'react';
 
-import { I18nProvider } from './locale-context';
+import { getLocaleAndDictionary } from '@/lib/locale.server';
 
-/**
- * Server Component wrapper that initializes the i18n system
- *
- * This component:
- * 1. Fetches the current locale from cookies (server-side)
- * 2. Loads the dictionary for that locale
- * 3. Passes both to the I18nProvider for client components
- *
- * @example
- * // In app/layout.tsx
- * <LocaleWrapper>
- *   {children}
- * </LocaleWrapper>
- */
-export default async function LocaleWrapper({
-  children,
-  dictionaries,
-}: {
-  children: React.ReactNode;
-  dictionaries: Record<Locale, Dictionary>;
-}) {
-  const locale = await getLocale();
-  const messages = dictionaries[locale];
+import { LocaleProvider } from './locale-context';
+
+export default async function LocaleWrapper({ children }: { children: React.ReactNode }) {
+  const { locale, dictionary } = await getLocaleAndDictionary();
 
   return (
-    <I18nProvider locale={locale} messages={messages}>
+    <LocaleProvider locale={locale} dictionary={dictionary}>
       {children}
-    </I18nProvider>
+    </LocaleProvider>
   );
 }

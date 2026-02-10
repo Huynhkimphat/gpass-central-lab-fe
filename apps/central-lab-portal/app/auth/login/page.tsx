@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { serverTranslation } from '@/lib/i18n';
+import { serverTranslation } from '@/lib/locale.server';
 import type { AuthErrorCode } from '@/utils/api.server';
 
 import LoginWithEmail from './_components/login-email';

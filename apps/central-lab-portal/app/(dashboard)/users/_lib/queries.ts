@@ -47,7 +47,7 @@ async function getUserListCached(params?: Partial<UserListParams>) {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -95,7 +95,7 @@ async function getUserDetailCached(userId: string) {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -140,7 +140,7 @@ async function getUserStatsCached() {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {

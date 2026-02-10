@@ -68,7 +68,7 @@ async function getCommentsCached(applicationId: string, ctx: CookieContext) {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
   const url = apiCentralLab(`/test-comment/${applicationId}`, 'v1');
 
   const response = await fetchApi<CommentsApiResponse>(url, {

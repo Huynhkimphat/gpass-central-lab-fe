@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import PageHeaderText from '@/components/layout/page-header-text';
+import ConfigWrapper from '@/providers/config-wrapper';
 
 import { ApplicationType } from '../_lib/type';
 import { ApplicationDetailContent } from './_components/application-detail-content';
@@ -40,10 +40,10 @@ export default async function ApplicationDetailPage({
   const { id } = await params;
 
   return (
-    <>
+    <ConfigWrapper>
       <Suspense fallback={<ApplicationDetailLoading />}>
         <ApplicationDetailLoader id={id} />
       </Suspense>
-    </>
+    </ConfigWrapper>
   );
 }

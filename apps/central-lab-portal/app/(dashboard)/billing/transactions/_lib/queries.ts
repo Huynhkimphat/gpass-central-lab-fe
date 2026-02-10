@@ -51,7 +51,7 @@ async function getTransactionListCached(
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -102,7 +102,7 @@ async function getTransactionStatsCached(): Promise<TransactionStatsData> {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -148,7 +148,7 @@ async function getInvoiceDetailCached(invoiceId: string): Promise<InvoiceData> {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {

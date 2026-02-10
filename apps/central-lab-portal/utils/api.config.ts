@@ -9,14 +9,13 @@ export type ApiVersion = 'v1' | 'v2';
  * @param version - The API version ('v1' or 'v2')
  * @returns Full API URL with version prefix
  */
-const config = getConfig();
 
 export const apiCentralLab = (path: string, version: ApiVersion): string => {
   const cleanPath = path.replace(/^\//, '');
-  return `${config.apiUrl}/${version}/${cleanPath}`;
+  return `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN}/central-lab/api/${version}/${cleanPath}`;
 };
 
 export const apiOryAuth = (path: string, version: ApiVersion): string => {
   const cleanPath = path.replace(/^\//, '');
-  return `${config.authUrl}/${version}/${cleanPath}`;
+  return `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN}/api/${version}/${cleanPath}`;
 };

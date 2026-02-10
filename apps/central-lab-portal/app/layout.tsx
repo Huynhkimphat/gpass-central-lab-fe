@@ -3,8 +3,6 @@ import { Public_Sans } from 'next/font/google';
 import { Suspense } from 'react';
 
 import { ThemeProvider } from '@/components/theme-provider';
-import { preloadedDictionaries } from '@/lib/i18n-dictionaries';
-import ConfigWrapper from '@/providers/config-wrapper';
 import LocaleWrapper from '@/providers/locale-wrapper';
 
 import './globals.css';
@@ -37,20 +35,16 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
       className={publicSans.variable}
     >
       <body className='antialiased'>
-        <ThemeProvider
-          attribute='class'
-          defaultTheme='system'
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Suspense fallback={null}>
-            <ConfigWrapper>
-              <LocaleWrapper dictionaries={preloadedDictionaries}>
-                {children}
-              </LocaleWrapper>
-            </ConfigWrapper>
-          </Suspense>
-        </ThemeProvider>
+        <Suspense fallback={null}>
+          <ThemeProvider
+            attribute='class'
+            defaultTheme='system'
+            enableSystem
+            disableTransitionOnChange
+          >
+            <LocaleWrapper>{children}</LocaleWrapper>
+          </ThemeProvider>
+        </Suspense>
       </body>
     </html>
   );

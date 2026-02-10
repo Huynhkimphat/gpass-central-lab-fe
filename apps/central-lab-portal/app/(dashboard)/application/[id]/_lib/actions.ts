@@ -52,7 +52,7 @@ export async function revalidateApplicationDetailById(id: string) {
  */
 export async function createComment(payload: CreateCommentPayload) {
   const ctx = await getCookieContext();
-  const config = getConfig();
+  const config = await getConfig();
   const url = apiCentralLab('/test-comment', 'v1');
 
   const response = await fetchApi<CreateCommentApiResponse>(url, {
@@ -90,7 +90,7 @@ export async function revalidateComments(applicationId: string) {
  * @returns The uploaded file ID
  */
 export async function uploadCommentFile(formData: FormData): Promise<string> {
-  const config = getConfig();
+  const config = await getConfig();
   const url = `${config.publicDomain}/files`;
 
   const response = await fetchApi<UploadFileApiResponse>(url, {

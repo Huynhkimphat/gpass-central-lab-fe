@@ -21,6 +21,7 @@ import {
 } from '@/features/branch/queries';
 import { BranchFilterParams } from '@/features/branch/type';
 import { isSuperAdmin } from '@/lib/auth-utils';
+import ConfigWrapper from '@/providers/config-wrapper';
 import { getCurrentUserOrNull } from '@/utils/api.server';
 
 type PageProps = {
@@ -47,45 +48,50 @@ export default async function AdminOverviewPage({ searchParams }: PageProps) {
   });
 
   return (
-    <div className='flex flex-col gap-6'>
-      {/* Header */}
-      <div className='flex items-start justify-between'>
-        <PageHeaderText
-          title='Admin Analytics'
-          description={`${
-            branchLabel ? `${branchLabel} - ` : ''
-          }Performance metrics and analytics`}
-        />
-        <DateRangeFilter />
+    <ConfigWrapper>
+      <div className='flex flex-col gap-6'>
+        {/* Header */}
+        <div className='flex items-start justify-between'>
+          <PageHeaderText
+            title='Admin Analytics'
+            description={`${
+              branchLabel ? `${branchLabel} - ` : ''
+            }Performance metrics and analytics`}
+          />
+          <DateRangeFilter />
+        </div>
+
+        {/* KPI Cards Row */}
+        <Suspense fallback={<KPICardsSkeleton />}>
+          <KPICardsServer branch={assignedBranch} searchParams={searchParams} />
+        </Suspense>
+
+        {/* Map and Bar Chart Row */}
+        <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
+          <Suspense fallback={<Skeleton className='h-[340px]' />}>
+            <BranchMapServer branch={assignedBranch} searchParams={searchParams} />
+          </Suspense>
+
+          <Suspense fallback={<Skeleton className='h-[340px]' />}>
+            <SamplesChartServer branch={assignedBranch} searchParams={searchParams} />
+          </Suspense>
+        </div>
+
+        {/* Pie Chart and Status Distribution Row */}
+        <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
+          <Suspense fallback={<Skeleton className='h-[340px]' />}>
+            <TestingServicesServer branch={assignedBranch} searchParams={searchParams} />
+          </Suspense>
+
+          <Suspense fallback={<Skeleton className='h-[340px]' />}>
+            <StatusDistributionServer
+              branch={assignedBranch}
+              searchParams={searchParams}
+            />
+          </Suspense>
+        </div>
       </div>
-
-      {/* KPI Cards Row */}
-      <Suspense fallback={<KPICardsSkeleton />}>
-        <KPICardsServer branch={assignedBranch} searchParams={searchParams} />
-      </Suspense>
-
-      {/* Map and Bar Chart Row */}
-      <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
-        <Suspense fallback={<Skeleton className='h-[340px]' />}>
-          <BranchMapServer branch={assignedBranch} searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<Skeleton className='h-[340px]' />}>
-          <SamplesChartServer branch={assignedBranch} searchParams={searchParams} />
-        </Suspense>
-      </div>
-
-      {/* Pie Chart and Status Distribution Row */}
-      <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
-        <Suspense fallback={<Skeleton className='h-[340px]' />}>
-          <TestingServicesServer branch={assignedBranch} searchParams={searchParams} />
-        </Suspense>
-
-        <Suspense fallback={<Skeleton className='h-[340px]' />}>
-          <StatusDistributionServer branch={assignedBranch} searchParams={searchParams} />
-        </Suspense>
-      </div>
-    </div>
+    </ConfigWrapper>
   );
 }
 

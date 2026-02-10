@@ -6,7 +6,6 @@ import { toast } from 'sonner';
 
 import { submitCentralLabApplication } from '@/app/actions/application-new';
 import { AUTO_FILLED } from '@/lib/constants';
-import { useConfig } from '@/providers/config-context';
 
 import {
   type CentralLabApplicationData,
@@ -45,7 +44,6 @@ export const stripAutoFilled = (data: any): any => {
 };
 
 export const useFormSubmit = () => {
-  const { publicDomain } = useConfig();
   const [isPending, startTransition] = useTransition();
   const {
     currentStep,

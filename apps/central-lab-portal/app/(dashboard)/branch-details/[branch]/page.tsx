@@ -1,6 +1,7 @@
 import { logBranchDetailsView } from '@/features/audit/actions';
 import { BranchDetailsAnalytics } from '@/features/branch/components/branch-details-analytics';
 import { getBranchLabel } from '@/features/branch/config';
+import ConfigWrapper from '@/providers/config-wrapper';
 import { CentralLabBranch } from '@/types/central-lab-form';
 
 interface BranchDetailsPageProps {
@@ -24,5 +25,9 @@ export default async function BranchDetailsPage({
     endDate: resolvedSearchParams.endDate,
   });
 
-  return <BranchDetailsAnalytics branch={branch} searchParams={searchParams} />;
+  return (
+    <ConfigWrapper>
+      <BranchDetailsAnalytics branch={branch} searchParams={searchParams} />
+    </ConfigWrapper>
+  );
 }

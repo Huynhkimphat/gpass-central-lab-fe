@@ -14,7 +14,7 @@ export async function loginEmailAction(
   _prevState: EmailLoginState | null,
   formData: FormData
 ): Promise<EmailLoginState> {
-  const config = getConfig();
+  const config = await getConfig();
 
   const authConfig: AuthConfig = {
     authUrl: config.authUrl,
@@ -30,7 +30,7 @@ export async function loginPinAction(
   _prevState: PinLoginState | null,
   formData: FormData
 ): Promise<PinLoginState> {
-  const config = getConfig();
+  const config = await getConfig();
 
   const authConfig: AuthConfig = {
     authUrl: config.authUrl,

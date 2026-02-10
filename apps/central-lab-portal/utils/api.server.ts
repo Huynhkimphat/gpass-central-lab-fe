@@ -36,7 +36,7 @@ export const getCurrentUserWithError = cache(async (): Promise<GetCurrentUserRes
     return { user: null };
   }
 
-  const config = getConfig();
+  const config = await getConfig();
   try {
     const user = await fetchProfile(token, { authUrl: config.authUrl });
     return { user };

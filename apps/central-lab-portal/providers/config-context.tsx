@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { AppConfig } from '@/types/common';
+import { AppConfig } from '@/lib/config';
 
 const ConfigContext = React.createContext<AppConfig | null>(null);
 

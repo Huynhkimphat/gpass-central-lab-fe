@@ -1,71 +1,16 @@
-import { cache } from 'react';
-import {getLocale} from "@/lib/cookies";
-import {getDictionary} from "@/lib/i18n-dictionaries";
-
-// ============================================================================
-// Configuration
-// ============================================================================
+import { Dictionary } from './locale.server';
 
 export const i18n = {
   defaultLocale: 'th',
   locales: ['en', 'th'] as const satisfies string[],
 };
 
-export type Locale = (typeof i18n)['locales'][number];
+// export type Locale = (typeof i18n)['locales'][number];
 
 export const localeConfig = {
   en: { name: 'English', flag: '🇬🇧' },
   th: { name: 'ไทย', flag: '🇹🇭' },
 } as const;
-
-// ============================================================================
-// Dictionary Type
-// ============================================================================
-
-export type Dictionary = typeof import('../messages/en.json');
-
-// ============================================================================
-// Preloaded Dictionaries (Static Import - Recommended)
-// ============================================================================
-
-export {
-  getDictionary,
-  getAllDictionaries,
-  preloadedDictionaries,
-} from './i18n-dictionaries';
-
-// ============================================================================
-// Dynamic Dictionary Loading (Deprecated - kept for backward compatibility)
-// ============================================================================
-
-/**
- * @deprecated Use getDictionary() from i18n-dictionaries.ts for cacheable operations
- */
-const dictionaries = {
-  en: () => import('../messages/en.json').then((m) => m.default),
-  th: () => import('../messages/th.json').then((m) => m.default),
-};
-export const getDictionaryAsync = cache(async (locale: Locale) => {
-  try {
-    return await dictionaries[locale]();
-  } catch {
-    return await dictionaries.th();
-  }
-});
-
-
-export const serverTranslation = cache(async () => {
-  const locale = await getLocale();
-  const messages = getDictionary(locale);
-
-  return {
-    locale,
-    messages,
-    t: createT(messages),
-  };
-});
-
-
 
 // ============================================================================
 // Translation Function

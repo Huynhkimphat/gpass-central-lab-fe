@@ -16,13 +16,12 @@ import {
 } from './config';
 import { BranchFilterParams, BranchValue } from './type';
 
-const { appEnv } = getConfig();
-
 /**
  * Change selected branch and revalidate relevant caches
  */
 export async function changeBranch(branch: BranchValue) {
   const cookieStore = await cookies();
+  const { appEnv } = await getConfig();
 
   if (branch === 'all') {
     cookieStore.delete(SELECTED_BRANCH_COOKIE_NAME);

@@ -44,7 +44,7 @@ async function getCustomerListCached(params?: Partial<CustomerListParams>) {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -95,7 +95,7 @@ async function getCustomerDetailCached(customerId: string) {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -116,7 +116,10 @@ async function getCustomerDetailCached(customerId: string) {
   try {
     const response = await fetchApi<CustomerDetailResponse>(url, {
       method: 'GET',
-      cacheTags: [CUSTOMER_DETAIL_CACHE_TAG, `${CUSTOMER_DETAIL_CACHE_TAG}-${customerId}`],
+      cacheTags: [
+        CUSTOMER_DETAIL_CACHE_TAG,
+        `${CUSTOMER_DETAIL_CACHE_TAG}-${customerId}`,
+      ],
       logLabel: 'CustomerDetail',
     });
 
@@ -145,7 +148,7 @@ async function getCustomerStatsCached() {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -188,7 +191,7 @@ async function getCustomerApplicationsCached(customerId: string) {
   'use cache';
   cacheLife('minutes');
 
-  const config = getConfig();
+  const config = await getConfig();
 
   // Use dummy data in development
   if (config.appEnv === 'development') {
@@ -199,14 +202,17 @@ async function getCustomerApplicationsCached(customerId: string) {
   const url = apiCentralLab(`/customers/${customerId}/applications`, 'v1');
 
   try {
-    const response = await fetchApi<{ message: string; data: CustomerApplication[] }>(url, {
-      method: 'GET',
-      cacheTags: [
-        CUSTOMER_APPLICATIONS_CACHE_TAG,
-        `${CUSTOMER_APPLICATIONS_CACHE_TAG}-${customerId}`,
-      ],
-      logLabel: 'CustomerApplications',
-    });
+    const response = await fetchApi<{ message: string; data: CustomerApplication[] }>(
+      url,
+      {
+        method: 'GET',
+        cacheTags: [
+          CUSTOMER_APPLICATIONS_CACHE_TAG,
+          `${CUSTOMER_APPLICATIONS_CACHE_TAG}-${customerId}`,
+        ],
+        logLabel: 'CustomerApplications',
+      }
+    );
 
     if (!response) {
       return [];

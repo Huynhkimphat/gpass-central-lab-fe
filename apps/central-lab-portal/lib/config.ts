@@ -5,11 +5,7 @@
  * - Server: Use getConfig()
  * - Client: Use useConfig() hook which fetches from /api/config
  */
-import { AppConfig } from '@/types/common';
 
-/**
- * Parse boolean from string
- */
 function toBool(value: string | undefined): boolean {
   return value === 'true' || value === '1';
 }
@@ -18,7 +14,7 @@ function toBool(value: string | undefined): boolean {
  * Get configuration - reads from environment variables (server-side only)
  * Synchronous since it only reads env vars - no async operations needed
  */
-export function getConfig(): AppConfig {
+export async function getConfig() {
   return {
     basePath: '/central-lab',
     appEnv: process.env.GPASS_CENTRAL_LAB_DEPLOYMENT_ENV || 'development',
@@ -37,3 +33,5 @@ export function getConfig(): AppConfig {
     token: String(process.env.DUMMY_ACCESS_TOKEN),
   };
 }
+
+export type AppConfig = Awaited<ReturnType<typeof getConfig>>;

@@ -1,7 +1,16 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
-export async function proxy() {
-  return NextResponse.next();
+import { NEXT_LOCALE } from './lib/constants';
+
+export async function proxy(request: NextRequest) {
+  const locale =
+    request.cookies.get(NEXT_LOCALE)?.value ||
+    request.headers.get('accept-language')?.split(',')[0].split('-')[0] ||
+    'en';
+
+  const response = NextResponse.next();
+  response.headers.set('x-locale', locale);
+  return response;
 }
 
 export const config = {

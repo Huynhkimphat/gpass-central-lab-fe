@@ -9,8 +9,6 @@ import {
 import { getConfig } from '@/lib/config';
 import { toCamel, toSnake } from '@/utils/transform';
 
-const { apiUrl } = getConfig();
-
 export interface CentralLabApplicationResponse {
   success: boolean;
   message: string;
@@ -28,6 +26,8 @@ export interface CentralLabApplicationResponse {
  * @returns Central Lab Application response with success/error status
  */
 export async function submitCentralLabApplication(data: CentralLabApplicationData) {
+  const { apiUrl } = await getConfig();
+
   try {
     const validatedData = centralLabApplicationSchema.parse(data);
 

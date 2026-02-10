@@ -11,9 +11,7 @@ import {
   SELECTED_BRANCH_COOKIE_NAME,
   TOKEN_COOKIE_NAME,
 } from './constants';
-import { Locale } from './i18n';
-
-const { isLocalDev, appEnv } = getConfig();
+import { Locale } from './locale.server';
 
 /**
  * Locale
@@ -25,6 +23,7 @@ export const getLocale = cache(async function (): Promise<Locale> {
 });
 
 export async function setLocale(locale: Locale) {
+  const { appEnv } = await getConfig();
   const cookieStore = await cookies();
   cookieStore.set(NEXT_LOCALE, locale, {
     httpOnly: true,
@@ -45,6 +44,7 @@ export async function getProfileId(): Promise<string | null> {
 }
 
 export async function setProfileId(profileId: string) {
+  const { appEnv } = await getConfig();
   const cookieStore = await cookies();
   cookieStore.set(PROFILE_ID_COOKIE_NAME, profileId, {
     httpOnly: true,
@@ -60,6 +60,7 @@ export async function setProfileId(profileId: string) {
  * @param token bearer token
  */
 export async function setCredential(token: string) {
+  const { isLocalDev, appEnv } = await getConfig();
   const cookieStore = await cookies();
   if (isLocalDev) {
     cookieStore.set(TOKEN_COOKIE_NAME, token, {
@@ -91,6 +92,7 @@ export const getSelectedBranch = cache(async function (): Promise<string | null>
 });
 
 export async function setSelectedBranch(branch: string | null) {
+  const { appEnv } = await getConfig();
   const cookieStore = await cookies();
   if (branch === null) {
     cookieStore.delete(SELECTED_BRANCH_COOKIE_NAME);

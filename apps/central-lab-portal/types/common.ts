@@ -25,35 +25,3 @@ export interface PaginationData {
   total: number;
   totalPages: number;
 }
-
-export interface AppConfig {
-  // Base Path
-  basePath: string;
-
-  // App Env
-  appEnv: string;
-
-  // Asset Domain
-  assetDomain: string;
-
-  // Public Domain
-  publicDomain: string;
-
-  // Auth configuration
-  authUrl: string;
-
-  // API Configuration
-  apiUrl: string;
-
-  // Feature Flags
-  featureFlags: {
-    [key: string]: boolean;
-  };
-
-  // Is Local Dev
-  isLocalDev: boolean;
-
-  token: string;
-
-  googleMapsApiKey: string;
-}

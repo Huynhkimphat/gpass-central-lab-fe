@@ -16,7 +16,7 @@ import type { OnboardingPayload, OnboardingResponse, OnboardingTokenData } from 
 export async function validateOnboardingToken(
   token: string
 ): Promise<{ success: boolean; data?: OnboardingTokenData; error?: string }> {
-  const config = getConfig();
+  const config = await getConfig();
   // DEV: Return dummy data since API doesn't exist yet
   if (config.appEnv === 'development' && token === '123') {
     const dummyData: OnboardingTokenData = {
@@ -129,7 +129,7 @@ export async function completeOnboarding(
       labBranch: validationResult.data.labBranch,
     };
 
-    const config = getConfig();
+    const config = await getConfig();
     // DEV: Skip API call and simulate success since API doesn't exist yet
     if (config.appEnv === 'development' && token === '123') {
       console.log(

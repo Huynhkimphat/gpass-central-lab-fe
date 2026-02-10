@@ -41,7 +41,8 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { setLocale } from '@/lib/cookies';
-import { type Locale, i18n, localeConfig } from '@/lib/i18n';
+import { i18n, localeConfig } from '@/lib/i18n';
+import { Locale } from '@/lib/locale.server';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
