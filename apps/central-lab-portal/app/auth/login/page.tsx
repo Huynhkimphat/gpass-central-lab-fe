@@ -60,7 +60,7 @@ export default async function LoginPage({
             </Alert>
           )}
 
-          {String(isOtpEnabled) ? <LoginWithEmailOTP /> : <LoginWithPassword />}
+          {isOtpEnabled ? <LoginWithEmailOTP /> : <LoginWithPassword />}
         </div>
       </div>
     </div>
