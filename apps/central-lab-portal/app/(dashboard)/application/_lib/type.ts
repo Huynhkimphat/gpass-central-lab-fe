@@ -71,7 +71,7 @@ export interface ApplicationData {
   resultId: string[];
   paymentId: string;
   note?: string;
-  reason?: string;
+  rejectReason?: string;
 }
 
 export interface ApplicationTableResponse {

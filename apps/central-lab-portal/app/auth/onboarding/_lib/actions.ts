@@ -91,8 +91,6 @@ export async function completeOnboarding(
     const rawData: OnboardingFormData = {
       firstName: formData.get('firstName') as string,
       lastName: formData.get('lastName') as string,
-      password: formData.get('password') as string,
-      confirmPassword: formData.get('confirmPassword') as string,
       phoneNumber: (formData.get('phoneNumber') as string) || undefined,
       department: (formData.get('department') as string) || undefined,
       position: (formData.get('position') as string) || undefined,
@@ -104,7 +102,7 @@ export async function completeOnboarding(
 
     if (!validationResult.success) {
       const fieldErrors: Record<string, string> = {};
-      validationResult.error.errors.forEach((err) => {
+      validationResult.error.issues.forEach((err) => {
         if (err.path[0]) {
           fieldErrors[err.path[0] as string] = err.message;
         }
@@ -122,7 +120,6 @@ export async function completeOnboarding(
       token,
       firstName: validationResult.data.firstName,
       lastName: validationResult.data.lastName,
-      password: validationResult.data.password,
       phoneNumber: validationResult.data.phoneNumber,
       department: validationResult.data.department,
       position: validationResult.data.position,

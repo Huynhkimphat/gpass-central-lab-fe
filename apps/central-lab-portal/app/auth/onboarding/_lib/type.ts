@@ -18,7 +18,6 @@ export interface OnboardingPayload {
   token: string;
   firstName: string;
   lastName: string;
-  password: string;
   phoneNumber?: string;
   department?: string;
   position?: string;

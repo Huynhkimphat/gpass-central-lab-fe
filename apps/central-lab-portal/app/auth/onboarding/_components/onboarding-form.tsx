@@ -1,9 +1,9 @@
 'use client';
 
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useEffect } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -23,7 +23,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { MaskedPhoneNumberInput } from '@/components/ui/masked-input';
-import { Separator } from '@/components/ui/separator';
 
 import { completeOnboarding } from '../_lib/actions';
 import { departmentOptions, labBranchOptions, positionOptions } from '../_lib/options';
@@ -49,8 +48,6 @@ export function OnboardingForm({ token, tokenData }: OnboardingFormProps) {
       department: '',
       position: '',
       labBranch: '',
-      password: '',
-      confirmPassword: '',
     },
   });
 
@@ -178,53 +175,6 @@ export function OnboardingForm({ token, tokenData }: OnboardingFormProps) {
               placeholder='Select lab branch'
               disabled={isPending}
             />
-          </FormGrid>
-        </CardContent>
-      </Card>
-
-      {/* Password Setup Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Set Your Password</CardTitle>
-          <CardDescription>Create a secure password for your account</CardDescription>
-        </CardHeader>
-        <CardContent className='space-y-6'>
-          <div className='rounded-lg bg-muted/50 p-4'>
-            <p className='text-sm font-medium mb-2'>Password Requirements:</p>
-            <ul className='text-sm text-muted-foreground space-y-1'>
-              <li>• Minimum 8 characters</li>
-              <li>• At least one uppercase letter</li>
-              <li>• At least one lowercase letter</li>
-              <li>• At least one number</li>
-              <li>• At least one special character</li>
-            </ul>
-          </div>
-
-          <Separator />
-
-          <FormGrid columns={2}>
-            <div className='relative'>
-              <InputController
-                name='password'
-                control={control}
-                label='Password'
-                type={'password'}
-                required
-                placeholder='Enter your password'
-                disabled={isPending}
-              />
-            </div>
-            <div className='relative'>
-              <InputController
-                name='confirmPassword'
-                control={control}
-                label='Confirm Password'
-                type={'password'}
-                required
-                placeholder='Confirm your password'
-                disabled={isPending}
-              />
-            </div>
           </FormGrid>
         </CardContent>
       </Card>

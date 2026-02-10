@@ -147,7 +147,7 @@ export function ApplicationDocumentView({
                   document={selectedDocument}
                   testResults={application.content?.testResults}
                   note={application.note}
-                  reason={application.reason}
+                  rejectReason={application.rejectReason}
                 >
                   {commentSection}
                 </ReviewPanel>
@@ -197,7 +197,7 @@ export function ApplicationDocumentView({
             document={selectedDocument}
             testResults={application.content?.testResults}
             note={application.note}
-            reason={application.reason}
+            rejectReason={application.rejectReason}
           >
             {commentSection}
           </ReviewPanel>

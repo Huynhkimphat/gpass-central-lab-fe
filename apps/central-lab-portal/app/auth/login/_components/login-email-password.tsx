@@ -13,7 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useTranslation } from '@/providers/locale-context';
 
 import { loginEmailAction } from '../_lib/actions';
-import { LoginState } from '../_lib/type';
+import type { PasswordLoginState } from '../_lib/type';
 
 const DEMO_ACCOUNTS = [
   {
@@ -28,15 +28,15 @@ const DEMO_ACCOUNTS = [
   },
 ];
 
-export default function LoginWithEmail() {
+export default function LoginWithPassword() {
   const { t } = useTranslation();
-  const [state, formAction, isPending] = useActionState<LoginState | null, FormData>(
-    loginEmailAction,
-    null
-  );
-  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
-  const fieldErrors = state?.fieldErrors;
+  const [state, formAction, isPending] = useActionState<
+    PasswordLoginState | null,
+    FormData
+  >(loginEmailAction, null);
+
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const fillCredentials = (email: string, password: string) => {
     const emailInput = document.getElementById('email') as HTMLInputElement;
@@ -90,8 +90,7 @@ export default function LoginWithEmail() {
           </PopoverContent>
         </Popover>
       </div>
-
-      {state?.error && !fieldErrors && (
+      {state?.error && !state?.fieldErrors && (
         <Alert variant='destructive'>
           <AlertDescription>{state.error}</AlertDescription>
         </Alert>
@@ -106,10 +105,10 @@ export default function LoginWithEmail() {
           placeholder={t('login.username-placeholder')}
           disabled={isPending}
           required
-          className={fieldErrors?.email ? 'border-red-500' : ''}
+          className={state?.fieldErrors?.email ? 'border-red-500' : ''}
         />
-        {fieldErrors?.email && (
-          <p className='text-sm text-red-500'>{fieldErrors.email[0]}</p>
+        {state?.fieldErrors?.email && (
+          <p className='text-sm text-red-500'>{state.fieldErrors.email[0]}</p>
         )}
       </div>
 
@@ -122,10 +121,10 @@ export default function LoginWithEmail() {
           placeholder={t('login.password-placeholder')}
           disabled={isPending}
           required
-          className={fieldErrors?.password ? 'border-red-500' : ''}
+          className={state?.fieldErrors?.password ? 'border-red-500' : ''}
         />
-        {fieldErrors?.password && (
-          <p className='text-sm text-red-500'>{fieldErrors.password[0]}</p>
+        {state?.fieldErrors?.password && (
+          <p className='text-sm text-red-500'>{state.fieldErrors.password[0]}</p>
         )}
       </div>
 

@@ -45,3 +45,40 @@ export function validateEmailLogin(data: unknown) {
 export function validatePinLogin(data: unknown) {
   return pinLoginSchema.safeParse(data);
 }
+
+/**
+ * OTP Request Schema (step 1 - email only)
+ */
+export const otpRequestSchema = z.object({
+  email: z.string().trim().email('Invalid email address'),
+});
+
+export type OtpRequestInput = z.infer<typeof otpRequestSchema>;
+
+/**
+ * OTP Verify Schema (step 2 - email + 6-digit OTP)
+ */
+export const otpVerifySchema = z.object({
+  email: z.string().trim().email('Invalid email address'),
+  otp: z
+    .string()
+    .trim()
+    .length(6, 'OTP must be 6 digits')
+    .regex(/^\d+$/, 'OTP must contain only digits'),
+});
+
+export type OtpVerifyInput = z.infer<typeof otpVerifySchema>;
+
+/**
+ * Validate OTP request credentials
+ */
+export function validateOtpRequest(data: unknown) {
+  return otpRequestSchema.safeParse(data);
+}
+
+/**
+ * Validate OTP verify credentials
+ */
+export function validateOtpVerify(data: unknown) {
+  return otpVerifySchema.safeParse(data);
+}

@@ -138,3 +138,38 @@ export type UserProfile = {
  * Profile response from Ory
  */
 export type ProfileResponse = OryApiResponse<UserProfile>;
+
+/**
+ * Credentials for OTP request (step 1)
+ */
+export type OtpRequestCredentials = {
+  email: string;
+};
+
+/**
+ * Credentials for OTP verification (step 2)
+ */
+export type OtpVerifyCredentials = {
+  email: string;
+  otp: string;
+};
+
+/**
+ * OTP request response (step 1 success)
+ */
+export type OtpRequestResponse = OryApiResponse<{
+  message: string;
+  expiresIn?: number;
+}>;
+
+/**
+ * Combined OTP login state (used in multi-step flow)
+ */
+export type OtpLoginState = LoginState & {
+  step: 'request' | 'verify';
+  email?: string;
+  fieldErrors?: {
+    email?: string[];
+    otp?: string[];
+  };
+};

@@ -1,2 +1,1 @@
-// Re-export types from @dt/auth for backward compatibility
-export type { EmailLoginState as LoginState, LoginResponse } from '@dt/auth';
+export type { OtpLoginState as LoginState, EmailLoginState as PasswordLoginState, LoginResponse } from '@dt/auth';

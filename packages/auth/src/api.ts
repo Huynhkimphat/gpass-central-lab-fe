@@ -3,6 +3,9 @@ import type {
   AuthConfig,
   EmailCredentials,
   LoginResponse,
+  OtpRequestCredentials,
+  OtpRequestResponse,
+  OtpVerifyCredentials,
   PinCredentials,
   ProfileResponse,
 } from './types';
@@ -142,6 +145,71 @@ export async function fetchProfile(
 
   const data = await response.json();
   return data;
+}
+
+/**
+ * Request OTP code sent to email (step 1)
+ */
+export async function requestOtp(
+  credentials: OtpRequestCredentials,
+  config: AuthConfig
+): Promise<OtpRequestResponse> {
+  const url = buildAuthUrl(config, AUTH_ENDPOINTS.LOGIN_OTP_REQUEST);
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      email: credentials.email,
+    }),
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new AuthApiError(
+      errorData.message || 'Failed to send OTP',
+      response.status,
+      errorData.message_key
+    );
+  }
+
+  return response.json();
+}
+
+/**
+ * Verify OTP code and get session tokens (step 2)
+ */
+export async function verifyOtp(
+  credentials: OtpVerifyCredentials,
+  config: AuthConfig
+): Promise<LoginResponse> {
+  const url = buildAuthUrl(config, AUTH_ENDPOINTS.LOGIN_OTP_VERIFY);
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      email: credentials.email,
+      otp: credentials.otp,
+    }),
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new AuthApiError(
+      errorData.message || 'OTP verification failed',
+      response.status,
+      errorData.message_key
+    );
+  }
+
+  return response.json();
 }
 
 /**

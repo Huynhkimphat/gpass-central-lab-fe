@@ -20,7 +20,7 @@ interface ReviewPanelProps {
   document: ReviewDocument | null;
   testResults?: TestResultItem[];
   note?: string;
-  reason?: string;
+  rejectReason?: string;
   children?: React.ReactNode;
 }
 
@@ -29,11 +29,13 @@ export function ReviewPanel({
   document,
   testResults,
   note,
-  reason,
+  rejectReason,
   children,
 }: ReviewPanelProps) {
   const isReviewed = document?.status && REVIEWED_STATUSES.includes(document.status);
   const hasTestResults = testResults && testResults.length > 0;
+
+  console.log({ rejectReason, note, document, applicationId });
 
   return (
     <ScrollArea className='overflow-y-auto'>
@@ -43,7 +45,7 @@ export function ReviewPanel({
           applicationId={applicationId}
           document={document}
           note={note}
-          reason={reason}
+          reason={rejectReason}
         />
 
         <Separator />

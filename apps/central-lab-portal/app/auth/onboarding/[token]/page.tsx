@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 
 import { AlertCircle, ArrowLeft } from 'lucide-react';
 
@@ -13,7 +12,7 @@ import type { OnboardingPageProps } from '../_lib/type';
 
 /**
  * User Onboarding Page
- * Allows invited users to complete their profile and set password
+ * Allows invited users to complete their profile
  */
 export default async function OnboardingPage({ params }: OnboardingPageProps) {
   const { token } = await params;
@@ -84,7 +83,7 @@ export default async function OnboardingPage({ params }: OnboardingPageProps) {
           <div className='mb-8'>
             <h2 className='text-2xl font-bold'>Welcome to Central Lab</h2>
             <p className='text-muted-foreground mt-2'>
-              Complete your profile information and set up your password to get started.
+              Complete your profile information to get started.
             </p>
           </div>
 

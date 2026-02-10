@@ -34,6 +34,8 @@ export const DEFAULT_LOGOUT_REDIRECT = '/auth/callback?action=logout';
 export const AUTH_ENDPOINTS = {
   LOGIN_EMAIL: '/v1/login/email',
   LOGIN_PIN: '/v1/login/pin',
+  LOGIN_OTP_REQUEST: '/v1/login/otp/request',
+  LOGIN_OTP_VERIFY: '/v1/login/otp/verify',
   LOGOUT: '/v1/logout',
   REFRESH: '/v1/refresh',
   PROFILE_ME: '/v1/profiles/me',
@@ -48,4 +50,7 @@ export const AUTH_ERROR_KEYS = {
   ACCOUNT_NOT_FOUND: 'ACCOUNT_NOT_FOUND',
   INVALID_PIN: 'INVALID_PIN',
   SESSION_EXPIRED: 'SESSION_EXPIRED',
+  INVALID_OTP: 'INVALID_OTP',
+  OTP_EXPIRED: 'OTP_EXPIRED',
+  OTP_RATE_LIMITED: 'OTP_RATE_LIMITED',
 } as const;

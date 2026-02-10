@@ -3,16 +3,16 @@
  *
  * @example
  * ```ts
- * // Server action setup
- * import { createEmailLoginAction, createPinLoginAction, logoutAction } from '@dt/auth';
+ * // Server action setup (OTP-based login)
+ * import { createOtpRequestAction, createOtpVerifyAction, logoutAction } from '@dt/auth';
  *
  * const authConfig = {
  *   authUrl: process.env.AUTH_URL!,
  *   loginRedirectUrl: '/dashboard',
  * };
  *
- * export const loginAction = createEmailLoginAction(authConfig);
- * export const pinLoginAction = createPinLoginAction(authConfig);
+ * export const requestOtpAction = createOtpRequestAction(authConfig);
+ * export const verifyOtpAction = createOtpVerifyAction(authConfig);
  *
  * // Logout can be called directly from Client Components
  * // await logoutAction('/login');
@@ -28,6 +28,10 @@ export type {
   LoginState,
   OryApiResponse,
   OrySessionData,
+  OtpLoginState,
+  OtpRequestCredentials,
+  OtpRequestResponse,
+  OtpVerifyCredentials,
   PinCredentials,
   PinLoginState,
   ProfileResponse,
@@ -48,11 +52,15 @@ export {
 // Schemas
 export {
   emailLoginSchema,
+  otpRequestSchema,
+  otpVerifySchema,
   pinLoginSchema,
   validateEmailLogin,
+  validateOtpRequest,
+  validateOtpVerify,
   validatePinLogin,
 } from './schemas';
-export type { EmailLoginInput, PinLoginInput } from './schemas';
+export type { EmailLoginInput, OtpRequestInput, OtpVerifyInput, PinLoginInput } from './schemas';
 
 // API functions
 export {
@@ -61,10 +69,13 @@ export {
   loginWithEmail,
   loginWithPin,
   refreshSession,
+  requestOtp,
+  verifyOtp,
 } from './api';
 
 // Server actions
 export { createEmailLoginAction } from './actions/login-email';
+export { createOtpRequestAction, createOtpVerifyAction } from './actions/login-otp';
 export { createPinLoginAction } from './actions/login-pin';
 export { logoutAction } from './actions/logout';
 

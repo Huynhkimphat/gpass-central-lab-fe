@@ -1,10 +1,12 @@
 import Image from 'next/image';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { loginWithOtp } from '@/lib/flags';
 import { serverTranslation } from '@/lib/locale.server';
 import type { AuthErrorCode } from '@/utils/api.server';
 
-import LoginWithEmail from './_components/login-email';
+import LoginWithEmailOTP from './_components/login-email-otp';
+import LoginWithPassword from './_components/login-email-password';
 
 type SearchParams = Promise<{
   error?: AuthErrorCode;
@@ -17,6 +19,7 @@ export default async function LoginPage({
 }) {
   const { t } = await serverTranslation();
   const { error } = await searchParams;
+  const isOtpEnabled = await loginWithOtp();
 
   return (
     <div className='flex min-h-screen'>
@@ -57,7 +60,7 @@ export default async function LoginPage({
             </Alert>
           )}
 
-          <LoginWithEmail />
+          {String(isOtpEnabled) ? <LoginWithEmailOTP /> : <LoginWithPassword />}
         </div>
       </div>
     </div>
