@@ -47,7 +47,7 @@ async function getCustomerListCached(params?: Partial<CustomerListParams>) {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     console.log('[DEV] Using dummy customer data');
     return generateDummyCustomerList(params?.page || 1, params?.size || 20, {
       q: params?.q,
@@ -98,7 +98,7 @@ async function getCustomerDetailCached(customerId: string) {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     console.log('[DEV] Using dummy customer detail data');
     // Extract numeric ID from customerId if it's like "customer-1"
     const numericId = customerId.startsWith('customer-')
@@ -151,7 +151,7 @@ async function getCustomerStatsCached() {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     console.log('[DEV] Using dummy customer stats data');
     const dummyStats = generateDummyCustomerStats();
     return dummyStats.data;
@@ -194,7 +194,7 @@ async function getCustomerApplicationsCached(customerId: string) {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     console.log('[DEV] Using dummy customer applications data');
     return generateDummyCustomerApplications(customerId);
   }

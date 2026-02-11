@@ -54,7 +54,7 @@ async function getTransactionListCached(
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     const result = generateDummyTransactionList(
       params?.page || 1,
       params?.size || 20,
@@ -105,7 +105,7 @@ async function getTransactionStatsCached(): Promise<TransactionStatsData> {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     const result = generateDummyTransactionStats();
     console.log(
       '[DEV] Transaction stats - using dummy data',
@@ -151,7 +151,7 @@ async function getInvoiceDetailCached(invoiceId: string): Promise<InvoiceData> {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     const result = generateDummyInvoice(invoiceId);
     console.log('[DEV] Using dummy invoice data', JSON.stringify(result, null, 2));
     return result;
