@@ -17,12 +17,14 @@ import type { PasswordLoginState } from '../_lib/type';
 
 const DEMO_ACCOUNTS = [
   {
-    role: 'Super Admin',
+    roleLabel: 'Super Admin',
+    role: 'super_admin',
     email: 'vien.pham@vnsilicon.net',
     password: '12345Aa@',
   },
   {
-    role: 'Admin',
+    roleLabel: 'Admin',
+    role: 'admin',
     email: 'vien.pham@vnsilicon.net',
     password: '12345Aa@',
   },
@@ -38,16 +40,20 @@ export default function LoginWithPassword() {
 
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
-  const fillCredentials = (email: string, password: string) => {
+  const [selectedRole, setSelectedRole] = useState('');
+
+  const fillCredentials = (email: string, password: string, role: string) => {
     const emailInput = document.getElementById('email') as HTMLInputElement;
     const passwordInput = document.getElementById('password') as HTMLInputElement;
     if (emailInput) emailInput.value = email;
     if (passwordInput) passwordInput.value = password;
+    setSelectedRole(role);
     setIsPopoverOpen(false);
   };
 
   return (
     <Form action={formAction} className='space-y-4 bg-background p-3 rounded-xl'>
+      <input type='hidden' name='role' value={selectedRole} />
       {/* Demo Account Hint */}
       <div className='flex items-center justify-center gap-2 text-sm text-muted-foreground'>
         <Info className='h-4 w-4' />
@@ -76,10 +82,12 @@ export default function LoginWithPassword() {
                   <button
                     key={account.email}
                     type='button'
-                    onClick={() => fillCredentials(account.email, account.password)}
+                    onClick={() =>
+                      fillCredentials(account.email, account.password, account.role)
+                    }
                     className='w-full text-left p-3 rounded-lg border hover:bg-accent transition-colors'
                   >
-                    <div className='font-medium text-sm'>{account.role}</div>
+                    <div className='font-medium text-sm'>{account.roleLabel}</div>
                     <div className='text-xs text-muted-foreground mt-1'>
                       {account.email}
                     </div>

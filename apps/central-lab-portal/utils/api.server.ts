@@ -1,5 +1,6 @@
 'server only';
 
+import { cookies } from 'next/headers';
 import { cache } from 'react';
 
 import { fetchProfile } from '@dt/auth';
@@ -39,6 +40,17 @@ export const getCurrentUserWithError = cache(async (): Promise<GetCurrentUserRes
   const config = await getConfig();
   try {
     const user = await fetchProfile(token, { authUrl: config.authUrl });
+
+    // DEV: Override profile role from dev_user_role cookie
+    // Remove when Ory support super admin user
+    if (config.appEnv === 'development' || config.appEnv === 'staging') {
+      const cookieStore = await cookies();
+      const devRole = cookieStore.get('dev_user_role')?.value;
+      if (devRole && user.data) {
+        user.data.role = devRole;
+      }
+    }
+
     return { user };
   } catch (error) {
     if (isAuthApiError(error)) {

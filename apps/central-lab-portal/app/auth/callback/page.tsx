@@ -1,23 +1,21 @@
 import { Route } from 'next';
 
+import { isSuperAdmin } from '@/lib/auth-utils';
 import { RedirectPage } from '@/components/layout/redirect-page';
+import { getCurrentUserOrNull } from '@/utils/api.server';
 
 export default async function AuthCallbackPage({
   searchParams,
 }: PageProps<'/auth/callback'>) {
   const queryParams = await searchParams;
   const actionName = typeof queryParams.action === 'string' ? queryParams.action : null;
-  const isSuperAdmin = queryParams.is_super_admin === '1';
 
   let message = 'Redirecting...';
   let redirectTo: Route = '/';
 
-  if (actionName === 'login' && isSuperAdmin) {
-    redirectTo = '/overview';
-  }
-
-  if (actionName === 'login' && !isSuperAdmin) {
-    redirectTo = '/application';
+  if (actionName === 'login') {
+    const user = await getCurrentUserOrNull();
+    redirectTo = isSuperAdmin(user) ? '/overview' : '/application';
   }
 
   if (actionName === 'logout') {

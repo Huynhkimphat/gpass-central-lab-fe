@@ -28,6 +28,21 @@ export async function loginEmailAction(
 ): Promise<EmailLoginState> {
   const config = await getConfig();
 
+  // DEV: Store selected role in cookie for profile bypass
+  // Remove when Ory support super admin user
+  if (config.appEnv === 'development') {
+    const role = formData.get('role') as string;
+    if (role) {
+      const cookieStore = await cookies();
+      cookieStore.set('dev_user_role', role, {
+        httpOnly: true,
+        secure: false,
+        maxAge: 60 * 60 * 24 * 7,
+        path: '/',
+      });
+    }
+  }
+
   // Create and call the base login action from @dt/auth
   const authConfig = buildAuthConfig(config);
   const baseLoginAction = await createEmailLoginAction(authConfig);
