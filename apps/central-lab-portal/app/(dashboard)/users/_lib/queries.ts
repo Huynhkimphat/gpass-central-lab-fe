@@ -50,7 +50,7 @@ async function getUserListCached(params?: Partial<UserListParams>) {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     console.log('[DEV] Using dummy user data');
     return generateDummyUserList(params?.page || 1, params?.size || 20, {
       q: params?.q,
@@ -98,7 +98,7 @@ async function getUserDetailCached(userId: string) {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     console.log('[DEV] Using dummy user detail data');
     return {
       message: 'Success',
@@ -143,7 +143,7 @@ async function getUserStatsCached() {
   const config = await getConfig();
 
   // Use dummy data in development
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     console.log('[DEV] Using dummy user stats data');
     return generateDummyUserStats();
   }
