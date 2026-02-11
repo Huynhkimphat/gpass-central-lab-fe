@@ -35,7 +35,7 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 
   return (
     <StepContainer
-      title='Summary and Submit'
+      title='Reviewing Up'
       description='Please review your information before submitting'
     >
       <div className='space-y-5'>

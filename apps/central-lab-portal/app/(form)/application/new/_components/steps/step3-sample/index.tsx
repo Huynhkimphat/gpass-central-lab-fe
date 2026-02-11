@@ -71,7 +71,7 @@ export const Step3Sample = () => {
 
   return (
     <StepContainer
-      title='Option'
+      title='Pick Additional Information'
       description='Please provide sample and option information'
     >
       <div className='space-y-6'>

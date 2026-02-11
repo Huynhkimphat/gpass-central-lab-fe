@@ -8,7 +8,7 @@ import { TestReportSection } from './_components/TestReportSection';
 export const Step2ApplicantInformation = () => {
   return (
     <StepContainer
-      title='Applicant Information'
+      title='Personal Info'
       description='Please provide applicant and contact person information'
     >
       <TestReportSection />

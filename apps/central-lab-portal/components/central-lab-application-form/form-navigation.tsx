@@ -1,8 +1,8 @@
 'use client';
 
 import { useFormStep } from '@/app/(form)/application/new/_hooks/use-form-step';
+import { FormSidebar } from '@/components/central-lab-application-form/form-sidebar';
 import { MobileStepProgressBar } from '@/components/central-lab-application-form/mobile-step-progress-bar';
-import { Stepper } from '@/components/stepper';
 
 interface FormNavigationProps {
   currentStep?: number;
@@ -11,10 +11,10 @@ interface FormNavigationProps {
 }
 
 const steps = [
-  { id: 1, label: 'Service Selection' },
-  { id: 2, label: 'Customer Information' },
-  { id: 3, label: 'Additional Information' },
-  { id: 4, label: 'Summary' },
+  { id: 1, label: 'Select Service', description: 'Choose your testing services' },
+  { id: 2, label: 'Your Information', description: 'Applicant and contact details' },
+  { id: 3, label: 'Additional Information', description: 'Sample options and delivery' },
+  { id: 4, label: 'Summary', description: 'Review and submit your application' },
 ];
 
 export const FormNavigation = ({
@@ -28,15 +28,15 @@ export const FormNavigation = ({
     propOnStepClick ?? ((step: number) => step < currentStep && goToStep(step));
 
   return (
-    <div className='sticky top-0 z-10'>
-      {/* Desktop stepper */}
-      <div className='hidden sm:block'>
-        <Stepper steps={steps} currentStep={currentStep} onStepClick={onStepClick} />
+    <>
+      {/* Desktop sidebar */}
+      <div className='hidden md:block sticky top-0 self-start h-screen'>
+        <FormSidebar steps={steps} currentStep={currentStep} onStepClick={onStepClick} />
       </div>
       {/* Mobile progress bar */}
-      <div className='block sm:hidden bg-background p-3'>
+      <div className='block md:hidden sticky top-0 z-10 bg-background p-3'>
         <MobileStepProgressBar currentStep={currentStep} totalSteps={totalSteps} />
       </div>
-    </div>
+    </>
   );
 };

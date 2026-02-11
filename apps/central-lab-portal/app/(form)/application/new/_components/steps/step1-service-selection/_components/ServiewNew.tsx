@@ -270,21 +270,21 @@ const ServiceDetailPopover = ({ service }: { service: Service }) => {
       >
         <Card className='border-0 shadow-none py-0'>
           <CardHeader className='pb-0'>
-            <CardTitle>What</CardTitle>
+            <CardTitle># What</CardTitle>
             <CardDescription className='leading-relaxed'>{service.what}</CardDescription>
           </CardHeader>
 
           <CardContent className='space-y-3'>
             <Separator />
             <div className='space-y-1'>
-              <CardTitle>How</CardTitle>
+              <CardTitle># How</CardTitle>
               <CardDescription className='leading-relaxed'>{service.how}</CardDescription>
             </div>
 
             <Separator />
             <div className='space-y-1'>
-              <CardTitle>Benefits</CardTitle>
-              <ul className='space-y-0.5'>
+              <CardTitle># Benefits</CardTitle>
+              <ul className='space-y-0.5 p-2 rounded-md bg-background'>
                 {service.benefits.map((benefit, idx) => (
                   <li
                     key={idx}
@@ -604,7 +604,7 @@ export const ServiceSelectionNew = ({
       <div className='max-w-7xl mx-auto'>
         {/* Header */}
         <div className='mb-4'>
-          <h1 className='text-lg font-bold text-foreground'>Select Your Service</h1>
+          <h1 className='text-xl text-primary font-bold'>Select Your Service</h1>
           <p className='text-muted-foreground text-sm'>
             Choose a central lab, select a testing service, and configure your packages
           </p>
