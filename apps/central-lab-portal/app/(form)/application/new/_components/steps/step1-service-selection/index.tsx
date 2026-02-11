@@ -1,18 +1,21 @@
 'use client';
 
+// import { useFormContext } from 'react-hook-form';
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
 
-import { CentralLabSection } from './_components/CentralLabSection';
-import { ServiceSection } from './_components/ServiceSection';
+// import { CentralLabApplicationData } from '../../../_lib/schema';
+import { ServiceSelectionNew } from './_components/ServiewNew';
 
 export const Step1ServiceSelection = () => {
+  // const { watch } = useFormContext<CentralLabApplicationData>();
+  // const selectedCentralLab = watch('step1ServiceSelection.centralLabBranch');
   return (
-    <StepContainer
-      title='Service Selection'
-      description='Please select your service and central lab branch'
-    >
-      <CentralLabSection />
-      <ServiceSection />
+    <StepContainer>
+      <ServiceSelectionNew
+        onCentralLabChange={(labId) => {
+          console.log('Central lab changed to:', labId);
+        }}
+      />
     </StepContainer>
   );
 };

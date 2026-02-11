@@ -61,7 +61,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
       if (children) {
         return (
           <div
-            className={cn('flex items-center justify-between', !isStickyMode && 'pt-6 ')}
+            className={cn('flex items-center justify-between', !isStickyMode && 'pt-4')}
           >
             {children}
           </div>
@@ -71,35 +71,35 @@ export const FormActions = ({ children }: FormActionsProps) => {
       return (
         <div
           className={cn(
-            'flex items-center justify-between text-lg gap-6 md:gap-8',
-            !isStickyMode && 'pt-6 '
+            'flex items-center justify-between text-sm gap-3 md:gap-4',
+            !isStickyMode && 'pt-4'
           )}
         >
           <button
             type='button'
             onClick={onPrevious}
             className={cn(
-              'flex items-center justify-center gap-2 px-3 py-2 w-[30%] text-muted-foreground bg-background border-2 rounded-lg hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
+              'flex items-center justify-center gap-1.5 px-4 py-1.5 text-sm text-muted-foreground bg-background border-2 rounded-lg hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
               isFirstStep && 'invisible'
             )}
           >
-            <ArrowLeft className='size-5' />
+            <ArrowLeft className='size-4' />
             Previous
           </button>
 
           {!isLastStep ? (
             <button
               type='submit'
-              className='flex items-center justify-center gap-2 px-3 py-2 w-[30%] border-2 border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
+              className='flex items-center justify-center gap-1.5 px-6 py-1.5 text-sm border-2 border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
             >
               Next
-              <ArrowRight className='size-5' />
+              <ArrowRight className='size-4' />
             </button>
           ) : (
             <button
               type='submit'
               disabled={isSubmitting}
-              className='p-3 bg-primary border border-primary justify-center text-primary-foreground w-[30%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm'
+              className='px-6 py-1.5 text-sm bg-primary border border-primary justify-center text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm'
             >
               {isSubmitting ? 'Submitting...' : 'Submit'}
             </button>
@@ -127,7 +127,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
       {/* Sticky version - shown when natural buttons are out of view */}
       <div
         className={cn(
-          'fixed bottom-0 left-0 right-0 z-50 p-4 pb-6 md:pb-4 ',
+          'fixed bottom-0 left-0 right-0 z-50 p-3 pb-4 md:pb-3',
           'bg-background border-none shadow-[0_0_6px_10px_rgba(255,255,255,0.8)] dark:shadow-[0_0_6px_10px_rgba(0,0,0,0.2)]',
           'transition-all duration-300 ease-in-out',
           isSticky
@@ -135,7 +135,7 @@ export const FormActions = ({ children }: FormActionsProps) => {
             : 'translate-y-full opacity-0 invisible pointer-events-none'
         )}
       >
-        <div className='mx-auto max-w-7xl px-4 md:px-6'>{renderButtons(true)}</div>
+        <div className='mx-auto max-w-4xl px-4 md:px-6'>{renderButtons(true)}</div>
       </div>
     </>
   );

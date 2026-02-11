@@ -59,7 +59,7 @@ export default function FormMain() {
             ? onSubmit
             : (e) => {
                 e.preventDefault();
-                handleNext();
+                // handleNext();
               }
         }
         onChange={handleFormChange}
@@ -70,7 +70,7 @@ export default function FormMain() {
         onPrevious={prevStep}
         onNext={handleNext}
         isSubmitting={isSubmitting}
-        className='bg-background rounded-lg shadow-sm p-5 md:p-6'
+        className='bg-background rounded-lg shadow-sm p-4 md:p-5'
       >
         <CentralLabForm.Content>
           {currentStep === 1 && <Step1ServiceSelection />}

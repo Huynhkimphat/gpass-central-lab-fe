@@ -30,7 +30,7 @@ export async function loginEmailAction(
 
   // DEV: Store selected role in cookie for profile bypass
   // Remove when Ory support super admin user
-  if (config.appEnv === 'development') {
+  if (config.appEnv === 'development' || config.appEnv === 'staging') {
     const role = formData.get('role') as string;
     if (role) {
       const cookieStore = await cookies();

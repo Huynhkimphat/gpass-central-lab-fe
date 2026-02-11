@@ -38,7 +38,7 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
       title='Summary and Submit'
       description='Please review your information before submitting'
     >
-      <div className='space-y-7'>
+      <div className='space-y-5'>
         <ImportantNotice />
 
         <FormPreviewDialog />

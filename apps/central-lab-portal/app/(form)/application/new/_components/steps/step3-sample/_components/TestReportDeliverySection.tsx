@@ -14,8 +14,8 @@ import {
   TextareaController,
 } from '@/components/form-controllers';
 import { FormGrid } from '@/components/form-grid';
+import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
-import { CollapsibleSection } from '@/components/ui/collapsible-section';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
 import { TestReportTransfer } from '@/types/central-lab-form';
@@ -28,9 +28,9 @@ export const TestReportDeliverySection = () => {
 
   return (
     <>
-      <SectionTitle title='Test Report Delivery' className='mb-6' />
-      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
-        <div className='bg-background rounded-xl p-4'>
+      <SectionTitle title='Test Report Delivery' className='mb-3' />
+      <Card>
+        <CardContent className='pt-4'>
           <FormGrid columns={2}>
             <CheckboxGroupController
               name='step3Sample.requiredReportIn'
@@ -88,7 +88,7 @@ export const TestReportDeliverySection = () => {
                 control={control}
                 label='Test report transfer'
                 required
-                className='mb-6'
+                className='mb-4'
               >
                 {testReportTransferOptions.map((option) => (
                   <FieldLabel
@@ -116,7 +116,7 @@ export const TestReportDeliverySection = () => {
               name='step3Sample.testMethod'
               control={control}
               label='Test Method'
-              className='sm:flex-row sm:gap-4 mb-6'
+              className='sm:flex-row sm:gap-4 mb-4'
             >
               {testMethodOptions.map((option) => (
                 <FieldLabel
@@ -130,17 +130,16 @@ export const TestReportDeliverySection = () => {
             </RadioGroupController>
           </FormGrid>
 
-          {/* Remark (Moved from Step 3) */}
           <TextareaController
             name='step3Sample.remark'
             control={control}
             label='Note'
             placeholder='Enter any remarks (max 1000 characters)'
             maxLength={1000}
-            rows={6}
+            rows={4}
           />
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </>
   );
 };

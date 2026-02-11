@@ -13,6 +13,7 @@ import {
   TextareaController,
 } from '@/components/form-controllers';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
@@ -73,16 +74,16 @@ export const Step3Sample = () => {
       title='Option'
       description='Please provide sample and option information'
     >
-      <div className='space-y-7'>
+      <div className='space-y-6'>
         {/* Objective */}
-        <SectionTitle title='Objective' className='mb-6' />
-        <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
-          <div className='bg-background rounded-xl p-4'>
+        <SectionTitle title='Objective' className='mb-3' />
+        <Card>
+          <CardContent className='pt-4'>
             <CheckboxGroupController
               name='step3Sample.objectives'
               control={control}
               required
-              className='md:grid md:grid-cols-2 md:gap-x-4 mb-6 pt-2'
+              className='md:grid md:grid-cols-2 md:gap-x-4 mb-4 pt-1'
             >
               {({ value, onChange }) =>
                 objectivesOptions.map((option) => (
@@ -112,8 +113,8 @@ export const Step3Sample = () => {
                 maxLength={500}
               />
             )}
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
         {/* Fixed fields: Container After Tested, Temperature at Sample Received, Sample Delivery Means, Payment */}
         {/* These fields are now fixed to default values and displayed only in the summary step */}
