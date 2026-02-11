@@ -18,7 +18,7 @@ export interface StepperProps {
 
 export const Stepper = ({ steps, currentStep, onStepClick, className }: StepperProps) => {
   return (
-    <nav aria-label='Progress' className={cn('bg-background rounded-xl mt-2', className)}>
+    <nav aria-label='Progress' className={cn('bg-background rounded-xl', className)}>
       <ol className='flex items-center p-2'>
         {steps.map((step, index) => {
           const isCompleted = step.id < currentStep;

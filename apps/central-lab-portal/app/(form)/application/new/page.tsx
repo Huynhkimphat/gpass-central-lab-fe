@@ -8,10 +8,8 @@ export default function NewApplicationPage() {
     <ConfigWrapper>
       <main className='min-h-screen'>
         <FormNavigation />
-        <div className='py-4 px-4 md:py-6 md:px-6 mx-auto bg-sidebar-accent'>
-          <div className='max-w-4xl mx-auto'>
-            <FormMain />
-          </div>
+        <div className='bg-background py-0 px-4 border max-w-4xl mx-auto rounded-xl'>
+          <FormMain />
         </div>
       </main>
     </ConfigWrapper>

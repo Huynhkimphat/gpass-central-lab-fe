@@ -20,12 +20,6 @@ const TrackingInfoDialog = dynamic(() =>
 );
 
 export default function FormMain() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   const {
     methods,
     currentStep,
@@ -47,10 +41,6 @@ export default function FormMain() {
     pendingData,
   } = useFormSubmit();
 
-  if (!isMounted) {
-    return null;
-  }
-
   return (
     <FormProvider methods={methods}>
       <CentralLabForm
@@ -70,7 +60,6 @@ export default function FormMain() {
         onPrevious={prevStep}
         onNext={handleNext}
         isSubmitting={isSubmitting}
-        className='bg-background rounded-lg shadow-sm p-4 md:p-5'
       >
         <CentralLabForm.Content>
           {currentStep === 1 && <Step1ServiceSelection onContinue={handleNext} />}

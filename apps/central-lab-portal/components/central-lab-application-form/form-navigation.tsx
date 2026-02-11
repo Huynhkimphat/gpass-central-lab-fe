@@ -28,7 +28,7 @@ export const FormNavigation = ({
     propOnStepClick ?? ((step: number) => step < currentStep && goToStep(step));
 
   return (
-    <div className='sticky top-0 z-50'>
+    <div className='sticky top-0 z-10'>
       {/* Desktop stepper */}
       <div className='hidden sm:block'>
         <Stepper steps={steps} currentStep={currentStep} onStepClick={onStepClick} />
