@@ -3,13 +3,14 @@
 import React from 'react';
 import { useState } from 'react';
 
-import { Apple, Check, ChevronRight, FlaskConical, Ship, Timer, X } from 'lucide-react';
+import { Apple, Check, ChevronRight, FlaskConical, Info, Ship, Timer, X } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
 
 import { MaskedInputController } from '@/components/form-controllers/MaskedInputController';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MaskedGapNumberInput } from '@/components/ui/masked-input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
 import { CentralLabApplicationData } from '../../../../_lib/schema';
@@ -232,7 +233,77 @@ const SERVICES: Service[] = [
 ];
 
 /**
- * ServiceCard - Individual service option
+ * ServiceDetailPopover - Service details shown in a popover
+ */
+const ServiceDetailPopover = ({ service }: { service: Service }) => {
+  return (
+    <Popover>
+      <PopoverTrigger
+        onClick={(e) => e.stopPropagation()}
+        className='inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer'
+      >
+        <Info className='size-4' />
+        <span>Details</span>
+      </PopoverTrigger>
+      <PopoverContent side='right' sideOffset={8} className='w-96 max-h-[70vh] overflow-y-auto'>
+        <div className='space-y-3'>
+          <div className='space-y-1'>
+            <h3 className='font-semibold text-base'>What</h3>
+            <p className='text-sm text-muted-foreground leading-relaxed'>{service.what}</p>
+          </div>
+          <div className='space-y-1 border-t pt-3'>
+            <h3 className='font-semibold text-base'>How</h3>
+            <p className='text-sm text-muted-foreground leading-relaxed'>{service.how}</p>
+          </div>
+          <div className='space-y-1 border-t pt-3'>
+            <h3 className='font-semibold text-base'>Benefits</h3>
+            <ul className='space-y-0.5'>
+              {service.benefits.map((benefit, idx) => (
+                <li key={idx} className='flex items-start gap-1.5 text-sm text-muted-foreground'>
+                  <Check className='size-3.5 text-emerald-600 shrink-0 mt-0.5' />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className='grid grid-cols-2 gap-3 border-t pt-3'>
+            <div className='space-y-1'>
+              <h3 className='font-semibold text-base flex items-center gap-1'>
+                <Check className='size-3.5 text-emerald-600' />
+                Pros
+              </h3>
+              <ul className='space-y-0.5'>
+                {service.pros.map((pro, idx) => (
+                  <li key={idx} className='flex items-start gap-1.5 text-sm text-muted-foreground'>
+                    <span className='text-emerald-600 font-bold'>•</span>
+                    <span>{pro}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className='space-y-1'>
+              <h3 className='font-semibold text-base flex items-center gap-1'>
+                <X className='size-3.5 text-red-500' />
+                Cons
+              </h3>
+              <ul className='space-y-0.5'>
+                {service.cons.map((con, idx) => (
+                  <li key={idx} className='flex items-start gap-1.5 text-sm text-muted-foreground'>
+                    <span className='text-red-500 font-bold'>•</span>
+                    <span>{con}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+/**
+ * ServiceCard - Compact service option with popover details
  */
 const ServiceCard = ({
   service,
@@ -245,40 +316,41 @@ const ServiceCard = ({
 }) => {
   return (
     <button
+      type='button'
       onClick={onClick}
       className={cn(
         'w-full text-left transition-all duration-200',
-        'p-4 rounded-xl border-2 group',
+        'p-3 rounded-lg border group',
         isSelected
-          ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 shadow-md'
-          : 'border-gray-200 dark:border-gray-700 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-gray-50 dark:hover:bg-gray-900/50'
+          ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30'
+          : 'border-border hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-muted/50'
       )}
     >
-      <div className='flex items-start justify-between mb-3'>
-        <div className='flex items-start gap-3 flex-1'>
-          <div
-            className={cn(
-              'p-2 rounded-lg shrink-0 transition-colors',
-              isSelected
-                ? 'bg-emerald-100 dark:bg-emerald-900'
-                : 'bg-gray-100 dark:bg-gray-800'
-            )}
-          >
-            {service.icon}
-          </div>
-          <div className='flex-1'>
-            <h3 className='font-bold text-foreground text-base leading-tight'>
+      <div className='flex items-center gap-2.5'>
+        <div
+          className={cn(
+            'p-1.5 rounded-md shrink-0 transition-colors',
+            isSelected
+              ? 'bg-emerald-100 dark:bg-emerald-900'
+              : 'bg-muted'
+          )}
+        >
+          {service.icon}
+        </div>
+        <div className='flex-1 min-w-0'>
+          <div className='flex items-center gap-2'>
+            <h3 className='font-semibold text-foreground text-base leading-tight'>
               {service.name}
             </h3>
-            <p className='text-sm text-muted-foreground mt-1'>{service.description}</p>
+            {isSelected && <Check className='size-4 text-emerald-600 shrink-0' />}
           </div>
+          <p className='text-sm text-muted-foreground mt-0.5 line-clamp-1'>{service.description}</p>
+          <span className='text-sm text-muted-foreground flex items-center gap-1 mt-0.5'>
+            <Timer className='size-3.5' />
+            {service.turnaroundTime}
+          </span>
         </div>
-        {isSelected && <Check className='size-5 text-emerald-600 shrink-0 ml-2 mt-1' />}
-      </div>
-
-      <div className='flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground transition-colors'>
-        <Timer className='size-3.5' />
-        <span>{service.turnaroundTime}</span>
+        <ServiceDetailPopover service={service} />
       </div>
     </button>
   );
@@ -298,130 +370,37 @@ const PackageOption = ({
 }) => {
   return (
     <button
+      type='button'
       onClick={onClick}
       className={cn(
         'w-full text-left transition-all duration-200',
-        'p-4 rounded-xl border-2 relative group',
+        'p-3 rounded-lg border relative group',
         isSelected
           ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30'
-          : 'border-gray-200 dark:border-gray-700 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-gray-50 dark:hover:bg-gray-900/50'
+          : 'border-border hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-muted/50'
       )}
     >
       {pkg.isFeatured && (
-        <div className='absolute -top-3 right-4 bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow'>
+        <div className='absolute -top-2.5 right-3 bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow'>
           ★ FEATURED
         </div>
       )}
 
-      <div className='flex items-start justify-between'>
-        <div className='flex-1'>
-          <h4 className='font-bold text-foreground text-base'>{pkg.name}</h4>
+      <div className='flex items-center justify-between'>
+        <div className='flex-1 min-w-0'>
+          <h4 className='font-semibold text-foreground text-base'>{pkg.name}</h4>
           {pkg.description && (
-            <p className='text-sm text-muted-foreground mt-0.5'>{pkg.description}</p>
+            <p className='text-sm text-muted-foreground'>{pkg.description}</p>
           )}
         </div>
-        <div className='flex flex-col items-end ml-4'>
-          <span className='text-lg font-bold text-emerald-600'>
+        <div className='flex items-center gap-2 ml-3 shrink-0'>
+          <span className='text-sm font-bold text-emerald-600'>
             ฿{pkg.price.toLocaleString()}
           </span>
-          {isSelected && <Check className='size-4 text-emerald-600 mt-1' />}
+          {isSelected && <Check className='size-3.5 text-emerald-600' />}
         </div>
       </div>
     </button>
-  );
-};
-
-/**
- * DetailedInfo - Service details with What, How, Benefits, Pros, and Cons
- */
-const DetailedInfo = ({ service }: { service: Service | null }) => {
-  if (!service) return null;
-
-  return (
-    <Card className='border-2 border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden'>
-      <CardHeader className='bg-gradient-to-r from-emerald-600 to-emerald-700 text-white p-4'>
-        <CardTitle className='flex items-center gap-2 text-lg'>
-          <Check className='size-5' />
-          Service Details
-        </CardTitle>
-      </CardHeader>
-      <CardContent className='p-6 space-y-6'>
-        {/* What */}
-        <div className='space-y-2'>
-          <h3 className='font-bold text-foreground text-base flex items-center gap-2'>
-            <div className='w-1 h-1 bg-emerald-600 rounded-full' />
-            What
-          </h3>
-          <p className='text-sm text-muted-foreground leading-relaxed'>{service.what}</p>
-        </div>
-
-        {/* How */}
-        <div className='space-y-2 border-t border-gray-200 dark:border-gray-700 pt-6'>
-          <h3 className='font-bold text-foreground text-base flex items-center gap-2'>
-            <div className='w-1 h-1 bg-emerald-600 rounded-full' />
-            How
-          </h3>
-          <p className='text-sm text-muted-foreground leading-relaxed'>{service.how}</p>
-        </div>
-
-        {/* Benefits */}
-        <div className='space-y-2 border-t border-gray-200 dark:border-gray-700 pt-6'>
-          <h3 className='font-bold text-foreground text-base flex items-center gap-2'>
-            <div className='w-1 h-1 bg-emerald-600 rounded-full' />
-            Benefits
-          </h3>
-          <ul className='space-y-1.5'>
-            {service.benefits.map((benefit, idx) => (
-              <li
-                key={idx}
-                className='flex items-start gap-2 text-sm text-muted-foreground'
-              >
-                <Check className='size-4 text-emerald-600 shrink-0 mt-0.5' />
-                <span>{benefit}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Pros and Cons */}
-        <div className='grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-700 pt-6'>
-          <div className='space-y-2'>
-            <h3 className='font-bold text-foreground text-base flex items-center gap-2'>
-              <Check className='size-4 text-emerald-600' />
-              Pros
-            </h3>
-            <ul className='space-y-1.5'>
-              {service.pros.map((pro, idx) => (
-                <li
-                  key={idx}
-                  className='flex items-start gap-2 text-xs text-muted-foreground'
-                >
-                  <span className='text-emerald-600 font-bold'>•</span>
-                  <span>{pro}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className='space-y-2'>
-            <h3 className='font-bold text-foreground text-base flex items-center gap-2'>
-              <X className='size-4 text-red-500' />
-              Cons
-            </h3>
-            <ul className='space-y-1.5'>
-              {service.cons.map((con, idx) => (
-                <li
-                  key={idx}
-                  className='flex items-start gap-2 text-xs text-muted-foreground'
-                >
-                  <span className='text-red-500 font-bold'>•</span>
-                  <span>{con}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
   );
 };
 
@@ -431,33 +410,32 @@ const DetailedInfo = ({ service }: { service: Service | null }) => {
 const SummaryPanel = ({
   selectedService,
   selectedPackages,
+  onContinue,
 }: {
   selectedService: Service | null;
   selectedPackages: Package[];
+  onContinue?: () => void;
 }) => {
   const { control } = useFormContext<CentralLabApplicationData>();
   const totalPrice = selectedPackages.reduce((sum, pkg) => sum + pkg.price, 0);
 
   return (
-    <Card className='border-2 border-gray-200 dark:border-gray-700 rounded-xl shadow-lg sticky top-6 h-fit'>
-      <CardHeader className='bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-t-lg p-4'>
-        <CardTitle className='flex items-center gap-2 text-lg'>
-          <Check className='size-5' />
-          Summary
-        </CardTitle>
+    <Card size='sm' className='rounded-lg shadow-sm sticky top-6 h-fit py-0 gap-0'>
+      <CardHeader className='border-b px-3 py-2.5 [.border-b]:pb-2.5'>
+        <CardTitle className='text-base font-semibold'>Summary</CardTitle>
       </CardHeader>
-      <CardContent className='p-6 space-y-6'>
+      <CardContent className='px-3 py-3 space-y-3'>
         {selectedService ? (
           <>
-            <div className='space-y-3'>
+            <div className='space-y-2'>
               <p className='text-xs font-semibold text-muted-foreground uppercase tracking-wide'>
                 Selected Service
               </p>
-              <div className='flex items-center gap-2 p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg border border-emerald-200 dark:border-emerald-800'>
-                <div className='p-1.5 bg-white dark:bg-gray-800 rounded-lg'>
+              <div className='flex items-center gap-2 p-2 bg-emerald-50 dark:bg-emerald-950/30 rounded-md border border-emerald-200 dark:border-emerald-800'>
+                <div className='p-1 bg-white dark:bg-gray-800 rounded'>
                   {selectedService.icon}
                 </div>
-                <span className='font-bold text-foreground text-sm'>
+                <span className='font-semibold text-foreground text-sm'>
                   {selectedService.name}
                 </span>
               </div>
@@ -465,15 +443,15 @@ const SummaryPanel = ({
 
             {selectedPackages.length > 0 ? (
               <>
-                <div className='space-y-3'>
+                <div className='space-y-2'>
                   <p className='text-xs font-semibold text-muted-foreground uppercase tracking-wide'>
                     Selected Packages ({selectedPackages.length})
                   </p>
-                  <div className='space-y-2 max-h-48 overflow-y-auto'>
+                  <div className='space-y-1.5 max-h-36 overflow-y-auto'>
                     {selectedPackages.map((pkg) => (
                       <div
                         key={pkg.id}
-                        className='flex items-center justify-between p-2.5 bg-gray-50 dark:bg-gray-900 rounded-lg text-sm'
+                        className='flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-900 rounded-md text-sm'
                       >
                         <span className='font-medium text-foreground'>{pkg.name}</span>
                         <span className='text-emerald-600 font-bold'>
@@ -488,8 +466,8 @@ const SummaryPanel = ({
                   <p className='text-xs font-semibold text-muted-foreground uppercase tracking-wide'>
                     GAP Number
                   </p>
-                  <p className='font-mono text-xs text-muted-foreground'>
-                    If your farm has a GAP number, please enter it here
+                  <p className='font-mono text-sm text-muted-foreground'>
+                    If your farm has a GAP number, enter it here
                   </p>
                   <MaskedInputController
                     name='step1ServiceSelection.gapNumber'
@@ -498,24 +476,28 @@ const SummaryPanel = ({
                   />
                 </div>
 
-                <div className='border-t border-gray-200 dark:border-gray-700 pt-4'>
+                <div className='border-t pt-3'>
                   <div className='flex items-baseline justify-between'>
                     <span className='text-sm text-muted-foreground'>
                       Total Estimate Cost:
                     </span>
-                    <span className='text-3xl font-bold text-emerald-600'>
+                    <span className='text-lg font-bold text-emerald-600'>
                       ฿{totalPrice.toLocaleString()}
                     </span>
                   </div>
                 </div>
 
-                <Button size='lg' className='w-full my-auto flex items-center'>
+                <Button
+                  className='w-full flex items-center'
+                  onClick={onContinue}
+                  type='button'
+                >
                   Continue
-                  <ChevronRight className='size-4 mt-1' />
+                  <ChevronRight className='size-4' />
                 </Button>
               </>
             ) : (
-              <div className='py-8 text-center'>
+              <div className='py-4 text-center'>
                 <p className='text-muted-foreground text-sm'>
                   Select packages from the {selectedService.name} service to continue
                 </p>
@@ -523,7 +505,7 @@ const SummaryPanel = ({
             )}
           </>
         ) : (
-          <div className='py-8 text-center'>
+          <div className='py-4 text-center'>
             <p className='text-muted-foreground text-sm'>
               Select a service to get started
             </p>
@@ -539,10 +521,12 @@ const SummaryPanel = ({
  */
 interface ServiceSelectionNewProps {
   onCentralLabChange?: (labId: string) => void;
+  onContinue?: () => void;
 }
 
 export const ServiceSelectionNew = ({
   onCentralLabChange,
+  onContinue,
 }: ServiceSelectionNewProps = {}) => {
   const [selectedCentralLabId, setSelectedCentralLabId] = useState<string | null>(null);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
@@ -580,69 +564,73 @@ export const ServiceSelectionNew = ({
   };
 
   return (
-    <div className='min-h-screen bg-gradient-to-br p-4'>
+    <div className='p-2'>
       <div className='max-w-7xl mx-auto'>
         {/* Header */}
-        <div className='mb-8'>
-          <h1 className='text-3xl lg:text-4xl font-bold text-foreground mb-2'>
+        <div className='mb-4'>
+          <h1 className='text-lg font-bold text-foreground mb-1'>
             Select Your Service
           </h1>
-          <p className='text-muted-foreground text-lg'>
+          <p className='text-muted-foreground text-sm'>
             Choose a central lab, select a testing service, and configure your packages
           </p>
         </div>
 
         {/* Central Lab Selection */}
-        <div className='mb-8'>
-          <h2 className='text-lg font-bold text-foreground mb-4'>Central Lab Branch</h2>
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
+        <div className='mb-4'>
+          <h2 className='text-base font-semibold text-foreground mb-2'>
+            Central Lab Branch
+          </h2>
+          <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-2'>
             {CENTRAL_LABS.map((lab) => (
-              <button
+              <Button
                 key={lab.id}
+                variant='outline'
+                size='sm'
+                type='button'
                 onClick={() => handleCentralLabSelect(lab.id)}
                 className={cn(
-                  'p-4 rounded-lg border-2 transition-all text-left',
-                  selectedCentralLabId === lab.id
-                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-emerald-300'
+                  'h-auto p-2 justify-start text-left',
+                  selectedCentralLabId === lab.id &&
+                    'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 hover:bg-emerald-50'
                 )}
               >
-                <div className='flex items-center justify-between'>
+                <div className='flex items-center justify-between w-full'>
                   <div>
-                    <p className='font-bold text-foreground'>{lab.name}</p>
-                    <p className='text-sm text-muted-foreground'>
+                    <p className='font-semibold text-foreground text-sm'>{lab.name}</p>
+                    <p className='text-xs text-muted-foreground font-normal'>
                       {lab.serviceIds.length} service
                       {lab.serviceIds.length !== 1 ? 's' : ''} available
                     </p>
                   </div>
                   {selectedCentralLabId === lab.id && (
-                    <Check className='size-5 text-emerald-600 shrink-0' />
+                    <Check className='size-3.5 text-emerald-600 shrink-0' />
                   )}
                 </div>
-              </button>
+              </Button>
             ))}
           </div>
         </div>
 
         {!selectedCentralLabId ? (
-          <div className='py-12 text-center rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600'>
-            <p className='text-muted-foreground text-lg mb-2'>
+          <div className='py-6 text-center rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600'>
+            <p className='text-muted-foreground text-sm mb-0.5'>
               Please select a central lab branch to proceed
             </p>
-            <p className='text-sm text-muted-foreground'>
+            <p className='text-xs text-muted-foreground'>
               Choose a lab from the options above to view available services
             </p>
           </div>
         ) : (
-          <div className='grid grid-cols-1 lg:grid-cols-5 gap-8'>
+          <div className='grid grid-cols-1 lg:grid-cols-5 gap-4'>
             {/* Left Column - Services and Packages */}
-            <div className='lg:col-span-3 space-y-8'>
+            <div className='lg:col-span-3 space-y-4'>
               {/* Services List */}
               <div>
-                <h2 className='text-lg font-bold text-foreground mb-4'>
+                <h2 className='text-base font-semibold text-foreground mb-2'>
                   Available Services at {selectedCentralLab?.name}
                 </h2>
-                <div className='space-y-3'>
+                <div className='space-y-2'>
                   {availableServices.length === 0 ? (
                     <Card className='border-2 border-gray-200 dark:border-gray-700 rounded-xl'>
                       <CardContent className='p-6 text-center'>
@@ -666,40 +654,35 @@ export const ServiceSelectionNew = ({
 
               {/* Packages Section */}
               {selectedService && (
-                <div className='animate-in fade-in slide-in-from-top-2 duration-300 space-y-8'>
-                  <div>
-                    <div className='flex items-center justify-between mb-4'>
-                      <h2 className='text-lg font-bold text-foreground'>
-                        Available Packages
-                      </h2>
-                      <span className='text-xs font-semibold text-muted-foreground bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full'>
-                        select one
-                      </span>
-                    </div>
-
-                    <Card className='border-2 border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden'>
-                      <CardHeader className='bg-gray-100 dark:bg-gray-800 p-4 border-b border-gray-200 dark:border-gray-700'>
-                        <CardTitle className='text-base'>
-                          {selectedService.name} - Packages
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className='p-4'>
-                        <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-96 overflow-y-auto'>
-                          {selectedService.packages.map((pkg) => (
-                            <PackageOption
-                              key={pkg.id}
-                              pkg={pkg}
-                              isSelected={selectedPackageIds.includes(pkg.id)}
-                              onClick={() => handlePackageToggle(pkg.id)}
-                            />
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
+                <div className='animate-in fade-in slide-in-from-top-2 duration-300'>
+                  <div className='flex items-center justify-between mb-2'>
+                    <h2 className='text-base font-semibold text-foreground'>
+                      Available Packages
+                    </h2>
+                    <span className='text-xs font-semibold text-muted-foreground bg-gray-200 dark:bg-gray-700 px-2 py-0.5 rounded-full'>
+                      select one
+                    </span>
                   </div>
 
-                  {/* Detailed Info */}
-                  <DetailedInfo service={selectedService} />
+                  <Card size='sm' className='rounded-lg py-0 gap-0'>
+                    <CardHeader className='px-3 py-2 border-b [.border-b]:pb-2'>
+                      <CardTitle className='text-sm font-semibold'>
+                        {selectedService.name} - Packages
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className='px-3 py-3'>
+                      <div className='grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto'>
+                        {selectedService.packages.map((pkg) => (
+                          <PackageOption
+                            key={pkg.id}
+                            pkg={pkg}
+                            isSelected={selectedPackageIds.includes(pkg.id)}
+                            onClick={() => handlePackageToggle(pkg.id)}
+                          />
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
               )}
             </div>
@@ -709,6 +692,7 @@ export const ServiceSelectionNew = ({
               <SummaryPanel
                 selectedService={selectedService}
                 selectedPackages={selectedPackages}
+                onContinue={onContinue}
               />
             </div>
           </div>

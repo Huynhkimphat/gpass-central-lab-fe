@@ -59,7 +59,7 @@ export default function FormMain() {
             ? onSubmit
             : (e) => {
                 e.preventDefault();
-                // handleNext();
+                handleNext();
               }
         }
         onChange={handleFormChange}
@@ -73,12 +73,12 @@ export default function FormMain() {
         className='bg-background rounded-lg shadow-sm p-4 md:p-5'
       >
         <CentralLabForm.Content>
-          {currentStep === 1 && <Step1ServiceSelection />}
+          {currentStep === 1 && <Step1ServiceSelection onContinue={handleNext} />}
           {currentStep === 2 && <Step2ApplicantInformation />}
           {currentStep === 3 && <Step3Sample />}
           {currentStep === 4 && <Step4SummaryAndSubmit onEditStep={goToStep} />}
         </CentralLabForm.Content>
-        <CentralLabForm.Actions />
+        {!isFirstStep && <CentralLabForm.Actions />}
       </CentralLabForm>
 
       <PaymentDialog
