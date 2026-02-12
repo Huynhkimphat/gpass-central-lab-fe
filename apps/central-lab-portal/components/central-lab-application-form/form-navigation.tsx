@@ -10,7 +10,7 @@ interface FormNavigationProps {
   onStepClick?: (step: number) => void;
 }
 
-const steps = [
+export const steps = [
   { id: 1, label: 'Select Service', description: 'Choose your testing services' },
   { id: 2, label: 'Your Information', description: 'Applicant and contact details' },
   { id: 3, label: 'Additional Information', description: 'Sample options and delivery' },

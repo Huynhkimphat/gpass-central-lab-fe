@@ -12,9 +12,9 @@ export const TestReportSection = () => {
 
   return (
     <>
-      <SectionTitle title='Farm Information' className='mb-3' />
+      <SectionTitle title='Farm Information' className='mb-2' />
       <Card>
-        <CardContent className='pt-4'>
+        <CardContent className='pt-4 pb-2'>
           <FormGrid columns={2}>
             <InputController
               name='step2ApplicantInformation.companyNameTh'
@@ -30,7 +30,9 @@ export const TestReportSection = () => {
               label='Farm Name (English)'
               placeholder='Enter farm name in English'
             />
+          </FormGrid>
 
+          <FormGrid columns={2} className='mt-3'>
             <InputController
               name='step2ApplicantInformation.companyAddressTh'
               control={control}

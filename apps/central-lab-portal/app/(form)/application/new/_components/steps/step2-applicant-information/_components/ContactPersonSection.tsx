@@ -16,9 +16,9 @@ export const ContactPersonSection = () => {
 
   return (
     <>
-      <SectionTitle title='Contact Person' className='mb-3' />
+      <SectionTitle title='Contact Person' className='mb-2' />
       <Card>
-        <CardContent className='pt-4'>
+        <CardContent className='pt-4 pb-2'>
           <FormGrid columns={2}>
             <InputController
               name='step2ApplicantInformation.contactPersonName'
@@ -34,7 +34,9 @@ export const ContactPersonSection = () => {
               label='Position'
               placeholder='Enter position (optional)'
             />
+          </FormGrid>
 
+          <FormGrid columns={3} className='mt-3'>
             <MaskedInputController
               name='step2ApplicantInformation.contactPersonTel'
               control={control}
@@ -45,14 +47,6 @@ export const ContactPersonSection = () => {
             />
 
             <MaskedInputController
-              name='step2ApplicantInformation.contactPersonFax'
-              control={control}
-              component={MaskedFaxNumberInput}
-              label='Fax'
-              placeholder='Enter fax number'
-            />
-
-            <MaskedInputController
               name='step2ApplicantInformation.contactPersonMobile'
               control={control}
               component={MaskedPhoneNumberInput}
@@ -60,19 +54,29 @@ export const ContactPersonSection = () => {
               placeholder='Enter mobile number (optional)'
             />
 
-            <InputController
-              name='step2ApplicantInformation.contactPersonLineId'
+            <MaskedInputController
+              name='step2ApplicantInformation.contactPersonFax'
               control={control}
-              label='LINE ID'
-              placeholder='Enter LINE ID'
+              component={MaskedFaxNumberInput}
+              label='Fax'
+              placeholder='Enter fax number (optional)'
             />
+          </FormGrid>
 
+          <FormGrid columns={2} className='mt-3'>
             <InputController
               name='step2ApplicantInformation.contactPersonEmail'
               control={control}
               label='E-mail'
               type='email'
               placeholder='Enter email address'
+            />
+
+            <InputController
+              name='step2ApplicantInformation.contactPersonLineId'
+              control={control}
+              label='LINE ID'
+              placeholder='Enter LINE ID'
             />
           </FormGrid>
         </CardContent>

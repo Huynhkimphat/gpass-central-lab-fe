@@ -612,9 +612,7 @@ export const ServiceSelectionNew = ({
 
         {/* Central Lab Selection */}
         <div className='mb-4'>
-          <h2 className='text-base font-semibold text-foreground mb-2'>
-            Central Lab Branch
-          </h2>
+          <h2 className='font-semibold text-foreground mb-2'>Central Lab Branch</h2>
           <ul className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 list-none p-0 m-0'>
             {CENTRAL_LABS.map((lab) => (
               <li key={lab.id}>
@@ -629,10 +627,8 @@ export const ServiceSelectionNew = ({
                 >
                   <span className='flex items-center justify-between w-full'>
                     <span className='gap-1 flex flex-col'>
-                      <span className='font-semibold text-foreground text-sm'>
-                        {lab.name}
-                      </span>
-                      <span className='text-xs text-muted-foreground font-normal'>
+                      <span className='font-semibold text-foreground'>{lab.name}</span>
+                      <span className='text-sm text-muted-foreground font-normal'>
                         {lab.serviceIds.length} service
                         {lab.serviceIds.length !== 1 ? 's' : ''} available
                       </span>

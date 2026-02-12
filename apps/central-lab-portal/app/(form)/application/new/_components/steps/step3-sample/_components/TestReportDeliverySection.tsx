@@ -27,10 +27,10 @@ export const TestReportDeliverySection = () => {
   const testReportTransfer = watch('step3Sample.testReportTransfer');
 
   return (
-    <>
-      <SectionTitle title='Test Report Delivery' className='mb-3' />
-      <Card>
-        <CardContent className='pt-4'>
+    <div>
+      <SectionTitle title='Test Report Delivery' className='mb-2' />
+      <Card size='sm'>
+        <CardContent className='p-2'>
           <FormGrid columns={2}>
             <CheckboxGroupController
               name='step3Sample.requiredReportIn'
@@ -69,7 +69,7 @@ export const TestReportDeliverySection = () => {
               control={control}
               label='Test Report Inform via'
               required
-              className='gap-4'
+              className='sm:flex-row sm:gap-6'
             >
               {trInformOptions.map((option) => (
                 <FieldLabel
@@ -81,47 +81,37 @@ export const TestReportDeliverySection = () => {
                 </FieldLabel>
               ))}
             </RadioGroupController>
+          </FormGrid>
 
-            <FormGrid columns={2}>
-              <RadioGroupController
-                name='step3Sample.testReportTransfer'
-                control={control}
-                label='Test report transfer'
-                required
-                className='mb-4'
-              >
-                {testReportTransferOptions.map((option) => (
-                  <FieldLabel
-                    key={option.value}
-                    className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-                  >
-                    <RadioGroupItem value={option.value} />
-                    {option.label}
-                  </FieldLabel>
-                ))}
-              </RadioGroupController>
-            </FormGrid>
-
-            {testReportTransfer === TestReportTransfer.OTHER && (
-              <InputController
-                name='step3Sample.byPostAddress'
-                control={control}
-                label='Other Address'
-                required
-                placeholder='Enter other address'
-              />
-            )}
+          <FormGrid columns={2} className='mt-4'>
+            <RadioGroupController
+              name='step3Sample.testReportTransfer'
+              control={control}
+              label='Test Report Transfer'
+              required
+              className='gap-3'
+            >
+              {testReportTransferOptions.map((option) => (
+                <FieldLabel
+                  key={option.value}
+                  className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+                >
+                  <RadioGroupItem value={option.value} />
+                  {option.label}
+                </FieldLabel>
+              ))}
+            </RadioGroupController>
 
             <RadioGroupController
               name='step3Sample.testMethod'
               control={control}
               label='Test Method'
-              className='sm:flex-row sm:gap-4 mb-4'
+              className='sm:flex-row sm:gap-6'
             >
               {testMethodOptions.map((option) => (
                 <FieldLabel
                   key={option.value}
-                  className='cla-field-value flex items-center cursor-pointer font-normal'
+                  className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
                 >
                   <RadioGroupItem value={option.value} />
                   {option.label}
@@ -130,16 +120,30 @@ export const TestReportDeliverySection = () => {
             </RadioGroupController>
           </FormGrid>
 
-          <TextareaController
-            name='step3Sample.remark'
-            control={control}
-            label='Note'
-            placeholder='Enter any remarks (max 1000 characters)'
-            maxLength={1000}
-            rows={4}
-          />
+          {testReportTransfer === TestReportTransfer.OTHER && (
+            <div className='mt-4'>
+              <InputController
+                name='step3Sample.byPostAddress'
+                control={control}
+                label='Other Address'
+                required
+                placeholder='Enter other address'
+              />
+            </div>
+          )}
+
+          <div className='mt-4'>
+            <TextareaController
+              name='step3Sample.remark'
+              control={control}
+              label='Note'
+              placeholder='Enter any remarks (max 1000 characters)'
+              maxLength={1000}
+              rows={3}
+            />
+          </div>
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 };

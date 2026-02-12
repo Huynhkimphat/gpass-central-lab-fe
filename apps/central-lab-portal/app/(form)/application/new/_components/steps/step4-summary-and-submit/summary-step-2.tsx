@@ -13,91 +13,88 @@ export const SummaryStep2 = ({
   onHandleEdit,
   step2ApplicantInformation,
 }: SummaryStep2Props) => {
+  if (!step2ApplicantInformation) return null;
+
   return (
-    <div className='border rounded-xl p-5 w-full'>
+    <div className='border rounded-xl p-4 w-full'>
       <div className='flex items-center justify-between mb-3'>
-        <h3 className='text-base font-semibold text-primary'>Applicant Information</h3>
+        <h3 className='text-sm font-semibold text-primary'>Step 2 - Your Information</h3>
         {onHandleEdit && (
           <button
             type='button'
             onClick={() => onHandleEdit(2)}
             className='flex items-center gap-1 text-sm text-primary hover:text-primary/80'
           >
-            <Edit2 className='size-4' />
+            <Edit2 className='size-3.5' />
             Edit
           </button>
         )}
       </div>
-      <div className='space-y-4 text-sm'>
-        {step2ApplicantInformation && (
-          <>
-            {/* Company Information */}
-            <SummarySection title='Company Information'>
-              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
-                <SummaryField
-                  label='Company Name (Thai)'
-                  value={step2ApplicantInformation.companyNameTh}
-                />
-                <SummaryField
-                  label='Company Name (English)'
-                  value={step2ApplicantInformation.companyNameEn}
-                  isOptional
-                />
-                <SummaryField
-                  label='Company Address (Thai)'
-                  value={step2ApplicantInformation.companyAddressTh}
-                  colSpan={2}
-                />
-                <SummaryField
-                  label='Company Address (English)'
-                  value={step2ApplicantInformation.companyAddressEn}
-                  isOptional
-                  colSpan={2}
-                />
-              </div>
-            </SummarySection>
+      <div className='space-y-3 text-sm'>
+        {/* Farm Information */}
+        <SummarySection title='Farm Information'>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
+            <SummaryField
+              label='Farm Name (Thai)'
+              value={step2ApplicantInformation.companyNameTh}
+            />
+            <SummaryField
+              label='Farm Name (English)'
+              value={step2ApplicantInformation.companyNameEn}
+              isOptional
+            />
+            <SummaryField
+              label='Farm Address (Thai)'
+              value={step2ApplicantInformation.companyAddressTh}
+              colSpan={2}
+            />
+            <SummaryField
+              label='Farm Address (English)'
+              value={step2ApplicantInformation.companyAddressEn}
+              isOptional
+              colSpan={2}
+            />
+          </div>
+        </SummarySection>
 
-            {/* Contact Person */}
-            <SummarySection title='Contact Person'>
-              <div className='grid grid-cols-1 md:grid-cols-2 gap-2'>
-                <SummaryField
-                  label='Name'
-                  value={step2ApplicantInformation.contactPersonName}
-                />
-                <SummaryField
-                  label='Position'
-                  value={step2ApplicantInformation.contactPersonPotision}
-                  isOptional
-                />
-                <SummaryField
-                  label='Tel'
-                  value={step2ApplicantInformation.contactPersonTel}
-                />
-                <SummaryField
-                  label='Mobile'
-                  value={step2ApplicantInformation.contactPersonMobile}
-                  isOptional
-                />
-                <SummaryField
-                  label='Fax'
-                  value={step2ApplicantInformation.contactPersonFax}
-                  isOptional
-                />
-                <SummaryField
-                  label='LINE ID'
-                  value={step2ApplicantInformation.contactPersonLineId}
-                  isOptional
-                />
-                <SummaryField
-                  label='Email'
-                  value={step2ApplicantInformation.contactPersonEmail}
-                  isOptional
-                  colSpan={2}
-                />
-              </div>
-            </SummarySection>
-          </>
-        )}
+        {/* Contact Person */}
+        <SummarySection title='Contact Person'>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-2'>
+            <SummaryField
+              label='Name'
+              value={step2ApplicantInformation.contactPersonName}
+            />
+            <SummaryField
+              label='Position'
+              value={step2ApplicantInformation.contactPersonPotision}
+              isOptional
+            />
+            <SummaryField
+              label='Email'
+              value={step2ApplicantInformation.contactPersonEmail}
+              isOptional
+            />
+            <SummaryField
+              label='Tel'
+              value={step2ApplicantInformation.contactPersonTel}
+            />
+            <SummaryField
+              label='Mobile'
+              value={step2ApplicantInformation.contactPersonMobile}
+              isOptional
+            />
+            <SummaryField
+              label='Fax'
+              value={step2ApplicantInformation.contactPersonFax}
+              isOptional
+            />
+            <SummaryField
+              label='LINE ID'
+              value={step2ApplicantInformation.contactPersonLineId}
+              isOptional
+            />
+          </div>
+        </SummarySection>
       </div>
     </div>
   );
