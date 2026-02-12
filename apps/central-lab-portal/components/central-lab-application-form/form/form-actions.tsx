@@ -1,11 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useFormStatus } from 'react-dom';
 
 import { useCentralLabFormContext } from '@/components/central-lab-application-form/form/central-lab-form';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface FormActionsProps {
@@ -15,7 +14,7 @@ interface FormActionsProps {
 /**
  * FormActions - Navigation buttons for Previous/Next/Submit
  * Uses context to determine which buttons to show
- * Includes sticky behavior when not scrolled to the bottom
+ * Uses sticky bottom positioning to stay visible within the content area
  */
 export const FormActions = ({ children }: FormActionsProps) => {
   const { pending } = useFormStatus();
@@ -28,115 +27,34 @@ export const FormActions = ({ children }: FormActionsProps) => {
 
   const isSubmitting = contextSubmitting || pending;
 
-  const [isSticky, setIsSticky] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // isSticky is true when the natural position is NOT visible in the viewport
-        // We use a small threshold and rootMargin to ensure it feels smooth
-        setIsSticky(!entry.isIntersecting);
-      },
-      {
-        threshold: 0,
-        rootMargin: '0px 0px 0px 0px',
-      }
-    );
-
-    const currentRef = containerRef.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, []);
-
-  const renderButtons = useCallback(
-    (isStickyMode = false) => {
-      if (children) {
-        return (
-          <div
-            className={cn('flex items-center justify-between', !isStickyMode && 'pt-6 ')}
-          >
-            {children}
-          </div>
-        );
-      }
-
-      return (
-        <div
-          className={cn(
-            'flex items-center justify-between text-lg gap-6 md:gap-8',
-            !isStickyMode && 'pt-6 '
-          )}
-        >
-          <button
-            type='button'
-            onClick={onPrevious}
-            className={cn(
-              'flex items-center justify-center gap-2 px-3 py-2 w-[30%] text-muted-foreground bg-background border-2 rounded-lg hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors',
-              isFirstStep && 'invisible'
-            )}
-          >
-            <ArrowLeft className='size-5' />
-            Previous
-          </button>
+  return (
+    <div
+      className={cn(
+        'sticky bottom-0 z-10 mt-auto py-4',
+        'bg-background/95 backdrop-blur-sm'
+      )}
+    >
+      {children ? (
+        <div className='flex items-center justify-between'>{children}</div>
+      ) : (
+        <div className='flex items-center justify-between text-sm gap-3 md:gap-4'>
+          <Button variant={'ghost'} className={'w-32'} size={'lg'} onClick={onPrevious}>
+            <ArrowLeft className='size-4' />
+            Go Back
+          </Button>
 
           {!isLastStep ? (
-            <button
-              type='submit'
-              className='flex items-center justify-center gap-2 px-3 py-2 w-[30%] border-2 border-primary bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-semibold shadow-sm'
-            >
-              Next
-              <ArrowRight className='size-5' />
-            </button>
+            <Button type='submit' className={'w-32'} size={'lg'}>
+              Next Step
+              <ArrowRight className='size-4' />
+            </Button>
           ) : (
-            <button
-              type='submit'
-              disabled={isSubmitting}
-              className='p-3 bg-primary border border-primary justify-center text-primary-foreground w-[30%] rounded-lg font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm'
-            >
+            <Button type='submit' className={'w-32'} size={'lg'} disabled={isSubmitting}>
               {isSubmitting ? 'Submitting...' : 'Submit'}
-            </button>
+            </Button>
           )}
         </div>
-      );
-    },
-    [children, isFirstStep, isLastStep, onPrevious, isSubmitting]
-  );
-
-  return (
-    <>
-      {/* Static buttons displayed at the bottom of the form */}
-      <div ref={containerRef} className='mt-auto'>
-        <div
-          className={cn(
-            'transition-all duration-300',
-            isSticky ? 'opacity-0 invisible' : 'opacity-100 visible'
-          )}
-        >
-          {renderButtons(false)}
-        </div>
-      </div>
-
-      {/* Sticky version - shown when natural buttons are out of view */}
-      <div
-        className={cn(
-          'fixed bottom-0 left-0 right-0 z-50 p-4 pb-6 md:pb-4 ',
-          'bg-background border-none shadow-[0_0_6px_10px_rgba(255,255,255,0.8)] dark:shadow-[0_0_6px_10px_rgba(0,0,0,0.2)]',
-          'transition-all duration-300 ease-in-out',
-          isSticky
-            ? 'translate-y-0 opacity-100 visible'
-            : 'translate-y-full opacity-0 invisible pointer-events-none'
-        )}
-      >
-        <div className='mx-auto max-w-7xl px-4 md:px-6'>{renderButtons(true)}</div>
-      </div>
-    </>
+      )}
+    </div>
   );
 };

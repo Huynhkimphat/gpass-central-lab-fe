@@ -2,17 +2,21 @@
 
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
 
-import { CentralLabSection } from './_components/CentralLabSection';
-import { ServiceSection } from './_components/ServiceSection';
+import { ServiceSelectionNew } from './_components/ServiewNew';
 
-export const Step1ServiceSelection = () => {
+interface Step1ServiceSelectionProps {
+  onContinue?: () => void;
+}
+
+export const Step1ServiceSelection = ({ onContinue }: Step1ServiceSelectionProps) => {
   return (
-    <StepContainer
-      title='Service Selection'
-      description='Please select your service and central lab branch'
-    >
-      <CentralLabSection />
-      <ServiceSection />
+    <StepContainer>
+      <ServiceSelectionNew
+        onCentralLabChange={(labId) => {
+          console.log('Central lab changed to:', labId);
+        }}
+        onContinue={onContinue}
+      />
     </StepContainer>
   );
 };

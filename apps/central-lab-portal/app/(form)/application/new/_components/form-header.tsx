@@ -9,7 +9,7 @@ export default function FormHeader() {
   const submissionCount = optimisticSubmissions.length;
 
   return (
-    <div className='bg-white rounded-lg shadow-md p-5 md:p-6'>
+    <>
       <CentralLabInfo className='mb-8' />
       {/* <h1 className='text-3xl md:text-4xl font-bold text-primary mb-2'>
         Central Lab Application Form
@@ -23,6 +23,6 @@ export default function FormHeader() {
           {`${submissionCount} submission${submissionCount > 1 ? 's' : ''} processed`}
         </p>
       )}
-    </div>
+    </>
   );
 }

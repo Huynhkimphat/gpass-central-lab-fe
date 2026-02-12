@@ -10,7 +10,7 @@ export const SummarySection = ({
   className = '',
 }: SummarySectionProps) => (
   <div className={className}>
-    <h4 className='text-lg font-medium text-foreground mb-2'>{title}</h4>
+    <h4 className='text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-1'>{title}</h4>
     <div>{children}</div>
   </div>
 );

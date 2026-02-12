@@ -2,9 +2,11 @@
 
 import { useFormContext, useWatch } from 'react-hook-form';
 
+import { SectionTitle } from '@/app/(form)/application/new/_components/section-title';
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
 import { StepContainer } from '@/components/central-lab-application-form/step-container';
 import { InputController } from '@/components/form-controllers';
+import { Card, CardContent } from '@/components/ui/card';
 
 import { Step1ServiceSelectionData } from '../step1-service-selection/schema';
 import { Step2ApplicantInformationData } from '../step2-applicant-information/schema';
@@ -35,40 +37,48 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
 
   return (
     <StepContainer
-      title='Summary and Submit'
+      title='Review & Submit'
       description='Please review your information before submitting'
     >
-      <div className='space-y-7'>
-        <ImportantNotice />
+      <ImportantNotice />
 
+      <div className='flex items-center justify-between'>
+        <SectionTitle title='Application Summary' />
         <FormPreviewDialog />
+      </div>
 
-        <SummaryStep1
-          onHandleEdit={onHandleEdit}
-          step1ServiceSelection={step1ServiceSelection as Step1ServiceSelectionData}
-        />
+      <SummaryStep1
+        onHandleEdit={onHandleEdit}
+        step1ServiceSelection={step1ServiceSelection as Step1ServiceSelectionData}
+      />
 
-        <SummaryStep2
-          onHandleEdit={onHandleEdit}
-          step2ApplicantInformation={
-            step2ApplicantInformation as Step2ApplicantInformationData
-          }
-        />
+      <SummaryStep2
+        onHandleEdit={onHandleEdit}
+        step2ApplicantInformation={
+          step2ApplicantInformation as Step2ApplicantInformationData
+        }
+      />
 
-        <SummaryStep3
-          onHandleEdit={onHandleEdit}
-          step3Sample={step3Sample as Step3SampleData}
-        />
+      <SummaryStep3
+        onHandleEdit={onHandleEdit}
+        step3Sample={step3Sample as Step3SampleData}
+      />
 
-        {/* Send By Field */}
-        <InputController
-          name='step4SummaryAndSubmit.sendBy'
-          control={control}
-          label='Send By'
-          required
-          placeholder='Enter your name (max 50 characters)'
-          maxLength={50}
-        />
+      {/* Send By */}
+      <div>
+        <SectionTitle title='Submission' className='mb-2' />
+        <Card>
+          <CardContent className='pt-4 pb-2'>
+            <InputController
+              name='step4SummaryAndSubmit.sendBy'
+              control={control}
+              label='Send By'
+              required
+              placeholder='Enter your name (max 50 characters)'
+              maxLength={50}
+            />
+          </CardContent>
+        </Card>
       </div>
     </StepContainer>
   );

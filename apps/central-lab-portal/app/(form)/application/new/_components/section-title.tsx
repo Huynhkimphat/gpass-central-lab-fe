@@ -8,11 +8,9 @@ export const SectionTitle = ({
   className?: string;
 }) => {
   return (
-    <div className={cn('flex items-center gap-3', className)}>
-      <div className='w-1 h-6 bg-primary rounded-full' />
-      <h3 className='text-xl font-semibold text-slate-900 dark:text-accent-foreground'>
-        {title}
-      </h3>
+    <div className={cn('flex items-center gap-2', className)}>
+      <div className='w-1 h-5 bg-primary rounded-full' />
+      <h2 className='font-semibold text-foreground'>{title}</h2>
     </div>
   );
 };
