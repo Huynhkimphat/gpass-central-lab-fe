@@ -26,29 +26,17 @@ export default function PrintViewSampleDeliveryMeans({
       >
         <div className='space-y-1'>
           <DisplayCheckboxField
-            isSelected={deliveryMeans === DeliveryMeans.CLT_STAFF_PICKUP}
+            isSelected
             label='เจ้าหน้าที่ CLT ไปรับ / Pickup by CLT Staff'
           />
-          <DisplayCheckboxField
-            isSelected={deliveryMeans === DeliveryMeans.CLT_STAFF_SAMPLING}
-            label='เจ้าหน้าที่ CLT ไปสุ่ม / By CLT Staff Sampling'
-          />
+          <DisplayCheckboxField label='เจ้าหน้าที่ CLT ไปสุ่ม / By CLT Staff Sampling' />
         </div>
         <div className='space-y-1'>
-          <DisplayCheckboxField
-            isSelected={deliveryMeans === DeliveryMeans.HAND}
-            label='ส่งด้วยตนเอง / By hand'
-          />
-          <DisplayCheckboxField
-            isSelected={deliveryMeans === DeliveryMeans.LOGISTIC}
-            label='ส่งทางบริการขนส่งสินค้า / By Logistic'
-          />
+          <DisplayCheckboxField label='ส่งด้วยตนเอง / By hand' />
+          <DisplayCheckboxField label='ส่งทางบริการขนส่งสินค้า / By Logistic' />
         </div>
         <div className='flex items-start gap-2 h-full'>
-          <DisplayCheckboxField
-            isSelected={deliveryMeans === DeliveryMeans.OTHER}
-            label='อื่นๆ / Other :'
-          />
+          <DisplayCheckboxField label='อื่นๆ / Other :' />
           <div className='border-b border-foreground w-32 h-4 flex-1'>
             {deliveryMeansOther}
           </div>

@@ -309,24 +309,11 @@ export default function FormPrintViewContent({
                 'cla-review-form-section-field-label'
               )}
             >
+              <DisplayCheckboxField label='เงินสด / Cash' />
+              <DisplayCheckboxField label='เครดิต / Credit' />
+              <DisplayCheckboxField label='เช็ค / Cheque' />
+              <DisplayCheckboxField isSelected label='เงินโอน / Transfer' />
               <DisplayCheckboxField
-                isSelected={step3?.payment === PaymentMethod.CASH}
-                label='เงินสด / Cash'
-              />
-              <DisplayCheckboxField
-                isSelected={step3?.payment === PaymentMethod.CREDIT}
-                label='เครดิต / Credit'
-              />
-              <DisplayCheckboxField
-                isSelected={step3?.payment === PaymentMethod.CHEQUE}
-                label='เช็ค / Cheque'
-              />
-              <DisplayCheckboxField
-                isSelected={step3?.payment === PaymentMethod.TRANSFER}
-                label='เงินโอน / Transfer'
-              />
-              <DisplayCheckboxField
-                isSelected={step3?.payment === PaymentMethod.CREDIT_CARD}
                 label='บัตรเครดิต / Credit Card'
                 className='col-span-2'
               />
@@ -339,24 +326,9 @@ export default function FormPrintViewContent({
             rowSpan={4}
           >
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
-              <DisplayCheckboxField
-                isSelected={
-                  step3?.containerAfterTested === ContainerAfterTested.SAMPLE_RETURN
-                }
-                label='ขอรับคืนตัวอย่าง / Sample return (ภายใน 15 วันหลังส่งตัวอย่าง)'
-              />
-              <DisplayCheckboxField
-                isSelected={
-                  step3?.containerAfterTested === ContainerAfterTested.CONTAINER_RETURN
-                }
-                label='ขอรับคืนภาชนะบรรจุ / Container return only'
-              />
-              <DisplayCheckboxField
-                isSelected={
-                  step3?.containerAfterTested === ContainerAfterTested.NO_RETURN
-                }
-                label='ไม่รับคืน / No return'
-              />
+              <DisplayCheckboxField label='ขอรับคืนตัวอย่าง / Sample return (ภายใน 15 วันหลังส่งตัวอย่าง)' />
+              <DisplayCheckboxField label='ขอรับคืนภาชนะบรรจุ / Container return only' />
+              <DisplayCheckboxField isSelected label='ไม่รับคืน / No return' />
             </div>
           </PrintView.Section>
 
@@ -366,22 +338,9 @@ export default function FormPrintViewContent({
             rowSpan={4}
           >
             <div className={cn('space-y-1', 'cla-review-form-section-field-label')}>
-              <DisplayCheckboxField
-                isSelected={step3?.temperatureAtSampleReceived === SampleTemperature.ROOM}
-                label='อุณหภูมิห้อง / Room temperature'
-              />
-              <DisplayCheckboxField
-                isSelected={
-                  step3?.temperatureAtSampleReceived === SampleTemperature.CHILLED
-                }
-                label='แช่เย็น / Chilled'
-              />
-              <DisplayCheckboxField
-                isSelected={
-                  step3?.temperatureAtSampleReceived === SampleTemperature.FROZEN
-                }
-                label='แช่แข็ง / Frozen'
-              />
+              <DisplayCheckboxField isSelected label='อุณหภูมิห้อง / Room temperature' />
+              <DisplayCheckboxField label='แช่เย็น / Chilled' />
+              <DisplayCheckboxField label='แช่แข็ง / Frozen' />
             </div>
           </PrintView.Section>
 

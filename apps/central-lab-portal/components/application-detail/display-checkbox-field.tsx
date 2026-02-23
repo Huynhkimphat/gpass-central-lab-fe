@@ -3,7 +3,7 @@ import { Square, SquareCheckBig } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface DisplayCheckboxFieldProps {
-  isSelected: boolean;
+  isSelected?: boolean;
   label?: React.ReactNode;
   className?: string;
 }
@@ -12,7 +12,7 @@ const checkboxClasses = 'w-5 h-5 shrink-0 display-checkbox-field';
 
 export default function DisplayCheckboxField({
   label,
-  isSelected,
+  isSelected = false,
   className,
 }: DisplayCheckboxFieldProps) {
   return (

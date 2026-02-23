@@ -38,7 +38,7 @@ export const TestReportDeliverySection = () => {
               label='Required Report In'
               description='(กรณีรายงานผล 2 ภาษา คิดค่าบริการ 100฿ / ฉลากโภชนาการ 100฿ (ไม่รวม VAT))'
               required
-              className='sm:flex-row sm:gap-8'
+              className='sm:flex-row gap-2 sm:gap-7'
             >
               {({ value, onChange }) => {
                 const valueSet = new Set(value);

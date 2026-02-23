@@ -47,7 +47,7 @@ export const CollapsibleSection = ({
     >
       <CollapsibleTrigger
         className={cn(
-          'flex items-center justify-between transition-colors',
+          'flex items-center justify-between transition-colors cursor-pointer',
           isInline ? 'p-0' : 'w-full  px-5 py-3 text-left rounded-lg'
         )}
       >
@@ -68,7 +68,8 @@ export const CollapsibleSection = ({
           aria-hidden='true'
         />
       </CollapsibleTrigger>
-      <CollapsibleContent className='overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down'>
+
+      <CollapsibleContent className='overflow-hidden'>
         <div className={cn(isInline ? 'pt-2' : 'p-5 space-y-5')}>{children}</div>
       </CollapsibleContent>
     </Collapsible>
