@@ -1,0 +1,44 @@
+{
+  "app": {
+    "title": "Central Lab Portal"
+  },
+  "common": {
+    "all": "All",
+    "status": "Status",
+    "type": "Type",
+    "filters": "Filters",
+    "date_range": "Date Range"
+  },
+  "login": {
+    "title": "Central Lab Portal",
+    "description": "Sign in to access the portal",
+    "email-label": "Email",
+    "username-placeholder": "Enter your email",
+    "continue-button": "Continue",
+    "sending-otp": "Sending code...",
+    "otp-sent-to": "We sent a verification code to",
+    "verify-button": "Verify",
+    "verifying": "Verifying...",
+    "resend-otp": "Resend code",
+    "resend-in": "Resend code in {{seconds}}s",
+    "back-to-email": "Back to email",
+    "password-label": "Password",
+    "password-placeholder": "Enter your password",
+    "sign-in-button": "Sign In",
+    "signing-in": "Signing in...",
+    "errors": {
+      "session_expired": "Your session has expired. Please sign in again.",
+      "unauthorized": "You are not authorized to access this resource.",
+      "auth_error": "An authentication error occurred. Please try again.",
+      "invalid_otp": "Invalid verification code. Please try again.",
+      "otp_expired": "Verification code has expired. Please request a new one.",
+      "otp_rate_limited": "Too many requests. Please wait before trying again."
+    }
+  },
+  "features": {
+    "account": {
+      "all_type": "All Types",
+      "all_status": "All Status"
+    }
+  }
+}

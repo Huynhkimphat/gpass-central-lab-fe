@@ -1,0 +1,69 @@
+'use client';
+
+import { useSearchParams } from 'next/navigation';
+
+import { SortingState } from '@tanstack/react-table';
+
+import { DataTable } from '@/components/data-table/data-table';
+import { useNavigation } from '@/hooks/use-navigation';
+
+import { useColumns } from '../_hooks/use-columns';
+import { AccountData } from '../_lib/type';
+
+interface AccountTableProps {
+  data: AccountData[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export function AccountTable({ data, total, page, pageSize }: AccountTableProps) {
+  const searchParams = useSearchParams();
+  const { columns } = useColumns();
+  const { navigate } = useNavigation();
+
+  const handleRowClick = (row: AccountData) => {
+    navigate(`/account/${row.id}`, {}, true);
+  };
+
+  // Calculate pagination for server-side
+  const pageIndex = page - 1; // Convert to 0-based index
+  const pageCount = Math.ceil(total / pageSize);
+
+  const handlePaginationChange = (newPageIndex: number, newPageSize: number) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set('page', String(newPageIndex + 1)); // Convert back to 1-based
+    params.set('limit', String(newPageSize));
+    navigate(`?${params.toString()}`, { scroll: false });
+  };
+
+  const handleSortingChange = (sorting: SortingState) => {
+    const params = new URLSearchParams(window.location.search);
+
+    if (sorting.length > 0) {
+      const sort = sorting[0];
+      params.set('sort', `${sort.id}:${sort.desc ? 'desc' : 'asc'}`);
+    } else {
+      params.delete('sort');
+    }
+
+    params.set('page', '1'); // Reset to first page on sort
+    navigate(`?${params.toString()}`, { scroll: false });
+  };
+
+  return (
+    <DataTable
+      columns={columns}
+      data={data}
+      serverSide
+      onRowClick={handleRowClick}
+      pagination={{
+        pageIndex,
+        pageSize,
+        pageCount,
+      }}
+      onPaginationChange={handlePaginationChange}
+      onSortingChange={handleSortingChange}
+    />
+  );
+}

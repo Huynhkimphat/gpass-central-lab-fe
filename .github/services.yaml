@@ -4,3 +4,6 @@ central-lab-portal:
 green-passport-web:
     - apps/green-passport-web/**
     # - packages/**
+green-passport-admin:
+    - apps/green-passport-admin/**
+    # - packages/**

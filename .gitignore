@@ -20,9 +20,11 @@ coverage
 
 # Vercel
 .vercel
+.nuxt/
 
 # Build Outputs
 .next/
+.output/
 out/
 build
 dist

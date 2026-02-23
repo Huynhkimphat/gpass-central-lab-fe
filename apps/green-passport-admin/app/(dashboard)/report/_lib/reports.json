@@ -1,0 +1,1218 @@
+[
+  {
+    "id": "REP-9313668208",
+    "time": "2026-01-22T17:52:37.820Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Post",
+    "reason": "Content is not relevant",
+    "status": "Approved",
+    "postId": "p-1",
+    "targetId": "p-1",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-5548193660",
+    "time": "2026-01-31T13:39:18.404Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Post",
+    "reason": "Selling or promoting restricted items",
+    "status": "Pending",
+    "postId": "p-2",
+    "targetId": "p-2",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-2762584642",
+    "time": "2026-01-07T06:13:58.947Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Reply",
+    "reason": "Scam or fraud",
+    "status": "Pending",
+    "postId": "p-3",
+    "targetId": "p-3-c-3-r-2",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-4852539125",
+    "time": "2026-01-20T17:23:26.571Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Post",
+    "reason": "Misleading or False information",
+    "status": "Pending",
+    "postId": "p-4",
+    "targetId": "p-4",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-7672567247",
+    "time": "2026-01-17T09:26:49.959Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Comment",
+    "reason": "Content is not relevant",
+    "status": "Rejected",
+    "postId": "p-7",
+    "targetId": "p-7-c-1",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-8668217343",
+    "time": "2026-01-02T10:05:44.888Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Reply",
+    "reason": "Misleading or False information",
+    "status": "Rejected",
+    "postId": "p-7",
+    "targetId": "p-7-c-2-r-2",
+    "reportAuthor": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    }
+  },
+  {
+    "id": "REP-2299273826",
+    "time": "2026-02-05T21:37:07.738Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Post",
+    "reason": "Content is not relevant",
+    "status": "Approved",
+    "postId": "p-7",
+    "targetId": "p-7",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-2181857720",
+    "time": "2026-01-16T17:56:41.138Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Comment",
+    "reason": "Selling or promoting restricted items",
+    "status": "Rejected",
+    "postId": "p-9",
+    "targetId": "p-9-c-1",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-8462692599",
+    "time": "2026-01-09T03:23:37.167Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Post",
+    "reason": "Content is not relevant",
+    "status": "Rejected",
+    "postId": "p-9",
+    "targetId": "p-9",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-1842939874",
+    "time": "2026-01-03T06:28:45.186Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Comment",
+    "reason": "Selling or promoting restricted items",
+    "status": "Approved",
+    "postId": "p-11",
+    "targetId": "p-11-c-4",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-4424866557",
+    "time": "2026-01-24T20:44:18.687Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Comment",
+    "reason": "Scam or fraud",
+    "status": "Pending",
+    "postId": "p-12",
+    "targetId": "p-12-c-4",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-4542799739",
+    "time": "2026-01-21T18:03:56.582Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Comment",
+    "reason": "Content is not relevant",
+    "status": "Pending",
+    "postId": "p-12",
+    "targetId": "p-12-c-6",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-5351964774",
+    "time": "2026-01-26T11:43:21.599Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Comment",
+    "reason": "Scam or fraud",
+    "status": "Pending",
+    "postId": "p-13",
+    "targetId": "p-13-c-2",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-1742512869",
+    "time": "2026-02-05T15:18:41.304Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Post",
+    "reason": "Adult or violent content",
+    "status": "Approved",
+    "postId": "p-13",
+    "targetId": "p-13",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-5677562677",
+    "time": "2026-02-06T09:41:41.140Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Comment",
+    "reason": "Other",
+    "status": "Pending",
+    "postId": "p-14",
+    "targetId": "p-14-c-2",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-9717481710",
+    "time": "2026-02-02T00:32:30.548Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Reply",
+    "reason": "Scam or fraud",
+    "status": "Approved",
+    "postId": "p-16",
+    "targetId": "p-16-c-1-r-2",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-8827785325",
+    "time": "2026-01-08T05:54:26.431Z",
+    "submittedBy": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    },
+    "type": "Comment",
+    "reason": "Misleading or False information",
+    "status": "Rejected",
+    "postId": "p-16",
+    "targetId": "p-16-c-1",
+    "reportAuthor": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    }
+  },
+  {
+    "id": "REP-7653284566",
+    "time": "2026-01-19T00:46:47.164Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Reply",
+    "reason": "Spam",
+    "status": "Pending",
+    "postId": "p-16",
+    "targetId": "p-16-c-5-r-1",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-7078106369",
+    "time": "2026-01-06T17:22:59.184Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Reply",
+    "reason": "Misleading or False information",
+    "status": "Rejected",
+    "postId": "p-16",
+    "targetId": "p-16-c-6-r-1",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-4198540621",
+    "time": "2026-01-11T18:26:57.081Z",
+    "submittedBy": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    },
+    "type": "Comment",
+    "reason": "Misleading or False information",
+    "status": "Rejected",
+    "postId": "p-16",
+    "targetId": "p-16-c-6",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-1217446575",
+    "time": "2026-01-23T21:17:30.879Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Comment",
+    "reason": "Other",
+    "status": "Pending",
+    "postId": "p-16",
+    "targetId": "p-16-c-7",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-6589758266",
+    "time": "2026-01-05T04:16:10.166Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Post",
+    "reason": "Selling or promoting restricted items",
+    "status": "Approved",
+    "postId": "p-17",
+    "targetId": "p-17",
+    "reportAuthor": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    }
+  },
+  {
+    "id": "REP-7188291240",
+    "time": "2026-02-06T23:26:05.189Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Reply",
+    "reason": "Content is not relevant",
+    "status": "Pending",
+    "postId": "p-18",
+    "targetId": "p-18-c-2-r-1",
+    "reportAuthor": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    }
+  },
+  {
+    "id": "REP-6885308587",
+    "time": "2026-01-25T21:04:46.530Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Post",
+    "reason": "Misleading or False information",
+    "status": "Pending",
+    "postId": "p-22",
+    "targetId": "p-22",
+    "reportAuthor": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    }
+  },
+  {
+    "id": "REP-1152445716",
+    "time": "2026-02-02T05:03:45.043Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Reply",
+    "reason": "Selling or promoting restricted items",
+    "status": "Approved",
+    "postId": "p-24",
+    "targetId": "p-24-c-4-r-1",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-8186718500",
+    "time": "2026-02-11T12:51:11.681Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Reply",
+    "reason": "Adult or violent content",
+    "status": "Approved",
+    "postId": "p-24",
+    "targetId": "p-24-c-5-r-1",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-1264816087",
+    "time": "2026-02-11T13:00:50.991Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Comment",
+    "reason": "Scam or fraud",
+    "status": "Pending",
+    "postId": "p-24",
+    "targetId": "p-24-c-5",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-4248263138",
+    "time": "2026-01-14T12:20:47.327Z",
+    "submittedBy": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    },
+    "type": "Reply",
+    "reason": "Selling or promoting restricted items",
+    "status": "Pending",
+    "postId": "p-25",
+    "targetId": "p-25-c-4-r-1",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-2038258067",
+    "time": "2026-02-09T08:35:48.682Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Post",
+    "reason": "Scam or fraud",
+    "status": "Pending",
+    "postId": "p-26",
+    "targetId": "p-26",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-2088154930",
+    "time": "2026-01-07T18:42:26.116Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Post",
+    "reason": "Scam or fraud",
+    "status": "Approved",
+    "postId": "p-27",
+    "targetId": "p-27",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-2823460052",
+    "time": "2026-02-05T08:14:05.758Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Reply",
+    "reason": "Content is not relevant",
+    "status": "Approved",
+    "postId": "p-29",
+    "targetId": "p-29-c-1-r-1",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-4628133443",
+    "time": "2026-02-08T03:47:37.056Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Comment",
+    "reason": "Other",
+    "status": "Approved",
+    "postId": "p-29",
+    "targetId": "p-29-c-2",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-3032802216",
+    "time": "2026-01-28T16:21:07.999Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Comment",
+    "reason": "Scam or fraud",
+    "status": "Rejected",
+    "postId": "p-32",
+    "targetId": "p-32-c-1",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-5335567236",
+    "time": "2026-02-11T08:46:42.830Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Comment",
+    "reason": "Scam or fraud",
+    "status": "Pending",
+    "postId": "p-37",
+    "targetId": "p-37-c-3",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-2192161488",
+    "time": "2026-01-05T00:09:39.305Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Post",
+    "reason": "Selling or promoting restricted items",
+    "status": "Pending",
+    "postId": "p-38",
+    "targetId": "p-38",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-6752371670",
+    "time": "2026-01-02T19:23:29.835Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Comment",
+    "reason": "Selling or promoting restricted items",
+    "status": "Pending",
+    "postId": "p-39",
+    "targetId": "p-39-c-3",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-9896870090",
+    "time": "2026-02-10T14:32:31.707Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Comment",
+    "reason": "Content is not relevant",
+    "status": "Approved",
+    "postId": "p-40",
+    "targetId": "p-40-c-1",
+    "reportAuthor": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    }
+  },
+  {
+    "id": "REP-3890926671",
+    "time": "2026-01-25T05:30:39.909Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Comment",
+    "reason": "Content is not relevant",
+    "status": "Approved",
+    "postId": "p-42",
+    "targetId": "p-42-c-2",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-6363352870",
+    "time": "2026-02-12T03:19:53.657Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Reply",
+    "reason": "Spam",
+    "status": "Approved",
+    "postId": "p-42",
+    "targetId": "p-42-c-4-r-1",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-8539037792",
+    "time": "2026-02-05T00:56:27.431Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Comment",
+    "reason": "Adult or violent content",
+    "status": "Approved",
+    "postId": "p-42",
+    "targetId": "p-42-c-7",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-2140888581",
+    "time": "2026-01-15T08:01:08.357Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Post",
+    "reason": "Other",
+    "status": "Rejected",
+    "postId": "p-42",
+    "targetId": "p-42",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-4571910693",
+    "time": "2026-01-06T05:25:42.856Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Reply",
+    "reason": "Content is not relevant",
+    "status": "Rejected",
+    "postId": "p-46",
+    "targetId": "p-46-c-5-r-1",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-7208594963",
+    "time": "2026-01-15T13:56:57.853Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Comment",
+    "reason": "Content is not relevant",
+    "status": "Rejected",
+    "postId": "p-46",
+    "targetId": "p-46-c-5",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-5997983504",
+    "time": "2026-01-03T20:24:58.618Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Comment",
+    "reason": "Selling or promoting restricted items",
+    "status": "Approved",
+    "postId": "p-47",
+    "targetId": "p-47-c-3",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-4045829405",
+    "time": "2026-01-09T08:52:20.740Z",
+    "submittedBy": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "type": "Comment",
+    "reason": "Scam or fraud",
+    "status": "Approved",
+    "postId": "p-47",
+    "targetId": "p-47-c-4",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-6030415403",
+    "time": "2026-01-10T01:46:18.104Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Comment",
+    "reason": "Selling or promoting restricted items",
+    "status": "Pending",
+    "postId": "p-47",
+    "targetId": "p-47-c-6",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-2236169920",
+    "time": "2026-01-11T19:25:50.273Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Comment",
+    "reason": "Other",
+    "status": "Pending",
+    "postId": "p-48",
+    "targetId": "p-48-c-4",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-3193770990",
+    "time": "2026-02-05T22:52:28.827Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Comment",
+    "reason": "Content is not relevant",
+    "status": "Rejected",
+    "postId": "p-50",
+    "targetId": "p-50-c-1",
+    "reportAuthor": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    }
+  },
+  {
+    "id": "REP-7758846092",
+    "time": "2026-01-14T12:33:39.090Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Reply",
+    "reason": "Misleading or False information",
+    "status": "Approved",
+    "postId": "p-50",
+    "targetId": "p-50-c-4-r-2",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-5588693015",
+    "time": "2026-01-27T23:27:29.521Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Comment",
+    "reason": "Spam",
+    "status": "Rejected",
+    "postId": "p-52",
+    "targetId": "p-52-c-1",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-5065525810",
+    "time": "2026-02-04T08:40:03.970Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Reply",
+    "reason": "Selling or promoting restricted items",
+    "status": "Pending",
+    "postId": "p-52",
+    "targetId": "p-52-c-3-r-1",
+    "reportAuthor": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    }
+  },
+  {
+    "id": "REP-1068013340",
+    "time": "2026-01-04T15:33:39.295Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Post",
+    "reason": "Content is not relevant",
+    "status": "Pending",
+    "postId": "p-52",
+    "targetId": "p-52",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-3919644117",
+    "time": "2026-02-05T03:08:37.794Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Post",
+    "reason": "Adult or violent content",
+    "status": "Pending",
+    "postId": "p-53",
+    "targetId": "p-53",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-1645793202",
+    "time": "2026-01-17T14:46:35.435Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Comment",
+    "reason": "Spam",
+    "status": "Pending",
+    "postId": "p-54",
+    "targetId": "p-54-c-1",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-6888265474",
+    "time": "2026-01-04T16:02:28.220Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Comment",
+    "reason": "Scam or fraud",
+    "status": "Approved",
+    "postId": "p-54",
+    "targetId": "p-54-c-7",
+    "reportAuthor": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    }
+  },
+  {
+    "id": "REP-4298519596",
+    "time": "2026-02-02T00:15:04.002Z",
+    "submittedBy": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    },
+    "type": "Post",
+    "reason": "Misleading or False information",
+    "status": "Approved",
+    "postId": "p-54",
+    "targetId": "p-54",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-1949684310",
+    "time": "2026-02-08T06:02:03.669Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Comment",
+    "reason": "Adult or violent content",
+    "status": "Approved",
+    "postId": "p-55",
+    "targetId": "p-55-c-2",
+    "reportAuthor": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    }
+  },
+  {
+    "id": "REP-1468672958",
+    "time": "2026-01-26T11:26:09.551Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Comment",
+    "reason": "Spam",
+    "status": "Pending",
+    "postId": "p-55",
+    "targetId": "p-55-c-4",
+    "reportAuthor": {
+      "id": "u-4",
+      "fullName": "Bob Smith",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    }
+  },
+  {
+    "id": "REP-6997104232",
+    "time": "2026-01-14T13:01:12.491Z",
+    "submittedBy": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "type": "Comment",
+    "reason": "Misleading or False information",
+    "status": "Rejected",
+    "postId": "p-55",
+    "targetId": "p-55-c-6",
+    "reportAuthor": {
+      "id": "u-7",
+      "fullName": "Eve Adams",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    }
+  },
+  {
+    "id": "REP-9715232467",
+    "time": "2026-01-08T22:47:28.295Z",
+    "submittedBy": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "type": "Post",
+    "reason": "Other",
+    "status": "Rejected",
+    "postId": "p-55",
+    "targetId": "p-55",
+    "reportAuthor": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    }
+  },
+  {
+    "id": "REP-2455530673",
+    "time": "2026-01-17T04:03:02.805Z",
+    "submittedBy": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    },
+    "type": "Comment",
+    "reason": "Misleading or False information",
+    "status": "Rejected",
+    "postId": "p-56",
+    "targetId": "p-56-c-1",
+    "reportAuthor": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    }
+  },
+  {
+    "id": "REP-7185130215",
+    "time": "2026-01-21T09:33:07.782Z",
+    "submittedBy": {
+      "id": "u-5",
+      "fullName": "Charlie Brown",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "type": "Reply",
+    "reason": "Scam or fraud",
+    "status": "Pending",
+    "postId": "p-57",
+    "targetId": "p-57-c-1-r-1",
+    "reportAuthor": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    }
+  },
+  {
+    "id": "REP-6808602961",
+    "time": "2026-01-22T05:54:50.563Z",
+    "submittedBy": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "type": "Comment",
+    "reason": "Spam",
+    "status": "Approved",
+    "postId": "p-57",
+    "targetId": "p-57-c-1",
+    "reportAuthor": {
+      "id": "u-6",
+      "fullName": "David Wilson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    }
+  },
+  {
+    "id": "REP-6842383998",
+    "time": "2026-01-21T22:41:39.991Z",
+    "submittedBy": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "type": "Post",
+    "reason": "Spam",
+    "status": "Pending",
+    "postId": "p-59",
+    "targetId": "p-59",
+    "reportAuthor": {
+      "id": "u-3",
+      "fullName": "Alice Johnson",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    }
+  }
+]

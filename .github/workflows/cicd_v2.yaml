@@ -22,6 +22,7 @@ on:
         options:
           - central-lab-portal
           - green-passport-web
+          - green-passport-admin
 
   push:
     branches:

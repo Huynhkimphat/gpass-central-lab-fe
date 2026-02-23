@@ -1,0 +1,250 @@
+'use client';
+
+import { type Route } from 'next';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useTransition } from 'react';
+
+import { logoutAction } from '@dt/auth';
+import {
+  Check,
+  ChevronsUpDown,
+  HelpCircle,
+  Languages,
+  LogOut,
+  Monitor,
+  Moon,
+  Settings as SettingsIcon,
+  Sun,
+  User as UserIcon,
+} from 'lucide-react';
+import { useTheme } from 'next-themes';
+
+import { UserAvatar } from '@/components/layout/user-avatar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  SidebarFooter,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from '@/components/ui/sidebar';
+import { setLocale } from '@/lib/cookies';
+import { i18n, localeConfig } from '@/lib/i18n';
+import { Locale } from '@/lib/locale.server';
+import { cn } from '@/lib/utils';
+import { useTranslation } from '@/providers/locale-context';
+import { User } from '@/types/user';
+
+import { Notifications } from '../notifications';
+
+interface AppSidebarFooterProps {
+  user?: User;
+}
+
+export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
+  const { state } = useSidebar();
+  const { locale } = useTranslation();
+  const { setTheme, resolvedTheme, theme } = useTheme();
+  const router = useRouter();
+
+  const [isPending, startTransition] = useTransition();
+  const isCollapsed = state === 'collapsed';
+
+  const handleLogout = async () => {
+    await logoutAction('/auth/callback?action=logout');
+  };
+
+  const handleLocaleChange = (newLocale: Locale) => {
+    startTransition(async () => {
+      await setLocale(newLocale);
+      router.refresh();
+    });
+  };
+
+  const userName = user?.data?.displayName ?? 'vien pham';
+  const userEmail = user?.data?.email;
+
+  return (
+    <SidebarFooter className='border-t border-sidebar-border'>
+      <SidebarMenu>
+        <SidebarMenuItem className={cn(isCollapsed && 'flex justify-center')}>
+          <DropdownMenu>
+            <div className='flex justify-between items-center'>
+              <DropdownMenuTrigger
+                render={
+                  <SidebarMenuButton
+                    size='lg'
+                    className='w-fit data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                  />
+                }
+              >
+                <UserAvatar src={user?.avatar} name={userName} />
+                {!isCollapsed && (
+                  <>
+                    <div className='grid flex-1 text-left text-sm leading-tight'>
+                      <span className='truncate font-semibold'>{userName}</span>
+                      <span className='truncate text-xs text-sidebar-foreground/60'>
+                        {user?.data?.email}
+                      </span>
+                    </div>
+                    <ChevronsUpDown className='ml-auto size-4 text-sidebar-foreground/50' />
+                  </>
+                )}
+              </DropdownMenuTrigger>
+              <div className={isCollapsed ? 'hidden' : 'block'}>
+                <Notifications />
+              </div>
+            </div>
+            <DropdownMenuContent
+              className='w-[--radix-dropdown-menu-trigger-width] border min-w-64 rounded-lg'
+              side={isCollapsed ? 'right' : 'top'}
+              align={isCollapsed ? 'end' : 'start'}
+              sideOffset={4}
+            >
+              {/* User Info Header */}
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className='p-0 font-normal'>
+                  <div className='flex items-center gap-3 px-2 py-2.5'>
+                    <UserAvatar
+                      src={user?.avatar}
+                      name={userName}
+                      size='lg'
+                      className='ring-2 ring-primary/20'
+                    />
+                    <div className='grid flex-1 text-left leading-tight'>
+                      <span className='truncate font-semibold text-sm'>{userName}</span>
+                      <span className='truncate text-xs text-muted-foreground'>
+                        {userEmail}
+                      </span>
+                    </div>
+                  </div>
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
+
+              <DropdownMenuSeparator />
+
+              {/* Profile & Settings */}
+              <DropdownMenuItem
+                render={<Link href={'/profile' as Route} />}
+                className='cursor-pointer gap-2 hover:bg-sidebar-accent'
+              >
+                <UserIcon className='size-4' />
+                Profile
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                render={<Link href={'/settings' as Route} />}
+                className='cursor-pointer gap-2'
+              >
+                <SettingsIcon className='size-4' />
+                Settings
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+
+              {/* Theme Switcher */}
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger className='gap-2'>
+                  {resolvedTheme === 'dark' ? (
+                    <Moon className='size-4' />
+                  ) : (
+                    <Sun className='size-4' />
+                  )}
+                  Theme
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('light')}
+                    className='cursor-pointer gap-2'
+                  >
+                    <Sun className='size-4' />
+                    Light
+                    {theme === 'light' && <Check className='ml-auto size-4' />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('dark')}
+                    className='cursor-pointer gap-2'
+                  >
+                    <Moon className='size-4' />
+                    Dark
+                    {theme === 'dark' && <Check className='ml-auto size-4' />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('system')}
+                    className='cursor-pointer gap-2'
+                  >
+                    <Monitor className='size-4' />
+                    System
+                    {theme === 'system' && <Check className='ml-auto size-4' />}
+                  </DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+
+              {/* Language Switcher */}
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger className='gap-2'>
+                  <Languages className='size-4' />
+                  Language
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  {i18n.locales.map((loc) => (
+                    <DropdownMenuItem
+                      key={loc}
+                      onClick={() => handleLocaleChange(loc)}
+                      className='cursor-pointer gap-2'
+                      disabled={isPending}
+                    >
+                      <span>{localeConfig[loc].flag}</span>
+                      {localeConfig[loc].name}
+                      {locale === loc && <Check className='ml-auto size-4' />}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+
+              <DropdownMenuSeparator />
+
+              {/* Keyboard Shortcuts */}
+              {/* <DropdownMenuItem className='cursor-pointer gap-2'>
+                <Keyboard className='size-4' />
+                Keyboard shortcuts
+                <span className='ml-auto text-xs text-muted-foreground'>?</span>
+              </DropdownMenuItem> */}
+
+              {/* Help & Support */}
+              <DropdownMenuItem
+                render={<Link href={'/help' as Route} />}
+                className='cursor-pointer gap-2'
+              >
+                <HelpCircle className='size-4' />
+                Help & support
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+
+              {/* Logout */}
+              <DropdownMenuItem
+                onClick={handleLogout}
+                className='cursor-pointer gap-2 text-destructive focus:text-destructive'
+              >
+                <LogOut className='size-4' />
+                Log out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarFooter>
+  );
+}

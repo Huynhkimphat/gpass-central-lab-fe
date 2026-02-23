@@ -1,0 +1,2927 @@
+[
+  {
+    "id": "g-1",
+    "name": "Durian Farming - Chumphon #1",
+    "privacy": "private",
+    "status": "deleted",
+    "admin": {
+      "id": "u-1",
+      "fullName": "Somchai Ruangdet 1",
+      "phoneNumber": "+66882176044",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-0"
+    },
+    "memberCount": 25,
+    "memberIds": [
+      "u-141",
+      "u-92",
+      "u-92",
+      "u-34",
+      "u-6",
+      "u-71",
+      "u-36",
+      "u-19",
+      "u-53"
+    ],
+    "totalPosts": 3875,
+    "postsPerDay": 2,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-30T12:41:58.301Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-2",
+    "name": "Mango Export - Rayong #1",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-2",
+      "fullName": "Somsak Jaien 1",
+      "phoneNumber": "+66814157032",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-1"
+    },
+    "memberCount": 34,
+    "memberIds": [
+      "u-39",
+      "u-27",
+      "u-98",
+      "u-95",
+      "u-102",
+      "u-62",
+      "u-126",
+      "u-104",
+      "u-79"
+    ],
+    "totalPosts": 6919,
+    "postsPerDay": 45,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-01-11T10:37:52.094Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-3",
+    "name": "Pest Control - Trat #1",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-3",
+      "fullName": "Alice Johnson 1",
+      "phoneNumber": "+66837173357",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-2"
+    },
+    "memberCount": 40,
+    "memberIds": [
+      "u-17",
+      "u-105",
+      "u-43",
+      "u-37",
+      "u-130",
+      "u-130",
+      "u-110",
+      "u-21"
+    ],
+    "totalPosts": 6990,
+    "postsPerDay": 12,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-13T00:38:00.813Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-4",
+    "name": "Smart Irrigation - Chanthaburi #1",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-4",
+      "fullName": "Bob Smith 1",
+      "phoneNumber": "+66876954931",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-3"
+    },
+    "memberCount": 12,
+    "memberIds": [
+      "u-54",
+      "u-74",
+      "u-108",
+      "u-48",
+      "u-76",
+      "u-117",
+      "u-51",
+      "u-92",
+      "u-47",
+      "u-107",
+      "u-109",
+      "u-76",
+      "u-77",
+      "u-96"
+    ],
+    "totalPosts": 1182,
+    "postsPerDay": 14,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-13T01:39:13.383Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-5",
+    "name": "Community Garden - Surat Thani #1",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-5",
+      "fullName": "Charlie Brown 1",
+      "phoneNumber": "+66847939873",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-4"
+    },
+    "memberCount": 36,
+    "memberIds": [
+      "u-69",
+      "u-146",
+      "u-81",
+      "u-129",
+      "u-78",
+      "u-25",
+      "u-29",
+      "u-122",
+      "u-130",
+      "u-133",
+      "u-124",
+      "u-12",
+      "u-45",
+      "u-78"
+    ],
+    "totalPosts": 2185,
+    "postsPerDay": 5,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-03T00:16:17.232Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-6",
+    "name": "Organic Fertilizer - Chumphon #1",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-6",
+      "fullName": "David Wilson 1",
+      "phoneNumber": "+66818311090",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-5"
+    },
+    "memberCount": 59,
+    "memberIds": [
+      "u-135",
+      "u-96",
+      "u-113",
+      "u-77",
+      "u-24",
+      "u-92",
+      "u-34",
+      "u-52",
+      "u-140",
+      "u-20",
+      "u-85",
+      "u-137"
+    ],
+    "totalPosts": 9978,
+    "postsPerDay": 4,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-01-08T12:21:10.681Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-7",
+    "name": "Rice Quality - Rayong #1",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-7",
+      "fullName": "Eve Adams 1",
+      "phoneNumber": "+66844132151",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-6"
+    },
+    "memberCount": 45,
+    "memberIds": [
+      "u-85",
+      "u-104",
+      "u-57",
+      "u-128",
+      "u-136",
+      "u-43",
+      "u-59",
+      "u-30",
+      "u-71",
+      "u-113",
+      "u-2",
+      "u-132",
+      "u-74",
+      "u-1"
+    ],
+    "totalPosts": 1680,
+    "postsPerDay": 12,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-10T18:10:15.394Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-8",
+    "name": "Soil Health - Trat #1",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-8",
+      "fullName": "Frank Miller 1",
+      "phoneNumber": "+66853670632",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-7"
+    },
+    "memberCount": 58,
+    "memberIds": [
+      "u-83",
+      "u-120",
+      "u-29",
+      "u-104",
+      "u-37"
+    ],
+    "totalPosts": 3741,
+    "postsPerDay": 27,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-26T18:04:02.562Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-9",
+    "name": "Greenhouse Tech - Chanthaburi #1",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-9",
+      "fullName": "Grace Hopper 1",
+      "phoneNumber": "+66867076910",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-8"
+    },
+    "memberCount": 43,
+    "memberIds": [
+      "u-122",
+      "u-4",
+      "u-149",
+      "u-32",
+      "u-66",
+      "u-102",
+      "u-10",
+      "u-35",
+      "u-126",
+      "u-4",
+      "u-45",
+      "u-78"
+    ],
+    "totalPosts": 3099,
+    "postsPerDay": 21,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-03-06T06:39:43.278Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-10",
+    "name": "Livestock Feed - Surat Thani #1",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-10",
+      "fullName": "Henry Ford 1",
+      "phoneNumber": "+66899681461",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-9"
+    },
+    "memberCount": 28,
+    "memberIds": [
+      "u-59",
+      "u-63",
+      "u-3",
+      "u-11",
+      "u-14"
+    ],
+    "totalPosts": 3001,
+    "postsPerDay": 46,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-21T00:18:22.916Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-11",
+    "name": "Durian Farming - Chumphon #2",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-11",
+      "fullName": "Ivy League 1",
+      "phoneNumber": "+66891462267",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-10"
+    },
+    "memberCount": 21,
+    "memberIds": [
+      "u-148",
+      "u-49",
+      "u-83",
+      "u-101",
+      "u-69",
+      "u-51",
+      "u-67",
+      "u-113",
+      "u-111",
+      "u-43"
+    ],
+    "totalPosts": 1493,
+    "postsPerDay": 16,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-25T10:47:27.644Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-12",
+    "name": "Mango Export - Rayong #2",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-12",
+      "fullName": "Jack Sparrow 1",
+      "phoneNumber": "+66888341163",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-11"
+    },
+    "memberCount": 43,
+    "memberIds": [
+      "u-86",
+      "u-35",
+      "u-57",
+      "u-126",
+      "u-31",
+      "u-18",
+      "u-80",
+      "u-48",
+      "u-127",
+      "u-102",
+      "u-83"
+    ],
+    "totalPosts": 7613,
+    "postsPerDay": 31,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-02-05T21:57:59.178Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-13",
+    "name": "Pest Control - Trat #2",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-13",
+      "fullName": "Kelly Clarkson 1",
+      "phoneNumber": "+66854688651",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-12"
+    },
+    "memberCount": 25,
+    "memberIds": [
+      "u-47",
+      "u-45",
+      "u-39",
+      "u-6",
+      "u-143",
+      "u-135",
+      "u-80",
+      "u-112",
+      "u-71",
+      "u-53",
+      "u-109",
+      "u-3"
+    ],
+    "totalPosts": 5910,
+    "postsPerDay": 5,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-25T08:05:31.116Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-14",
+    "name": "Smart Irrigation - Chanthaburi #2",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-14",
+      "fullName": "Liam Neeson 1",
+      "phoneNumber": "+66858875857",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-13"
+    },
+    "memberCount": 43,
+    "memberIds": [
+      "u-130",
+      "u-53",
+      "u-94",
+      "u-135",
+      "u-147",
+      "u-78",
+      "u-63"
+    ],
+    "totalPosts": 3988,
+    "postsPerDay": 2,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-02T16:29:31.428Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-15",
+    "name": "Community Garden - Surat Thani #2",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-15",
+      "fullName": "Mia Khalifa 1",
+      "phoneNumber": "+66891058555",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-14"
+    },
+    "memberCount": 29,
+    "memberIds": [
+      "u-90",
+      "u-142",
+      "u-39",
+      "u-133",
+      "u-68",
+      "u-115",
+      "u-81",
+      "u-12"
+    ],
+    "totalPosts": 6451,
+    "postsPerDay": 43,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-05T12:33:57.148Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-16",
+    "name": "Organic Fertilizer - Chumphon #2",
+    "privacy": "private",
+    "status": "deleted",
+    "admin": {
+      "id": "u-16",
+      "fullName": "Noah Centineo 1",
+      "phoneNumber": "+66844956811",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-15"
+    },
+    "memberCount": 31,
+    "memberIds": [
+      "u-71",
+      "u-12",
+      "u-144",
+      "u-31",
+      "u-88",
+      "u-38",
+      "u-15",
+      "u-91"
+    ],
+    "totalPosts": 2072,
+    "postsPerDay": 24,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-14T19:25:22.916Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-17",
+    "name": "Rice Quality - Rayong #2",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-17",
+      "fullName": "Olivia Rodrigo 1",
+      "phoneNumber": "+66839007530",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-16"
+    },
+    "memberCount": 29,
+    "memberIds": [
+      "u-114",
+      "u-138",
+      "u-78",
+      "u-66",
+      "u-39",
+      "u-2",
+      "u-35",
+      "u-1",
+      "u-103"
+    ],
+    "totalPosts": 2111,
+    "postsPerDay": 1,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-08T14:58:07.742Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-18",
+    "name": "Soil Health - Trat #2",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-18",
+      "fullName": "Peter Parker 1",
+      "phoneNumber": "+66845901918",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-17"
+    },
+    "memberCount": 22,
+    "memberIds": [
+      "u-133",
+      "u-148",
+      "u-48",
+      "u-133",
+      "u-123",
+      "u-44",
+      "u-106",
+      "u-44",
+      "u-48",
+      "u-76"
+    ],
+    "totalPosts": 1357,
+    "postsPerDay": 44,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-16T13:04:25.916Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-19",
+    "name": "Greenhouse Tech - Chanthaburi #2",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-19",
+      "fullName": "Quinn Fabray 1",
+      "phoneNumber": "+66868248326",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-18"
+    },
+    "memberCount": 24,
+    "memberIds": [
+      "u-77",
+      "u-74",
+      "u-85",
+      "u-96",
+      "u-27",
+      "u-8"
+    ],
+    "totalPosts": 6884,
+    "postsPerDay": 48,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-21T14:38:40.597Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-20",
+    "name": "Livestock Feed - Surat Thani #2",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-20",
+      "fullName": "Ryan Reynolds 1",
+      "phoneNumber": "+66859345288",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-19"
+    },
+    "memberCount": 10,
+    "memberIds": [
+      "u-56",
+      "u-18",
+      "u-12",
+      "u-20",
+      "u-37",
+      "u-58",
+      "u-144",
+      "u-82"
+    ],
+    "totalPosts": 7616,
+    "postsPerDay": 8,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-02T14:11:53.253Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-21",
+    "name": "Durian Farming - Chumphon #3",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-21",
+      "fullName": "Somchai Ruangdet 2",
+      "phoneNumber": "+66853746456",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-20"
+    },
+    "memberCount": 39,
+    "memberIds": [
+      "u-33",
+      "u-45",
+      "u-139",
+      "u-9",
+      "u-68",
+      "u-118",
+      "u-117",
+      "u-134",
+      "u-16",
+      "u-145",
+      "u-3",
+      "u-5",
+      "u-107",
+      "u-89"
+    ],
+    "totalPosts": 9634,
+    "postsPerDay": 49,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-10T07:53:26.958Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-22",
+    "name": "Mango Export - Rayong #3",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-22",
+      "fullName": "Somsak Jaien 2",
+      "phoneNumber": "+66820427365",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-21"
+    },
+    "memberCount": 19,
+    "memberIds": [
+      "u-115",
+      "u-105",
+      "u-113",
+      "u-42",
+      "u-62"
+    ],
+    "totalPosts": 6461,
+    "postsPerDay": 19,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-07T17:23:25.082Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-23",
+    "name": "Pest Control - Trat #3",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-23",
+      "fullName": "Alice Johnson 2",
+      "phoneNumber": "+66874547722",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-22"
+    },
+    "memberCount": 42,
+    "memberIds": [
+      "u-56",
+      "u-103",
+      "u-142",
+      "u-36",
+      "u-52",
+      "u-68",
+      "u-45"
+    ],
+    "totalPosts": 5421,
+    "postsPerDay": 3,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-01-19T19:26:14.484Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-24",
+    "name": "Smart Irrigation - Chanthaburi #3",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-24",
+      "fullName": "Bob Smith 2",
+      "phoneNumber": "+66899017187",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-23"
+    },
+    "memberCount": 10,
+    "memberIds": [
+      "u-46",
+      "u-21",
+      "u-3",
+      "u-84",
+      "u-86",
+      "u-95",
+      "u-90",
+      "u-116",
+      "u-75"
+    ],
+    "totalPosts": 8723,
+    "postsPerDay": 23,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-13T10:43:18.984Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-25",
+    "name": "Community Garden - Surat Thani #3",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-25",
+      "fullName": "Charlie Brown 2",
+      "phoneNumber": "+66867835924",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-24"
+    },
+    "memberCount": 36,
+    "memberIds": [
+      "u-32",
+      "u-86",
+      "u-29",
+      "u-104",
+      "u-19",
+      "u-57",
+      "u-129"
+    ],
+    "totalPosts": 9452,
+    "postsPerDay": 34,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-05-27T15:28:43.447Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-26",
+    "name": "Organic Fertilizer - Chumphon #3",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-26",
+      "fullName": "David Wilson 2",
+      "phoneNumber": "+66893603603",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-25"
+    },
+    "memberCount": 56,
+    "memberIds": [
+      "u-18",
+      "u-31",
+      "u-87",
+      "u-98",
+      "u-102"
+    ],
+    "totalPosts": 1019,
+    "postsPerDay": 30,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-01-17T09:51:48.190Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-27",
+    "name": "Rice Quality - Rayong #3",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-27",
+      "fullName": "Eve Adams 2",
+      "phoneNumber": "+66839800480",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-26"
+    },
+    "memberCount": 20,
+    "memberIds": [
+      "u-85",
+      "u-5",
+      "u-48",
+      "u-48",
+      "u-78",
+      "u-131",
+      "u-100",
+      "u-65",
+      "u-109",
+      "u-104",
+      "u-75",
+      "u-25",
+      "u-9"
+    ],
+    "totalPosts": 6528,
+    "postsPerDay": 37,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-02-20T11:43:54.179Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-28",
+    "name": "Soil Health - Trat #3",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-28",
+      "fullName": "Frank Miller 2",
+      "phoneNumber": "+66865502211",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-27"
+    },
+    "memberCount": 16,
+    "memberIds": [
+      "u-32",
+      "u-88",
+      "u-63",
+      "u-92",
+      "u-8",
+      "u-102",
+      "u-10",
+      "u-88",
+      "u-22",
+      "u-23",
+      "u-33",
+      "u-149",
+      "u-142"
+    ],
+    "totalPosts": 2978,
+    "postsPerDay": 3,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-01T01:04:44.856Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-29",
+    "name": "Greenhouse Tech - Chanthaburi #3",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-29",
+      "fullName": "Grace Hopper 2",
+      "phoneNumber": "+66879412114",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-28"
+    },
+    "memberCount": 30,
+    "memberIds": [
+      "u-104",
+      "u-100",
+      "u-70",
+      "u-17",
+      "u-103",
+      "u-26",
+      "u-71",
+      "u-13",
+      "u-11",
+      "u-55",
+      "u-95",
+      "u-67",
+      "u-52",
+      "u-93"
+    ],
+    "totalPosts": 1819,
+    "postsPerDay": 41,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-30T13:28:21.388Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-30",
+    "name": "Livestock Feed - Surat Thani #3",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-30",
+      "fullName": "Henry Ford 2",
+      "phoneNumber": "+66884234795",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-29"
+    },
+    "memberCount": 55,
+    "memberIds": [
+      "u-105",
+      "u-35",
+      "u-132",
+      "u-83",
+      "u-146",
+      "u-140",
+      "u-113"
+    ],
+    "totalPosts": 947,
+    "postsPerDay": 34,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-02-15T16:14:19.784Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-31",
+    "name": "Durian Farming - Chumphon #4",
+    "privacy": "private",
+    "status": "deleted",
+    "admin": {
+      "id": "u-31",
+      "fullName": "Ivy League 2",
+      "phoneNumber": "+66818999273",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-30"
+    },
+    "memberCount": 34,
+    "memberIds": [
+      "u-114",
+      "u-98",
+      "u-70",
+      "u-82",
+      "u-141",
+      "u-51"
+    ],
+    "totalPosts": 4827,
+    "postsPerDay": 14,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-19T14:32:06.344Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-32",
+    "name": "Mango Export - Rayong #4",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-32",
+      "fullName": "Jack Sparrow 2",
+      "phoneNumber": "+66864964162",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-31"
+    },
+    "memberCount": 13,
+    "memberIds": [
+      "u-73",
+      "u-7",
+      "u-55",
+      "u-4",
+      "u-143",
+      "u-110",
+      "u-120",
+      "u-144",
+      "u-53",
+      "u-139",
+      "u-94",
+      "u-135",
+      "u-94"
+    ],
+    "totalPosts": 8422,
+    "postsPerDay": 48,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-05-01T02:28:19.166Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-33",
+    "name": "Pest Control - Trat #4",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-33",
+      "fullName": "Kelly Clarkson 2",
+      "phoneNumber": "+66847680422",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-32"
+    },
+    "memberCount": 26,
+    "memberIds": [
+      "u-111",
+      "u-132",
+      "u-124",
+      "u-102",
+      "u-15",
+      "u-35",
+      "u-41",
+      "u-48",
+      "u-110",
+      "u-130",
+      "u-8",
+      "u-55"
+    ],
+    "totalPosts": 4893,
+    "postsPerDay": 39,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-27T08:44:39.341Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-34",
+    "name": "Smart Irrigation - Chanthaburi #4",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-34",
+      "fullName": "Liam Neeson 2",
+      "phoneNumber": "+66837635976",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-33"
+    },
+    "memberCount": 45,
+    "memberIds": [
+      "u-76",
+      "u-135",
+      "u-20",
+      "u-26",
+      "u-148",
+      "u-8",
+      "u-30",
+      "u-42",
+      "u-132",
+      "u-68",
+      "u-63",
+      "u-77",
+      "u-9"
+    ],
+    "totalPosts": 4031,
+    "postsPerDay": 42,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-12T21:19:21.381Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-35",
+    "name": "Community Garden - Surat Thani #4",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-35",
+      "fullName": "Mia Khalifa 2",
+      "phoneNumber": "+66860506334",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-34"
+    },
+    "memberCount": 47,
+    "memberIds": [
+      "u-75",
+      "u-1",
+      "u-50",
+      "u-11",
+      "u-142",
+      "u-76",
+      "u-95",
+      "u-67",
+      "u-122",
+      "u-36",
+      "u-29",
+      "u-89",
+      "u-21",
+      "u-63"
+    ],
+    "totalPosts": 1734,
+    "postsPerDay": 30,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-02-05T15:15:20.209Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-36",
+    "name": "Organic Fertilizer - Chumphon #4",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-36",
+      "fullName": "Noah Centineo 2",
+      "phoneNumber": "+66816475869",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-35"
+    },
+    "memberCount": 34,
+    "memberIds": [
+      "u-86",
+      "u-144",
+      "u-140",
+      "u-89",
+      "u-41",
+      "u-136",
+      "u-101",
+      "u-51",
+      "u-97",
+      "u-60",
+      "u-5"
+    ],
+    "totalPosts": 2168,
+    "postsPerDay": 34,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-01-09T06:28:58.741Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-37",
+    "name": "Rice Quality - Rayong #4",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-37",
+      "fullName": "Olivia Rodrigo 2",
+      "phoneNumber": "+66826414386",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-36"
+    },
+    "memberCount": 27,
+    "memberIds": [
+      "u-8",
+      "u-1",
+      "u-74",
+      "u-36",
+      "u-139"
+    ],
+    "totalPosts": 4564,
+    "postsPerDay": 27,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-03-10T03:45:23.811Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-38",
+    "name": "Soil Health - Trat #4",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-38",
+      "fullName": "Peter Parker 2",
+      "phoneNumber": "+66895135768",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-37"
+    },
+    "memberCount": 31,
+    "memberIds": [
+      "u-72",
+      "u-8",
+      "u-7",
+      "u-89",
+      "u-102",
+      "u-147",
+      "u-62"
+    ],
+    "totalPosts": 4446,
+    "postsPerDay": 5,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-03-26T00:54:16.450Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-39",
+    "name": "Greenhouse Tech - Chanthaburi #4",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-39",
+      "fullName": "Quinn Fabray 2",
+      "phoneNumber": "+66834141614",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-38"
+    },
+    "memberCount": 14,
+    "memberIds": [
+      "u-128",
+      "u-6",
+      "u-78",
+      "u-66",
+      "u-15",
+      "u-51",
+      "u-118",
+      "u-135",
+      "u-62",
+      "u-150"
+    ],
+    "totalPosts": 7077,
+    "postsPerDay": 37,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-09T10:46:09.740Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-40",
+    "name": "Livestock Feed - Surat Thani #4",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-40",
+      "fullName": "Ryan Reynolds 2",
+      "phoneNumber": "+66855872835",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-39"
+    },
+    "memberCount": 14,
+    "memberIds": [
+      "u-148",
+      "u-112",
+      "u-107",
+      "u-60",
+      "u-116",
+      "u-32",
+      "u-20",
+      "u-96",
+      "u-37",
+      "u-34",
+      "u-36"
+    ],
+    "totalPosts": 7045,
+    "postsPerDay": 13,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-13T18:57:50.740Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-41",
+    "name": "Durian Farming - Chumphon #5",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-41",
+      "fullName": "Somchai Ruangdet 3",
+      "phoneNumber": "+66874365231",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-40"
+    },
+    "memberCount": 57,
+    "memberIds": [
+      "u-40",
+      "u-48",
+      "u-83",
+      "u-81",
+      "u-62",
+      "u-106",
+      "u-113"
+    ],
+    "totalPosts": 6943,
+    "postsPerDay": 45,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-08T14:32:55.610Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-42",
+    "name": "Mango Export - Rayong #5",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-42",
+      "fullName": "Somsak Jaien 3",
+      "phoneNumber": "+66886783971",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-41"
+    },
+    "memberCount": 30,
+    "memberIds": [
+      "u-29",
+      "u-79",
+      "u-127",
+      "u-104",
+      "u-115",
+      "u-68",
+      "u-129"
+    ],
+    "totalPosts": 598,
+    "postsPerDay": 48,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-07T14:10:13.358Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-43",
+    "name": "Pest Control - Trat #5",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-43",
+      "fullName": "Alice Johnson 3",
+      "phoneNumber": "+66857811608",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-42"
+    },
+    "memberCount": 30,
+    "memberIds": [
+      "u-70",
+      "u-21",
+      "u-11",
+      "u-26",
+      "u-150",
+      "u-35",
+      "u-32",
+      "u-41",
+      "u-32",
+      "u-82"
+    ],
+    "totalPosts": 3507,
+    "postsPerDay": 34,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-01-16T20:01:08.546Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-44",
+    "name": "Smart Irrigation - Chanthaburi #5",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-44",
+      "fullName": "Bob Smith 3",
+      "phoneNumber": "+66835652583",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-43"
+    },
+    "memberCount": 33,
+    "memberIds": [
+      "u-149",
+      "u-88",
+      "u-27",
+      "u-114",
+      "u-61",
+      "u-49",
+      "u-35",
+      "u-101",
+      "u-63",
+      "u-56",
+      "u-78",
+      "u-50",
+      "u-67",
+      "u-41"
+    ],
+    "totalPosts": 1313,
+    "postsPerDay": 36,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-03-13T23:55:14.462Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-45",
+    "name": "Community Garden - Surat Thani #5",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-45",
+      "fullName": "Charlie Brown 3",
+      "phoneNumber": "+66886746861",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-44"
+    },
+    "memberCount": 47,
+    "memberIds": [
+      "u-21",
+      "u-110",
+      "u-93",
+      "u-49",
+      "u-139",
+      "u-129",
+      "u-16",
+      "u-128",
+      "u-12"
+    ],
+    "totalPosts": 3515,
+    "postsPerDay": 1,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-02-13T22:14:27.204Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-46",
+    "name": "Organic Fertilizer - Chumphon #5",
+    "privacy": "private",
+    "status": "deleted",
+    "admin": {
+      "id": "u-46",
+      "fullName": "David Wilson 3",
+      "phoneNumber": "+66883721975",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-45"
+    },
+    "memberCount": 19,
+    "memberIds": [
+      "u-13",
+      "u-37",
+      "u-30",
+      "u-139",
+      "u-62"
+    ],
+    "totalPosts": 2517,
+    "postsPerDay": 8,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-03T12:18:16.903Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-47",
+    "name": "Rice Quality - Rayong #5",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-47",
+      "fullName": "Eve Adams 3",
+      "phoneNumber": "+66880129688",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-46"
+    },
+    "memberCount": 18,
+    "memberIds": [
+      "u-79",
+      "u-19",
+      "u-18",
+      "u-139",
+      "u-98",
+      "u-85",
+      "u-39",
+      "u-33",
+      "u-60",
+      "u-113",
+      "u-88",
+      "u-122",
+      "u-146",
+      "u-142"
+    ],
+    "totalPosts": 4095,
+    "postsPerDay": 15,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-02T21:09:38.600Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-48",
+    "name": "Soil Health - Trat #5",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-48",
+      "fullName": "Frank Miller 3",
+      "phoneNumber": "+66899496826",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-47"
+    },
+    "memberCount": 36,
+    "memberIds": [
+      "u-83",
+      "u-18",
+      "u-43",
+      "u-55",
+      "u-125",
+      "u-39",
+      "u-36",
+      "u-112",
+      "u-126",
+      "u-144",
+      "u-143",
+      "u-138"
+    ],
+    "totalPosts": 3489,
+    "postsPerDay": 47,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-19T22:48:23.427Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-49",
+    "name": "Greenhouse Tech - Chanthaburi #5",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-49",
+      "fullName": "Grace Hopper 3",
+      "phoneNumber": "+66822272394",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-48"
+    },
+    "memberCount": 26,
+    "memberIds": [
+      "u-75",
+      "u-88",
+      "u-20",
+      "u-99",
+      "u-111",
+      "u-127"
+    ],
+    "totalPosts": 5742,
+    "postsPerDay": 33,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-27T03:24:30.393Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-50",
+    "name": "Livestock Feed - Surat Thani #5",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-50",
+      "fullName": "Henry Ford 3",
+      "phoneNumber": "+66829969280",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-49"
+    },
+    "memberCount": 54,
+    "memberIds": [
+      "u-150",
+      "u-78",
+      "u-44",
+      "u-14",
+      "u-131"
+    ],
+    "totalPosts": 6520,
+    "postsPerDay": 15,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-17T13:17:52.057Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-51",
+    "name": "Durian Farming - Chumphon #6",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-51",
+      "fullName": "Ivy League 3",
+      "phoneNumber": "+66876851115",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-50"
+    },
+    "memberCount": 28,
+    "memberIds": [
+      "u-99",
+      "u-95",
+      "u-150",
+      "u-34",
+      "u-138",
+      "u-100",
+      "u-149"
+    ],
+    "totalPosts": 1516,
+    "postsPerDay": 47,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-18T03:15:45.312Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-52",
+    "name": "Mango Export - Rayong #6",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-52",
+      "fullName": "Jack Sparrow 3",
+      "phoneNumber": "+66830415083",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-51"
+    },
+    "memberCount": 16,
+    "memberIds": [
+      "u-29",
+      "u-83",
+      "u-55",
+      "u-5",
+      "u-67",
+      "u-31",
+      "u-7",
+      "u-47"
+    ],
+    "totalPosts": 5482,
+    "postsPerDay": 32,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-09T16:38:37.530Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-53",
+    "name": "Pest Control - Trat #6",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-53",
+      "fullName": "Kelly Clarkson 3",
+      "phoneNumber": "+66845347822",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-52"
+    },
+    "memberCount": 21,
+    "memberIds": [
+      "u-73",
+      "u-139",
+      "u-35",
+      "u-3",
+      "u-34",
+      "u-58",
+      "u-102",
+      "u-42",
+      "u-130",
+      "u-110",
+      "u-65"
+    ],
+    "totalPosts": 841,
+    "postsPerDay": 26,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-03T10:54:39.209Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-54",
+    "name": "Smart Irrigation - Chanthaburi #6",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-54",
+      "fullName": "Liam Neeson 3",
+      "phoneNumber": "+66847786243",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-53"
+    },
+    "memberCount": 29,
+    "memberIds": [
+      "u-125",
+      "u-140",
+      "u-116",
+      "u-12",
+      "u-56",
+      "u-22"
+    ],
+    "totalPosts": 9649,
+    "postsPerDay": 28,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-15T20:30:16.322Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-55",
+    "name": "Community Garden - Surat Thani #6",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-55",
+      "fullName": "Mia Khalifa 3",
+      "phoneNumber": "+66874229310",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-54"
+    },
+    "memberCount": 15,
+    "memberIds": [
+      "u-93",
+      "u-6",
+      "u-59",
+      "u-5",
+      "u-148",
+      "u-95",
+      "u-71",
+      "u-35",
+      "u-90",
+      "u-59",
+      "u-126"
+    ],
+    "totalPosts": 4873,
+    "postsPerDay": 49,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-07T04:28:39.680Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-56",
+    "name": "Organic Fertilizer - Chumphon #6",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-56",
+      "fullName": "Noah Centineo 3",
+      "phoneNumber": "+66884409262",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-55"
+    },
+    "memberCount": 53,
+    "memberIds": [
+      "u-114",
+      "u-35",
+      "u-7",
+      "u-52",
+      "u-117",
+      "u-108",
+      "u-7",
+      "u-71"
+    ],
+    "totalPosts": 3780,
+    "postsPerDay": 46,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-27T03:17:09.473Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-57",
+    "name": "Rice Quality - Rayong #6",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-57",
+      "fullName": "Olivia Rodrigo 3",
+      "phoneNumber": "+66828811590",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-56"
+    },
+    "memberCount": 14,
+    "memberIds": [
+      "u-14",
+      "u-138",
+      "u-40",
+      "u-6",
+      "u-39",
+      "u-134",
+      "u-148",
+      "u-109",
+      "u-127",
+      "u-58",
+      "u-20"
+    ],
+    "totalPosts": 1933,
+    "postsPerDay": 15,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-02T21:06:11.681Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-58",
+    "name": "Soil Health - Trat #6",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-58",
+      "fullName": "Peter Parker 3",
+      "phoneNumber": "+66879869549",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-57"
+    },
+    "memberCount": 15,
+    "memberIds": [
+      "u-10",
+      "u-145",
+      "u-18",
+      "u-63",
+      "u-33",
+      "u-10",
+      "u-53"
+    ],
+    "totalPosts": 3237,
+    "postsPerDay": 42,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-27T02:58:08.017Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-59",
+    "name": "Greenhouse Tech - Chanthaburi #6",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-59",
+      "fullName": "Quinn Fabray 3",
+      "phoneNumber": "+66865254968",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-58"
+    },
+    "memberCount": 57,
+    "memberIds": [
+      "u-93",
+      "u-130",
+      "u-77",
+      "u-6",
+      "u-66",
+      "u-61",
+      "u-75",
+      "u-82",
+      "u-137",
+      "u-1"
+    ],
+    "totalPosts": 2004,
+    "postsPerDay": 31,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-20T11:56:11.322Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-60",
+    "name": "Livestock Feed - Surat Thani #6",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-60",
+      "fullName": "Ryan Reynolds 3",
+      "phoneNumber": "+66899527314",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-59"
+    },
+    "memberCount": 57,
+    "memberIds": [
+      "u-16",
+      "u-46",
+      "u-74",
+      "u-25",
+      "u-94",
+      "u-66",
+      "u-6",
+      "u-136",
+      "u-128",
+      "u-132"
+    ],
+    "totalPosts": 4549,
+    "postsPerDay": 41,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-26T21:08:06.071Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-61",
+    "name": "Durian Farming - Chumphon #7",
+    "privacy": "private",
+    "status": "deleted",
+    "admin": {
+      "id": "u-61",
+      "fullName": "Somchai Ruangdet 4",
+      "phoneNumber": "+66866595175",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-60"
+    },
+    "memberCount": 55,
+    "memberIds": [
+      "u-148",
+      "u-95",
+      "u-31",
+      "u-25",
+      "u-71",
+      "u-74",
+      "u-124",
+      "u-121",
+      "u-99",
+      "u-133",
+      "u-90",
+      "u-101"
+    ],
+    "totalPosts": 6764,
+    "postsPerDay": 12,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-26T09:40:55.004Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-62",
+    "name": "Mango Export - Rayong #7",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-62",
+      "fullName": "Somsak Jaien 4",
+      "phoneNumber": "+66863295812",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-61"
+    },
+    "memberCount": 16,
+    "memberIds": [
+      "u-7",
+      "u-83",
+      "u-135",
+      "u-150",
+      "u-24",
+      "u-98",
+      "u-129",
+      "u-83",
+      "u-75",
+      "u-68",
+      "u-91",
+      "u-55"
+    ],
+    "totalPosts": 5440,
+    "postsPerDay": 3,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-22T01:22:29.127Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-63",
+    "name": "Pest Control - Trat #7",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-63",
+      "fullName": "Alice Johnson 4",
+      "phoneNumber": "+66832445529",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-62"
+    },
+    "memberCount": 37,
+    "memberIds": [
+      "u-71",
+      "u-45",
+      "u-17",
+      "u-134",
+      "u-66",
+      "u-14",
+      "u-19",
+      "u-142",
+      "u-26",
+      "u-146",
+      "u-9",
+      "u-51",
+      "u-80"
+    ],
+    "totalPosts": 4357,
+    "postsPerDay": 25,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-31T14:57:41.410Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-64",
+    "name": "Smart Irrigation - Chanthaburi #7",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-64",
+      "fullName": "Bob Smith 4",
+      "phoneNumber": "+66840750903",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-63"
+    },
+    "memberCount": 56,
+    "memberIds": [
+      "u-48",
+      "u-127",
+      "u-41",
+      "u-51",
+      "u-74",
+      "u-87",
+      "u-77",
+      "u-98",
+      "u-46"
+    ],
+    "totalPosts": 5460,
+    "postsPerDay": 36,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-02-19T11:51:50.071Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-65",
+    "name": "Community Garden - Surat Thani #7",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-65",
+      "fullName": "Charlie Brown 4",
+      "phoneNumber": "+66839087809",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-64"
+    },
+    "memberCount": 28,
+    "memberIds": [
+      "u-113",
+      "u-35",
+      "u-23",
+      "u-126",
+      "u-100",
+      "u-132",
+      "u-54",
+      "u-75",
+      "u-27",
+      "u-139",
+      "u-51",
+      "u-41",
+      "u-117",
+      "u-124"
+    ],
+    "totalPosts": 1302,
+    "postsPerDay": 3,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-21T03:51:59.593Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-66",
+    "name": "Organic Fertilizer - Chumphon #7",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-66",
+      "fullName": "David Wilson 4",
+      "phoneNumber": "+66847655898",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-65"
+    },
+    "memberCount": 18,
+    "memberIds": [
+      "u-38",
+      "u-46",
+      "u-17",
+      "u-51",
+      "u-67",
+      "u-17",
+      "u-75",
+      "u-98",
+      "u-8",
+      "u-27",
+      "u-92",
+      "u-111",
+      "u-53",
+      "u-69"
+    ],
+    "totalPosts": 2237,
+    "postsPerDay": 6,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-02-21T04:48:08.836Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-67",
+    "name": "Rice Quality - Rayong #7",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-67",
+      "fullName": "Eve Adams 4",
+      "phoneNumber": "+66886551197",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-66"
+    },
+    "memberCount": 54,
+    "memberIds": [
+      "u-47",
+      "u-115",
+      "u-64",
+      "u-29",
+      "u-18",
+      "u-96",
+      "u-95"
+    ],
+    "totalPosts": 58,
+    "postsPerDay": 15,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-05-18T14:33:17.693Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-68",
+    "name": "Soil Health - Trat #7",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-68",
+      "fullName": "Frank Miller 4",
+      "phoneNumber": "+66815893055",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-67"
+    },
+    "memberCount": 26,
+    "memberIds": [
+      "u-85",
+      "u-148",
+      "u-79",
+      "u-84",
+      "u-48",
+      "u-95"
+    ],
+    "totalPosts": 61,
+    "postsPerDay": 49,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-28T07:24:30.705Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-69",
+    "name": "Greenhouse Tech - Chanthaburi #7",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-69",
+      "fullName": "Grace Hopper 4",
+      "phoneNumber": "+66816950835",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-68"
+    },
+    "memberCount": 47,
+    "memberIds": [
+      "u-116",
+      "u-57",
+      "u-81",
+      "u-104",
+      "u-70",
+      "u-107",
+      "u-14",
+      "u-63",
+      "u-3",
+      "u-146",
+      "u-89",
+      "u-119"
+    ],
+    "totalPosts": 5393,
+    "postsPerDay": 8,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-02-15T07:16:44.028Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-70",
+    "name": "Livestock Feed - Surat Thani #7",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-70",
+      "fullName": "Henry Ford 4",
+      "phoneNumber": "+66846671412",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-69"
+    },
+    "memberCount": 48,
+    "memberIds": [
+      "u-94",
+      "u-13",
+      "u-18",
+      "u-65",
+      "u-38",
+      "u-24",
+      "u-104",
+      "u-121",
+      "u-108",
+      "u-20",
+      "u-123",
+      "u-94"
+    ],
+    "totalPosts": 5965,
+    "postsPerDay": 11,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-02-25T15:46:30.940Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-71",
+    "name": "Durian Farming - Chumphon #8",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-71",
+      "fullName": "Ivy League 4",
+      "phoneNumber": "+66833713723",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-70"
+    },
+    "memberCount": 38,
+    "memberIds": [
+      "u-107",
+      "u-144",
+      "u-69",
+      "u-116",
+      "u-133",
+      "u-78",
+      "u-59",
+      "u-109",
+      "u-95",
+      "u-63",
+      "u-98",
+      "u-5",
+      "u-139",
+      "u-97"
+    ],
+    "totalPosts": 4014,
+    "postsPerDay": 49,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-04T06:04:38.577Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-72",
+    "name": "Mango Export - Rayong #8",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-72",
+      "fullName": "Jack Sparrow 4",
+      "phoneNumber": "+66883429386",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-71"
+    },
+    "memberCount": 55,
+    "memberIds": [
+      "u-86",
+      "u-42",
+      "u-77",
+      "u-66",
+      "u-122"
+    ],
+    "totalPosts": 4436,
+    "postsPerDay": 37,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-15T15:15:07.399Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-73",
+    "name": "Pest Control - Trat #8",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-73",
+      "fullName": "Kelly Clarkson 4",
+      "phoneNumber": "+66839957246",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-72"
+    },
+    "memberCount": 18,
+    "memberIds": [
+      "u-100",
+      "u-66",
+      "u-141",
+      "u-91",
+      "u-40",
+      "u-39",
+      "u-101",
+      "u-28",
+      "u-68",
+      "u-97",
+      "u-90"
+    ],
+    "totalPosts": 4404,
+    "postsPerDay": 32,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-03-22T16:16:12.699Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-74",
+    "name": "Smart Irrigation - Chanthaburi #8",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-74",
+      "fullName": "Liam Neeson 4",
+      "phoneNumber": "+66821836852",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-73"
+    },
+    "memberCount": 55,
+    "memberIds": [
+      "u-113",
+      "u-86",
+      "u-119",
+      "u-12",
+      "u-84",
+      "u-92",
+      "u-70"
+    ],
+    "totalPosts": 7227,
+    "postsPerDay": 46,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-23T07:44:31.138Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-75",
+    "name": "Community Garden - Surat Thani #8",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-75",
+      "fullName": "Mia Khalifa 4",
+      "phoneNumber": "+66816460684",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-74"
+    },
+    "memberCount": 46,
+    "memberIds": [
+      "u-129",
+      "u-20",
+      "u-57",
+      "u-61",
+      "u-90",
+      "u-146",
+      "u-96",
+      "u-49",
+      "u-88",
+      "u-19"
+    ],
+    "totalPosts": 5643,
+    "postsPerDay": 21,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-14T05:42:33.620Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-76",
+    "name": "Organic Fertilizer - Chumphon #8",
+    "privacy": "private",
+    "status": "deleted",
+    "admin": {
+      "id": "u-76",
+      "fullName": "Noah Centineo 4",
+      "phoneNumber": "+66822588058",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-75"
+    },
+    "memberCount": 45,
+    "memberIds": [
+      "u-140",
+      "u-75",
+      "u-46",
+      "u-40",
+      "u-24",
+      "u-17",
+      "u-131",
+      "u-58",
+      "u-114",
+      "u-95"
+    ],
+    "totalPosts": 8878,
+    "postsPerDay": 27,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-10T10:58:15.535Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-77",
+    "name": "Rice Quality - Rayong #8",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-77",
+      "fullName": "Olivia Rodrigo 4",
+      "phoneNumber": "+66890107892",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-76"
+    },
+    "memberCount": 11,
+    "memberIds": [
+      "u-62",
+      "u-4",
+      "u-107",
+      "u-8",
+      "u-76"
+    ],
+    "totalPosts": 9420,
+    "postsPerDay": 1,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-19T20:50:29.351Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-78",
+    "name": "Soil Health - Trat #8",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-78",
+      "fullName": "Peter Parker 4",
+      "phoneNumber": "+66879503416",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-77"
+    },
+    "memberCount": 19,
+    "memberIds": [
+      "u-58",
+      "u-38",
+      "u-149",
+      "u-87",
+      "u-68",
+      "u-14",
+      "u-107",
+      "u-84"
+    ],
+    "totalPosts": 9617,
+    "postsPerDay": 46,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-05T21:22:54.672Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-79",
+    "name": "Greenhouse Tech - Chanthaburi #8",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-79",
+      "fullName": "Quinn Fabray 4",
+      "phoneNumber": "+66888521120",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-78"
+    },
+    "memberCount": 55,
+    "memberIds": [
+      "u-64",
+      "u-135",
+      "u-39",
+      "u-147",
+      "u-50",
+      "u-54",
+      "u-130",
+      "u-74",
+      "u-96",
+      "u-71",
+      "u-39",
+      "u-132",
+      "u-5",
+      "u-136"
+    ],
+    "totalPosts": 7526,
+    "postsPerDay": 1,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-30T15:41:23.119Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-80",
+    "name": "Livestock Feed - Surat Thani #8",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-80",
+      "fullName": "Ryan Reynolds 4",
+      "phoneNumber": "+66814763228",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-79"
+    },
+    "memberCount": 20,
+    "memberIds": [
+      "u-108",
+      "u-64",
+      "u-119",
+      "u-133",
+      "u-20",
+      "u-79",
+      "u-13",
+      "u-85",
+      "u-48",
+      "u-22",
+      "u-77",
+      "u-18"
+    ],
+    "totalPosts": 7286,
+    "postsPerDay": 8,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-21T04:01:37.634Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-81",
+    "name": "Durian Farming - Chumphon #9",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-81",
+      "fullName": "Somchai Ruangdet 5",
+      "phoneNumber": "+66844281170",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-80"
+    },
+    "memberCount": 23,
+    "memberIds": [
+      "u-140",
+      "u-54",
+      "u-135",
+      "u-46",
+      "u-5",
+      "u-7",
+      "u-28"
+    ],
+    "totalPosts": 6040,
+    "postsPerDay": 32,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-24T14:21:47.992Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-82",
+    "name": "Mango Export - Rayong #9",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-82",
+      "fullName": "Somsak Jaien 5",
+      "phoneNumber": "+66819327375",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-81"
+    },
+    "memberCount": 34,
+    "memberIds": [
+      "u-6",
+      "u-15",
+      "u-138",
+      "u-57",
+      "u-74",
+      "u-75",
+      "u-130"
+    ],
+    "totalPosts": 6743,
+    "postsPerDay": 36,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-02-06T19:41:22.468Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-83",
+    "name": "Pest Control - Trat #9",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-83",
+      "fullName": "Alice Johnson 5",
+      "phoneNumber": "+66851426021",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-82"
+    },
+    "memberCount": 14,
+    "memberIds": [
+      "u-51",
+      "u-117",
+      "u-60",
+      "u-6",
+      "u-89",
+      "u-125",
+      "u-25",
+      "u-13",
+      "u-98",
+      "u-53"
+    ],
+    "totalPosts": 1260,
+    "postsPerDay": 38,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-19T13:29:33.965Z",
+    "updatedAt": "2026-02-12T04:00:02.648Z"
+  },
+  {
+    "id": "g-84",
+    "name": "Smart Irrigation - Chanthaburi #9",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-84",
+      "fullName": "Bob Smith 5",
+      "phoneNumber": "+66867844881",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-83"
+    },
+    "memberCount": 56,
+    "memberIds": [
+      "u-104",
+      "u-45",
+      "u-57",
+      "u-34",
+      "u-120",
+      "u-134"
+    ],
+    "totalPosts": 7096,
+    "postsPerDay": 16,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-07-30T23:09:31.007Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-85",
+    "name": "Community Garden - Surat Thani #9",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-85",
+      "fullName": "Charlie Brown 5",
+      "phoneNumber": "+66822518244",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-84"
+    },
+    "memberCount": 30,
+    "memberIds": [
+      "u-111",
+      "u-100",
+      "u-3",
+      "u-146",
+      "u-39",
+      "u-72",
+      "u-47"
+    ],
+    "totalPosts": 1611,
+    "postsPerDay": 29,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-15T07:22:26.132Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-86",
+    "name": "Organic Fertilizer - Chumphon #9",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-86",
+      "fullName": "David Wilson 5",
+      "phoneNumber": "+66815299825",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-85"
+    },
+    "memberCount": 47,
+    "memberIds": [
+      "u-19",
+      "u-112",
+      "u-125",
+      "u-135",
+      "u-68",
+      "u-109",
+      "u-141",
+      "u-99",
+      "u-38"
+    ],
+    "totalPosts": 7199,
+    "postsPerDay": 31,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-12T14:10:46.556Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-87",
+    "name": "Rice Quality - Rayong #9",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-87",
+      "fullName": "Eve Adams 5",
+      "phoneNumber": "+66833214394",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-86"
+    },
+    "memberCount": 37,
+    "memberIds": [
+      "u-144",
+      "u-9",
+      "u-80",
+      "u-30",
+      "u-103",
+      "u-76",
+      "u-108"
+    ],
+    "totalPosts": 4381,
+    "postsPerDay": 25,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-05-02T22:29:04.739Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-88",
+    "name": "Soil Health - Trat #9",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-88",
+      "fullName": "Frank Miller 5",
+      "phoneNumber": "+66893271630",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-87"
+    },
+    "memberCount": 52,
+    "memberIds": [
+      "u-27",
+      "u-110",
+      "u-49",
+      "u-18",
+      "u-10",
+      "u-130"
+    ],
+    "totalPosts": 408,
+    "postsPerDay": 9,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-12-09T10:51:51.617Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-89",
+    "name": "Greenhouse Tech - Chanthaburi #9",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-89",
+      "fullName": "Grace Hopper 5",
+      "phoneNumber": "+66886835893",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-88"
+    },
+    "memberCount": 59,
+    "memberIds": [
+      "u-118",
+      "u-87",
+      "u-51",
+      "u-112",
+      "u-65",
+      "u-101",
+      "u-37",
+      "u-58"
+    ],
+    "totalPosts": 5892,
+    "postsPerDay": 23,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-08-27T14:13:07.541Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-90",
+    "name": "Livestock Feed - Surat Thani #9",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-90",
+      "fullName": "Henry Ford 5",
+      "phoneNumber": "+66889289336",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-89"
+    },
+    "memberCount": 21,
+    "memberIds": [
+      "u-81",
+      "u-106",
+      "u-71",
+      "u-63",
+      "u-97"
+    ],
+    "totalPosts": 8327,
+    "postsPerDay": 12,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-09T00:40:16.637Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-91",
+    "name": "Durian Farming - Chumphon #10",
+    "privacy": "private",
+    "status": "deleted",
+    "admin": {
+      "id": "u-91",
+      "fullName": "Ivy League 5",
+      "phoneNumber": "+66890488230",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-90"
+    },
+    "memberCount": 30,
+    "memberIds": [
+      "u-94",
+      "u-123",
+      "u-41",
+      "u-95",
+      "u-18",
+      "u-104",
+      "u-49"
+    ],
+    "totalPosts": 3225,
+    "postsPerDay": 1,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-13T20:54:21.384Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-92",
+    "name": "Mango Export - Rayong #10",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-92",
+      "fullName": "Jack Sparrow 5",
+      "phoneNumber": "+66811626834",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-91"
+    },
+    "memberCount": 42,
+    "memberIds": [
+      "u-99",
+      "u-106",
+      "u-59",
+      "u-65",
+      "u-78",
+      "u-61",
+      "u-149",
+      "u-113",
+      "u-118",
+      "u-10"
+    ],
+    "totalPosts": 2452,
+    "postsPerDay": 23,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-06-17T18:40:22.572Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-93",
+    "name": "Pest Control - Trat #10",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-93",
+      "fullName": "Kelly Clarkson 5",
+      "phoneNumber": "+66852271029",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-92"
+    },
+    "memberCount": 35,
+    "memberIds": [
+      "u-137",
+      "u-90",
+      "u-111",
+      "u-134",
+      "u-98",
+      "u-106",
+      "u-96"
+    ],
+    "totalPosts": 5681,
+    "postsPerDay": 34,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-03-17T18:49:16.255Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-94",
+    "name": "Smart Irrigation - Chanthaburi #10",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-94",
+      "fullName": "Liam Neeson 5",
+      "phoneNumber": "+66860494310",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-93"
+    },
+    "memberCount": 20,
+    "memberIds": [
+      "u-33",
+      "u-90",
+      "u-144",
+      "u-86",
+      "u-26",
+      "u-119"
+    ],
+    "totalPosts": 9806,
+    "postsPerDay": 40,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-05-16T03:39:18.539Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-95",
+    "name": "Community Garden - Surat Thani #10",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-95",
+      "fullName": "Mia Khalifa 5",
+      "phoneNumber": "+66836297232",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-94"
+    },
+    "memberCount": 12,
+    "memberIds": [
+      "u-66",
+      "u-109",
+      "u-48",
+      "u-148",
+      "u-108",
+      "u-43",
+      "u-3",
+      "u-88",
+      "u-62"
+    ],
+    "totalPosts": 1382,
+    "postsPerDay": 36,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-09-10T21:32:12.576Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-96",
+    "name": "Organic Fertilizer - Chumphon #10",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-96",
+      "fullName": "Noah Centineo 5",
+      "phoneNumber": "+66841810897",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-95"
+    },
+    "memberCount": 20,
+    "memberIds": [
+      "u-33",
+      "u-45",
+      "u-141",
+      "u-3",
+      "u-137",
+      "u-70"
+    ],
+    "totalPosts": 4685,
+    "postsPerDay": 37,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-03-24T03:29:02.348Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-97",
+    "name": "Rice Quality - Rayong #10",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-97",
+      "fullName": "Olivia Rodrigo 5",
+      "phoneNumber": "+66836003869",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-96"
+    },
+    "memberCount": 55,
+    "memberIds": [
+      "u-126",
+      "u-36",
+      "u-37",
+      "u-38",
+      "u-69",
+      "u-65"
+    ],
+    "totalPosts": 5354,
+    "postsPerDay": 16,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-04-27T15:44:47.624Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-98",
+    "name": "Soil Health - Trat #10",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-98",
+      "fullName": "Peter Parker 5",
+      "phoneNumber": "+66897311373",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-97"
+    },
+    "memberCount": 10,
+    "memberIds": [
+      "u-118",
+      "u-145",
+      "u-2",
+      "u-72",
+      "u-130"
+    ],
+    "totalPosts": 4770,
+    "postsPerDay": 27,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-10-30T02:34:51.712Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-99",
+    "name": "Greenhouse Tech - Chanthaburi #10",
+    "privacy": "public",
+    "status": "active",
+    "admin": {
+      "id": "u-99",
+      "fullName": "Quinn Fabray 5",
+      "phoneNumber": "+66846126499",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-98"
+    },
+    "memberCount": 40,
+    "memberIds": [
+      "u-27",
+      "u-31",
+      "u-105",
+      "u-97",
+      "u-142",
+      "u-89",
+      "u-26",
+      "u-50",
+      "u-73",
+      "u-71",
+      "u-40",
+      "u-9",
+      "u-111"
+    ],
+    "totalPosts": 537,
+    "postsPerDay": 1,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2026-01-21T23:46:14.220Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  },
+  {
+    "id": "g-100",
+    "name": "Livestock Feed - Surat Thani #10",
+    "privacy": "private",
+    "status": "active",
+    "admin": {
+      "id": "u-100",
+      "fullName": "Ryan Reynolds 5",
+      "phoneNumber": "+66850667329",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=user-99"
+    },
+    "memberCount": 41,
+    "memberIds": [
+      "u-34",
+      "u-72",
+      "u-9",
+      "u-11",
+      "u-63",
+      "u-26",
+      "u-54",
+      "u-127",
+      "u-139",
+      "u-105",
+      "u-32",
+      "u-123"
+    ],
+    "totalPosts": 515,
+    "postsPerDay": 49,
+    "description": "This is a community group for enthusiasts in Thailand. We discuss best practices and news for this specific field.",
+    "createdAt": "2025-11-20T03:00:24.344Z",
+    "updatedAt": "2026-02-12T04:00:02.649Z"
+  }
+]

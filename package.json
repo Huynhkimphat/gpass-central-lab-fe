@@ -4,6 +4,9 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev-portal": "turbo run dev --filter=central-lab-portal",
+    "dev-admin": "turbo run dev --filter=green-passport-admin",
+    "dev-web": "turbo run dev --filter=green-passport-web",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
