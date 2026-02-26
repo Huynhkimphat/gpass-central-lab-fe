@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { HeaderActions } from '@/components/layout/header-actions';
 import PageHeaderText from '@/components/layout/page-header-text';
 import { Card, CardContent } from '@/components/ui/card';
+import { getCurrentUserWithError } from '@/utils/api.server';
 
 import { InviteMemberDialog } from './_components/invite-member-dialog';
 import { UserFiltersDefault, UserRefreshButton } from './_components/user-filters';
@@ -25,6 +26,8 @@ export default async function UsersPage({ searchParams }: UserPageProps) {
   const query = parseSearchParams(params);
   const apiParams = toApiParams(query);
 
+  const currentUserPromise = getCurrentUserPromise();
+
   return (
     <div className='flex flex-col h-full gap-6 overflow-hidden'>
       {/* Header */}
@@ -36,7 +39,7 @@ export default async function UsersPage({ searchParams }: UserPageProps) {
         <HeaderActions>
           <div className='flex items-center gap-2'>
             <UserRefreshButton />
-            <InviteMemberDialog />
+            <InviteMemberDialog currentUserPromise={currentUserPromise} />
           </div>
         </HeaderActions>
       </div>
@@ -60,4 +63,9 @@ export default async function UsersPage({ searchParams }: UserPageProps) {
       </Card>
     </div>
   );
+}
+
+function getCurrentUserPromise() {
+  const data = getCurrentUserWithError();
+  return data;
 }

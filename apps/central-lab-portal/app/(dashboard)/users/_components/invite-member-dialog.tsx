@@ -1,12 +1,22 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useActionState, useState } from 'react';
+import { use, useActionState, useState } from 'react';
 
 import { UserPlus } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+} from '@/components/ui/combobox';
 import {
   Dialog,
   DialogContent,
@@ -25,14 +35,29 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { BRANCH_OPTIONS } from '@/features/branch/config';
+import { GetCurrentUserResult } from '@/utils/api.server';
 
 import { inviteUser } from '../_lib/actions';
 import { UserRole } from '../_lib/type';
 
-export function InviteMemberDialog() {
+export function InviteMemberDialog({
+  currentUserPromise,
+}: {
+  currentUserPromise: Promise<GetCurrentUserResult>;
+}) {
+  const { user } = use(currentUserPromise);
+
   const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [role, setRole] = useState('');
+  const [selectedBranch, setSelectedBranch] = useState('');
   const [state, formAction, isPending] = useActionState(inviteUser, null);
   const router = useRouter();
+
+  const isSuperAdmin = user?.data.role === 'super_admin';
+  const isFormValid =
+    email.trim() !== '' && role !== '' && (!isSuperAdmin || selectedBranch !== '');
 
   // Handle success
   if (state?.success && open) {
@@ -66,29 +91,6 @@ export function InviteMemberDialog() {
           </DialogHeader>
 
           <div className='grid gap-4 py-4'>
-            {/* <div className='grid grid-cols-2 gap-4'>
-              <div className='space-y-2'>
-                <Label htmlFor='firstName'>First Name *</Label>
-                <Input
-                  id='firstName'
-                  name='firstName'
-                  placeholder='John'
-                  required
-                  disabled={isPending}
-                />
-              </div>
-              <div className='space-y-2'>
-                <Label htmlFor='lastName'>Last Name *</Label>
-                <Input
-                  id='lastName'
-                  name='lastName'
-                  placeholder='Doe'
-                  required
-                  disabled={isPending}
-                />
-              </div>
-            </div> */}
-
             <div className='space-y-2'>
               <Label htmlFor='email'>
                 Email Address <span className='text-destructive'>*</span>
@@ -100,6 +102,7 @@ export function InviteMemberDialog() {
                 placeholder='john.doe@example.com'
                 required
                 disabled={isPending}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
 
@@ -107,41 +110,60 @@ export function InviteMemberDialog() {
               <Label htmlFor='role'>
                 Role <span className='text-destructive'>*</span>
               </Label>
-              <Select name='role' required disabled={isPending}>
+              <Select
+                name='role'
+                required
+                disabled={isPending}
+                onValueChange={(value: string | null) => setRole(value ?? '')}
+              >
                 <SelectTrigger>
                   <SelectValue placeholder='Select role' />
                 </SelectTrigger>
                 <SelectContent className='p-2'>
-                  {/* <SelectItem value={UserRole.SCIENTIST}>Lab Scientist</SelectItem> */}
-                  {/* <SelectItem value={UserRole.CLT_ADMIN}>CLT Admin</SelectItem> */}
-                  <SelectItem value={UserRole.MEMBER}>Member</SelectItem>
-                  {/* <SelectItem value={UserRole.VIEWER}>Viewer</SelectItem> */}
+                  {isSuperAdmin && (
+                    <SelectItem value={UserRole.MEMBER}>Member</SelectItem>
+                  )}
                   <SelectItem value={UserRole.ADMIN}>Administrator</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             {/* Only for super admin: isSuperAdmin */}
-            {/* <div className='grid grid-cols-2 gap-4'>
+            {isSuperAdmin && (
               <div className='space-y-2'>
-                <Label htmlFor='department'>Department</Label>
-                <Input
-                  id='department'
-                  name='department'
-                  placeholder='Laboratory'
-                  disabled={isPending}
-                />
+                <Label htmlFor='labBranch'>
+                  Lab Branch<span className='text-destructive'>*</span>
+                </Label>
+                <Combobox
+                  required
+                  items={BRANCH_OPTIONS.filter((b) => b.value !== 'all')}
+                  onValueChange={(item) => setSelectedBranch(item.value ?? '')}
+                >
+                  <ComboboxTrigger
+                    render={
+                      <Button
+                        size='lg'
+                        variant='outline'
+                        className='w-64 justify-between font-normal'
+                      >
+                        <ComboboxValue placeholder='Select branch' />
+                      </Button>
+                    }
+                  />
+                  <ComboboxContent className='p-2'>
+                    <ComboboxInput showTrigger={false} placeholder='Search' />
+                    <ComboboxEmpty>No items found.</ComboboxEmpty>
+                    <ComboboxList>
+                      {(item) => (
+                        <ComboboxItem key={item.code} value={item}>
+                          {item.label}
+                        </ComboboxItem>
+                      )}
+                    </ComboboxList>
+                  </ComboboxContent>
+                </Combobox>
               </div>
-              <div className='space-y-2'>
-                <Label htmlFor='labBranch'>Lab Branch</Label>
-                <Input
-                  id='labBranch'
-                  name='labBranch'
-                  placeholder='Bangkok'
-                  disabled={isPending}
-                />
-              </div>
-            </div> */}
+            )}
 
             <div className='space-y-2'>
               <Label htmlFor='phoneNumber'>Phone Number</Label>
@@ -164,7 +186,7 @@ export function InviteMemberDialog() {
             >
               Cancel
             </Button>
-            <Button type='submit' disabled={isPending}>
+            <Button type='submit' disabled={isPending || !isFormValid}>
               {isPending ? 'Sending...' : 'Send Invitation'}
             </Button>
           </DialogFooter>
