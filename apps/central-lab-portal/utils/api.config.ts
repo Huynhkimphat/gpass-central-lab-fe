@@ -1,5 +1,3 @@
-import { getConfig } from '@/lib/config';
-
 // API Version Type for Type Safety
 export type ApiVersion = 'v1' | 'v2';
 

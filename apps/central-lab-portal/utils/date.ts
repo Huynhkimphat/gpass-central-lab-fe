@@ -1,7 +1,7 @@
 import { endOfDay, format, fromUnixTime, parse, startOfDay } from 'date-fns';
 import { enUS, th } from 'date-fns/locale';
 
-import { type Locale } from '@/lib/i18n';
+import { Locale } from '@/lib/locale.server';
 
 export type DateTime = string | number | Date;
 
