@@ -36,12 +36,7 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
     >
       <body className='antialiased'>
         <Suspense fallback={null}>
-          <ThemeProvider
-            attribute='class'
-            defaultTheme='system'
-            enableSystem
-            disableTransitionOnChange
-          >
+          <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
             <LocaleWrapper>{children}</LocaleWrapper>
           </ThemeProvider>
         </Suspense>
