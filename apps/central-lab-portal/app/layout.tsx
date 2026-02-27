@@ -3,6 +3,7 @@ import { Public_Sans } from 'next/font/google';
 import { Suspense } from 'react';
 
 import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/sonner';
 import LocaleWrapper from '@/providers/locale-wrapper';
 
 import './globals.css';
@@ -36,7 +37,8 @@ export default function RootLayout({ children }: Readonly<LayoutProps>) {
     >
       <body className='antialiased'>
         <Suspense fallback={null}>
-          <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
+          <ThemeProvider>
+            <Toaster richColors position='top-center' />
             <LocaleWrapper>{children}</LocaleWrapper>
           </ThemeProvider>
         </Suspense>

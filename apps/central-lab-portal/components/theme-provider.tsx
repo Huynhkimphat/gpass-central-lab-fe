@@ -1,16 +1,15 @@
 'use client';
 
-import {
-  ThemeProvider as NextThemesProvider,
-  type ThemeProviderProps,
-} from 'next-themes';
+import { ThemeProvider as NextThemesProvider } from 'next-themes';
 
-import { Toaster } from './ui/sonner';
-
-export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
-    <NextThemesProvider {...props}>
-      <Toaster richColors position='top-center' />
+    <NextThemesProvider
+      attribute='class'
+      defaultTheme='system'
+      enableSystem
+      disableTransitionOnChange
+    >
       {children}
     </NextThemesProvider>
   );
