@@ -1,5 +1,3 @@
-'server-only';
-
 // import { headers } from 'next/headers';
 import enMessages from '../messages/en.json';
 import thMessages from '../messages/th.json';

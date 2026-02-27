@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { useNavigation } from '@/hooks/useNavigation';
+import { useNavigation } from '@/hooks/use-navigation';
 
 import {
   InvoiceStatusConfig,

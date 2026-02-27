@@ -16,8 +16,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { setLocale } from '@/lib/cookies';
-import { i18n, localeConfig } from '@/lib/i18n';
-import { Locale } from '@/lib/locale.server';
+import { type Locale, i18n, localeConfig } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 

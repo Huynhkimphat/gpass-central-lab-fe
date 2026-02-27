@@ -17,8 +17,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import useFormatDate from '@/hooks/useFormatDate';
-import { useNavigation } from '@/hooks/useNavigation';
+import useFormatDate from '@/hooks/use-format-date';
+import { useNavigation } from '@/hooks/use-navigation';
 import { LabService } from '@/types/central-lab-form';
 
 import { AssigneeSelector } from '../[id]/_components/left-panel/assignee';

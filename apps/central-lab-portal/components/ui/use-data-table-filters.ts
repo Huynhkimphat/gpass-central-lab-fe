@@ -8,7 +8,7 @@ import {
   ApplicationStatus,
   ApplicationType,
 } from '@/app/(dashboard)/application/_lib/type';
-import { useNavigation } from '@/hooks/useNavigation';
+import { useNavigation } from '@/hooks/use-navigation';
 
 import { DataTableFilterValues } from './data-table-filters';
 

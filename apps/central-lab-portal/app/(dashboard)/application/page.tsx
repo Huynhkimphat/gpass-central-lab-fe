@@ -1,5 +1,6 @@
 import { Route } from 'next';
 import { redirect } from 'next/navigation';
+import { RedirectType } from 'next/navigation';
 import { Suspense } from 'react';
 
 import {
@@ -37,16 +38,17 @@ async function getApiParams(searchParams: ApplicationPageProps['searchParams']) 
   const query = parseSearchParams(finalParams);
   const apiParams = toApiParams(query);
 
-  return { query, apiParams };
+  const defaultUrl = `/application?page=${query.page}&size=${query.size}&fromDate=${query.fromDate}&toDate=${query.toDate}`;
+
+  return { query, apiParams, defaultUrl };
 }
 
 export default async function ApplicationPage({ searchParams }: ApplicationPageProps) {
   const params = await searchParams;
-  const { apiParams, query } = await getApiParams(searchParams);
+  const { apiParams, defaultUrl } = await getApiParams(searchParams);
 
   // Redirect to apply defaults on first visit
   if (Object.keys(params).length === 0) {
-    const defaultUrl = `/application?page=${query.page}&size=${query.size}&fromDate=${query.fromDate}&toDate=${query.toDate}`;
     redirect(defaultUrl as Route);
   }
 

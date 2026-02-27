@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 
 import { format } from 'date-fns';
 
-import { useNavigation } from '@/hooks/useNavigation';
+import { useNavigation } from '@/hooks/use-navigation';
 
 import type { TransactionFilters } from '../_lib/type';
 
@@ -93,10 +93,10 @@ export function useTransactionFilter() {
   // Check if any filters are active (excluding page and size)
   const hasActiveFilters = Boolean(
     filters.q ||
-    filters.status ||
-    filters.fromDate ||
-    filters.toDate ||
-    filters.paymentMethod
+      filters.status ||
+      filters.fromDate ||
+      filters.toDate ||
+      filters.paymentMethod
   );
 
   return {

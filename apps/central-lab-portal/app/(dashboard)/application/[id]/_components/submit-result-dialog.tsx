@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
-import useFormatDate from '@/hooks/useFormatDate';
+import useFormatDate from '@/hooks/use-format-date';
 
 interface SubmitResultDialogProps {
   application: ApplicationData;

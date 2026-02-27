@@ -4,10 +4,10 @@ import ConfigWrapper from '@/providers/config-wrapper';
 
 import { ApplicationType } from '../_lib/type';
 import { ApplicationDetailContent } from './_components/application-detail-content';
-import ApplicationDetailLoading from './_components/application-detail-loading';
 import { ApplicationDocumentView } from './_components/application-document-view';
 import { CommentSection } from './_components/comments/comment-section';
 import { getApplicationById } from './_lib/queries';
+import ApplicationDetailLoading from './loading';
 
 async function ApplicationDetailLoader({ id }: { id: string }) {
   const application = await getApplicationById(id);

@@ -1,7 +1,5 @@
 const config = {
-  trailingComma: 'all',
-  arrowParens: 'avoid',
-  endOfLine: 'auto',
+  trailingComma: 'es5',
   tabWidth: 2,
   semi: true,
   singleQuote: true,
@@ -17,7 +15,7 @@ const config = {
   ],
   importOrderSeparation: true,
   importOrderSortSpecifiers: true,
-  plugins: ['@trivago/prettier-plugin-sort-imports', 'prettier-plugin-tailwindcss'],
+  plugins: ['@trivago/prettier-plugin-sort-imports'],
 };
 
 export default config;

@@ -5,7 +5,7 @@ import { StatusConfig, getStatusConfig } from '@/app/(dashboard)/application/_li
 import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import useFormatDate from '@/hooks/useFormatDate';
+import useFormatDate from '@/hooks/use-format-date';
 import { EMPTY_VALUE } from '@/lib/constants';
 
 interface DetailListItem {
