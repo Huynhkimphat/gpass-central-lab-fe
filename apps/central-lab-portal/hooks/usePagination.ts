@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 
-import { useNavigation } from './use-navigation';
+import { useNavigation } from './useNavigation';
 
 interface UsePaginationOptions {
   page: number;

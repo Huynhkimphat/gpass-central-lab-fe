@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { SortingState } from '@tanstack/react-table';
 
 import { DataTable } from '@/components/data-table/data-table';
-import { useNavigation } from '@/hooks/use-navigation';
+import { useNavigation } from '@/hooks/useNavigation';
 
 import { useColumns } from '../_hooks/use-columns';
 import { ApplicationData } from '../_lib/type';

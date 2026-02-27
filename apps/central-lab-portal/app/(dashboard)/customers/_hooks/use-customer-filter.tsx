@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 
-import { useNavigation } from '@/hooks/use-navigation';
+import { useNavigation } from '@/hooks/useNavigation';
 
 import type { CustomerFilters } from '../_lib/type';
 
@@ -94,11 +94,11 @@ export function useCustomerFilter() {
   // Check if any filters are active (excluding page and size)
   const hasActiveFilters = Boolean(
     filters.q ||
-      filters.status ||
-      filters.type ||
-      filters.province ||
-      filters.certifications ||
-      filters.assignedScientist
+    filters.status ||
+    filters.type ||
+    filters.province ||
+    filters.certifications ||
+    filters.assignedScientist
   );
 
   return {

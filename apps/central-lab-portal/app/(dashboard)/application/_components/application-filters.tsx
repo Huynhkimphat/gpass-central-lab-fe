@@ -31,7 +31,7 @@ import {
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { useNavigation } from '@/hooks/use-navigation';
+import { useNavigation } from '@/hooks/useNavigation';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 

@@ -11,7 +11,6 @@ import {
 } from '@tabler/icons-react';
 import { useDebouncedCallback } from 'use-debounce';
 
-import { revalidateCustomerList } from '../_lib/actions';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -23,10 +22,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
-import { useNavigation } from '@/hooks/use-navigation';
+import { useNavigation } from '@/hooks/useNavigation';
 import { cn } from '@/lib/utils';
 
 import { useCustomerFilter } from '../_hooks/use-customer-filter';
+import { revalidateCustomerList } from '../_lib/actions';
 import { CustomerStatus, CustomerType, Province } from '../_lib/type';
 import {
   getCustomerStatusLabel,

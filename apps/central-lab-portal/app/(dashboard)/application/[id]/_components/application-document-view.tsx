@@ -17,7 +17,7 @@ import {
   ResizablePanelGroup,
 } from '@/components/ui/resizable';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useIsMobile } from '@/hooks/useMobile';
 import { useConfig } from '@/providers/config-context';
 
 import type { ApplicationData } from '../../_lib/type';

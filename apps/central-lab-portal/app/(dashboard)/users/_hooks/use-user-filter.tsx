@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 
-import { useNavigation } from '@/hooks/use-navigation';
+import { useNavigation } from '@/hooks/useNavigation';
 
 export interface UserFilters {
   q: string;

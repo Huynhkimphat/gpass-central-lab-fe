@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 
 import { DataTable } from '@/components/data-table/data-table';
-import { useNavigation } from '@/hooks/use-navigation';
+import { useNavigation } from '@/hooks/useNavigation';
 
 import { useColumns } from '../_hooks/use-columns';
 import type { TransactionData } from '../_lib/type';

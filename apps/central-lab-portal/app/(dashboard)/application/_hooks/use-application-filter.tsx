@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 
 import { format } from 'date-fns';
 
-import { useNavigation } from '@/hooks/use-navigation';
+import { useNavigation } from '@/hooks/useNavigation';
 
 export interface ApplicationFilters {
   q: string;
