@@ -14,7 +14,6 @@ import {
   TextareaController,
 } from '@/components/form-controllers';
 import { FormGrid } from '@/components/form-grid';
-import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FieldLabel } from '@/components/ui/field';
 import { RadioGroupItem } from '@/components/ui/radio-group';
@@ -27,10 +26,10 @@ export const TestReportDeliverySection = () => {
   const testReportTransfer = watch('step3Sample.testReportTransfer');
 
   return (
-    <div>
-      <SectionTitle title='Test Report Delivery' className='mb-2' />
-      <Card size='sm'>
-        <CardContent className='p-2'>
+    <>
+      <SectionTitle title='Test Report Delivery' className='mb-6' />
+      <div className='bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4'>
+        <div className='bg-background rounded-xl p-4'>
           <FormGrid columns={2}>
             <CheckboxGroupController
               name='step3Sample.requiredReportIn'
@@ -38,7 +37,7 @@ export const TestReportDeliverySection = () => {
               label='Required Report In'
               description='(กรณีรายงานผล 2 ภาษา คิดค่าบริการ 100฿ / ฉลากโภชนาการ 100฿ (ไม่รวม VAT))'
               required
-              className='sm:flex-row gap-2 sm:gap-7'
+              className='sm:flex-row sm:gap-8'
             >
               {({ value, onChange }) => {
                 const valueSet = new Set(value);
@@ -69,7 +68,7 @@ export const TestReportDeliverySection = () => {
               control={control}
               label='Test Report Inform via'
               required
-              className='sm:flex-row sm:gap-6'
+              className='gap-4'
             >
               {trInformOptions.map((option) => (
                 <FieldLabel
@@ -81,47 +80,28 @@ export const TestReportDeliverySection = () => {
                 </FieldLabel>
               ))}
             </RadioGroupController>
-          </FormGrid>
 
-          <FormGrid columns={2} className='mt-4'>
-            <RadioGroupController
-              name='step3Sample.testReportTransfer'
-              control={control}
-              label='Test Report Transfer'
-              required
-              className='gap-3'
-            >
-              {testReportTransferOptions.map((option) => (
-                <FieldLabel
-                  key={option.value}
-                  className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-                >
-                  <RadioGroupItem value={option.value} />
-                  {option.label}
-                </FieldLabel>
-              ))}
-            </RadioGroupController>
+            <FormGrid columns={2}>
+              <RadioGroupController
+                name='step3Sample.testReportTransfer'
+                control={control}
+                label='Test report transfer'
+                required
+                className='mb-6'
+              >
+                {testReportTransferOptions.map((option) => (
+                  <FieldLabel
+                    key={option.value}
+                    className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
+                  >
+                    <RadioGroupItem value={option.value} />
+                    {option.label}
+                  </FieldLabel>
+                ))}
+              </RadioGroupController>
+            </FormGrid>
 
-            <RadioGroupController
-              name='step3Sample.testMethod'
-              control={control}
-              label='Test Method'
-              className='sm:flex-row sm:gap-6'
-            >
-              {testMethodOptions.map((option) => (
-                <FieldLabel
-                  key={option.value}
-                  className='cla-field-value flex items-center gap-2 cursor-pointer font-normal'
-                >
-                  <RadioGroupItem value={option.value} />
-                  {option.label}
-                </FieldLabel>
-              ))}
-            </RadioGroupController>
-          </FormGrid>
-
-          {testReportTransfer === TestReportTransfer.OTHER && (
-            <div className='mt-4'>
+            {testReportTransfer === TestReportTransfer.OTHER && (
               <InputController
                 name='step3Sample.byPostAddress'
                 control={control}
@@ -129,21 +109,37 @@ export const TestReportDeliverySection = () => {
                 required
                 placeholder='Enter other address'
               />
-            </div>
-          )}
+            )}
 
-          <div className='mt-4'>
-            <TextareaController
-              name='step3Sample.remark'
+            <RadioGroupController
+              name='step3Sample.testMethod'
               control={control}
-              label='Note'
-              placeholder='Enter any remarks (max 1000 characters)'
-              maxLength={1000}
-              rows={3}
-            />
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+              label='Test Method'
+              className='sm:flex-row sm:gap-4 mb-6'
+            >
+              {testMethodOptions.map((option) => (
+                <FieldLabel
+                  key={option.value}
+                  className='cla-field-value flex items-center cursor-pointer font-normal'
+                >
+                  <RadioGroupItem value={option.value} />
+                  {option.label}
+                </FieldLabel>
+              ))}
+            </RadioGroupController>
+          </FormGrid>
+
+          {/* Remark (Moved from Step 3) */}
+          <TextareaController
+            name='step3Sample.remark'
+            control={control}
+            label='Note'
+            placeholder='Enter any remarks (max 1000 characters)'
+            maxLength={1000}
+            rows={6}
+          />
+        </div>
+      </div>
+    </>
   );
 };

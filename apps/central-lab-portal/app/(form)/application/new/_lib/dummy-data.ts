@@ -54,7 +54,7 @@ export const FEATURED_INFO: Record<
     }[];
   }
 > = {
-  [LabService.EXPORT_TO_CHINA]: {
+  [LabService.DURIAN_CHECK]: {
     title: 'Unlock Global Markets',
     description:
       'Ensure your durians meet international standards for seamless export to China',

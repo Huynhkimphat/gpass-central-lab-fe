@@ -20,7 +20,6 @@ import PrintView from './print-view';
 
 const mapServiceName = (service: LabService) => {
   const map = {
-    [LabService.EXPORT_TO_CHINA]: 'Export to China',
     [LabService.CADMIUM]: 'Cadmium',
     [LabService.GENERAL_FRUITS]: 'General Fruits',
     [LabService.DURIAN_CHECK]: 'Durian check',

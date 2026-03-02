@@ -60,14 +60,15 @@ export default function FormMain() {
         onPrevious={prevStep}
         onNext={handleNext}
         isSubmitting={isSubmitting}
+        className='bg-background rounded-lg shadow-sm p-5 md:p-6'
       >
         <CentralLabForm.Content>
-          {currentStep === 1 && <Step1ServiceSelection onContinue={handleNext} />}
+          {currentStep === 1 && <Step1ServiceSelection />}
           {currentStep === 2 && <Step2ApplicantInformation />}
           {currentStep === 3 && <Step3Sample />}
           {currentStep === 4 && <Step4SummaryAndSubmit onEditStep={goToStep} />}
         </CentralLabForm.Content>
-        {!isFirstStep && <CentralLabForm.Actions />}
+        <CentralLabForm.Actions />
       </CentralLabForm>
 
       <PaymentDialog

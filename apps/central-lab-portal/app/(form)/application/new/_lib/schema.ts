@@ -32,7 +32,7 @@ export type CentralLabApplicationData = z.infer<typeof centralLabApplicationSche
 
 export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
   step1ServiceSelection: {
-    labService: LabService.EXPORT_TO_CHINA,
+    labService: LabService.DURIAN_CHECK,
     subPlans: ['basic-yellow-2', 'cadmium'],
     serviceTotalPrice: 0,
     sampleName: 'Durian Monthong',
