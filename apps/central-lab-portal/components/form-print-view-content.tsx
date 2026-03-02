@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import {
   ContainerAfterTested,
+  LabService,
   MoreInformation,
   Objective,
   PaymentMethod,
@@ -10,11 +11,22 @@ import {
   TestMethod,
   TestReportTransfer,
 } from '@/types/central-lab-form';
+import { formatNumber } from '@/utils/number';
 
 import { ApplicationContent } from '../app/(form)/application/new/_lib/type';
 import DisplayCheckboxField from './application-detail/display-checkbox-field';
 import DisplayTextField from './application-detail/display-text-field';
 import PrintView from './print-view';
+
+const mapServiceName = (service: LabService) => {
+  const map = {
+    [LabService.EXPORT_TO_CHINA]: 'Export to China',
+    [LabService.CADMIUM]: 'Cadmium',
+    [LabService.GENERAL_FRUITS]: 'General Fruits',
+    [LabService.DURIAN_CHECK]: 'Durian check',
+  };
+  return map[service] || '';
+};
 
 export default function FormPrintViewContent({
   application,
@@ -25,6 +37,18 @@ export default function FormPrintViewContent({
   const step2 = application?.step2ApplicantInformation;
   const step3 = application?.step3Sample;
   const step4 = application?.step4SummaryAndSubmit;
+
+  const sampleList = [
+    {
+      sampleName: step1?.sampleName,
+      gapNumber: step1?.gapNumber,
+      labService: mapServiceName(step1?.labService),
+    },
+  ];
+  const totalPrice = step1?.serviceTotalPrice; // VAT included
+  const vat = totalPrice * 0.07;
+  const total = totalPrice - vat;
+
   return (
     <div id='printable-form' className='w-fit mx-auto'>
       <PrintView className='shadow-none border-none'>
@@ -310,9 +334,9 @@ export default function FormPrintViewContent({
               )}
             >
               <DisplayCheckboxField label='เงินสด / Cash' />
-              <DisplayCheckboxField label='เครดิต / Credit' />
+              <DisplayCheckboxField isSelected label='เครดิต / Credit' />
               <DisplayCheckboxField label='เช็ค / Cheque' />
-              <DisplayCheckboxField isSelected label='เงินโอน / Transfer' />
+              <DisplayCheckboxField label='เงินโอน / Transfer' />
               <DisplayCheckboxField
                 label='บัตรเครดิต / Credit Card'
                 className='col-span-2'
@@ -351,7 +375,7 @@ export default function FormPrintViewContent({
           />
 
           {/* Row 6: Sample Table */}
-          <PrintView.SampleTable sampleList={step3?.sampleList} />
+          <PrintView.SampleTable sampleList={sampleList} />
 
           {/* Row 7: Method & Remark & Totals */}
           <PrintView.Section
@@ -387,12 +411,15 @@ export default function FormPrintViewContent({
               <div className='flex flex-col'>
                 <div className='border-b border-foreground p-1 flex justify-between items-center'>
                   <span>ราคา / Price</span>
+                  <span>{formatNumber(total)} THB</span>
                 </div>
                 <div className='border-b border-foreground p-1 flex justify-between items-center'>
                   <span>Vat 7%</span>
+                  <span>{formatNumber(vat)} THB</span>
                 </div>
                 <div className='p-1 flex justify-between font-bold items-center'>
                   <span>รวม / Total</span>
+                  <span>{formatNumber(totalPrice)} THB</span>
                 </div>
               </div>
             </div>
