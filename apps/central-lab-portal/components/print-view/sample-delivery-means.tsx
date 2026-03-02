@@ -25,15 +25,15 @@ export default function PrintViewSampleDeliveryMeans({
         )}
       >
         <div className='space-y-1'>
-          <DisplayCheckboxField
-            isSelected
-            label='เจ้าหน้าที่ CLT ไปรับ / Pickup by CLT Staff'
-          />
+          <DisplayCheckboxField label='เจ้าหน้าที่ CLT ไปรับ / Pickup by CLT Staff' />
           <DisplayCheckboxField label='เจ้าหน้าที่ CLT ไปสุ่ม / By CLT Staff Sampling' />
         </div>
         <div className='space-y-1'>
           <DisplayCheckboxField label='ส่งด้วยตนเอง / By hand' />
-          <DisplayCheckboxField label='ส่งทางบริการขนส่งสินค้า / By Logistic' />
+          <DisplayCheckboxField
+            isSelected
+            label='ส่งทางบริการขนส่งสินค้า / By Logistic'
+          />
         </div>
         <div className='flex items-start gap-2 h-full'>
           <DisplayCheckboxField label='อื่นๆ / Other :' />

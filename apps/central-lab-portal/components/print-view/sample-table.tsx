@@ -1,5 +1,11 @@
-import type { SampleListItem } from '@/app/(form)/application/new/_lib/type';
 import { cn } from '@/lib/utils';
+import { formatGapNumber } from '@/utils/format';
+
+interface SampleListItem {
+  sampleName?: string;
+  gapNumber?: string;
+  labService?: string;
+}
 
 export default function PrintViewSampleTable({
   sampleList = [],
@@ -13,9 +19,9 @@ export default function PrintViewSampleTable({
   const conditionHeaderClass =
     'border-b border-r border-foreground flex items-center justify-center p-0.5 text-center font-normal';
   const cellClass =
-    'border-b border-r border-foreground h-8 flex items-center justify-center px-1 text-center overflow-hidden';
+    'border-b border-r border-foreground h-10 flex items-center justify-center px-1 text-center overflow-hidden';
   const lastCellInRowClass =
-    'border-b border-foreground h-8 flex items-center justify-center';
+    'border-b border-foreground h-10 flex items-center justify-center';
 
   // Ensure we always show at least 10 rows
   const displayRows = [...sampleList];
@@ -104,14 +110,17 @@ export default function PrintViewSampleTable({
         {displayRows.map((sample, i) => (
           <div key={`sample-row-${i + 1}`} className='contents'>
             <div className={cellClass}>{i + 1}</div>
-            <div className={cellClass}>
-              {/* {sample.sampleName && `${sample.sampleName} (${sample.customerCode})`} */}
+            <div className={cn(cellClass, 'flex flex-col items-start justify-center')}>
+              <span>{sample.sampleName}</span>
+              <span className='text-xs'>
+                {sample.gapNumber ? `GAP: AC ${formatGapNumber(sample.gapNumber)}` : ''}
+              </span>
             </div>
             <div className={cellClass}>
               {/* {sample.quantityPerContainer} {sample.containerUnit} */}
             </div>
             <div className={cellClass}>{/* {sample.totalContainer} */}</div>
-            <div className={cellClass}>{/* {sample.testItem} */}</div>
+            <div className={cellClass}>{sample.labService}</div>
             <div className={cellClass}>{/* {sample.containerUnit} */}</div>
             <div className={cellClass} />
             <div className={cellClass} />

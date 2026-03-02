@@ -36,6 +36,7 @@ export enum LabService {
   EXPORT_TO_CHINA = 'export-to-china',
   CADMIUM = 'cadmium',
   GENERAL_FRUITS = 'general-fruits',
+  DURIAN_CHECK = 'durian-check',
 }
 
 export type SubPlan = {
