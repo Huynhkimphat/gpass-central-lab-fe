@@ -42,9 +42,9 @@ export const Step4SummaryAndSubmit = ({ onEditStep }: Step4Props) => {
     >
       <ImportantNotice />
 
+      <FormPreviewDialog />
       <div className='flex items-center justify-between'>
         <SectionTitle title='Application Summary' />
-        <FormPreviewDialog />
       </div>
 
       <SummaryStep1

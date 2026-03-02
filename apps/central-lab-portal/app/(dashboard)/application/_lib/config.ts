@@ -72,8 +72,8 @@ interface ServiceConfig {
 }
 
 export const serviceConfigWithVariant: Record<LabService, ServiceConfig> = {
-  [LabService.EXPORT_TO_CHINA]: {
-    label: 'Export to China',
+  [LabService.DURIAN_CHECK]: {
+    label: 'Durian check',
     variant: 'success',
   },
   [LabService.CADMIUM]: {
@@ -129,7 +129,6 @@ export function getStatusConfig(status: ApplicationStatus): StatusConfig {
 
 export function getServiceConfig(service: LabService): ServiceConfig {
   return (
-    serviceConfigWithVariant[service] ||
-    serviceConfigWithVariant[LabService.EXPORT_TO_CHINA]
+    serviceConfigWithVariant[service] || serviceConfigWithVariant[LabService.DURIAN_CHECK]
   );
 }

@@ -23,8 +23,8 @@ export const REQUIRED_MESSAGE = 'This field is required';
 
 export const labServiceOptions: ServiceInfo[] = [
   {
-    value: LabService.EXPORT_TO_CHINA,
-    label: 'Export to China',
+    value: LabService.DURIAN_CHECK,
+    label: 'Durian check',
     description: 'Comprehensive testing for China export standards.',
     testingTime: '7-10 Days',
     price: 5885,

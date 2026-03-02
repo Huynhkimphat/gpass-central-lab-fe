@@ -89,8 +89,7 @@ export function useColumns() {
       header: ({ column }) => <DataTableColumnHeader column={column} title='Type' />,
       cell: ({ row }) => {
         const type = row.getValue('type') as ApplicationType;
-        const service =
-          (row.original?.service as LabService) ?? LabService.EXPORT_TO_CHINA;
+        const service = (row.original?.service as LabService) ?? LabService.DURIAN_CHECK;
         const typeConfig = getTypeConfig(type);
         const serviceConfig = getServiceConfig(service);
 
