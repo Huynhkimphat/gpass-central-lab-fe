@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
 /* @import "shadcn/tailwind.css"; */
 
 @source "@dt/base-ui";
@@ -128,4 +129,56 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* ============================================
+     START Tailwind Typography Customization
+     ============================================ */
+  .prose-green-passport :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-kanit);
+    font-weight: 600;
+  }
+
+  .prose-green-passport {
+    @apply px-8 md:px-0;
+    font-family: var(--font-poppins);
+  }
+
+  .prose-green-passport p {
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+
+  .prose-green-passport ul > li {
+    margin-bottom: 0.5em;
+  }
+
+  .prose-green-passport ol > li {
+    margin-bottom: 1.5em !important;
+  }
+
+  .prose-green-passport a {
+    color: var(--brand-400) !important;
+  }
+
+  .prose-green-passport a:hover {
+    color: var(--brand-700) !important;
+  }
+
+  .prose-green-passport a#a-link {
+    color: var(--brand-400) !important;
+  }
+
+  .prose-green-passport a#a-link:hover {
+    color: var(--brand-700) !important;
+  }
+
+  .prose thead th:first-child {
+    @apply !px-2;
+  }
+  .prose tbody td:first-child {
+    @apply !px-2;
+  }
+  /* ============================================
+     END Tailwind Typography Customization
+     ============================================ */
 }
