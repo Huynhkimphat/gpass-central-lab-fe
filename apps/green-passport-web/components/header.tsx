@@ -23,10 +23,11 @@ export async function Header({ className }: SharedHeaderProps) {
       <div className='container mx-auto flex h-16 items-center justify-between px-4 md:px-6'>
         <div className='flex items-center'>
           <Image
-            src='/gpass-logo.png'
+            src='/green-passport-logo.png'
             alt='Green Passport Logo'
-            width={120}
-            height={48}
+            width={140}
+            height={64}
+            preload
           />
         </div>
 
