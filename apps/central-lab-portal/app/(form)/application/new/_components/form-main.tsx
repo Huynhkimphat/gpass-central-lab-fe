@@ -39,6 +39,7 @@ export default function FormMain() {
     trackingId,
     handlePaymentSuccess,
     pendingData,
+    submittedData,
   } = useFormSubmit();
 
   return (
@@ -82,6 +83,7 @@ export default function FormMain() {
         open={isTrackingInfoDialogOpen}
         onOpenChange={setIsTrackingInfoDialogOpen}
         trackingId={trackingId}
+        data={submittedData}
       />
     </FormProvider>
   );

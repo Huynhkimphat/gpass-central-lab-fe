@@ -38,7 +38,30 @@
   "features": {
     "application": {
       "all_type": "All Types",
-      "all_status": "All Status"
+      "all_status": "All Status",
+      "tracking_info": {
+        "title": "Send your samples",
+        "to": "to {{lab}}",
+        "success_msg": "Payment confirmed! Application submitted successfully.",
+        "step1": {
+          "title": "Prepare your {{sample}} samples",
+          "desc": "Collect {{quantity}} {{unit}} from different parts of your orchard. Do not wash the sample beforehand."
+        },
+        "step2": {
+          "title": "Attach QR label to your sample",
+          "desc": "Ensure the QR label is clearly attached to your sample. This helps the lab identify and process your sample correctly."
+        },
+        "step3": {
+          "title": "Drop off at {{branch}}",
+          "desc": "Refrigerated transport recommended. Drop off or use a courier service."
+        },
+        "footer": {
+          "results": "Results in ~{{days}} business days",
+          "notification": "We'll send a push notification when your certificate is ready to download."
+        },
+        "download_qr": "download",
+        "done": "Done"
+      }
     }
   }
 }
