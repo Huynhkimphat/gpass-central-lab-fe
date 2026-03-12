@@ -18,7 +18,7 @@ import type { LoginState } from '../_lib/type';
 const OTP_LENGTH = 6;
 const RESEND_COOLDOWN_SECONDS = 30;
 
-export default function LoginWithEmailOTP() {
+export default function LoginWithEmailOTP({ callbackUrl }: { callbackUrl?: string }) {
   'use memo';
   const { t } = useTranslation();
 
@@ -61,6 +61,7 @@ export default function LoginWithEmailOTP() {
     if (resendCountdown > 0) return;
     const formData = new FormData();
     formData.append('email', email);
+    if (callbackUrl) formData.append('callbackUrl', callbackUrl);
     startTransition(() => requestFormAction(formData));
     setResendCountdown(RESEND_COOLDOWN_SECONDS);
     setOtpValue('');
@@ -73,6 +74,7 @@ export default function LoginWithEmailOTP() {
       const formData = new FormData();
       formData.append('email', email);
       formData.append('otp', value);
+      if (callbackUrl) formData.append('callbackUrl', callbackUrl);
       startTransition(() => verifyFormAction(formData));
     }
   };
@@ -82,6 +84,7 @@ export default function LoginWithEmailOTP() {
     const formData = new FormData();
     formData.append('email', email);
     formData.append('otp', otpValue);
+    if (callbackUrl) formData.append('callbackUrl', callbackUrl);
     startTransition(() => verifyFormAction(formData));
   };
 
@@ -94,6 +97,7 @@ export default function LoginWithEmailOTP() {
   if (currentStep === 'request') {
     return (
       <Form action={requestFormAction} className='space-y-4 bg-background p-3 rounded-xl'>
+        <input type='hidden' name='callbackUrl' value={callbackUrl ?? ''} />
         {requestState?.error && !requestState?.fieldErrors && (
           <Alert variant='destructive'>
             <AlertDescription>{requestState.error}</AlertDescription>

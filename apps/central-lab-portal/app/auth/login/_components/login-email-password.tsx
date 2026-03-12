@@ -30,7 +30,7 @@ const DEMO_ACCOUNTS = [
   },
 ];
 
-export default function LoginWithPassword() {
+export default function LoginWithPassword({ callbackUrl }: { callbackUrl?: string }) {
   const { t } = useTranslation();
 
   const [state, formAction, isPending] = useActionState<
@@ -54,6 +54,7 @@ export default function LoginWithPassword() {
   return (
     <Form action={formAction} className='space-y-4 bg-background p-3 rounded-xl'>
       <input type='hidden' name='role' value={selectedRole} />
+      <input type='hidden' name='callbackUrl' value={callbackUrl ?? ''} />
       {/* Demo Account Hint */}
       <div className='flex items-center justify-center gap-2 text-sm text-muted-foreground'>
         <Info className='h-4 w-4' />

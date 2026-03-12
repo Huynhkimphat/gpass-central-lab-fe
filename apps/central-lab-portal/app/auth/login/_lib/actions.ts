@@ -2,6 +2,7 @@
 
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import type { Route } from 'next';
 
 import {
   type AuthConfig,
@@ -14,10 +15,17 @@ import {
 
 import { getConfig } from '@/lib/config';
 
-function buildAuthConfig(config: Awaited<ReturnType<typeof getConfig>>): AuthConfig {
+function buildAuthConfig(
+  config: Awaited<ReturnType<typeof getConfig>>,
+  callbackUrl?: string
+): AuthConfig {
+  const loginUrl = callbackUrl
+    ? `/auth/callback?action=login&callbackUrl=${encodeURIComponent(callbackUrl)}`
+    : '/auth/callback?action=login';
+
   return {
     authUrl: config.authUrl,
-    loginRedirectUrl: '/auth/callback?action=login',
+    loginRedirectUrl: loginUrl,
     logoutRedirectUrl: '/auth/callback?action=logout',
   };
 }
@@ -27,6 +35,7 @@ export async function loginEmailAction(
   formData: FormData
 ): Promise<EmailLoginState> {
   const config = await getConfig();
+  const callbackUrl = formData.get('callbackUrl') as string;
 
   // DEV: Store selected role in cookie for profile bypass
   // Remove when Ory support super admin user
@@ -44,7 +53,7 @@ export async function loginEmailAction(
   }
 
   // Create and call the base login action from @dt/auth
-  const authConfig = buildAuthConfig(config);
+  const authConfig = buildAuthConfig(config, callbackUrl);
   const baseLoginAction = await createEmailLoginAction(authConfig);
   return baseLoginAction(_prevState, formData);
 }
@@ -54,6 +63,7 @@ export async function requestOtpAction(
   formData: FormData
 ): Promise<OtpLoginState> {
   const config = await getConfig();
+  const callbackUrl = formData.get('callbackUrl') as string;
 
   // DEV: Skip API call and simulate OTP sent
   if (config.appEnv === 'development') {
@@ -63,12 +73,16 @@ export async function requestOtpAction(
       step: 'verify',
       success: true,
       email,
+      callbackUrl,
     };
   }
 
-  const authConfig = buildAuthConfig(config);
+  const authConfig = buildAuthConfig(config, callbackUrl);
   const baseAction = await createOtpRequestAction(authConfig);
-  return baseAction(_prevState, formData);
+  const result = await baseAction(_prevState, formData);
+
+  // Preserve callbackUrl in result
+  return { ...result, callbackUrl };
 }
 
 export async function verifyOtpAction(
@@ -77,6 +91,7 @@ export async function verifyOtpAction(
 ): Promise<OtpLoginState> {
   const config = await getConfig();
   const email = formData.get('email') as string;
+  const callbackUrl = formData.get('callbackUrl') as string;
 
   // DEV: Accept dummy OTP code 123456
   if (config.appEnv === 'development') {
@@ -92,17 +107,22 @@ export async function verifyOtpAction(
       cookieStore.set('credentials', config.token || 'dev-session-token', cookieOptions);
       cookieStore.set('accessToken', config.token || 'dev-session-token', cookieOptions);
       console.log(`[DEV] OTP verified for: ${email}`);
-      redirect('/auth/callback?action=login');
+
+      const loginUrl = (callbackUrl
+        ? `/auth/callback?action=login&callbackUrl=${encodeURIComponent(callbackUrl)}`
+        : '/auth/callback?action=login') as Route;
+      redirect(loginUrl);
     }
     return {
       step: 'verify',
       success: false,
       email,
       error: 'Invalid OTP code. In dev mode, use 123456.',
+      callbackUrl,
     };
   }
 
-  const authConfig = buildAuthConfig(config);
+  const authConfig = buildAuthConfig(config, callbackUrl);
   const baseAction = await createOtpVerifyAction(authConfig);
   return baseAction(_prevState, formData);
 }
