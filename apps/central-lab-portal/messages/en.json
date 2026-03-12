@@ -38,7 +38,48 @@
   "features": {
     "application": {
       "all_type": "All Types",
-      "all_status": "All Status"
+      "all_status": "All Status",
+      "tracking_info": {
+        "title": "Send your samples",
+        "to": "to {{lab}}",
+        "success_msg": "Payment confirmed! Application submitted successfully.",
+        "step1": {
+          "title": "Prepare your {{sample}} samples",
+          "desc": "Collect {{quantity}} {{unit}} from different parts of your orchard. Do not wash the sample beforehand."
+        },
+        "step2": {
+          "title": "Attach QR label to your sample",
+          "desc": "Ensure the QR label is clearly attached to your sample. This helps the lab identify and process your sample correctly."
+        },
+        "step3": {
+          "title": "Drop off at {{branch}}",
+          "desc": "Refrigerated transport recommended. Drop off or use a courier service."
+        },
+        "footer": {
+          "results": "Results in ~{{days}} business days",
+          "notification": "We'll send a push notification when your certificate is ready to download."
+        },
+        "download_qr": "download",
+        "done": "Done"
+      }
+    },
+    "sample_receive": {
+      "title": "Sample Receiving",
+      "subtitle": "Check the application details and confirm receiving the sample",
+      "application_id": "Application ID",
+      "status": "Status",
+      "service": "Service Type",
+      "lab_branch": "Lab Branch",
+      "created_date": "Created Date",
+      "applicant_info": "Applicant Information",
+      "receive_button": "Confirm Receipt",
+      "confirm_title": "Confirm Receipt",
+      "confirm_description": "Are you sure you want to mark this application as \"Sample Received\"?",
+      "confirm_action": "Yes, Receive",
+      "cancel_action": "Cancel",
+      "success_message": "Sample received successfully",
+      "error_message": "Failed to receive sample",
+      "already_received": "Sample Already Received"
     }
   }
 }

@@ -115,6 +115,10 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     label: 'Rejected',
     variant: 'destructive',
   },
+  [ApplicationStatus.SAMPLE_RECEIVED]: {
+    label: 'Sample Received',
+    variant: 'blue',
+  },
 };
 
 export function getTypeConfig(type: ApplicationType): TypeConfig {

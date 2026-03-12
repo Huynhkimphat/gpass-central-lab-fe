@@ -197,7 +197,14 @@ export async function fetchApi<T>(
 
     // Handle non-OK responses
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText} - ${url}`);
+      let errorBody = '';
+      try {
+        errorBody = await response.text();
+        console.error('Fetch Error Body:', errorBody);
+      } catch (e) {
+        // ignore
+      }
+      throw new Error(`HTTP ${response.status}: ${response.statusText} - ${url}${errorBody ? ` - ${errorBody}` : ''}`);
     }
 
     const result = await response.json();

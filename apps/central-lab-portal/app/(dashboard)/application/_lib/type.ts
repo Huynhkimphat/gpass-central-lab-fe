@@ -1,3 +1,9 @@
+import {
+  Step1ServiceSelection,
+  Step2ApplicantInformation,
+  Step3Sample,
+  Step4SummaryAndSubmit,
+} from '@/app/(form)/application/new/_lib/type';
 import { LabService } from '@/types/central-lab-form';
 import { PaginationData, SearchParamsAsString, Sort } from '@/types/common';
 import { User } from '@/types/user';
@@ -17,6 +23,7 @@ export enum ApplicationStatus {
   CANCELED = 'canceled',
   ACCEPTED = 'accepted',
   REJECTED = 'rejected',
+  SAMPLE_RECEIVED = 'sample_received',
 }
 
 export interface TestResultItem {
@@ -42,6 +49,11 @@ export interface ApplicationContentData {
   source: string;
   testDate: string;
   testResults: TestResultItem[];
+
+  step1ServiceSelection: Step1ServiceSelection;
+  step2ApplicantInformation: Step2ApplicantInformation;
+  step3Sample: Step3Sample;
+  step4SummaryAndSubmit: Step4SummaryAndSubmit;
 }
 
 export interface ApplicationSearchParams {

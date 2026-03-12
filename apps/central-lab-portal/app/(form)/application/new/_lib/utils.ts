@@ -67,13 +67,41 @@ export const labServiceOptions: ServiceInfo[] = [
 ];
 
 export const centralLabBranchOptions = [
-  { value: CentralLabBranch.BANGKOK, label: 'Bangkok Branch' },
-  { value: CentralLabBranch.CHIANG_MAI, label: 'Chiang Mai Branch' },
-  { value: CentralLabBranch.KHON_KAEN, label: 'Khon Kaen Branch' },
-  { value: CentralLabBranch.SONGKHLA, label: 'Songkhla Branch' },
-  { value: CentralLabBranch.CHACHOENGSAO, label: 'Chachoengsao Branch' },
-  { value: CentralLabBranch.SAMUT_SAKHON, label: 'Samut Sakhon Branch' },
+  {
+    value: CentralLabBranch.BANGKOK,
+    label: 'Bangkok Branch',
+    address: '30 Bang Khun Thian-Chan Thakhe Rd, Tha Phrae, Mueang Bangkok 10150',
+  },
+  {
+    value: CentralLabBranch.CHIANG_MAI,
+    label: 'Chiang Mai Branch',
+    address: '123 Huay Kaew Rd, Suthep, Mueang Chiang Mai 50200',
+  },
+  {
+    value: CentralLabBranch.KHON_KAEN,
+    label: 'Khon Kaen Branch',
+    address: '456 Mittraphap Rd, Nai Mueang, Mueang Khon Kaen 40000',
+  },
+  {
+    value: CentralLabBranch.SONGKHLA,
+    label: 'Songkhla Branch',
+    address: '789 Kanjanavanit Rd, Kho Hong, Hat Yai, Songkhla 90110',
+  },
+  {
+    value: CentralLabBranch.CHACHOENGSAO,
+    label: 'Chachoengsao Branch',
+    address: '321 Sukhumvit Rd, Na Mueang, Mueang Chachoengsao 24000',
+  },
+  {
+    value: CentralLabBranch.SAMUT_SAKHON,
+    label: 'Samut Sakhon Branch',
+    address: '654 Rama 2 Rd, Mahachai, Mueang Samut Sakhon 74000',
+  },
 ];
+
+export const getCentralLabBranchByCode = (code: CentralLabBranch) => {
+  return centralLabBranchOptions.find((branch) => branch.value === code);
+};
 
 export const requiredReportInOptions = [
   { value: ReportLanguage.TH, label: 'Thai' },

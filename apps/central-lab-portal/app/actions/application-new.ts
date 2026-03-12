@@ -14,6 +14,7 @@ export interface CentralLabApplicationResponse {
   message: string;
   data?: {
     id?: string;
+    number?: string;
   };
   errors?: {
     [key: string]: string;
@@ -60,6 +61,7 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
       message: result.message || 'Central Lab Application submitted successfully!',
       data: { validatedData },
       id: formattedResult.data?.id,
+      applicationNumber: formattedResult.data?.number,
     };
   } catch (error) {
     console.error('❌ Central Lab Application error:', error);
