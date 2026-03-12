@@ -99,6 +99,10 @@ export const centralLabBranchOptions = [
   },
 ];
 
+export const getCentralLabBranchByCode = (code: CentralLabBranch) => {
+  return centralLabBranchOptions.find((branch) => branch.value === code);
+};
+
 export const requiredReportInOptions = [
   { value: ReportLanguage.TH, label: 'Thai' },
   { value: ReportLanguage.EN, label: 'English' },

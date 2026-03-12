@@ -115,6 +115,10 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     label: 'Rejected',
     variant: 'destructive',
   },
+  [ApplicationStatus.SAMPLE_RECEIVED]: {
+    label: 'Sample Received',
+    variant: 'blue',
+  },
 };
 
 export function getTypeConfig(type: ApplicationType): TypeConfig {
@@ -128,6 +132,7 @@ export function getStatusConfig(status: ApplicationStatus): StatusConfig {
 }
 
 export function getServiceConfig(service: LabService): ServiceConfig {
+  console.log('service', service);
   return (
     serviceConfigWithVariant[service] || serviceConfigWithVariant[LabService.DURIAN_CHECK]
   );

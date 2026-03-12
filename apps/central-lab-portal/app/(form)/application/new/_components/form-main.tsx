@@ -37,6 +37,7 @@ export default function FormMain() {
     isTrackingInfoDialogOpen,
     setIsTrackingInfoDialogOpen,
     trackingId,
+    applicationId,
     handlePaymentSuccess,
     pendingData,
     submittedData,
@@ -83,6 +84,7 @@ export default function FormMain() {
         open={isTrackingInfoDialogOpen}
         onOpenChange={setIsTrackingInfoDialogOpen}
         trackingId={trackingId}
+        applicationId={applicationId}
         data={submittedData}
       />
     </FormProvider>

@@ -60,8 +60,11 @@ export const useFormSubmit = () => {
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
   const [isTrackingInfoDialogOpen, setIsTrackingInfoDialogOpen] = useState(false);
   const [trackingId, setTrackingId] = useState('');
+  const [applicationId, setApplicationId] = useState('');
   const [pendingData, setPendingData] = useState<CentralLabApplicationData | null>(null);
-  const [submittedData, setSubmittedData] = useState<CentralLabApplicationData | null>(null);
+  const [submittedData, setSubmittedData] = useState<CentralLabApplicationData | null>(
+    null
+  );
   const [optimisticSubmissions, addOptimisticSubmission] = useOptimistic(
     submissions,
     (current, next: CentralLabApplicationData) => [...current, next]
@@ -134,12 +137,12 @@ export const useFormSubmit = () => {
     startTransition(async () => {
       addOptimisticSubmission(strippedData);
       const result = await submitCentralLabApplication(strippedData);
-
       if (result.success && result.data) {
         const validatedData = result.data.validatedData as CentralLabApplicationData;
         setSubmissions((prev) => [...prev, validatedData]);
         setSubmittedData(validatedData);
-        setTrackingId('BK69/02187');
+        setApplicationId(result.id ?? '');
+        setTrackingId(result.id ?? 'BK69/02187');
         cleanupAfterSubmission(result.id);
         setIsPaymentDialogOpen(false);
         setIsTrackingInfoDialogOpen(true);
@@ -171,6 +174,7 @@ export const useFormSubmit = () => {
     isTrackingInfoDialogOpen,
     setIsTrackingInfoDialogOpen,
     trackingId,
+    applicationId,
     handlePaymentSuccess,
     pendingData,
     submittedData,

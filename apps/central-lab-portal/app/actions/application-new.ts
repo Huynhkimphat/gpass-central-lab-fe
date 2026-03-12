@@ -53,6 +53,7 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
     }
 
     const result = await response.json();
+    console.log('rs result: ', result);
     const formattedResult = toCamel(result) as CentralLabApplicationResponse;
 
     return {

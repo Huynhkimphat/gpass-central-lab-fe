@@ -13,6 +13,7 @@ import {
   Tag,
   X,
 } from 'lucide-react';
+import QRCode from 'react-qr-code';
 import { toast } from 'sonner';
 
 import type { CentralLabApplicationData } from '@/app/(form)/application/new/_lib/schema';
@@ -29,6 +30,7 @@ interface TrackingInfoDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   trackingId: string;
+  applicationId?: string;
   data: CentralLabApplicationData | null;
 }
 
@@ -36,6 +38,7 @@ export const TrackingInfoDialog = ({
   open,
   onOpenChange,
   trackingId,
+  applicationId,
   data,
 }: TrackingInfoDialogProps) => {
   // const t = useTranslation('features.application.tracking_info');
@@ -58,15 +61,31 @@ export const TrackingInfoDialog = ({
     toast.success('Copied to clipboard');
   };
 
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = '/central-lab/qr-app.png';
-    link.download = `QR-${trackingId || 'GP-920'}.png`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success('Download started');
+  const qrRef = React.useRef<HTMLDivElement>(null);
+
+  const handleDownload = async () => {
+    if (!qrRef.current) return;
+
+    try {
+      const { default: html2canvas } = await import('html2canvas-pro');
+      const canvas = await html2canvas(qrRef.current);
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL('image/png');
+      link.download = `QR-${trackingId || 'GP-920'}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      toast.success('Download started');
+    } catch (error) {
+      console.error('Download QR error:', error);
+      toast.error('Failed to download QR code');
+    }
   };
+
+  const sampleReceiveUrl = React.useMemo(() => {
+    if (typeof window === 'undefined') return '';
+    return `${window.location.origin}/central-lab/sample-receive/${applicationId || trackingId}`;
+  }, [applicationId, trackingId]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -98,12 +117,15 @@ export const TrackingInfoDialog = ({
               </p>
 
               <div className='relative w-[60%] sm:w-[60%] aspect-square'>
-                <div className='p-4 bg-background rounded-2xl w-full h-full shadow-2xl'>
-                  <Image
-                    src='/central-lab/qr-app.png'
-                    alt='QR Code'
-                    fill
-                    className='object-contain drop-shadow-2xl p-4 rounded-2xl'
+                <div
+                  ref={qrRef}
+                  className='p-4 bg-background rounded-2xl w-full h-full shadow-2xl flex items-center justify-center'
+                >
+                  <QRCode
+                    value={sampleReceiveUrl}
+                    size={256}
+                    style={{ height: 'auto', maxWidth: '100%', width: '100%' }}
+                    viewBox={`0 0 256 256`}
                   />
                 </div>
               </div>

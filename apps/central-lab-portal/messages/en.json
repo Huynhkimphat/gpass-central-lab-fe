@@ -62,6 +62,24 @@
         "download_qr": "download",
         "done": "Done"
       }
+    },
+    "sample_receive": {
+      "title": "Sample Received",
+      "subtitle": "Review application details and confirm receipt",
+      "application_id": "Application ID",
+      "status": "Status",
+      "service": "Service Type",
+      "lab_branch": "Lab Branch",
+      "created_date": "Created Date",
+      "applicant_info": "Applicant Information",
+      "receive_button": "Confirm Receipt",
+      "confirm_title": "Confirm Receipt",
+      "confirm_description": "Are you sure you want to mark this application as \"Sample Received\"?",
+      "confirm_action": "Yes, Receive",
+      "cancel_action": "Cancel",
+      "success_message": "Sample received successfully",
+      "error_message": "Failed to receive sample",
+      "already_received": "Sample Already Received"
     }
   }
 }

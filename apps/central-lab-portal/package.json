@@ -32,6 +32,7 @@
     "@dt/eslint-config": "workspace:*",
     "@dt/pdf-upload": "workspace:*",
     "@dt/typescript-config": "workspace:*",
+    "@flags-sdk/posthog": "^0.2.2",
     "@hookform/resolvers": "^5.0.1",
     "@jukben/emoji-search": "^3.0.0",
     "@react-pdf-viewer/core": "^3.12.0",
@@ -73,6 +74,7 @@
     "react-dom": "^19",
     "react-hook-form": "^7.60.0",
     "react-imask": "^7.6.1",
+    "react-qr-code": "^2.0.18",
     "react-resizable-panels": "^2.1.9",
     "recharts": "latest",
     "shadcn": "latest",
@@ -86,8 +88,7 @@
     "use-debounce": "^10.0.6",
     "vaul": "latest",
     "vinxi": "0.5.3",
-    "zod": "^4.1.13",
-    "@flags-sdk/posthog": "^0.2.2"
+    "zod": "^4.1.13"
   },
   "devDependencies": {
     "@types/papaparse": "^5.5.2",
