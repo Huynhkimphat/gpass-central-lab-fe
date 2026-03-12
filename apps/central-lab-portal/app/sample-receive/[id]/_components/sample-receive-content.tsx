@@ -38,6 +38,10 @@ import useFormatDate from '@/hooks/use-format-date';
 import { useTranslation } from '@/providers/locale-context';
 
 import { receiveSample } from '../_lib/actions';
+import { Step1 } from './steps/step1';
+import { Step2 } from './steps/step2';
+import { Step3 } from './steps/step3';
+import { Step4 } from './steps/step4';
 
 interface SampleReceiveContentProps {
   application: ApplicationData;
@@ -69,12 +73,12 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
   return (
     <div className='flex flex-col min-h-screen bg-sidebar-accent pb-24'>
       {/* Header */}
-      <div className='bg-background border-b px-4 py-6 shadow-sm'>
+      <div className='bg-primary border-b px-4 py-6 shadow-sm'>
         <div className='max-w-md mx-auto w-full text-center space-y-2'>
-          <h1 className='text-2xl font-bold text-foreground'>
+          <h1 className='text-2xl font-bold text-primary-foreground'>
             {t('features.sample_receive.title')}
           </h1>
-          <p className='text-sm text-muted-foreground'>
+          <p className='text-sm text-primary-foreground'>
             {t('features.sample_receive.subtitle')}
           </p>
         </div>
@@ -98,75 +102,14 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
               </div>
             </CardHeader>
             <CardContent className='py-6 space-y-6'>
-              {/* Detail Items */}
-              <div className='space-y-4'>
-                <div className='flex items-start gap-3'>
-                  <div className='p-2 rounded-lg bg-blue-50 dark:bg-blue-900/20'>
-                    <IconFlask className='size-5 text-blue-600 dark:text-blue-400' />
-                  </div>
-                  <div className='space-y-0.5'>
-                    <p className='text-[10px] font-bold uppercase tracking-wider text-muted-foreground'>
-                      {t('features.sample_receive.service')}
-                    </p>
-                    <p className='font-medium text-sm leading-tight'>
-                      {serviceInfo.label}
-                    </p>
-                  </div>
-                </div>
-
-                <div className='flex items-start gap-3'>
-                  <div className='p-2 rounded-lg bg-green-50 dark:bg-green-900/20'>
-                    <IconMapPin className='size-5 text-green-600 dark:text-green-400' />
-                  </div>
-                  <div className='space-y-0.5'>
-                    <p className='text-[10px] font-bold uppercase tracking-wider text-muted-foreground'>
-                      {t('features.sample_receive.lab_branch')}
-                    </p>
-                    <p className='font-medium text-sm leading-tight'>
-                      {getCentralLabBranchByCode(
-                        application?.content?.step1ServiceSelection?.centralLabBranch
-                      )?.label || '-'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className='flex items-start gap-3'>
-                  <div className='p-2 rounded-lg bg-orange-50 dark:bg-orange-900/20'>
-                    <IconCalendar className='size-5 text-orange-600 dark:text-orange-400' />
-                  </div>
-                  <div className='space-y-0.5'>
-                    <p className='text-[10px] font-bold uppercase tracking-wider text-muted-foreground'>
-                      {t('features.sample_receive.created_date')}
-                    </p>
-                    <p className='font-medium text-sm leading-tight'>
-                      {application.createdAt ? formatDate(application.createdAt) : '-'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Applicant Section */}
-              {/* {application.userCreated?.data && ( */}
-              <div className='pt-6 border-t'>
-                <div className='flex items-start gap-3'>
-                  <div className='p-2 rounded-lg bg-muted'>
-                    <IconUser className='size-5 text-muted-foreground' />
-                  </div>
-                  <div className='space-y-1'>
-                    <p className='text-[10px] font-bold uppercase tracking-wider text-muted-foreground'>
-                      {t('features.sample_receive.applicant_info')}
-                    </p>
-                    <p className='font-bold text-sm leading-none'>
-                      {application.userCreated?.data?.firstName}{' '}
-                      {application.userCreated?.data?.lastName}
-                    </p>
-                    <p className='text-xs text-muted-foreground'>
-                      {application.userCreated?.data?.email}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* } */}
+              {application.content && (
+                <>
+                  <Step1 data={application.content?.step1ServiceSelection} />
+                  <Step2 data={application.content?.step2ApplicantInformation} />
+                  <Step3 data={application.content?.step3Sample} />
+                  <Step4 data={application.content?.step4SummaryAndSubmit} />
+                </>
+              )}
             </CardContent>
           </Card>
         </div>
