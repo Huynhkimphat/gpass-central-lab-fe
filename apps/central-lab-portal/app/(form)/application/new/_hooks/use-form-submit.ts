@@ -148,9 +148,8 @@ export const useFormSubmit = () => {
         setIsTrackingInfoDialogOpen(true);
         setPendingData(null);
       } else {
-        toast.error(result.message, {
-          description: JSON.stringify(result.errors, null, 2),
-        });
+        setIsPaymentDialogOpen(false);
+        toast.error(result.message || 'Submission failed. Please try again.');
       }
     });
   };

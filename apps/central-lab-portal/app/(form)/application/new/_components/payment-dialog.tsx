@@ -3,7 +3,13 @@
 import Image from 'next/image';
 import * as React from 'react';
 
-import { ClockIcon, CreditCard, QrCode, ShieldCheck } from 'lucide-react';
+import {
+  ClockIcon,
+  CreditCard,
+  Loader2,
+  QrCode,
+  ShieldCheck,
+} from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -34,6 +40,7 @@ interface PaymentDialogProps {
   payerName?: string;
   totalAmount?: number;
   serviceFee?: number;
+  isSubmitting?: boolean;
 }
 
 const supportedBanks = [
@@ -65,6 +72,7 @@ export const PaymentDialog = ({
   onPaymentSuccess,
   totalAmount = 26.0,
   serviceFee = 1.0,
+  isSubmitting = false,
 }: PaymentDialogProps) => {
   const [selectedBank, setSelectedBank] = React.useState<string>('');
 
@@ -195,10 +203,20 @@ export const PaymentDialog = ({
                     </CardContent>
                     <CardFooter className='border-t border-border flex justify-end pt-4'>
                       <Button
-                        disabled={!selectedBank}
+                        disabled={!selectedBank || isSubmitting}
                         className='h-10 px-6 font-semibold rounded-lg'
+                        onClick={() => {
+                          onPaymentSuccess();
+                        }}
                       >
-                        Proceed
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className='mr-2 size-4 animate-spin' />
+                            Processing...
+                          </>
+                        ) : (
+                          'Proceed'
+                        )}
                       </Button>
                     </CardFooter>
                   </Card>
@@ -247,10 +265,20 @@ export const PaymentDialog = ({
               <Button
                 onClick={onPaymentSuccess}
                 variant='outline'
+                disabled={isSubmitting}
                 className='w-full h-12 text-base sm:text-lg font-semibold rounded-xl'
               >
-                <ClockIcon className='mr-2 size-6' />
-                I&apos;ll pay later
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className='mr-2 size-6 animate-spin' />
+                    Processing...
+                  </>
+                ) : (
+                  <>
+                    <ClockIcon className='mr-2 size-6' />
+                    I&apos;ll pay later
+                  </>
+                )}
               </Button>
             </div>
           </div>

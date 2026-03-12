@@ -78,6 +78,7 @@ export default function FormMain() {
         onOpenChange={setIsPaymentDialogOpen}
         onPaymentSuccess={handlePaymentSuccess}
         payerName={stripAutoFilled(pendingData?.step4SummaryAndSubmit?.sendBy)}
+        isSubmitting={isSubmitting}
       />
 
       <TrackingInfoDialog
