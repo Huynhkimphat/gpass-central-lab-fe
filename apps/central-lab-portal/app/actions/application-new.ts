@@ -35,7 +35,7 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
     const payload = {
       content: validatedData,
       contactLineId: validatedData.step2ApplicantInformation.contactPersonLineId || '',
-      status: 'waiting',
+      status: 'waiting_for_payment',
     };
 
     const response = await fetch(`${apiUrl}/v1/p/applications`, {
