@@ -3,16 +3,7 @@
 import Image from 'next/image';
 import * as React from 'react';
 
-import {
-  CheckCircle2,
-  Clock,
-  Download,
-  Leaf,
-  MapPin,
-  Package,
-  Tag,
-  X,
-} from 'lucide-react';
+import { Clock, Download, Leaf, MapPin, Package, Tag } from 'lucide-react';
 import QRCode from 'react-qr-code';
 import { toast } from 'sonner';
 
@@ -22,7 +13,7 @@ import {
   labServiceOptions,
 } from '@/app/(form)/application/new/_lib/utils';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/providers/locale-context';
 
@@ -56,11 +47,6 @@ export const TrackingInfoDialog = ({
   const quantity = data?.step1ServiceSelection?.sampleQuantity || 5;
   const unit = selectedService?.subPlans?.[0]?.unit || 'kg';
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(trackingId);
-    toast.success('Copied to clipboard');
-  };
-
   const qrRef = React.useRef<HTMLDivElement>(null);
 
   const handleDownload = async () => {
@@ -84,8 +70,8 @@ export const TrackingInfoDialog = ({
 
   const sampleReceiveUrl = React.useMemo(() => {
     if (typeof window === 'undefined') return '';
-    return `${window.location.origin}/central-lab/sample-receive/${applicationId || trackingId}`;
-  }, [applicationId, trackingId]);
+    return `${window.location.origin}/central-lab/sample-receive/${applicationId}`;
+  }, [applicationId]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -110,7 +96,7 @@ export const TrackingInfoDialog = ({
             {/* Foreground QR Section */}
             <div className='relative z-10 flex flex-col items-center gap-4 w-full px-4'>
               {/* ID Label on top of QR */}
-              <p className='rounded-lg border border-green-200 bg-green-50/50 hover:bg-green-50 text-primary font-bold flex items-center justify-center gap-2 p-2 w-[60%] text-2xl text-center'>
+              <p className='rounded-lg border border-green-200 bg-green-50/50 hover:bg-green-50 text-primary font-bold flex items-center justify-center gap-2 p-2 w-[60%] text-xl text-center'>
                 <Package className='size-6' />
 
                 {trackingId || 'BK69/02187'}

@@ -132,7 +132,6 @@ export function getStatusConfig(status: ApplicationStatus): StatusConfig {
 }
 
 export function getServiceConfig(service: LabService): ServiceConfig {
-  console.log('service', service);
   return (
     serviceConfigWithVariant[service] || serviceConfigWithVariant[LabService.DURIAN_CHECK]
   );

@@ -142,7 +142,7 @@ export const useFormSubmit = () => {
         setSubmissions((prev) => [...prev, validatedData]);
         setSubmittedData(validatedData);
         setApplicationId(result.id ?? '');
-        setTrackingId(result.id ?? 'BK69/02187');
+        setTrackingId(result.applicationNumber ?? 'BK69/02187');
         cleanupAfterSubmission(result.id);
         setIsPaymentDialogOpen(false);
         setIsTrackingInfoDialogOpen(true);

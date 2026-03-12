@@ -64,8 +64,8 @@
       }
     },
     "sample_receive": {
-      "title": "Sample Received",
-      "subtitle": "Review application details and confirm receipt",
+      "title": "Sample Receiving",
+      "subtitle": "Check the application details and confirm receiving the sample",
       "application_id": "Application ID",
       "status": "Status",
       "service": "Service Type",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 
 import {
   IconCalendar,
@@ -9,6 +9,7 @@ import {
   IconPackage,
   IconUser,
 } from '@tabler/icons-react';
+import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 import {
@@ -51,18 +52,18 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
   const { t } = useTranslation();
   const { formatDate } = useFormatDate();
   const [isPending, startTransition] = useTransition();
+  const [isOpen, setIsOpen] = useState(false);
 
   const statusInfo = getStatusConfig(application.status);
-  const serviceInfo = getServiceConfig(
-    application?.content?.step1ServiceSelection?.labService
-  );
-  const isAlreadyReceived = application.status === ApplicationStatus.SAMPLE_RECEIVED;
-  console.log('rs app: ', application);
+  const isAlreadyReceived =
+    application.status === ApplicationStatus.SAMPLE_RECEIVED ||
+    application.status === ApplicationStatus.PROCESSING;
   const handleReceive = () => {
     startTransition(async () => {
       try {
         await receiveSample(application.id);
         toast.success(t('features.sample_receive.success_message'));
+        setIsOpen(false);
       } catch (error) {
         console.error('Receive sample error:', error);
         toast.error(t('features.sample_receive.error_message'));
@@ -118,7 +119,7 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
       {/* Action Bar */}
       <div className='fixed bottom-0 left-0 right-0 p-4 bg-background/80 backdrop-blur-md border-t safe-area-pb z-10'>
         <div className='max-w-md mx-auto w-full'>
-          <AlertDialog>
+          <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
             <AlertDialogTrigger
               render={
                 <Button
@@ -154,7 +155,11 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
                   }}
                   disabled={isPending}
                 >
-                  {isPending ? '...' : t('features.sample_receive.confirm_action')}
+                  {isPending ? (
+                    <Loader2 className='size-4 animate-spin' />
+                  ) : (
+                    t('features.sample_receive.confirm_action')
+                  )}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
