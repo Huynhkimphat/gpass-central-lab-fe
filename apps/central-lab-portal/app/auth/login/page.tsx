@@ -10,6 +10,7 @@ import LoginWithPassword from './_components/login-email-password';
 
 type SearchParams = Promise<{
   error?: AuthErrorCode;
+  callbackUrl?: string;
 }>;
 
 export default async function LoginPage({
@@ -18,7 +19,7 @@ export default async function LoginPage({
   searchParams: SearchParams;
 }) {
   const { t } = await serverTranslation();
-  const { error } = await searchParams;
+  const { error, callbackUrl } = await searchParams;
   const isOtpEnabled = await loginWithOtp();
 
   return (
@@ -60,7 +61,11 @@ export default async function LoginPage({
             </Alert>
           )}
 
-          {isOtpEnabled ? <LoginWithEmailOTP /> : <LoginWithPassword />}
+          {isOtpEnabled ? (
+            <LoginWithEmailOTP callbackUrl={callbackUrl} />
+          ) : (
+            <LoginWithPassword callbackUrl={callbackUrl} />
+          )}
         </div>
       </div>
     </div>
