@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Route } from 'next';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -53,12 +54,23 @@ export const SampleSearchForm = () => {
 
   return (
     <div className='flex flex-col items-center justify-center min-h-[calc(100vh-200px)] p-4'>
-      <Card className='w-full max-w-md'>
-        <CardHeader className='text-center'>
-          <CardTitle className='text-2xl'>Sample Search</CardTitle>
-          <CardDescription>
-            Enter the application number to view sample details
-          </CardDescription>
+      <Card className='w-full max-w-md shadow-lg border-muted/50'>
+        <CardHeader className='text-center space-y-4'>
+          <div className='flex justify-center mb-2'>
+            <Image
+              src='/central-lab/central-lab-logo.png'
+              alt='Central Lab logo'
+              width={100}
+              height={100}
+              priority
+            />
+          </div>
+          <div>
+            <CardTitle className='text-3xl font-bold'>Sample Search</CardTitle>
+            <CardDescription className='text-base mt-2'>
+              Enter the application number to view sample details
+            </CardDescription>
+          </div>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSearch} className='space-y-4'>

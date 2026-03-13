@@ -37,6 +37,7 @@ export type LoginState = {
   error?: string;
   fieldErrors?: Record<string, string[]>;
   redirectTo?: string;
+  callbackUrl?: string;
 };
 
 /**
