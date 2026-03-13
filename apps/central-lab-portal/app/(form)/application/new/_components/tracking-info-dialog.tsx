@@ -83,7 +83,7 @@ export const TrackingInfoDialog = ({
       >
         <div className='grid grid-cols-1 md:grid-cols-2 h-full max-h-[calc(100dvh-2rem)] gap-4'>
           {/* Illustration Container - Sticky on Left for Desktop, Top for Mobile */}
-          <div className='relative w-full col-span-1 aspect-video md:aspect-auto h-full min-h-[400px] bg-gray-50 overflow-hidden flex items-center justify-center'>
+          <div className='relative w-full col-span-1 aspect-video md:aspect-auto h-full min-h-[400px] bg-background overflow-hidden flex items-center justify-center'>
             {/* Background Illustration (Faded) */}
             <Image
               src='/central-lab/central-lab-shipping-mobile.png'
@@ -96,7 +96,7 @@ export const TrackingInfoDialog = ({
             {/* Foreground QR Section */}
             <div className='relative z-10 flex flex-col items-center gap-4 w-full px-4'>
               {/* ID Label on top of QR */}
-              <p className='rounded-lg border border-green-200 bg-green-50/50 hover:bg-green-50 text-primary font-bold flex items-center justify-center gap-2 p-2 w-[60%] text-xl text-center'>
+              <p className='rounded-lg border border-green-200 bg-green-50/50 hover:bg-green-50 dark:border-green-900/30 dark:bg-green-900/50 text-primary font-bold flex items-center justify-center gap-2 p-2 w-[60%] text-xl text-center'>
                 <Package className='size-6' />
 
                 {trackingId || 'BK69/02187'}

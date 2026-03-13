@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { redirect } from 'next/navigation';
 
 import { getCurrentUserWithError } from '@/utils/api.server';
+import { serverTranslation } from '@/lib/locale.server';
 
 import { SettingsGroupButton } from '@/components/settings-group-button';
 
@@ -10,6 +11,7 @@ import { SampleSearchForm } from './_components/sample-search-form';
 
 export default async function SampleReceivePage() {
   const { user } = await getCurrentUserWithError();
+  const { t } = await serverTranslation();
 
   if (!user) {
     redirect('/auth/login?callbackUrl=/sample-receive' as Route);
@@ -27,7 +29,7 @@ export default async function SampleReceivePage() {
         <div className='relative h-full w-full lg:w-[1200px] opacity-15'>
           <Image
             src='/central-lab/login_background.png'
-            alt='Background'
+            alt={t('common.background')}
             fill
             className='object-cover object-bottom blur-[1px]'
             priority

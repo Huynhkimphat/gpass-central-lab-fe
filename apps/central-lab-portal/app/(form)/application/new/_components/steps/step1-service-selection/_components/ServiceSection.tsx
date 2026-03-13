@@ -383,7 +383,6 @@ const ServiceSummary = ({
             control={control}
             label={`Quantity (${unit})`}
             className='bg-muted pointer-events-none text-center'
-            type='number'
             readOnly
           />
           <div className='col-span-1 md:col-span-2'>
