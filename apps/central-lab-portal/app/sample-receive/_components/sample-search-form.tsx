@@ -15,6 +15,7 @@ import {
   Tag,
 } from 'lucide-react';
 
+import { getStatusConfig } from '@/app/(dashboard)/application/_lib/config';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,6 +28,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import useFormatDate from '@/hooks/use-format-date';
+import { useTranslation } from '@/providers/locale-context';
 import { cn } from '@/lib/utils';
 
 import { searchApplicationByNumber } from '../_lib/actions';
@@ -40,6 +42,7 @@ interface SearchResult {
 }
 
 export const SampleSearchForm = () => {
+  const { t } = useTranslation();
   const router = useRouter();
   const [applicationNumber, setApplicationNumber] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -79,6 +82,8 @@ export const SampleSearchForm = () => {
     }
   };
 
+  const statusInfo = getStatusConfig(searchResult?.status as any);
+
   return (
     <div className='flex flex-col items-center justify-start pt-20 p-4 space-y-6'>
       <Card className='w-full max-w-md shadow-lg border-muted/50'>
@@ -93,20 +98,20 @@ export const SampleSearchForm = () => {
             />
           </div>
           <div>
-            <CardTitle className='text-3xl font-bold'>Sample Search</CardTitle>
+            <CardTitle className='text-3xl font-bold'>{t('features.sample_receive.search_title')}</CardTitle>
             <CardDescription className='text-base mt-2'>
-              Enter the application number to view sample details
+              {t('features.sample_receive.search_subtitle')}
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSearch} className='space-y-4'>
             <div className='space-y-2'>
-              <Label htmlFor='applicationNumber'>Application Number</Label>
+              <Label htmlFor='applicationNumber'>{t('features.sample_receive.application_number_label')}</Label>
               <div className='relative'>
                 <Input
                   id='applicationNumber'
-                  placeholder='e.g. CLA123456'
+                  placeholder={t('features.sample_receive.application_number_placeholder')}
                   value={applicationNumber}
                   onChange={(e) => {
                     setApplicationNumber(e.target.value);
@@ -130,10 +135,10 @@ export const SampleSearchForm = () => {
               {isLoading ? (
                 <>
                   <Loader2 className='mr-2 h-4 w-4 animate-spin' />
-                  Searching...
+                  {t('features.sample_receive.searching')}
                 </>
               ) : (
-                'Search'
+                t('features.sample_receive.search_button')
               )}
             </Button>
           </form>
@@ -146,10 +151,9 @@ export const SampleSearchForm = () => {
             <div className='p-3 bg-destructive/10 rounded-full text-destructive mb-4'>
               <FileQuestion className='h-8 w-8' />
             </div>
-            <h3 className='text-lg font-bold'>Application Not Found</h3>
+            <h3 className='text-lg font-bold'>{t('features.sample_receive.search_not_found_title')}</h3>
             <p className='text-sm text-muted-foreground mt-2 max-w-[250px]'>
-              We couldn't find any application matching "{applicationNumber}".
-              Please check the number and try again.
+              {t('features.sample_receive.search_not_found_desc', { number: applicationNumber })}
             </p>
           </CardContent>
         </Card>
@@ -167,11 +171,8 @@ export const SampleSearchForm = () => {
               </div>
               <CardTitle className='text-lg font-bold'>{searchResult.number}</CardTitle>
             </div>
-            <Badge
-              variant='outline'
-              className='capitalize bg-primary/5 text-primary border-primary/20'
-            >
-              {searchResult.status.replace(/_/g, ' ')}
+            <Badge variant={statusInfo.variant} className='capitalize'>
+              {statusInfo.label}
             </Badge>
           </CardHeader>
           <CardContent className='pt-2'>
@@ -186,7 +187,7 @@ export const SampleSearchForm = () => {
               </div>
             </div>
             <div className='mt-4 flex items-center justify-center text-primary font-medium text-sm group-hover:gap-2 transition-all'>
-              View Details <ArrowRight className='ml-2 h-4 w-4' />
+              {t('features.sample_receive.view_details')} <ArrowRight className='ml-2 h-4 w-4' />
             </div>
           </CardContent>
         </Card>

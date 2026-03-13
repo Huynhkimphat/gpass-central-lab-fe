@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 
 import { getApplicationById } from '@/app/(dashboard)/application/[id]/_lib/queries';
 import { getCurrentUserWithError } from '@/utils/api.server';
+import { serverTranslation } from '@/lib/locale.server';
 
 import { SampleReceiveContent } from './_components/sample-receive-content';
 
@@ -14,6 +15,7 @@ interface SampleReceivePageProps {
 export default async function SampleReceivePage({ params }: SampleReceivePageProps) {
   const { id } = await params;
   const { user, error } = await getCurrentUserWithError();
+  const { t } = await serverTranslation();
 
   if (!user) {
     const callbackUrl = encodeURIComponent(`/sample-receive/${id}`);
@@ -29,10 +31,9 @@ export default async function SampleReceivePage({ params }: SampleReceivePagePro
     return (
       <div className='flex flex-col items-center justify-center min-h-screen p-4 text-center bg-background'>
         <div className='space-y-4'>
-          <h1 className='text-2xl font-bold'>Application not found</h1>
+          <h1 className='text-2xl font-bold'>{t('features.sample_receive.not_found_title')}</h1>
           <p className='text-muted-foreground'>
-            The application with ID <span className='font-mono font-bold'>{id}</span>{' '}
-            could not be found.
+            {t('features.sample_receive.not_found_desc', { id })}
           </p>
         </div>
       </div>
@@ -43,7 +44,7 @@ export default async function SampleReceivePage({ params }: SampleReceivePagePro
     <Suspense
       fallback={
         <div className='flex items-center justify-center min-h-screen bg-background'>
-          <p className='text-lg font-medium'>Loading application details...</p>
+          <p className='text-lg font-medium'>{t('features.sample_receive.loading')}</p>
         </div>
       }
     >

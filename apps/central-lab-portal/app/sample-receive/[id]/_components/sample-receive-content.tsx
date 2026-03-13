@@ -109,7 +109,7 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
         <div className='max-w-md mx-auto w-full space-y-4'>
           <Card size='sm' className='border-none shadow-md overflow-hidden'>
             <CardHeader className='border-b bg-muted/30'>
-              <div className='flex items-center justify-between gap-4'>
+              <div className='flex flex-col items-start justify-between gap-4'>
                 <div className='flex items-center gap-2 min-w-0'>
                   <IconPackage className='size-5 text-primary shrink-0' />
                   <CardTitle className='text-lg font-bold truncate'>
