@@ -1,8 +1,11 @@
 'use client';
 
+import type { Route } from 'next';
+import Link from 'next/link';
 import { useState, useTransition } from 'react';
 
 import {
+  IconArrowLeft,
   IconCalendar,
   IconFlask,
   IconMapPin,
@@ -21,6 +24,7 @@ import {
   ApplicationStatus,
 } from '@/app/(dashboard)/application/_lib/type';
 import { getCentralLabBranchByCode } from '@/app/(form)/application/new/_lib/utils';
+import { SettingsGroupButton } from '@/components/settings-group-button';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -74,14 +78,29 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
   return (
     <div className='flex flex-col min-h-screen bg-sidebar-accent pb-24'>
       {/* Header */}
-      <div className='bg-primary border-b px-4 py-6 shadow-sm'>
-        <div className='max-w-md mx-auto w-full text-center space-y-2'>
-          <h1 className='text-2xl font-bold text-primary-foreground'>
-            {t('features.sample_receive.title')}
-          </h1>
-          <p className='text-sm text-primary-foreground'>
-            {t('features.sample_receive.subtitle')}
-          </p>
+      <div className='bg-primary flex items-center justify-between'>
+        <Button
+          variant='ghost'
+          size='icon'
+          className='text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground rounded-full h-10 w-10'
+          render={<Link href={'/sample-receive' as Route} />}
+        >
+          <IconArrowLeft className='size-6' />
+        </Button>
+        <div className='z-50'>
+          <SettingsGroupButton className='text-primary-foreground' />
+        </div>
+      </div>
+      <div className='bg-primary border-b px-4 pb-6 shadow-sm relative'>
+        <div className='max-w-md mx-auto w-full relative'>
+          <div className='text-center space-y-1'>
+            <h1 className='text-2xl font-bold text-primary-foreground'>
+              {t('features.sample_receive.title')}
+            </h1>
+            <p className='text-sm text-primary-foreground'>
+              {t('features.sample_receive.subtitle')}
+            </p>
+          </div>
         </div>
       </div>
 

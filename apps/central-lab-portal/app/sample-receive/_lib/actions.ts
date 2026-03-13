@@ -10,6 +10,9 @@ interface SearchApplicationResponse {
     id: string;
     status: string;
     type: string;
+    number: string;
+    createdAt: number;
+    content?: any;
   };
   reqId: string;
 }
