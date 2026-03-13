@@ -97,6 +97,8 @@ const STATUS_TO_COMPLETED_STEP_INDEX: Record<ApplicationStatus, number> = {
   [ApplicationStatus.COMPLETED]: 5,
   [ApplicationStatus.CANCELED]: -1,
   [ApplicationStatus.ACCEPTED]: 5,
+  [ApplicationStatus.REJECTED]: 5,
+  [ApplicationStatus.SAMPLE_RECEIVED]: 4,
 };
 
 function TimelineNode({
