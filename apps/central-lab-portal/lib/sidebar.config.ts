@@ -5,6 +5,7 @@ import {
   IconReportAnalytics,
   IconReportMoney,
   IconSettings,
+  IconTruckDelivery,
   IconUsers,
 } from '@tabler/icons-react';
 import { User2 } from 'lucide-react';
@@ -50,6 +51,12 @@ export const sidebarNavigationItems: NavigationItem[] = [
     title: 'Customers',
     href: '/customers',
     icon: IconUsers,
+    excludedRole: 'super_admin', // Operational - not for super admin
+  },
+  {
+    title: 'Sample Receive',
+    href: '/sample-receive',
+    icon: IconTruckDelivery,
     excludedRole: 'super_admin', // Operational - not for super admin
   },
 ];

@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation';
 
 import { getCurrentUserWithError } from '@/utils/api.server';
 
+import { SettingsGroupButton } from '@/components/settings-group-button';
+
 import { SampleSearchForm } from './_components/sample-search-form';
 
 export default async function SampleReceivePage() {
@@ -15,6 +17,11 @@ export default async function SampleReceivePage() {
 
   return (
     <div className='relative min-h-screen flex flex-col'>
+      {/* Settings Button */}
+      <div className='absolute top-4 right-4 z-50'>
+        <SettingsGroupButton />
+      </div>
+
       {/* Background Section */}
       <div className='fixed inset-0 -z-10 bg-background flex justify-center overflow-hidden'>
         <div className='relative h-full w-full lg:w-[1200px] opacity-15'>
