@@ -7,7 +7,7 @@ import { type Locale } from './i18n';
  * Dynamically loads HTML content from the public folder based on locale
  */
 export function getHtmlContent(
-  folder: 'privacy' | 'cookies' | 'terms',
+  folder: 'privacy' | 'cookies' | 'terms' | 'community-standard',
   locale: Locale
 ): string {
   try {
