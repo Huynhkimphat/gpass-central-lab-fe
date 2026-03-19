@@ -31,7 +31,7 @@ export async function Header({ className }: SharedHeaderProps) {
           />
         </div>
 
-        <div className='flex items-center'>
+        <div className='hidden md:flex items-center'>
           <Suspense fallback={null}>
             <LocaleSwitcher locale={locale} />
           </Suspense>
