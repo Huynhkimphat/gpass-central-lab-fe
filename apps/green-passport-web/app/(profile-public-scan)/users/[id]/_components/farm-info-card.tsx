@@ -29,12 +29,12 @@ export const FarmInfoCard = () => {
       </div>
 
       <div className='flex flex-col gap-2 mt-4'>
-        <h1 className='text-xl font-semibold text-[#1A1A1A]'>Haven Durian Orchard</h1>
+        <h1 className='text-xl font-medium text-[#1A1A1A]'>Haven Durian Orchard</h1>
 
         <div className='flex items-center gap-1'>
           <div className='flex items-center gap-0.5'>
             <Star className='w-4 h-4 fill-[#F59E0B] text-[#F59E0B]' />
-            <span className='text-sm font-semibold text-[#1A1A1A]'>4.9</span>
+            <span className='text-xl font-medium text-[#1A1A1A]'>4.9</span>
           </div>
           <div className='w-1 h-1 rounded-full bg-[#D1D5DB]' />
           <span className='text-sm text-[#6B7280]'>20 reviews</span>
@@ -45,23 +45,17 @@ export const FarmInfoCard = () => {
       <div className='mt-6 bg-[#F9FAFB] rounded-lg flex items-center justify-between p-3 gap-1'>
         <div className='flex flex-col items-center flex-1'>
           <div className='flex items-baseline gap-0.5'>
-            <span className='text-lg font-bold text-[#1A1A1A]'>12</span>
-            <span className='text-sm text-[#6B7280]'>tons</span>
+            <span className='text-3xl font-medium text-[#1A1A1A]'>0</span>
+            <span className='text-sm text-[#6B7280]'>kg</span>
           </div>
-          <span className='text-sm text-[#6B7280]'>Total sold</span>
+          <span className='text-sm text-foreground'>Total sold</span>
         </div>
 
         <Separator orientation='vertical' className='h-8' />
 
         <div className='flex flex-col items-center flex-1'>
-          <span className='text-lg font-bold text-[#1A1A1A]'>482</span>
-          <span className='text-sm text-[#6B7280]'>Orders</span>
-        </div>
-
-        <Separator orientation='vertical' className='h-8' />
-
-        <div className='flex flex-col items-center flex-1'>
-          <span className='text-sm font-medium text-[#10B981]'>90% fulfilled</span>
+          <span className='text-3xl font-medium text-[#1A1A1A]'>0</span>
+          <span className='text-sm text-foreground'>Orders</span>
         </div>
       </div>
 
@@ -71,13 +65,13 @@ export const FarmInfoCard = () => {
           <AvatarImage src='/profile-public-scan/placeholder-farm-owner.png' />
           <AvatarFallback>NP</AvatarFallback>
         </Avatar>
-        <div className='flex flex-col'>
+        <div className='flex items-center gap-2'>
           <div className='flex items-center gap-1.5'>
-            <span className='text-sm font-semibold text-[#1A1A1A]'>Mr. Nirran Patel</span>
+            <span className='text-lg font-medium text-[#1A1A1A]'>Mr. Nirran Patel</span>
           </div>
           <div className='flex items-center gap-1.5'>
             <div className='w-1 h-1 rounded-full bg-[#D1D5DB]' />
-            <span className='text-xs text-[#6B7280]'>Owner</span>
+            <span className='text-sm text-[#6B7280]'>Owner</span>
           </div>
         </div>
       </div>

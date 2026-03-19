@@ -66,7 +66,7 @@ export const LabTestCard = () => {
               <CheckCircle2 className='w-3.5 h-3.5 text-white' />
             </div>
             <span className='whitespace-nowrap'>Safe to export</span>
-            <Info className='w-5 h-5 text-[#9CA3AF]' />
+            <Info className='text-muted-foreground' />
           </Badge>
 
           {/* Husky Mascot - Positioned to overlap header and content */}

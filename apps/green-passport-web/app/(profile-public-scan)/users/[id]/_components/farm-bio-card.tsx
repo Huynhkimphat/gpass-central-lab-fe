@@ -9,7 +9,7 @@ export const FarmBioCard = () => {
   return (
     <SectionCard className='flex flex-col gap-4'>
       <div className='flex flex-col gap-4'>
-        <h2 className='text-sm font-semibold text-[#1A1A1A]'>
+        <h2 className='text-lg font-medium text-foreground'>
           About Haven Durian Orchard
         </h2>
       </div>
@@ -32,7 +32,7 @@ export const FarmBioCard = () => {
         </Badge>
       </div>
 
-      <p className='text-xs text-[#6B7280] leading-relaxed'>
+      <p className='text-sm text-accent-foreground font-light leading-relaxed'>
         Welcome to our vibrant durian farm in Nonthaburi! Located in the lush Bang Yai
         District, we focus on growing the finest durians with sustainable practices. Each
         fruit is carefully nurtured, ensuring a delightful experience for all durian

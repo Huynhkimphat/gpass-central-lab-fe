@@ -21,10 +21,13 @@ const RecordItem = ({ icon, label, value, unit }: RecordItemProps) => (
     </div>
     <div className='flex flex-col'>
       <div className='flex items-baseline gap-0.5'>
-        <span className='text-sm font-semibold text-[#1A1A1A]'>{value}</span>
-        {unit && <span className='text-sm text-[#6B7280]'>{unit}</span>}
+        <span className='text-2xl font-semibold text-[#1A1A1A]'>{value}</span>
+        {unit && <span className='text-lg text-[#6B7280]'>{unit}</span>}
       </div>
-      <span className='text-sm text-[#6B7280] leading-tight'>{label}</span>
+      <span
+        className='text-lg font-light text-muted-foreground leading-tight'
+        dangerouslySetInnerHTML={{ __html: label }}
+      />
     </div>
   </div>
 );
@@ -33,7 +36,7 @@ export const FarmTransparencyCard = () => {
   return (
     <SectionCard className='flex flex-col gap-6'>
       <div className='flex flex-col gap-3'>
-        <h2 className='text-sm font-semibold text-[#1A1A1A]'>Farm record transparency</h2>
+        <h2 className='text-lg font-medium text-[#1A1A1A]'>Farm record transparency</h2>
 
         <div className='flex flex-col gap-2'>
           <Badge className='w-fit bg-[#ECFDF5] border-[#D1FAE5] text-[#059669] rounded-lg px-3 py-1'>
@@ -46,7 +49,7 @@ export const FarmTransparencyCard = () => {
       </div>
 
       <div className='flex flex-col gap-4'>
-        <h2 className='text-sm font-semibold text-[#1A1A1A]'>Records available</h2>
+        <h2 className='text-lg font-medium text-[#1A1A1A]'>Records available</h2>
 
         <div className='grid grid-cols-2 gap-y-6 gap-x-2'>
           <RecordItem
@@ -59,7 +62,7 @@ export const FarmTransparencyCard = () => {
                 className='object-cover'
               />
             }
-            label='Soil management'
+            label='Soil <br /> management'
             value='3'
           />
           <RecordItem
@@ -72,7 +75,7 @@ export const FarmTransparencyCard = () => {
                 className='object-cover'
               />
             }
-            label='Origin of Variety'
+            label='Origin of <br /> Variety'
             value='3'
           />
           <RecordItem
@@ -85,7 +88,7 @@ export const FarmTransparencyCard = () => {
                 className='object-cover'
               />
             }
-            label='Pest infestation'
+            label='Pest <br /> infestation'
             value='3'
           />
           <RecordItem
@@ -111,7 +114,7 @@ export const FarmTransparencyCard = () => {
                 className='object-cover'
               />
             }
-            label='Pest management'
+            label='Chemical Usage'
             value='3'
           />
           <RecordItem

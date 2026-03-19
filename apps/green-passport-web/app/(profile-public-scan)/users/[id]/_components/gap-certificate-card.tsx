@@ -23,7 +23,7 @@ export const GapCertificateCard = () => {
           style={{ background: 'linear-gradient(90deg, #00D7D2 0%, #0083DC 100%)' }}
         >
           <div className='p-3'>
-            <Badge className='w-fit bg-white border-none text-foreground rounded-md px-2.5 py-3 text-xs font-semibold gap-1.5 shadow-sm'>
+            <Badge className='w-fit bg-white text-muted-foreground border-none rounded-md px-2.5 py-3 text-sm font-medium gap-1.5 shadow-sm'>
               <div className='w-3.5 h-3.5 rounded-full bg-[#10B981] flex items-center justify-center'>
                 <CheckCircle2 className='w-2.5 h-2.5 text-white' />
               </div>
@@ -35,7 +35,7 @@ export const GapCertificateCard = () => {
         {/* Certificate inner card content */}
         <div className='p-4 pt-6 bg-white flex flex-col gap-4 relative'>
           {/* GAP Logo Badge */}
-          <div className='absolute right-2 top-28 -translate-y-1/2 w-24 h-24'>
+          <div className='absolute right-2 top-32 -translate-y-1/2 w-24 h-24'>
             <Image
               src='/profile-public-scan/gap-valid-badge.png'
               alt='GAP Valid'
@@ -47,26 +47,28 @@ export const GapCertificateCard = () => {
 
           <div className='flex flex-col gap-1 z-10'>
             <div className='flex items-baseline gap-1.5'>
-              <span className='text-sm text-[#6B7280] font-medium'>AC</span>
-              <span className='text-base font-bold text-[#1A1A1A] tracking-tight'>
+              <span className='text-lg text-muted-foreground font-medium'>AC</span>
+              <span className='text-lg font-medium text-fore tracking-tight'>
                 937432094723094702394723
               </span>
             </div>
-            <span className='text-sm text-[#6B7280] font-medium'>Mr. Nirran Patel</span>
+            <span className='text-lg text-muted-foreground font-light'>
+              Mr. Nirran Patel
+            </span>
           </div>
 
           <div className='grid grid-cols-3 gap-4 z-10'>
             <div className='flex flex-col'>
-              <span className='text-xs text-[#9CA3AF] font-medium leading-tight'>
+              <span className='text-sm text-muted-foreground leading-tight'>
                 Valid from
               </span>
-              <span className='text-sm font-semibold text-[#4B5563]'>24/12/2025</span>
+              <span className='text-sm text-foreground'>24/12/2025</span>
             </div>
             <div className='flex flex-col'>
-              <span className='text-xs text-[#9CA3AF] font-medium leading-tight'>
+              <span className='text-sm text-muted-foreground leading-tight'>
                 Valid till
               </span>
-              <span className='text-sm font-semibold text-[#4B5563]'>24/12/2026</span>
+              <span className='text-sm text-foreground'>24/12/2026</span>
             </div>
           </div>
         </div>
@@ -82,10 +84,8 @@ export const GapCertificateCard = () => {
               />
             </div>
             <div className='flex flex-col'>
-              <span className='text-sm font-bold text-[#1A1A1A]'>
-                Haven Durian Orchard
-              </span>
-              <span className='text-sm text-muted-foreground  truncate max-w-[200px]'>
+              <span className='text-foreground'>Haven Durian Orchard</span>
+              <span className='text-sm text-muted-foreground font-light truncate max-w-[200px]'>
                 Bang Bua Thong, Nonthaburi Province
               </span>
             </div>
@@ -95,10 +95,10 @@ export const GapCertificateCard = () => {
 
       <Button
         variant='outline'
-        className='w-full bg-background rounded-full h-12 border-[#E5E7EB] text-[#4B5563] font-bold gap-2 mt-2 flex items-center justify-center'
+        className='w-full bg-background rounded-full h-12 border-border text-muted-foreground font-medium gap-2 mt-2 flex items-center justify-center'
       >
-        <span className='text-sm'>View full certificate</span>
-        <FileText className='w-4 h-4' />
+        <span className='text-md'>View full certificate</span>
+        <FileText className='text-muted-foreground' />
       </Button>
     </SectionCard>
   );

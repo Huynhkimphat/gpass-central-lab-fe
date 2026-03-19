@@ -26,8 +26,8 @@ const FeedbackItem = ({ name, time, rating, comment }: FeedbackItemProps) => (
         </AvatarFallback>
       </Avatar>
       <div className='flex flex-col'>
-        <span className='text-sm font-semibold text-[#1A1A1A]'>{name}</span>
-        <span className='text-xs text-[#9CA3AF]'>{time}</span>
+        <span className='text-sm font-medium text-foreground'>{name}</span>
+        <span className='text-sm text-muted-foreground'>{time}</span>
       </div>
     </div>
 
@@ -40,7 +40,7 @@ const FeedbackItem = ({ name, time, rating, comment }: FeedbackItemProps) => (
       ))}
     </div>
 
-    <p className='text-xs text-[#6B7280] leading-relaxed'>{comment}</p>
+    <p className='text-sm text-muted-foreground font-light leading-relaxed'>{comment}</p>
   </div>
 );
 
@@ -48,12 +48,12 @@ export const CustomerFeedbackCard = () => {
   return (
     <SectionCard className='flex flex-col gap-4'>
       <div className='flex items-center justify-between'>
-        <h2 className='text-sm font-semibold text-[#1A1A1A]'>Customer feedback</h2>
+        <h2 className='text-lg font-medium text-foreground'>Customer feedback</h2>
         <div className='flex items-center gap-1.5'>
           <Star className='w-4 h-4 fill-[#F59E0B] text-[#F59E0B]' />
-          <span className='text-sm font-bold text-[#1A1A1A]'>4.9</span>
+          <span className='text-sm font-medium text-foreground'>4.9</span>
           <Separator orientation='vertical' className='h-3 bg-[#D1D5DB]' />
-          <span className='text-xs text-[#6B7280]'>20 reviews</span>
+          <span className='text-sm text-muted-foreground'>20 reviews</span>
         </div>
       </div>
 
@@ -75,10 +75,10 @@ export const CustomerFeedbackCard = () => {
 
       <Button
         variant='outline'
-        className='rounded-full max-w-[50%] h-11 border-2 border-[#E5E7EB] bg-white text-sm font-semibold text-[#1A1A1A] gap-2'
+        className='rounded-full max-w-[50%] h-11 border-2 border-border bg-white text-muted-foreground font-medium gap-2'
       >
         See all 20 reviews
-        <ChevronRight className='w-4 h-4 text-foreground ml-auto' />
+        <ChevronRight className='text-muted-foreground ml-auto' />
       </Button>
     </SectionCard>
   );

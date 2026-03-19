@@ -12,14 +12,12 @@ interface ContactRowProps {
 
 const ContactRow = ({ icon, label, value }: ContactRowProps) => (
   <div className='flex items-start gap-3'>
-    <div className='w-8 h-8 rounded-lg bg-[#F9FAFB] flex items-center justify-center shrink-0'>
+    <div className='w-10 h-10 rounded-lg bg-[#F9FAFB] flex items-center justify-center shrink-0'>
       {icon}
     </div>
     <div className='flex flex-col'>
-      <span className='text-sm text-[#6B7280] leading-tight'>{label}</span>
-      <span className='text-sm font-medium text-[#1A1A1A] truncate max-w-[200px]'>
-        {value}
-      </span>
+      <span className='text-muted-foreground leading-tight'>{label}</span>
+      <span className='font-medium text-foreground truncate max-w-[200px]'>{value}</span>
     </div>
   </div>
 );
@@ -28,7 +26,7 @@ export const ContactInfoCard = () => {
   return (
     <SectionCard className='flex flex-col gap-4'>
       <div className='flex flex-col gap-4'>
-        <h2 className='text-sm font-semibold text-[#1A1A1A]'>Contact information</h2>
+        <h2 className='text-lg font-medium text-foreground'>Contact information</h2>
       </div>
 
       <div className='flex flex-col gap-5'>
