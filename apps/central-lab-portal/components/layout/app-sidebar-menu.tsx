@@ -34,6 +34,7 @@ import {
   sidebarNavigationSections,
 } from '@/lib/sidebar.config';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
 
 const baseNavClass = 'rounded-lg hover:bg-sidebar-accent';
@@ -41,6 +42,7 @@ const activeNavClass = 'border-border bg-accent hover:bg-accent';
 
 export function AppSidebarMenu({ user }: { user?: User }) {
   const pathname = usePathname();
+  const { t } = useTranslation();
   const { state } = useSidebar();
   const [openItems, setOpenItems] = useState<Set<string>>(new Set());
   const [openPopovers, setOpenPopovers] = useState<Set<string>>(new Set());
@@ -152,7 +154,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
       {!isSuperAdmin(user) && <NewApplicationItem isCollapsed={isCollapsed} />}
 
       {/* Navigation Sections */}
-      {sidebarNavigationSections.map((section, sectionIndex) => (
+      {sidebarNavigationSections.map((section) => (
         <div key={section.label}>
           <SidebarGroup className='flex-1'>
             <SidebarGroupLabel
@@ -161,7 +163,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                 isCollapsed && 'sr-only'
               )}
             >
-              {section.label}
+              {t(section.label)}
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <div className='flex flex-col gap-1'>
@@ -224,7 +226,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                                     side='right'
                                     className='**:data-[slot=tooltip-arrow]:hidden'
                                   >
-                                    {item.title}
+                                    {t(item.title)}
                                   </TooltipContent>
                                 </Tooltip>
                               </div>
@@ -235,7 +237,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                                 className='w-full p-2'
                               >
                                 <div className='text-sm font-medium mb-2 px-2'>
-                                  {item.title}
+                                  {t(item.title)}
                                 </div>
                                 <NavigationSubmenu
                                   items={item.children!}
@@ -263,7 +265,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                                   )}
                                 >
                                   <item.icon className='size-5' />
-                                  <span>{item.title}</span>
+                                  <span>{t(item.title)}</span>
                                 </Button>
                                 <CollapsibleTrigger
                                   render={
@@ -325,7 +327,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                               side='right'
                               className='**:data-[slot=tooltip-arrow]:hidden'
                             >
-                              {item.title}
+                              {t(item.title)}
                             </TooltipContent>
                           </Tooltip>
                         </div>
@@ -349,7 +351,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                         }}
                       >
                         <item.icon className='size-5' />
-                        <span>{item.title}</span>
+                        <span>{t(item.title)}</span>
                         {item.badge && (
                           <Badge
                             variant='secondary'

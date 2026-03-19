@@ -30,58 +30,64 @@ export interface NavigationSection {
 
 export const sidebarNavigationItems: NavigationItem[] = [
   {
-    title: 'Overview',
+    title: 'sidebar.items.overview',
     href: '/overview',
     icon: IconLayoutDashboard,
     requiredRole: 'super_admin',
   },
   {
-    title: 'Overview',
+    title: 'sidebar.items.overview',
     href: '/admin-overview',
     icon: IconLayoutDashboard,
     excludedRole: 'super_admin', // Admin branch overview - not for super admin
   },
   {
-    title: 'Applications',
+    title: 'sidebar.items.applications',
     href: '/application',
     icon: IconApps,
     excludedRole: 'super_admin', // Operational - not for super admin
   },
   {
-    title: 'Customers',
+    title: 'sidebar.items.customers',
     href: '/customers',
     icon: IconUsers,
     excludedRole: 'super_admin', // Operational - not for super admin
   },
   {
-    title: 'Sample Receive',
+    title: 'sidebar.items.sample_receive',
     href: '/sample-receive',
     icon: IconTruckDelivery,
+    excludedRole: 'super_admin', // Operational - not for super admin
+  },
+  {
+    title: 'sidebar.items.report',
+    href: '/report',
+    icon: IconReportAnalytics,
     excludedRole: 'super_admin', // Operational - not for super admin
   },
 ];
 
 export const labNavigationItems: NavigationItem[] = [
   {
-    title: 'Central Lab Users',
+    title: 'sidebar.items.central_lab_users',
     href: '/users',
     icon: User2,
     // Available to both super admin and branch admin
   },
   {
-    title: 'Sample Pricing',
+    title: 'sidebar.items.sample_pricing',
     href: '/pricing',
     icon: IconPackage,
     excludedRole: 'super_admin', // Operational - not for super admin
   },
   {
-    title: 'Summary',
+    title: 'sidebar.items.summary',
     href: '/summary',
     icon: IconReportAnalytics,
     excludedRole: 'super_admin', // Branch-specific - not for super admin
   },
   {
-    title: 'Billing',
+    title: 'sidebar.items.billing',
     href: '/billing/transactions',
     icon: IconReportMoney,
     excludedRole: 'super_admin', // Operational - not for super admin
@@ -105,33 +111,33 @@ export const labNavigationItems: NavigationItem[] = [
 
 export const sidebarNavigationSections: NavigationSection[] = [
   {
-    label: 'Navigation',
+    label: 'sidebar.labels.navigation',
     items: sidebarNavigationItems,
   },
   {
-    label: 'Lab',
+    label: 'sidebar.labels.lab',
     items: labNavigationItems,
   },
   {
-    label: 'Settings',
+    label: 'sidebar.labels.settings',
     items: [
       {
-        title: 'Settings',
+        title: 'sidebar.items.settings',
         href: '/settings',
         icon: IconSettings,
         children: [
           {
-            title: 'General',
+            title: 'sidebar.items.general',
             href: '/settings/general',
             icon: IconSettings,
           },
           {
-            title: 'Security',
+            title: 'sidebar.items.security',
             href: '/settings/security',
             icon: IconSettings,
           },
           {
-            title: 'Notifications',
+            title: 'sidebar.items.notifications',
             href: '/settings/notifications',
             icon: IconSettings,
           },

@@ -55,7 +55,7 @@ interface AppSidebarFooterProps {
 
 export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
   const { state } = useSidebar();
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const { setTheme, resolvedTheme, theme } = useTheme();
   const router = useRouter();
 
@@ -141,14 +141,14 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                 className='cursor-pointer gap-2 hover:bg-sidebar-accent'
               >
                 <UserIcon className='size-4' />
-                Profile
+                {t('sidebar.items.profile')}
               </DropdownMenuItem>
               <DropdownMenuItem
                 render={<Link href={'/settings' as Route} />}
                 className='cursor-pointer gap-2'
               >
                 <SettingsIcon className='size-4' />
-                Settings
+                {t('sidebar.items.settings')}
               </DropdownMenuItem>
 
               <DropdownMenuSeparator />
@@ -239,7 +239,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
                 className='cursor-pointer gap-2 text-destructive focus:text-destructive'
               >
                 <LogOut className='size-4' />
-                Log out
+                {t('sidebar.items.logout')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

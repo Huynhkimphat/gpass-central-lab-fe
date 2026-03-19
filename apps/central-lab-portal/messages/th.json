@@ -134,5 +134,29 @@
         "submitted_by": "ส่งโดย"
       }
     }
+  },
+  "sidebar": {
+    "labels": {
+      "navigation": "การนำทาง",
+      "lab": "ห้องปฏิบัติการ",
+      "settings": "การตั้งค่า"
+    },
+    "items": {
+      "overview": "ภาพรวม",
+      "applications": "การสมัคร",
+      "customers": "ลูกค้า",
+      "sample_receive": "รับตัวอย่าง",
+      "report": "รายงาน",
+      "central_lab_users": "ผู้ใช้งาน",
+      "sample_pricing": "ราคาสินค้า",
+      "summary": "สรุปผล",
+      "billing": "บิลลิ่ง",
+      "settings": "การตั้งค่า",
+      "general": "ทั่วไป",
+      "security": "ความปลอดภัย",
+      "notifications": "การแจ้งเตือน",
+      "profile": "โปรไฟล์",
+      "logout": "ออกจากระบบ"
+    }
   }
 }
