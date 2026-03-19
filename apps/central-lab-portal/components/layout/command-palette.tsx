@@ -18,6 +18,7 @@ import {
   shouldShowItem,
   sidebarNavigationSections,
 } from '@/lib/sidebar.config';
+import { useTranslation } from '@/providers/locale-context';
 import { User } from '@/types/user';
 
 interface CommandPaletteProps {
@@ -35,6 +36,7 @@ interface FlattenedItem {
 
 export function CommandPalette({ user, open, onOpenChange }: CommandPaletteProps) {
   const router = useRouter();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -99,15 +101,15 @@ export function CommandPalette({ user, open, onOpenChange }: CommandPaletteProps
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           {items.map((group) => (
-            <CommandGroup key={group.group} heading={group.group}>
+            <CommandGroup key={group.group} heading={t(group.group)}>
               {group.items.map((item) => (
                 <CommandItem
                   key={item.href}
-                  value={`${item.group} ${item.title}`}
+                  value={`${t(item.group)} ${t(item.title)}`}
                   onSelect={() => handleSelect(item.href)}
                 >
                   <item.icon className='mr-2 size-4' />
-                  <span>{item.title}</span>
+                  <span>{t(item.title)}</span>
                 </CommandItem>
               ))}
             </CommandGroup>

@@ -1,17 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 
 import {
   ColumnDef,
   ColumnFiltersState,
+  ExpandedState,
   SortingState,
   VisibilityState,
   flexRender,
   getCoreRowModel,
+  getExpandedRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
+  Row,
   useReactTable,
 } from '@tanstack/react-table';
 
@@ -39,6 +42,7 @@ interface DataTableProps<TData, TValue> {
     pageSize: number;
     pageCount: number;
   };
+  renderSubComponent?: (props: { row: Row<TData> }) => React.ReactNode;
 }
 
 export function DataTable<TData, TValue>({
@@ -50,11 +54,13 @@ export function DataTable<TData, TValue>({
   onRowClick,
   serverSide = false,
   pagination,
+  renderSubComponent,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = useState({});
+  const [expanded, setExpanded] = useState<ExpandedState>({});
 
   const table = useReactTable({
     data,
@@ -65,6 +71,9 @@ export function DataTable<TData, TValue>({
     manualSorting: serverSide,
     manualFiltering: serverSide,
     pageCount: serverSide && pagination ? pagination.pageCount : undefined,
+    onExpandedChange: setExpanded,
+    getExpandedRowModel: getExpandedRowModel(),
+    getRowCanExpand: () => !!renderSubComponent,
     onSortingChange: (updaterOrValue) => {
       setSorting(updaterOrValue);
       if (serverSide && onSortingChange) {
@@ -113,6 +122,7 @@ export function DataTable<TData, TValue>({
             },
           }
         : {}),
+      expanded,
     },
   });
 
@@ -136,18 +146,31 @@ export function DataTable<TData, TValue>({
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() && 'selected'}
-                  onClick={() => onRowClick?.(row.original)}
-                  className='cursor-pointer'
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
+                <Fragment key={row.id}>
+                  <TableRow
+                    data-state={row.getIsSelected() && 'selected'}
+                    onClick={() => {
+                      if (renderSubComponent && row.getCanExpand()) {
+                        row.toggleExpanded();
+                      }
+                      onRowClick?.(row.original);
+                    }}
+                    className='cursor-pointer'
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                  {row.getIsExpanded() && renderSubComponent && (
+                    <TableRow>
+                      <TableCell colSpan={columns.length} className="p-0 border-b">
+                        {renderSubComponent({ row })}
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </Fragment>
               ))
             ) : (
               <TableRow>

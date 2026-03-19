@@ -2,10 +2,10 @@
 
 import { useSearchParams } from 'next/navigation';
 
+import { Row, SortingState } from '@tanstack/react-table';
 import { jsPDF } from 'jspdf';
 import { Download, FileText } from 'lucide-react';
-import React, { useState } from 'react';
-import { SortingState } from '@tanstack/react-table';
+import { useState } from 'react';
 
 import { DataTable } from '@/components/data-table/data-table';
 import {
@@ -129,7 +129,7 @@ export function ReportTable({ data, total, page, pageSize }: ReportTableProps) {
       columns={columns}
       data={data}
       serverSide
-      renderSubComponent={({ row }) => (
+      renderSubComponent={({ row }: { row: Row<CentralLabRecord> }) => (
         <div className='flex w-full justify-between items-start px-6 py-4 border-l-4 border-primary/60 bg-white dark:bg-zinc-950 shadow-sm rounded-r-lg'>
           <div className='grid grid-cols-2 md:grid-cols-4 gap-8 text-sm'>
             <div className='flex flex-col gap-1'>

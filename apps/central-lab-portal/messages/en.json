@@ -134,5 +134,29 @@
         "submitted_by": "Submitted by"
       }
     }
+  },
+  "sidebar": {
+    "labels": {
+      "navigation": "Navigation",
+      "lab": "Lab",
+      "settings": "Settings"
+    },
+    "items": {
+      "overview": "Overview",
+      "applications": "Applications",
+      "customers": "Customers",
+      "sample_receive": "Sample Receive",
+      "report": "Report",
+      "central_lab_users": "Central Lab Users",
+      "sample_pricing": "Sample Pricing",
+      "summary": "Summary",
+      "billing": "Billing",
+      "settings": "Settings",
+      "general": "General",
+      "security": "Security",
+      "notifications": "Notifications",
+      "profile": "Profile",
+      "logout": "Log Out"
+    }
   }
 }

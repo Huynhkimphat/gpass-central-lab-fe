@@ -10,6 +10,7 @@ import {
   SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
 import { NavigationItem } from '@/lib/sidebar.config';
+import { useTranslation } from '@/providers/locale-context';
 
 interface NavigationSubmenuProps {
   items: NavigationItem[];
@@ -22,6 +23,7 @@ export function NavigationSubmenu({
   isCurrentPage,
   onItemClick,
 }: NavigationSubmenuProps) {
+  const { t } = useTranslation();
   return (
     <SidebarMenuSub>
       {items.map((child) => (
@@ -37,7 +39,7 @@ export function NavigationSubmenu({
               onItemClick?.(e, child);
             }}
           >
-            <span>{child.title}</span>
+            <span>{t(child.title)}</span>
             {child.badge && <SidebarMenuBadge>{child.badge}</SidebarMenuBadge>}
           </SidebarMenuSubButton>
         </SidebarMenuSubItem>
