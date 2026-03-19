@@ -34,9 +34,17 @@ const chartConfig = {
     label: AppStatusConfig[ApplicationStatus.NEW],
     color: 'var(--chart-1)',
   },
-  [ApplicationStatus.WAITING]: {
-    label: AppStatusConfig[ApplicationStatus.WAITING],
+  [ApplicationStatus.WAITING_FOR_PAYMENT]: {
+    label: AppStatusConfig[ApplicationStatus.WAITING_FOR_PAYMENT],
     color: 'var(--chart-2)',
+  },
+  [ApplicationStatus.WAITING_FOR_SAMPLE]: {
+    label: AppStatusConfig[ApplicationStatus.WAITING_FOR_SAMPLE],
+    color: 'var(--chart-3)',
+  },
+  [ApplicationStatus.SAMPLE_RECEIVED]: {
+    label: AppStatusConfig[ApplicationStatus.SAMPLE_RECEIVED],
+    color: 'var(--chart-4)',
   },
   [ApplicationStatus.PROCESSING]: {
     label: AppStatusConfig[ApplicationStatus.PROCESSING],

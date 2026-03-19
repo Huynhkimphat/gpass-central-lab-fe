@@ -27,7 +27,9 @@ export const AppTypeConfig = {
 
 export const AppStatusConfig = {
   [ApplicationStatus.NEW]: 'New',
-  [ApplicationStatus.WAITING]: 'Waiting for payment',
+  [ApplicationStatus.WAITING_FOR_PAYMENT]: 'Waiting for payment',
+  [ApplicationStatus.WAITING_FOR_SAMPLE]: 'Waiting for sample',
+  [ApplicationStatus.SAMPLE_RECEIVED]: 'Sample received',
   [ApplicationStatus.PROCESSING]: 'Processing',
   [ApplicationStatus.COMPLETED]: 'Completed',
   [ApplicationStatus.CANCELED]: 'Canceled',
@@ -92,8 +94,20 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     variant: 'secondary',
   },
   [ApplicationStatus.WAITING]: {
+    label: 'Waiting',
+    variant: 'warning',
+  },
+  [ApplicationStatus.WAITING_FOR_PAYMENT]: {
     label: 'Waiting for payment',
     variant: 'outline',
+  },
+  [ApplicationStatus.WAITING_FOR_SAMPLE]: {
+    label: 'Waiting for sample',
+    variant: 'outline',
+  },
+  [ApplicationStatus.SAMPLE_RECEIVED]: {
+    label: 'Sample received',
+    variant: 'blue',
   },
   [ApplicationStatus.PROCESSING]: {
     label: 'Processing',
@@ -115,10 +129,6 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     label: 'Rejected',
     variant: 'destructive',
   },
-  [ApplicationStatus.SAMPLE_RECEIVED]: {
-    label: 'Sample Received',
-    variant: 'blue',
-  },
 };
 
 export function getTypeConfig(type: ApplicationType): TypeConfig {
@@ -127,7 +137,8 @@ export function getTypeConfig(type: ApplicationType): TypeConfig {
 
 export function getStatusConfig(status: ApplicationStatus): StatusConfig {
   return (
-    statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.WAITING]
+    statusConfigWithVariant[status] ||
+    statusConfigWithVariant[ApplicationStatus.WAITING_FOR_PAYMENT]
   );
 }
 

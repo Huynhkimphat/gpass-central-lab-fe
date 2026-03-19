@@ -92,6 +92,9 @@ const data = [
 
 const STATUS_TO_COMPLETED_STEP_INDEX: Record<ApplicationStatus, number> = {
   [ApplicationStatus.WAITING]: 0,
+  [ApplicationStatus.WAITING_FOR_PAYMENT]: 0,
+  [ApplicationStatus.PAYMENT_REJECTED]: 0,
+  [ApplicationStatus.WAITING_FOR_SAMPLE]: 1,
   [ApplicationStatus.NEW]: 1,
   [ApplicationStatus.PROCESSING]: 4,
   [ApplicationStatus.COMPLETED]: 5,
@@ -111,6 +114,7 @@ function TimelineNode({
   detailType,
   isLast,
   hasNextCompleted,
+  application,
 }: {
   date: string;
   time: string;
@@ -121,6 +125,7 @@ function TimelineNode({
   detailType?: 'payment' | 'delivery' | 'sample' | 'completed';
   isLast: boolean;
   hasNextCompleted: boolean;
+  application: ApplicationData;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -129,7 +134,7 @@ function TimelineNode({
 
     switch (detailType) {
       case 'payment':
-        return <PaymentDetail />;
+        return <PaymentDetail application={application} />;
       case 'delivery':
         return <SampleDelivery />;
       case 'sample':
@@ -233,18 +238,30 @@ export function ApplicationTimeline({ application }: { application: ApplicationD
       </CardHeader>
       <CardContent>
         <div className='relative'>
-          {data.map((item, index) => (
-            <TimelineNode
-              key={index}
-              {...item}
-              isLast={index === data.length - 1}
-              hasNextCompleted={index + 1 <= currentStepIndex}
-              completed={index <= currentStepIndex}
-              hasDetails={
-                index < currentStepIndex || currentStepIndex === data.length - 1
-              }
-            />
-          ))}
+          {data.map((item, index) => {
+            const isPaymentStep = index === 0;
+            const isWaitingForPayment =
+              application.status === ApplicationStatus.WAITING_FOR_PAYMENT ||
+              application.status === ApplicationStatus.PAYMENT_REJECTED;
+
+            const completed = index <= currentStepIndex || (isPaymentStep && isWaitingForPayment);
+            const hasDetails =
+              index < currentStepIndex ||
+              currentStepIndex === data.length - 1 ||
+              (isPaymentStep && isWaitingForPayment);
+
+            return (
+              <TimelineNode
+                key={index}
+                {...item}
+                isLast={index === data.length - 1}
+                hasNextCompleted={index + 1 <= currentStepIndex}
+                completed={completed}
+                hasDetails={item.hasDetails && hasDetails}
+                application={application}
+              />
+            );
+          })}
         </div>
       </CardContent>
     </Card>

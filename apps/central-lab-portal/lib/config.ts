@@ -30,6 +30,9 @@ export async function getConfig() {
     },
     googleMapsApiKey: String(process.env.GOOGLE_MAPS_API_KEY || ''),
     isLocalDev: toBool(process.env.GPASS_IS_LOCAL_DEV),
+    wsUrl: process.env.GPASS_CENTRAL_LAB_API_DOMAIN
+      ? `${process.env.GPASS_CENTRAL_LAB_API_DOMAIN.replace(/^http/, 'ws')}/socket`
+      : 'ws://localhost:3000/socket',
     token: String(process.env.DUMMY_ACCESS_TOKEN),
   };
 }

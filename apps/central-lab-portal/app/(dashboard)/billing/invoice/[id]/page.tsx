@@ -25,7 +25,10 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
         <p className='text-muted-foreground'>
           The invoice you are looking for does not exist or has been deleted.
         </p>
-        <Button render={<Link href={'/billing/transactions' as Route} />}>
+        <Button
+          nativeButton={false}
+          render={<Link href={'/billing/transactions' as Route} />}
+        >
           <IconArrowLeft className='mr-2 h-4 w-4' />
           Back to Transactions
         </Button>
@@ -38,6 +41,7 @@ export default async function InvoiceDetailPage({ params }: InvoiceDetailPagePro
       {/* Header */}
       <div className='flex items-center gap-4'>
         <Button
+          nativeButton={false}
           variant='ghost'
           size='icon'
           render={<Link href={'/billing/transactions' as Route} />}

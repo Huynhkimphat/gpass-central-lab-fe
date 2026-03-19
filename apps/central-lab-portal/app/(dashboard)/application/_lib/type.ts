@@ -17,6 +17,9 @@ export enum ApplicationType {
 
 export enum ApplicationStatus {
   WAITING = 'waiting',
+  WAITING_FOR_PAYMENT = 'waiting_for_payment',
+  PAYMENT_REJECTED = 'payment_rejected',
+  WAITING_FOR_SAMPLE = 'waiting_for_sample',
   NEW = 'new',
   PROCESSING = 'processing',
   COMPLETED = 'completed',
@@ -84,6 +87,7 @@ export interface ApplicationData {
   paymentId: string;
   note?: string;
   rejectReason?: string;
+  paymentImage?: string;
 }
 
 export interface ApplicationTableResponse {

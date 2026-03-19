@@ -105,6 +105,7 @@ export const AssigneeSelector = ({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
+        nativeButton={false}
         render={
           <div
             className={cn(
