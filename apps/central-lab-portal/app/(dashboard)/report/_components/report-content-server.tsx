@@ -1,12 +1,15 @@
 import {
-  getCompletionRate,
+  getCentralLabList,
   getReportSummary,
   getRevenueData,
-  getCentralLabList,
+  getServiceDistribution
 } from '../_lib/queries';
 import { ReportApiRequestParam, ReportSearchParams } from '../_lib/type';
-import { CompletionRateChart } from './charts/completion-rate';
+import { CompletionRatePieChart } from './charts/completion-rate-pie';
 import { RevenueChart } from './charts/revenue';
+import { ServiceDistributionChart } from './charts/service-distribution';
+import { ReportFilters } from './report-filters';
+import ReportHeader from './report-header';
 import { ReportSummaryCards } from './report-summary-cards';
 import { ReportTable } from './report-table';
 
@@ -16,10 +19,10 @@ interface ReportContentServerProps {
 }
 
 export async function ReportContentServer({ apiParams, query }: ReportContentServerProps) {
-  const [summary, revenueData, completionRate, listResponse] = await Promise.all([
+  const [summary, revenueData, serviceData, listResponse] = await Promise.all([
     getReportSummary(apiParams),
-    getRevenueData(apiParams),
-    getCompletionRate(apiParams),
+    getRevenueData('month', apiParams.branch),
+    getServiceDistribution(apiParams),
     getCentralLabList({
       ...query,
       page: Number(query.page || 1),
@@ -29,16 +32,29 @@ export async function ReportContentServer({ apiParams, query }: ReportContentSer
 
   return (
     <div className='flex flex-col gap-4 flex-1 min-h-0 pb-2'>
+
       {/* KPI Summary Cards */}
       <ReportSummaryCards summary={summary} />
 
+      {/* Grid for charts */}
+      <div className='flex flex-col gap-4'>
+        <div className='w-full'>
+          <RevenueChart data={revenueData} serviceFilter={apiParams.service} />
+        </div>
 
+        <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
+          <ServiceDistributionChart data={serviceData} />
+          <CompletionRatePieChart data={summary} />
+        </div>
 
-      {/* Two charts side by side */}
-      <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-        <RevenueChart data={revenueData} />
-        <CompletionRateChart data={completionRate} />
+        {/* Row 3: Monthly Trend (Full width) */}
+        {/* <div className='w-full'>
+          <MonthlyTrendChart data={trendData} />
+        </div> */}
       </div>
+
+      {/* Filters */}
+      <ReportFilters data={listResponse.data} />
 
       {/* Applications Table */}
       <ReportTable 
@@ -54,6 +70,7 @@ export async function ReportContentServer({ apiParams, query }: ReportContentSer
 export function ReportContentSkeleton() {
   return (
     <div className='flex flex-col gap-4'>
+      <ReportHeader />
       {/* KPI Cards skeleton */}
       <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
         {[...Array(3)].map((_, i) => (
