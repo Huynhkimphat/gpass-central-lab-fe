@@ -148,12 +148,12 @@ export function CompletionRatePieChart({ data }: { data: ReportSummary }) {
             </DialogHeader>
             <div className='grid gap-4 py-4'>
               <div className='grid grid-cols-2 gap-4'>
-                <div className='rounded-xl bg-neutral-50 p-4 border border-neutral-100'>
-                  <div className='text-xs text-neutral-500 font-medium mb-1'>Count</div>
+                <div className='rounded-xl bg-muted/50 p-4 border border-border'>
+                  <div className='text-xs text-muted-foreground font-medium mb-1'>Count</div>
                   <div className='text-2xl font-semibold'>{activeItem?.value}</div>
                 </div>
-                <div className='rounded-xl bg-neutral-50 p-4 border border-neutral-100'>
-                  <div className='text-xs text-neutral-500 font-medium mb-1'>Percentage</div>
+                <div className='rounded-xl bg-muted/50 p-4 border border-border'>
+                  <div className='text-xs text-muted-foreground font-medium mb-1'>Percentage</div>
                   <div className='text-2xl font-semibold text-primary'>
                     {activeItem && total > 0 ? Math.round((activeItem.value / total) * 100) : 0}%
                   </div>
@@ -162,7 +162,7 @@ export function CompletionRatePieChart({ data }: { data: ReportSummary }) {
               
               <div className='space-y-3'>
                 <h4 className='text-sm font-medium'>Status Overview</h4>
-                <div className='p-3 rounded-lg bg-primary/5 text-sm text-neutral-600 leading-relaxed'>
+                <div className='p-3 rounded-lg bg-primary/5 text-sm text-muted-foreground/80 leading-relaxed'>
                   {activeItem?.name === 'Completed' && "High efficiency in final processing. Most applications are meeting the 5-day SLA."}
                   {activeItem?.name === 'In Progress' && "Active monitoring required. 15% of these items are approaching the SLA limit."}
                   {activeItem?.name === 'Canceled' && "Common reasons include incomplete documentation (60%) or farmer withdrawal (40%)."}

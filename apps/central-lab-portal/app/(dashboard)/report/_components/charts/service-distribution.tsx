@@ -140,12 +140,12 @@ export function ServiceDistributionChart({ data }: { data: ServiceDistributionIt
             </DialogHeader>
             <div className='grid gap-4 py-4'>
               <div className='grid grid-cols-2 gap-4'>
-                <div className='rounded-xl bg-neutral-50 p-4 border border-neutral-100'>
-                  <div className='text-xs text-neutral-500 font-medium mb-1'>Total Applications</div>
+                <div className='rounded-xl bg-muted/50 p-4 border border-border'>
+                  <div className='text-xs text-muted-foreground font-medium mb-1'>Total Applications</div>
                   <div className='text-2xl font-semibold'>{activeItem?.value}</div>
                 </div>
-                <div className='rounded-xl bg-neutral-50 p-4 border border-neutral-100'>
-                  <div className='text-xs text-neutral-500 font-medium mb-1'>Market Share</div>
+                <div className='rounded-xl bg-muted/50 p-4 border border-border'>
+                  <div className='text-xs text-muted-foreground font-medium mb-1'>Market Share</div>
                   <div className='text-2xl font-semibold text-primary'>
                     {activeItem && total > 0 ? Math.round((activeItem.value / total) * 100) : 0}%
                   </div>
@@ -155,16 +155,16 @@ export function ServiceDistributionChart({ data }: { data: ServiceDistributionIt
               <div className='space-y-3'>
                 <h4 className='text-sm font-medium'>Performance Metrics</h4>
                 <div className='space-y-2'>
-                  <div className='flex items-center justify-between p-2 rounded-lg hover:bg-neutral-50 transition-colors'>
-                    <span className='text-sm text-neutral-600'>Average Turnaround</span>
+                  <div className='flex items-center justify-between p-2 rounded-lg hover:bg-muted/50 transition-colors'>
+                    <span className='text-sm text-muted-foreground'>Average Turnaround</span>
                     <span className='text-sm font-medium font-mono'>4.2 Days</span>
                   </div>
-                  <div className='flex items-center justify-between p-2 rounded-lg hover:bg-neutral-50 transition-colors'>
-                    <span className='text-sm text-neutral-600'>Compliance Rate</span>
-                    <span className='text-sm font-medium font-mono text-emerald-600'>98.4%</span>
+                  <div className='flex items-center justify-between p-2 rounded-lg hover:bg-muted/50 transition-colors'>
+                    <span className='text-sm text-muted-foreground'>Compliance Rate</span>
+                    <span className='text-sm font-medium font-mono text-emerald-600 dark:text-emerald-500'>98.4%</span>
                   </div>
-                  <div className='flex items-center justify-between p-2 rounded-lg hover:bg-neutral-50 transition-colors'>
-                    <span className='text-sm text-neutral-600'>Pending Queue</span>
+                  <div className='flex items-center justify-between p-2 rounded-lg hover:bg-muted/50 transition-colors'>
+                    <span className='text-sm text-muted-foreground'>Pending Queue</span>
                     <span className='text-sm font-medium font-mono'>12 Items</span>
                   </div>
                 </div>
