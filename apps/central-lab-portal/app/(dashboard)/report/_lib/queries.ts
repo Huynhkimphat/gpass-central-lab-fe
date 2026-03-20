@@ -1,13 +1,13 @@
 import { cache } from 'react';
 
 import {
-  getMockTurnaroundTrend,
-  getMockMonthlyTrend,
-  getMockReportSummary,
-  getMockServiceDistribution,
   getMockCentralLabList,
   getMockCompletionRate,
+  getMockMonthlyTrend,
+  getMockReportSummary,
   getMockRevenueData,
+  getMockServiceDistribution,
+  getMockTurnaroundTrend,
 } from './mock-api';
 import { CentralLabFilter, ReportApiRequestParam } from './type';
 
@@ -23,11 +23,11 @@ export const getTurnaroundTrend = cache(async (params: Partial<ReportApiRequestP
   getMockTurnaroundTrend(params)
 );
 
-export const getServiceDistribution = cache(async (params: Partial<ReportApiRequestParam>) =>
-  getMockServiceDistribution(params)
+export const getServiceDistribution = cache(
+  async (params: Partial<ReportApiRequestParam>) => getMockServiceDistribution(params)
 );
 
-export const getCentralLabList = cache(async (filter: CentralLabFilter) => 
+export const getCentralLabList = cache(async (filter: CentralLabFilter) =>
   getMockCentralLabList(filter)
 );
 
@@ -35,6 +35,7 @@ export const getCompletionRate = cache(async (params: Partial<ReportApiRequestPa
   getMockCompletionRate(params)
 );
 
-export const getRevenueData = cache(async (granularity: 'month' | 'quarter' | 'year', branch?: string) =>
-  getMockRevenueData(granularity, branch)
+export const getRevenueData = cache(
+  async (granularity: 'month' | 'quarter' | 'year', branch?: string) =>
+    getMockRevenueData(granularity, branch)
 );

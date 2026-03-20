@@ -155,7 +155,6 @@ function KpiCard({
         </KpiBreakdownDialog>
       </CardHeader>
       <CardContent>
-
         <div className='text-3xl font-bold tracking-tight'>{value}</div>
         {subtitle && <p className='text-xs text-muted-foreground mt-1'>{subtitle}</p>}
         {trend && (
@@ -211,6 +210,7 @@ export function ReportSummaryCards({ summary }: { summary: ReportSummary }) {
     </div>
   );
 }
+
 
 export function ReportSummaryCardsSkeleton() {
   return (

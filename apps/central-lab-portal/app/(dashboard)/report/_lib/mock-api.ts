@@ -265,18 +265,38 @@ export async function getMockRevenueData(
 }
 
 const mockNames = [
-  'Somchai Saetang', 'Somsri Rakthai', 'Wichai Meesuk', 'Malee Boonmee', 
-  'Prasert Somsak', 'Nipa Jaroenkrung', 'Anan Panyarachun', 'Chalerm Yubamrung',
-  'Damrong Rajanubhab', 'Ekkachai Srivichai', 'Fah Sai', 'Gumpol Tansajja'
+  'Somchai Saetang',
+  'Somsri Rakthai',
+  'Wichai Meesuk',
+  'Malee Boonmee',
+  'Prasert Somsak',
+  'Nipa Jaroenkrung',
+  'Anan Panyarachun',
+  'Chalerm Yubamrung',
+  'Damrong Rajanubhab',
+  'Ekkachai Srivichai',
+  'Fah Sai',
+  'Gumpol Tansajja',
 ];
 const mockApprovers = [
-  'Dr. Kasem Wattanachai', 'Prof. Prawase Wasi', 'Dr. Sumet Tantivejkul',
-  'Ms. Jirayong Anuman-Rajadhon', 'Mr. Montri Rawanchaikul'
+  'Dr. Kasem Wattanachai',
+  'Prof. Prawase Wasi',
+  'Dr. Sumet Tantivejkul',
+  'Ms. Jirayong Anuman-Rajadhon',
+  'Mr. Montri Rawanchaikul',
 ];
 const mockMethods: Record<string, string[]> = {
   durian_check: ['Near-Infrared (NIR)', 'Acoustic Sensing', 'Digital Brix Refractometer'],
-  cadmium: ['ICP-MS Analysis', 'Atomic Absorption Spectroscopy', 'Anodic Stripping Voltammetry'],
-  pesticide_fruits: ['Gas Chromatography (GC)', 'Liquid Chromatography (LC-MS/MS)', 'Thin Layer Chromatography'],
+  cadmium: [
+    'ICP-MS Analysis',
+    'Atomic Absorption Spectroscopy',
+    'Anodic Stripping Voltammetry',
+  ],
+  pesticide_fruits: [
+    'Gas Chromatography (GC)',
+    'Liquid Chromatography (LC-MS/MS)',
+    'Thin Layer Chromatography',
+  ],
 };
 const mockSampleTypes: Record<string, string[]> = {
   durian_check: ['Whole Fruit (Monthong)', 'Pulp Extract', 'Freeze-dried Tissue'],
@@ -321,10 +341,10 @@ export async function getMockCentralLabList(
     const createdDateObj = new Date(Date.now() - seededRand(seed, 30) * 86400000);
     const isApproved = status === 'approved';
     const service = mockServices[seededRand(seed, 2)];
-    
+
     // Approved date is roughly 1-3 days after creation if applicable
-    const approvedDateObj = isApproved 
-      ? new Date(createdDateObj.getTime() + seededRand(seed, 3, 1) * 86400000) 
+    const approvedDateObj = isApproved
+      ? new Date(createdDateObj.getTime() + seededRand(seed, 3, 1) * 86400000)
       : null;
 
     return {
@@ -337,7 +357,9 @@ export async function getMockCentralLabList(
       branch: mockBranches[seededRand(seed, 4)],
       amount: `฿ ${seededRand(seed, 5000, 500).toLocaleString()}`,
       approvedDate: approvedDateObj?.toISOString() ?? null,
-      approvedBy: isApproved ? mockApprovers[seededRand(seed, mockApprovers.length - 1)] : null,
+      approvedBy: isApproved
+        ? mockApprovers[seededRand(seed, mockApprovers.length - 1)]
+        : null,
       receiptPaymentUrl: null,
       status: status,
       method: mockMethods[service][seededRand(seed, 2)],

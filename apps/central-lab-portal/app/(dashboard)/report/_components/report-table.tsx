@@ -25,6 +25,7 @@ import useFormatDate from '@/hooks/use-format-date';
 import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 
+
 import { useColumns } from '../_hooks/use-columns';
 import { CentralLabRecord } from '../_lib/type';
 
@@ -193,6 +194,7 @@ function ReceiptDialog({ row }: { row: CentralLabRecord }) {
   );
 }
 
+
 interface ReportTableProps {
   data: CentralLabRecord[];
   total: number;
@@ -354,6 +356,7 @@ export function ReportTable({ data, total, page, pageSize }: ReportTableProps) {
           </div>
         </div>
       )}
+
       pagination={{
         pageIndex,
         pageSize,

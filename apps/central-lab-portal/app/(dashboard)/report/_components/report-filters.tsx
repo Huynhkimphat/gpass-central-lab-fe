@@ -38,6 +38,7 @@ export const SERVICE_COLORS: Record<string, string> = {
 };
 
 export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {
+
   const router = useRouter();
   const searchParams = useSearchParams();
 

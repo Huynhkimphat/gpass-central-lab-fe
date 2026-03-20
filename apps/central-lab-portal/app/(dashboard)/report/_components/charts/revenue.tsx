@@ -274,3 +274,4 @@ export function RevenueChart({
     </Card>
   );
 }
+
