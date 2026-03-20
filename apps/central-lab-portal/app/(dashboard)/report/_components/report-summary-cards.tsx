@@ -1,18 +1,129 @@
-'use client';
-
-import { CheckCircle2, Clock, FileText, Info, TrendingDown, TrendingUp } from 'lucide-react';
+import { CheckCircle2, Clock, FileText, TrendingDown, TrendingUp } from 'lucide-react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
+
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { cn } from '@/lib/utils';
-
 import { ReportSummary } from '../_lib/type';
+
+interface KpiDialogProps {
+  title: string;
+  summary: ReportSummary;
+  children: React.ReactNode;
+}
+
+function KpiBreakdownDialog({ title, summary, children }: KpiDialogProps) {
+  return (
+    <Dialog>
+      <DialogTrigger>{children}</DialogTrigger>
+      <DialogContent className='sm:max-w-2xl bg-zinc-50 dark:bg-zinc-950 p-0 overflow-hidden border-none shadow-2xl'>
+        <div className='bg-primary/5 p-8 border-b border-primary/10'>
+          <DialogHeader>
+            <div className='flex items-center gap-3 mb-2'>
+              <div className='w-1 bg-primary h-6 rounded-full' />
+              <DialogTitle className='text-2xl font-bold tracking-tight text-primary'>
+                {title} Executive Summary
+              </DialogTitle>
+            </div>
+            <DialogDescription className='text-muted-foreground text-sm font-medium'>
+              Official Laboratory Operations Report • Confidential Research Data
+            </DialogDescription>
+          </DialogHeader>
+        </div>
+
+        <div className='p-8 space-y-8'>
+          {title === 'Total Applications' && (
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+              <div className='space-y-4'>
+                <h4 className='text-[10px] font-bold uppercase text-muted-foreground tracking-[0.2em]'>Workload Distribution</h4>
+                <div className='space-y-3'>
+                  <div className='flex justify-between items-end border-b pb-1'>
+                    <span className='text-sm text-muted-foreground'>Total Samples:</span>
+                    <span className='text-xl font-bold'>{summary.totalApplications}</span>
+                  </div>
+                  <div className='flex justify-between items-end border-b pb-1'>
+                    <span className='text-sm text-green-600 font-medium'>Completed:</span>
+                    <span className='text-lg font-semibold text-green-700'>{summary.completedApplications}</span>
+                  </div>
+                  <div className='flex justify-between items-end border-b pb-1'>
+                    <span className='text-sm text-orange-600 font-medium'>In Progress:</span>
+                    <span className='text-lg font-semibold text-orange-700'>{summary.inProgressApplications}</span>
+                  </div>
+                </div>
+              </div>
+              <div className='bg-zinc-100 dark:bg-zinc-900 rounded-xl p-5 flex flex-col justify-center gap-2'>
+                <p className='text-xs leading-relaxed text-muted-foreground italic font-serif'>
+                   &quot;High operational throughput indicates strong seasonal demand for agricultural testing services across all central branches.&quot;
+                </p>
+                <span className='text-[10px] self-end font-bold text-primary/60'>- SYNC LAB AI ANALYTICS</span>
+              </div>
+            </div>
+          )}
+
+          {title === 'Completion Rate' && (
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+              <div className='space-y-4 font-sans'>
+                <h4 className='text-[10px] font-bold uppercase text-muted-foreground tracking-[0.2em]'>Efficiency Analysis</h4>
+                <div className='flex items-baseline gap-2'>
+                   <span className='text-5xl font-black text-primary'>{summary.completionRate}%</span>
+                   <span className='text-xs text-green-600 font-bold'>OFFICIAL RATING</span>
+                </div>
+                <p className='text-sm text-muted-foreground leading-relaxed pt-2'>
+                   We have recorded <span className='font-bold text-foreground'>{summary.canceledApplications}</span> cancellations this period, maintaining a healthy throughput above the 75% critical threshold.
+                </p>
+              </div>
+              <div className='grid grid-cols-2 gap-4'>
+                 <div className='p-4 border rounded-xl bg-white dark:bg-zinc-900 shadow-sm'>
+                    <span className='block text-[10px] text-muted-foreground font-bold mb-1'>SUCCESS</span>
+                    <span className='text-lg font-bold'>OPTIMAL</span>
+                 </div>
+                 <div className='p-4 border rounded-xl bg-white dark:bg-zinc-900 shadow-sm'>
+                   <span className='block text-[10px] text-muted-foreground font-bold mb-1'>CHURN RATE</span>
+                   <span className='text-lg font-bold'>LOW</span>
+                 </div>
+              </div>
+            </div>
+          )}
+
+          {title === 'Avg. Turnaround' && (
+             <div className='space-y-6'>
+                <h4 className='text-[10px] font-bold uppercase text-muted-foreground tracking-[0.2em] pt-2'>Service Speed & SLA Compliance</h4>
+                <div className='flex flex-wrap gap-4'>
+                   <div className='flex-1 min-w-[200px] p-6 bg-primary text-primary-foreground rounded-2xl shadow-lg ring-4 ring-primary/5'>
+                      <span className='text-xs opacity-70 uppercase font-black'>Average Speed</span>
+                      <div className='text-6xl font-black my-2'>{summary.avgTurnaroundDays} <span className='text-2xl opacity-60'>Days</span></div>
+                      <p className='text-[10px] font-bold tracking-widest opacity-80'>STABLE PERFORMANCE</p>
+                   </div>
+                   <div className='flex-1 min-w-[200px] space-y-4 pt-2'>
+                      <div className='flex items-start gap-3'>
+                        <div className='h-2 w-2 rounded-full bg-green-500 mt-1.5 shrink-0' />
+                        <p className='text-xs text-muted-foreground'>Turnaround time has decreased by <span className='text-foreground font-bold'>1 day</span> compared to Q4 standards.</p>
+                      </div>
+                      <div className='flex items-start gap-3'>
+                        <div className='h-2 w-2 rounded-full bg-yellow-500 mt-1.5 shrink-0' />
+                        <p className='text-xs text-muted-foreground'>Logistics delays in regional branches are currently the primary bottleneck.</p>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          )}
+        </div>
+        
+        <div className='bg-zinc-100 dark:bg-zinc-900 h-10 flex items-center px-8 justify-between'>
+           <span className='text-[9px] text-muted-foreground uppercase font-black tracking-widest'>Laboratory Information Management System (LIMS) v2.5.4</span>
+           <span className='text-[9px] text-primary/60 font-bold'>CONFIDENTIAL REPORT</span>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 function KpiCard({
   title,
@@ -20,59 +131,31 @@ function KpiCard({
   subtitle,
   icon: Icon,
   trend,
-  description,
+  summary,
 }: {
   title: string;
   value: string | number;
   subtitle?: string;
   icon: React.ElementType;
   trend?: { value: number; label: string };
-  description?: React.ReactNode;
+  summary: ReportSummary;
 }) {
   const isPositive = (trend?.value ?? 0) >= 0;
 
   return (
-    <Card size='sm'>
+    <Card size='sm' className='group relative overflow-hidden transition-all hover:shadow-md'>
       <CardHeader className='flex flex-row items-center justify-between pb-2'>
-        <div className='flex items-center gap-1.5'>
-          <CardTitle className='text-sm font-medium text-muted-foreground'>
-            {title}
-          </CardTitle>
-          {description && (
-            <Dialog>
-              <DialogTrigger
-                render={
-                  <Info className='size-3.5 text-muted-foreground/50 cursor-pointer hover:text-muted-foreground transition-colors' />
-                }
-              />
-              <DialogContent className='sm:max-w-2xl'>
-                <DialogHeader className='pb-3 border-b'>
-                  <div className='flex items-center gap-3'>
-                    <div className='rounded-xl bg-primary/10 p-2'>
-                      <Icon className='size-5 text-primary' />
-                    </div>
-                    <div>
-                      <DialogTitle className='text-xl font-bold tracking-tight'>
-                        {title} Report
-                      </DialogTitle>
-                      <p className='text-xs text-muted-foreground mt-0.5'>
-                        Metrics breakdown and operational context
-                      </p>
-                    </div>
-                  </div>
-                </DialogHeader>
-                <div className='space-y-5 pt-4 pb-2'>
-                  {description}
-                </div>
-              </DialogContent>
-            </Dialog>
-          )}
-        </div>
-        <div className='rounded-md bg-primary/10 p-1.5'>
-          <Icon className='size-4 text-primary' />
-        </div>
+        <CardTitle className='text-sm font-medium text-muted-foreground'>
+          {title}
+        </CardTitle>
+        <KpiBreakdownDialog title={title} summary={summary}>
+          <button className='rounded-md bg-transparent hover:bg-primary/10 p-1.5 transition-colors cursor-pointer ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
+            <Icon className='size-4 text-primary group-hover:scale-110 transition-transform' />
+          </button>
+        </KpiBreakdownDialog>
       </CardHeader>
       <CardContent>
+
         <div className='text-3xl font-bold tracking-tight'>{value}</div>
         {subtitle && <p className='text-xs text-muted-foreground mt-1'>{subtitle}</p>}
         {trend && (
@@ -107,33 +190,7 @@ export function ReportSummaryCards({ summary }: { summary: ReportSummary }) {
         subtitle={`${summary.completedApplications} completed · ${summary.inProgressApplications} in progress`}
         icon={FileText}
         trend={{ value: 12, label: 'vs last period' }}
-        description={
-          <div className='space-y-4 text-sm leading-snug'>
-            <p className='text-muted-foreground'>Aggregates all digital submissions, including paper-to-digital conversions from regional field offices.</p>
-            
-            <section className='p-4 bg-muted/30 rounded-xl border border-border/50'>
-              <h4 className='text-[10px] font-bold uppercase text-muted-foreground mb-3 tracking-widest text-center'>Status Distribution</h4>
-              <div className='grid grid-cols-4 gap-2'>
-                {[
-                  { label: 'Audit', value: '15%', color: 'bg-orange-500' },
-                  { label: 'Testing', value: '62%', color: 'bg-blue-500' },
-                  { label: 'Report', value: '18%', color: 'bg-green-500' },
-                  { label: 'Closed', value: '5%', color: 'bg-gray-500' },
-                ].map((item, i) => (
-                  <div key={i} className='text-center'>
-                    <span className='text-sm font-bold block'>{item.value}</span>
-                    <span className='text-[9px] font-medium text-muted-foreground uppercase'>{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className='pt-2 border-t border-border/50'>
-              <h4 className='text-[10px] font-bold uppercase text-muted-foreground mb-1 tracking-widest'>Impact Analysis</h4>
-              <p className='text-xs text-muted-foreground'>High volume indicates harvest seasons (e.g. Durian). Forecasts resource needs for regional branches.</p>
-            </section>
-          </div>
-        }
+        summary={summary}
       />
       <KpiCard
         title='Completion Rate'
@@ -141,23 +198,7 @@ export function ReportSummaryCards({ summary }: { summary: ReportSummary }) {
         subtitle={`${summary.canceledApplications} canceled applications`}
         icon={CheckCircle2}
         trend={{ value: summary.completionRate >= 75 ? 4 : -3, label: 'vs last period' }}
-        description={
-          <div className='space-y-4 text-sm leading-snug'>
-            <p className='text-muted-foreground'>Measures operational health by tracking applications that successfully navigate the entire test cycle.</p>
-
-            <div className='p-3 bg-primary/[0.03] border border-primary/10 rounded-xl text-center'>
-              <div className='font-mono text-xs p-1 bg-background rounded-lg border border-border/50 mb-1'>
-                 Rate = (C / (T - U)) × 100
-              </div>
-              <p className='text-[9px] text-muted-foreground italic'>(C: Completed, T: Total, U: Canceled)</p>
-            </div>
-
-            <section className='pt-2 border-t border-border/50'>
-              <h4 className='text-[10px] font-bold uppercase text-muted-foreground mb-1 tracking-widest'>Benchmark Note</h4>
-              <p className='text-xs text-muted-foreground'>The system flags any branch with a rate trending below 75% for management review.</p>
-            </section>
-          </div>
-        }
+        summary={summary}
       />
       <KpiCard
         title='Avg. Turnaround'
@@ -165,33 +206,7 @@ export function ReportSummaryCards({ summary }: { summary: ReportSummary }) {
         subtitle='Average days from submission to completion'
         icon={Clock}
         trend={{ value: -1, label: 'day vs last period' }}
-        description={
-          <div className='space-y-4 text-sm leading-snug'>
-            <p className='text-muted-foreground'>Tracks &quot;Clock Time&quot; from farmer &apos;Submit&apos; to certificate publication on the portal.</p>
-
-            <section className='space-y-2.5'>
-              {[{ stage: 'Logistics', time: '1.5d', p: 15, c: 'bg-amber-400' },
-                { stage: 'Extraction', time: '2.0d', p: 40, c: 'bg-emerald-400' },
-                { stage: 'Testing', time: '2.5d', p: 75, c: 'bg-sky-400' },
-                { stage: 'Certification', time: '1.0d', p: 100, c: 'bg-indigo-400' }
-              ].map((it, idx) => (
-                <div key={idx} className='space-y-1 text-[11px]'>
-                  <div className='flex justify-between font-bold'>
-                    <span className='text-muted-foreground uppercase text-[9px]'>{it.stage}</span>
-                    <span className='text-primary'>{it.time}</span>
-                  </div>
-                  <div className='h-1 bg-muted rounded-full overflow-hidden'>
-                    <div className={cn('h-full transition-all', it.c)} style={{ width: `${it.p}%` }} />
-                  </div>
-                </div>
-              ))}
-            </section>
-
-            <section className='pt-2 border-t border-border/50'>
-              <p className='text-xs text-muted-foreground italic font-medium'>Goal: Reduce Extraction time by 15% via automated pipetting systems.</p>
-            </section>
-          </div>
-        }
+        summary={summary}
       />
     </div>
   );

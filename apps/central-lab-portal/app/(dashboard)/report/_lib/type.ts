@@ -32,7 +32,7 @@ export interface CompletionRateItem {
 }
 
 export interface VolumePoint {
-  month: string;       // e.g. "Jan 2024"
+  month: string; // e.g. "Jan 2024"
   durian: number;
   cadmium: number;
   pesticide: number;
@@ -88,6 +88,10 @@ export interface CentralLabRecord {
   method?: string;
   sampleType?: string;
   priority?: 'Normal' | 'High' | 'Urgent';
+  testParameters?: string;
+  resultValue?: string;
+  unit?: string;
+  complianceStatus?: 'Stable' | 'Critical' | 'Within MRL' | 'Exceeds MRL';
 }
 
 export interface CentralLabFilter {

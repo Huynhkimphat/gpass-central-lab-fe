@@ -5,7 +5,6 @@ import { useCallback, useState } from 'react';
 
 import { IconFilter, IconSearch, IconX } from '@tabler/icons-react';
 import { format, parse } from 'date-fns';
-import { Download } from 'lucide-react';
 import { DateRange } from 'react-day-picker';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -15,7 +14,6 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Field } from '@/components/ui/field';
@@ -23,9 +21,11 @@ import { Input } from '@/components/ui/input';
 
 import {
   CentralLabBranches,
+  CentralLabRecord,
   CentralLabService,
   CentralLabServiceLabel,
 } from '../_lib/type';
+import { ExportReportButton } from './export-report-button';
 
 // Define explicit colors for the service badges
 export const SERVICE_COLORS: Record<string, string> = {
@@ -37,7 +37,7 @@ export const SERVICE_COLORS: Record<string, string> = {
     'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/30 dark:text-purple-400',
 };
 
-export function ReportFilters() {
+export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -138,12 +138,6 @@ export function ReportFilters() {
   };
 
   const hasActiveFilters = !!(qStr || serviceStr || branchStr || fromDateStr || toDateStr);
-
-  const handleExport = (type: 'csv' | 'excel') => {
-    // In a real app, this would hit an API endpoint that handles the export.
-    // For this mock demonstration, we'll alert the user.
-    alert(`Exporting data to ${type.toUpperCase()}...`);
-  };
 
   return (
     <div className='flex flex-wrap items-center gap-2 mb-2 sticky top-14 md:top-0 z-30 bg-sidebar-accent pt-2 pb-2 -mx-4 px-4 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]'>
@@ -270,25 +264,8 @@ export function ReportFilters() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Export Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button variant='default' className='gap-2 h-9'>
-                  <Download className='size-4' />
-                  Export
-                </Button>
-              }
-            />
-            <DropdownMenuContent align='end'>
-              <DropdownMenuItem onClick={() => handleExport('csv')}>
-                Download CSV
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleExport('excel')}>
-                Download Excel
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {/* Export Button */}
+          <ExportReportButton data={data} />
         </div>
       </div>
 

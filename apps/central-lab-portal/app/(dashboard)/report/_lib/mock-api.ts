@@ -5,14 +5,14 @@
 import {
   CentralLabFilter,
   CentralLabRecord,
+  CompletionRateItem,
   MonthlyTrendPoint,
   ReportApiRequestParam,
   ReportSummary,
+  RevenuePoint,
   ServiceDistributionItem,
   TurnaroundTrendPoint,
-  CompletionRateItem,
   VolumePoint,
-  RevenuePoint,
 } from './type';
 
 /** Simulate a realistic network delay */
@@ -149,30 +149,28 @@ export async function getMockCompletionRate(
     params.to_date ?? Math.floor(Date.now() / 1000)
   );
 
-  const comparisonKeys = params.service 
-    ? ['Bangkok Branch', 'Chonburi Branch', 'Hat Yai Branch'] 
+  const comparisonKeys = params.service
+    ? ['Bangkok Branch', 'Chonburi Branch', 'Hat Yai Branch']
     : ['Durian Check', 'Cadmium', 'Pesticide Fruits'];
 
   return months.slice(-6).map((date, i) => {
     const filterSeed = (params.service?.length ?? 0) + (params.branch?.length ?? 0);
     const dateSeed = (params.from_date ?? 0) + i * 99 + filterSeed;
-    
+
     const point: CompletionRateItem = {
       label: date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
     };
 
     comparisonKeys.forEach((key, j) => {
-       const keySeed = dateSeed + j * 55;
-       point[key] = seededRand(keySeed, 98, 60);
+      const keySeed = dateSeed + j * 55;
+      point[key] = seededRand(keySeed, 98, 60);
     });
 
     return point;
   });
 }
 
-export async function getMockTestVolume(
-  branch?: string
-): Promise<VolumePoint[]> {
+export async function getMockTestVolume(branch?: string): Promise<VolumePoint[]> {
   await fakeDelay(350);
 
   const months: VolumePoint[] = [];
@@ -184,11 +182,17 @@ export async function getMockTestVolume(
     const label = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
     const baseSeed = d.getFullYear() * 100 + d.getMonth() + branchSeed;
 
-    const durian   = seededRand(baseSeed,       320, 80);
-    const cadmium  = seededRand(baseSeed + 7,   250, 60);
-    const pesticide= seededRand(baseSeed + 13,  180, 40);
+    const durian = seededRand(baseSeed, 320, 80);
+    const cadmium = seededRand(baseSeed + 7, 250, 60);
+    const pesticide = seededRand(baseSeed + 13, 180, 40);
 
-    months.push({ month: label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+    months.push({
+      month: label,
+      durian,
+      cadmium,
+      pesticide,
+      total: durian + cadmium + pesticide,
+    });
   }
 
   return months;
@@ -203,7 +207,7 @@ export async function getMockRevenueData(
   const points: RevenuePoint[] = [];
   const now = new Date();
   const branchSeed = (branch?.length ?? 0) * 17;
-  
+
   if (granularity === 'month') {
     for (let i = 11; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
@@ -212,12 +216,18 @@ export async function getMockRevenueData(
       const durian = seededRand(baseSeed, 320000, 80000);
       const cadmium = seededRand(baseSeed + 7, 250000, 60000);
       const pesticide = seededRand(baseSeed + 13, 180000, 40000);
-      points.push({ label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+      points.push({
+        label,
+        durian,
+        cadmium,
+        pesticide,
+        total: durian + cadmium + pesticide,
+      });
     }
   } else if (granularity === 'quarter') {
     for (let i = 7; i >= 0; i--) {
       const currentQuarter = Math.floor(now.getMonth() / 3);
-      const qOffset = ((currentQuarter - i % 4) + 4) % 4;
+      const qOffset = (currentQuarter - (i % 4) + 4) % 4;
       const yearOffset = Math.floor((currentQuarter - i) / 4);
       const targetYear = now.getFullYear() + yearOffset;
       const label = `Q${qOffset + 1} ${targetYear}`;
@@ -225,7 +235,13 @@ export async function getMockRevenueData(
       const durian = seededRand(baseSeed, 960000, 240000);
       const cadmium = seededRand(baseSeed + 7, 750000, 180000);
       const pesticide = seededRand(baseSeed + 13, 540000, 120000);
-      points.push({ label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+      points.push({
+        label,
+        durian,
+        cadmium,
+        pesticide,
+        total: durian + cadmium + pesticide,
+      });
     }
   } else if (granularity === 'year') {
     for (let i = 4; i >= 0; i--) {
@@ -235,13 +251,18 @@ export async function getMockRevenueData(
       const durian = seededRand(baseSeed, 3840000, 960000);
       const cadmium = seededRand(baseSeed + 7, 3000000, 720000);
       const pesticide = seededRand(baseSeed + 13, 2160000, 480000);
-      points.push({ label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+      points.push({
+        label,
+        durian,
+        cadmium,
+        pesticide,
+        total: durian + cadmium + pesticide,
+      });
     }
   }
 
   return points;
 }
-
 
 const mockNames = [
   'Somchai Saetang', 'Somsri Rakthai', 'Wichai Meesuk', 'Malee Boonmee', 
@@ -258,11 +279,22 @@ const mockMethods: Record<string, string[]> = {
   pesticide_fruits: ['Gas Chromatography (GC)', 'Liquid Chromatography (LC-MS/MS)', 'Thin Layer Chromatography'],
 };
 const mockSampleTypes: Record<string, string[]> = {
-  durian_check: ['Whole Fruit', 'Pulp Extract', 'Shell Tissue'],
-  cadmium: ['Soil Sample', 'Water Runoff', 'Leaf Tissue'],
-  pesticide_fruits: ['Surface Wash', 'Homogenized Peel', 'Fruit Flesh'],
+  durian_check: ['Whole Fruit (Monthong)', 'Pulp Extract', 'Freeze-dried Tissue'],
+  cadmium: ['Soil (0-15cm)', 'Agricultural Water', 'Leaf Tissue'],
+  pesticide_fruits: ['Homogenized Peel', 'Fruit Flesh', 'Surface Wash'],
+};
+const mockParams: Record<string, string[]> = {
+  durian_check: ['Starch Content', 'Total Soluble Solids', 'Dry Matter'],
+  cadmium: ['Cd Trace Element', 'Heavy Metal Lead', 'Mercury (Hg)'],
+  pesticide_fruits: ['Organophosphorus', 'Carbamates', 'Pyrethroids'],
+};
+const mockUnits: Record<string, string> = {
+  durian_check: '%',
+  cadmium: 'mg/kg',
+  pesticide_fruits: 'ppb',
 };
 const mockPriorities = ['Normal', 'High', 'Urgent'] as const;
+const mockCompliance = ['Stable', 'Critical', 'Within MRL', 'Exceeds MRL'] as const;
 const mockServices = ['durian_check', 'cadmium', 'pesticide_fruits'] as const;
 const mockBranches = [
   'Bangkok Branch',
@@ -311,6 +343,10 @@ export async function getMockCentralLabList(
       method: mockMethods[service][seededRand(seed, 2)],
       sampleType: mockSampleTypes[service][seededRand(seed, 2)],
       priority: mockPriorities[seededRand(seed, 2)],
+      testParameters: mockParams[service][seededRand(seed, 2)],
+      resultValue: (seededRand(seed, 99) / 10).toFixed(2),
+      unit: mockUnits[service],
+      complianceStatus: mockCompliance[seededRand(seed, 3)],
     };
   });
 

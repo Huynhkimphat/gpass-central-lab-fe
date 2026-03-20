@@ -73,34 +73,8 @@ export function useColumns() {
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title='Date Added' />
       ),
-      cell: ({ row }) => <div className='whitespace-nowrap'>{formatDate(row.getValue('createdDate') as string)}</div>,
+      cell: ({ row }) => <div>{formatDate(row.getValue('createdDate') as string)}</div>,
       enableSorting: true,
-    },
-    {
-      accessorKey: 'approvedBy',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title='Approver' />
-      ),
-      cell: ({ row }) => (
-        <div className='font-medium text-muted-foreground'>
-          {row.getValue('approvedBy') || '--'}
-        </div>
-      ),
-      enableSorting: false,
-    },
-    {
-      accessorKey: 'approvedDate',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title='Approve Day' />
-      ),
-      cell: ({ row }) => (
-        <div className='whitespace-nowrap'>
-          {row.getValue('approvedDate') 
-            ? formatDate(row.getValue('approvedDate') as string) 
-            : '--'}
-        </div>
-      ),
-      enableSorting: false,
     },
     {
       id: 'expand',
