@@ -87,7 +87,7 @@ export const MissionSection = async () => {
 
           <div
             className={clsx(
-              'flex-1 relative aspect-[672/512]',
+              'flex-1 relative aspect-[672/512] flex justify-center items-center',
               'w-full h-auto md:h-[45vw] md:max-h-[512px]'
             )}
           >

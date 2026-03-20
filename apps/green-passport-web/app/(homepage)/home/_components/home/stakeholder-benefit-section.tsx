@@ -56,15 +56,6 @@ const benefitSectionData = (dict: any): StakeholderBenefitSectionItem => ({
       fullTitle: dict.packingHouse.fullTitle,
       descriptions: dict.packingHouse.descriptions,
     },
-    {
-      id: 'government',
-      iconSrc: '/roles/partner.svg',
-      image: '/home/stakeholders/gpass-benefit-government.png',
-      alt: 'Gpass Benefit for Government',
-      title: dict.government.title,
-      fullTitle: dict.government.fullTitle,
-      descriptions: dict.government.descriptions,
-    },
   ],
 });
 

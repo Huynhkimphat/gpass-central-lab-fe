@@ -70,9 +70,7 @@ export const MobileHeroSection = async () => {
               <span
                 className={cn(
                   'hero-mobile-title font-semibold inline ml-2',
-                  locale === 'th'
-                    ? 'min-[24rem]:text-[2.5rem] text-4xl'
-                    : 'min-[24rem]:text-5xl text-4xl'
+                  locale === 'th' ? 'min-[24rem]:text-3xl' : 'min-[24rem]:text-2xl'
                 )}
               >
                 {dict['mobile-title-sub']}

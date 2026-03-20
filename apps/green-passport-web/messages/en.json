@@ -13,7 +13,7 @@
     "home": "Home",
     "news": "News",
     "about": "About",
-    "howGpassWorks": "How GPass Works",
+    "howGpassWorks": "How to use Green Passport",
     "contactUs": "Contact us",
     "en": "EN",
     "th": "TH",
@@ -40,34 +40,34 @@
       "description": "GPass description"
     },
     "hero": {
-      "title-left": "The Digital GAP System for <br class=\"hidden md:block\" /> Thai Farmers",
-      "title-right": "Discover the new GPass app and unlock a smarter way to certify.",
-      "scroll-down": "Scroll down",
-      "button-action": "Watch Teaser",
-      "mobile-title": "the 1st step",
-      "mobile-title-into": "into",
-      "mobile-title-sub": "Digital GAP"
+      "title-left": "AI tools for Agriculture community",
+      "title-right": "Trusted farm identity for farmers, streamlined buying/selling for packing houses",
+      "scroll-down": "Learn more",
+      "button-action": "Play the video",
+      "mobile-title": "Take the first step",
+      "mobile-title-into": "to drive",
+      "mobile-title-sub": "Next-gen agriculture"
     },
     "keyFeatures": {
-      "marker1": "Digital GAP",
+      "marker1": "Digital Passport ",
       "marker2": "Certified",
       "title": "Key Features",
       "features": [
         {
-          "title": "Centralized platform",
-          "description": "A centralized platform that makes life easier for farmers, offering seamless soil and water analysis and export management—all powered by intelligent AI."
+          "title": "Farmer Profile & Farm Profile",
+          "description": "Set up your Farmer and Farm in one place forming a clear, structured identity for your farm."
         },
         {
-          "title": "AI-powered farm management",
-          "description": "Advanced AI technology lets you instantly log farm activities from photos or voice—just speak or snap a picture, and your records are done. Say goodbye to manual data entry and paperwork, making farm management easier than ever."
+          "title": "Voice-based Farm Logging with Intelligent AI (Voice AI)",
+          "description": "Record and edit daily activities such as fertilizing, watering, and harvesting more easily using voice input. Voice AI helps reduce steps and makes logging feel effortless."
         },
         {
-          "title": "Certified lab integration",
-          "description": "Effortlessly store official lab test results from certified agencies—like Central Lab—directly in the system."
+          "title": "Farmer Community",
+          "description": "A dedicated space for farmers to exchange knowledge and real experiences, share farming techniques, and post photos or videos helping grow a supportive network across Thailand."
         },
         {
-          "title": "Smart record tracking",
-          "description": "Instantly access detailed, historical harvest records anytime, helping you plan and manage your farm operations with maximum accuracy and efficiency."
+          "title": "Request Lab Testing in the App (with Central Lab Thai)",
+          "description": "Choose what you want to test (soil/water/residues/heavy metals), avoid complicated paper forms, pay conveniently via QR code, and track your request until you receive verified results/certification strengthening your farm credibility in a practical way."
         }
       ],
       "successRate": "Success Rate",
@@ -78,7 +78,7 @@
       "name": "About Us",
       "title": "Mission and Vision",
       "mission": "What is",
-      "description": "GPass is a Digital GAP Certification System developed in collaboration with the Department of Agriculture (DOA) to enhance the credibility, transparency, and traceability of Thailand's GAP certification process. <br /><br /> It is integrated and interoperable with the ProPass platform to ensure seamless data linkage and end-to-end fruit traceability from farms to export."
+      "description": "Green Passport is a trusted companion app for modern farmers and agribusiness operators. It builds a clear, credible “Farm identity (ID)” by organizing farm identity, daily records, and supporting references in one place. The quality can be easier to communicate and readiness for higher-standard markets and future exports grows over time. <br /><br /> It also helps the whole Agriculture supply chain work from the same information e.g., farmers, packing houses, buyers, seller and exporters, making collaboration more transparent and efficient."
     },
     "testimonial": {
       "title": "GPass is more than just certification",
@@ -88,14 +88,11 @@
     "aboutUs": {
       "mission": "Mission",
       "missions": [
-        "Simplify and accelerate certification for farmers and operators",
-        "Enhance product quality and increase the value of Thai fruits",
-        "Build lasting confidence with consumers and global trade partners"
+        "To elevate Thai agriculture by raising standards and improving product quality through a digital Farm Passport adding value to Thai fruit and building lasting trust with consumers and trading partners worldwide."
       ],
       "vision": "Vision",
       "visions": [
-        "Establish GPass as the trusted digital standard for Thai agriculture",
-        "Position Thailand as a global leader in premium fruit production"
+        "To make Green Passport the trusted digital passport standard for Thai agriculture expanding long-term trade opportunities for Thai farmers and helping position Thailand as a global leader in premium fruit production."
       ],
       "value": "Values",
       "values": [
@@ -115,22 +112,22 @@
     },
     "allinone-benefit": {
       "title": "All-in-One Benefits",
-      "description": "GPass is a Digital GAP system designed to elevate the quality standards of Thai fruits at every step—from orchard to end consumer. It solves the hidden pain points in the process, making quality assurance and traceability simple and fast.",
+      "description": "We believe trust doesn’t happen overnight. That’s why Green Passport is designed to grow together with your farm.",
       "marker": "User Benefit",
       "benefits": [
         {
-          "title": "Seamless Quality Verification",
-          "description": "GPass certifies products through inspections, enhancing trust and value, and creating new export opportunities for Thai fruit.",
+          "title": "Start building your “Green Passport” from what you do every day",
+          "description": "Create your farmer + farm Identity (ID), then log daily activities by type/photo/voice. Your records stay organized, so you see a clearer farm picture over time",
           "image": "/home/benefit/benefit-1.png"
         },
         {
-          "title": "Beyond Farming",
-          "description": "GPass benefits farmers, packing houses, and exporters by reducing risks and streamlining operations.",
+          "title": "Increase credibility with lab test results easier than before",
+          "description": "Request lab tests in-app (starting with Central Lab Thai). Choose what to test, complete a guided pre-filled form, and pay via QR then link verified results back to your Farm Passport.",
           "image": "/home/benefit/benefit-2.png"
         },
         {
-          "title": "Trust Across the Chain",
-          "description": "Traders and buyers gain confidence in high-quality produce that meets standards. GPass connects the chain, delivering transparency and trust to Thailand's agriculture.",
+          "title": "When your Farm Passport is trusted, trade opportunities grow",
+          "description": "As your Farm Passport becomes more credible, engaging buyers and partners becomes clearer and over time can expand into matching and in-platform agreements (e.g., KYC / e-contract)",
           "image": "/home/benefit/benefit-3.png"
         }
       ]
@@ -138,50 +135,22 @@
     "stakeholder-benefit": {
       "marker": "Benefits",
       "title": "Benefits for every Stakeholder",
-      "description": "GPass connects every part of the supply chain with simplicity, speed, and reliability. <br /> Discover how each stakeholder benefits from our Digital GAP System.",
+      "description": "Green Passport is a trusted companion app for modern farmers and agribusiness operators",
       "farmer": {
         "title": "Farmer",
         "fullTitle": "For Farmers",
         "descriptions": [
-          "Access a digital tool for efficient GAP management and comprehensive soil/water analysis.",
-          "Easily record farm inspection data by voice or photo using GPass and AI. This tool is convenient, accurate, fast, and minimizing paperwork.",
-          "Enhance product quality and expand sales to premium markets in Thailand and abroad. GPass registered products are in inspection databases for buyers.",
-          "Build trust by providing traceable product info, GPass certification boosts buyer confidence.",
-          "Get exclusive updates and offers by joining GPass."
-        ],
-        "extra": {
-          "title": "Exclusive Offer for Farmers",
-          "benefits": [
-            {
-              "title": "Up to 90% off",
-              "description": "The first 3,000 farmers to register get discounts on soil and water analysis services (up to 90% off) and 50% off other lab tests."
-            },
-            {
-              "title": "Easily store and access",
-              "description": "GPass lets you store and access lab results easily."
-            },
-            {
-              "title": "News and benefits",
-              "description": "Members receive ongoing news and benefits."
-            }
-          ]
-        }
+          "Convenience farm logging with short entries or Voice AI reducing time spent and confusion",
+          "Stronger credibility lab result linked to your Green Passport to validate quality.",
+          "Farmer Community exchange knowledge with fellow farmers/champions through real local examples."
+        ]
       },
       "packingHouse": {
         "title": "Packing House",
         "fullTitle": "Packing House",
         "descriptions": [
-          "Reduce the risk of product rejection and boost buyer confidence in Thailand and abroad. Traceability ensures reliable and transparent product data.",
-          "Build a reputation for safety and quality in premium export markets. GPass gives assurance that \"Thai fruit\" is safe, globally recognized, and traceable at every step.",
-          "Integrate with the ProPass system to easily review, store, and present traceability data for both local and international inspection."
-        ]
-      },
-      "government": {
-        "title": "Government Agencies",
-        "fullTitle": "For Government Agencies (Ministry of Agriculture/DOA, MOAC)",
-        "descriptions": [
-          "Support digital GAP adoption nationwide for more efficient and centralized management.",
-          "Leverage agricultural data to enhance Thailand's international reputation and improve national food safety standards."
+          "Fruits Marketplace (e.g., export needs, posting buying requests, selling produce) helping improve procurement planning.",
+          "Ensure credibility assessment structured, verifiable farm data enables more confident purchasing decisions and reduces quality risk."
         ]
       }
     },
