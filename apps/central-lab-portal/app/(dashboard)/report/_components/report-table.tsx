@@ -8,6 +8,7 @@ import { Download, FileText } from 'lucide-react';
 import { useState } from 'react';
 
 import { DataTable } from '@/components/data-table/data-table';
+import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
   DialogContent,
@@ -130,30 +131,64 @@ export function ReportTable({ data, total, page, pageSize }: ReportTableProps) {
       data={data}
       serverSide
       renderSubComponent={({ row }: { row: Row<CentralLabRecord> }) => (
-        <div className='flex w-full justify-between items-start px-6 py-4 border-l-4 border-primary/60 bg-white dark:bg-zinc-950 shadow-sm rounded-r-lg'>
-          <div className='grid grid-cols-2 md:grid-cols-4 gap-8 text-sm'>
-            <div className='flex flex-col gap-1'>
-              <span className='text-muted-foreground text-xs font-semibold uppercase tracking-wider'>Phone Number</span>
-              <span className='text-foreground font-medium'>{row.original.phoneNumber || '--'}</span>
+        <div className='flex w-full justify-between items-start px-8 py-6 border-l-4 border-primary/60 bg-zinc-50 dark:bg-zinc-950/50 shadow-inner rounded-r-xl'>
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 w-full'>
+            {/* Farmer Info */}
+            <div className='space-y-4'>
+              <h4 className='text-[10px] font-bold uppercase text-muted-foreground tracking-[0.2em] border-b pb-2'>Farmer & Transaction</h4>
+              <div className='grid grid-cols-1 gap-3 text-sm'>
+                <div className='flex justify-between'>
+                  <span className='text-muted-foreground'>Phone:</span>
+                  <span className='font-semibold'>{row.original.phoneNumber || '--'}</span>
+                </div>
+                <div className='flex justify-between'>
+                  <span className='text-muted-foreground'>Amount:</span>
+                  <span className='font-semibold'>{row.original.amount || '--'}</span>
+                </div>
+                <div className='flex justify-between'>
+                   <span className='text-muted-foreground'>Priority:</span>
+                   <Badge variant={row.original.priority === 'Normal' ? 'outline' : 'default'} className='h-4 text-[10px]'>
+                     {row.original.priority || 'Normal'}
+                   </Badge>
+                </div>
+              </div>
             </div>
-            <div className='flex flex-col gap-1'>
-              <span className='text-muted-foreground text-xs font-semibold uppercase tracking-wider'>Amount</span>
-              <span className='text-foreground font-medium'>{row.original.amount || '--'}</span>
+
+            {/* lab analysis */}
+            <div className='space-y-4'>
+              <h4 className='text-[10px] font-bold uppercase text-muted-foreground tracking-[0.2em] border-b pb-2'>Laboratory Analysis</h4>
+              <div className='grid grid-cols-1 gap-3 text-sm'>
+                <div className='flex justify-between'>
+                  <span className='text-muted-foreground'>Method:</span>
+                  <span className='font-semibold text-primary/80'>{row.original.method || '--'}</span>
+                </div>
+                <div className='flex justify-between'>
+                  <span className='text-muted-foreground'>Sample Type:</span>
+                  <span className='font-semibold'>{row.original.sampleType || '--'}</span>
+                </div>
+              </div>
             </div>
-            <div className='flex flex-col gap-1'>
-              <span className='text-muted-foreground text-xs font-semibold uppercase tracking-wider'>Approved Date</span>
-              <span className='text-foreground font-medium'>
-                {row.original.approvedDate ? formatDate(row.original.approvedDate as string) : '--'}
-              </span>
-            </div>
-            <div className='flex flex-col gap-1'>
-              <span className='text-muted-foreground text-xs font-semibold uppercase tracking-wider'>Approved By</span>
-              <span className='text-foreground font-medium'>{row.original.approvedBy || '--'}</span>
+
+            {/* Approval Info */}
+            <div className='space-y-4'>
+              <h4 className='text-[10px] font-bold uppercase text-muted-foreground tracking-[0.2em] border-b pb-2'>Verification Status</h4>
+              <div className='grid grid-cols-1 gap-3 text-sm'>
+                <div className='flex justify-between'>
+                  <span className='text-muted-foreground'>Approver:</span>
+                  <span className='font-semibold'>{row.original.approvedBy || '--'}</span>
+                </div>
+                <div className='flex justify-between'>
+                  <span className='text-muted-foreground'>Approved On:</span>
+                  <span className='font-semibold'>
+                    {row.original.approvedDate ? formatDate(row.original.approvedDate as string) : '--'}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
           
-          <div className='flex flex-col items-end gap-2 shrink-0 ml-8'>
-            <span className='text-muted-foreground text-xs font-semibold uppercase tracking-wider'>Receipt Payment</span>
+          <div className='flex flex-col items-end gap-3 shrink-0 ml-12'>
+            <span className='text-[10px] font-bold uppercase text-muted-foreground tracking-widest'>Documents</span>
             <ReceiptDialog row={row.original} />
           </div>
         </div>

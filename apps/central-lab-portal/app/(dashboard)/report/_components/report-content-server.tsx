@@ -1,13 +1,16 @@
 import {
-  getCompletionRate,
+  getCentralLabList,
   getReportSummary,
   getRevenueData,
-  getCentralLabList,
+  getServiceDistribution
 } from '../_lib/queries';
 import { ReportApiRequestParam, ReportSearchParams } from '../_lib/type';
-import { CompletionRateChart } from './charts/completion-rate';
+import { CompletionRatePieChart } from './charts/completion-rate-pie';
 import { RevenueChart } from './charts/revenue';
+import { ServiceDistributionChart } from './charts/service-distribution';
+import { ReportFilters } from './report-filters';
 import { ReportSummaryCards } from './report-summary-cards';
+// import { MonthlyTrendChart } from './charts/monthly-trend';
 import { ReportTable } from './report-table';
 
 interface ReportContentServerProps {
@@ -16,10 +19,10 @@ interface ReportContentServerProps {
 }
 
 export async function ReportContentServer({ apiParams, query }: ReportContentServerProps) {
-  const [summary, revenueData, completionRate, listResponse] = await Promise.all([
+  const [summary, revenueData, serviceData, listResponse] = await Promise.all([
     getReportSummary(apiParams),
-    getRevenueData(apiParams),
-    getCompletionRate(apiParams),
+    getRevenueData('month', apiParams.branch),
+    getServiceDistribution(apiParams),
     getCentralLabList({
       ...query,
       page: Number(query.page || 1),
@@ -34,11 +37,27 @@ export async function ReportContentServer({ apiParams, query }: ReportContentSer
 
 
 
-      {/* Two charts side by side */}
-      <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-        <RevenueChart data={revenueData} />
-        <CompletionRateChart data={completionRate} />
+      {/* Grid for charts */}
+      <div className='flex flex-col gap-4'>
+        {/* Row 1: Revenue (Wide) */}
+        <div className='w-full'>
+          <RevenueChart data={revenueData} serviceFilter={apiParams.service} />
+        </div>
+
+        {/* Row 2: Two Pie Charts side by side */}
+        <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
+          <ServiceDistributionChart data={serviceData} />
+          <CompletionRatePieChart data={summary} />
+        </div>
+
+        {/* Row 3: Monthly Trend (Full width) */}
+        {/* <div className='w-full'>
+          <MonthlyTrendChart data={trendData} />
+        </div> */}
       </div>
+
+      {/* Filters */}
+      <ReportFilters />
 
       {/* Applications Table */}
       <ReportTable 

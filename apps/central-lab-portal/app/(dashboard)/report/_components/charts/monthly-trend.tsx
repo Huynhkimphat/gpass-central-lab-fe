@@ -1,6 +1,6 @@
 'use client';
 
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import { Area, Bar, CartesianGrid, ComposedChart, XAxis, YAxis } from 'recharts';
 
 import {
   Card,
@@ -35,20 +35,20 @@ export function MonthlyTrendChart({ data }: { data: MonthlyTrendPoint[] }) {
   return (
     <Card size='sm' className='flex flex-col'>
       <CardHeader className='pb-2'>
-        <CardTitle className='text-sm font-medium'>Monthly Trend</CardTitle>
-        <CardDescription>Applications submitted vs. completed per month</CardDescription>
+        <CardTitle className='text-sm font-medium'>Submission vs. Completion</CardTitle>
+        <CardDescription>Visualizing output velocity and potential backlog</CardDescription>
       </CardHeader>
       <CardContent className='pt-0'>
         <ChartContainer config={chartConfig} className='h-[220px] w-full'>
-          <AreaChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+          <ComposedChart 
+            data={data} 
+            margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
+            syncId='report-charts'
+          >
             <defs>
               <linearGradient id='submitted-gradient' x1='0' y1='0' x2='0' y2='1'>
-                <stop offset='5%' stopColor='var(--chart-1)' stopOpacity={0.3} />
+                <stop offset='5%' stopColor='var(--chart-1)' stopOpacity={0.2} />
                 <stop offset='95%' stopColor='var(--chart-1)' stopOpacity={0} />
-              </linearGradient>
-              <linearGradient id='completed-gradient' x1='0' y1='0' x2='0' y2='1'>
-                <stop offset='5%' stopColor='var(--chart-4)' stopOpacity={0.3} />
-                <stop offset='95%' stopColor='var(--chart-4)' stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray='3 3' vertical={false} />
@@ -70,17 +70,14 @@ export function MonthlyTrendChart({ data }: { data: MonthlyTrendPoint[] }) {
               dot={false}
               activeDot={{ r: 4 }}
             />
-            <Area
-              type='monotone'
+            <Bar
               dataKey='completed'
-              stroke='var(--chart-4)'
-              strokeWidth={2}
-              fill='url(#completed-gradient)'
-              dot={false}
-              activeDot={{ r: 4 }}
+              fill='var(--chart-4)'
+              radius={[4, 4, 0, 0]}
+              barSize={20}
             />
             <ChartLegend content={<ChartLegendContent payload={[]} />} />
-          </AreaChart>
+          </ComposedChart>
         </ChartContainer>
       </CardContent>
     </Card>

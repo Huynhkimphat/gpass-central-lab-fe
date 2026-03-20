@@ -3,13 +3,16 @@
  * Simulates realistic network delay and returns seeded data based on the date range.
  */
 import {
-  CompletionRateItem,
+  CentralLabFilter,
+  CentralLabRecord,
   MonthlyTrendPoint,
   ReportApiRequestParam,
   ReportSummary,
-  RevenueItem,
-  CentralLabFilter,
-  CentralLabRecord,
+  ServiceDistributionItem,
+  TurnaroundTrendPoint,
+  CompletionRateItem,
+  VolumePoint,
+  RevenuePoint,
 } from './type';
 
 /** Simulate a realistic network delay */
@@ -94,9 +97,9 @@ export async function getMockMonthlyTrend(
   });
 }
 
-export async function getMockRevenueData(
+export async function getMockTurnaroundTrend(
   params: Partial<ReportApiRequestParam>
-): Promise<RevenueItem[]> {
+): Promise<TurnaroundTrendPoint[]> {
   await fakeDelay(350);
 
   const months = getMonthRange(
@@ -104,70 +107,210 @@ export async function getMockRevenueData(
     params.to_date ?? Math.floor(Date.now() / 1000)
   );
 
-  // Take up to 6 months for the chart
   const displayMonths = months.slice(-6);
 
   return displayMonths.map((date, i) => {
     const seed = (params.from_date ?? 0) + i * 42;
-    // Mock revenue between $12,000 and $85,000
-    const revenue = seededRand(seed, 85000, 12000);
+    // Mock turnaround between 2 and 12 days
+    const days = seededRand(seed, 12, 2);
     return {
       month: date.toLocaleString('en-US', { month: 'short', year: 'numeric' }),
-      revenue,
+      days,
     };
   });
+}
+
+export async function getMockServiceDistribution(
+  params: Partial<ReportApiRequestParam>
+): Promise<ServiceDistributionItem[]> {
+  await fakeDelay(300);
+
+  const seed = (params.from_date ?? 0) + (params.to_date ?? 0);
+  const total = seededRand(seed, 450, 200);
+
+  const durian = Math.floor(total * 0.45);
+  const cadmium = Math.floor(total * 0.35);
+  const pesticide = total - durian - cadmium;
+
+  return [
+    { name: 'Durian Check', value: durian, fill: 'var(--chart-1)' },
+    { name: 'Cadmium', value: cadmium, fill: 'var(--chart-2)' },
+    { name: 'Pesticide Fruits', value: pesticide, fill: 'var(--chart-5)' },
+  ];
 }
 
 export async function getMockCompletionRate(
   params: Partial<ReportApiRequestParam>
 ): Promise<CompletionRateItem[]> {
-  await fakeDelay(300);
+  await fakeDelay(350);
 
-  const seed = (params.from_date ?? 0) + (params.to_date ?? 0);
-  const total = seededRand(seed, 400, 150);
-  const completed = seededRand(
-    seed + 1,
-    Math.floor(total * 0.85),
-    Math.floor(total * 0.55)
+  const months = getMonthRange(
+    params.from_date ?? Math.floor(Date.now() / 1000) - 150 * 86400,
+    params.to_date ?? Math.floor(Date.now() / 1000)
   );
-  const canceled = seededRand(seed + 2, Math.floor(total * 0.12), 10);
-  const inProgress = Math.max(0, total - completed - canceled);
 
-  return [
-    { status: 'Completed', count: completed, fill: 'var(--chart-4)' },
-    { status: 'In Progress', count: inProgress, fill: 'var(--chart-2)' },
-    { status: 'Canceled', count: canceled, fill: 'var(--chart-5)' },
-  ];
+  const comparisonKeys = params.service 
+    ? ['Bangkok Branch', 'Chonburi Branch', 'Hat Yai Branch'] 
+    : ['Durian Check', 'Cadmium', 'Pesticide Fruits'];
+
+  return months.slice(-6).map((date, i) => {
+    const filterSeed = (params.service?.length ?? 0) + (params.branch?.length ?? 0);
+    const dateSeed = (params.from_date ?? 0) + i * 99 + filterSeed;
+    
+    const point: CompletionRateItem = {
+      label: date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+    };
+
+    comparisonKeys.forEach((key, j) => {
+       const keySeed = dateSeed + j * 55;
+       point[key] = seededRand(keySeed, 98, 60);
+    });
+
+    return point;
+  });
 }
 
-const mockNames = ['Somchai', 'Somsri', 'Wichai', 'Malee', 'Prasert', 'Nipa'];
+export async function getMockTestVolume(
+  branch?: string
+): Promise<VolumePoint[]> {
+  await fakeDelay(350);
+
+  const months: VolumePoint[] = [];
+  const now = new Date();
+  const branchSeed = (branch?.length ?? 0) * 17;
+
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const label = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    const baseSeed = d.getFullYear() * 100 + d.getMonth() + branchSeed;
+
+    const durian   = seededRand(baseSeed,       320, 80);
+    const cadmium  = seededRand(baseSeed + 7,   250, 60);
+    const pesticide= seededRand(baseSeed + 13,  180, 40);
+
+    months.push({ month: label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+  }
+
+  return months;
+}
+
+export async function getMockRevenueData(
+  granularity: 'month' | 'quarter' | 'year',
+  branch?: string
+): Promise<RevenuePoint[]> {
+  await fakeDelay(350);
+
+  const points: RevenuePoint[] = [];
+  const now = new Date();
+  const branchSeed = (branch?.length ?? 0) * 17;
+  
+  if (granularity === 'month') {
+    for (let i = 11; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const label = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      const baseSeed = d.getFullYear() * 100 + d.getMonth() + branchSeed;
+      const durian = seededRand(baseSeed, 320000, 80000);
+      const cadmium = seededRand(baseSeed + 7, 250000, 60000);
+      const pesticide = seededRand(baseSeed + 13, 180000, 40000);
+      points.push({ label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+    }
+  } else if (granularity === 'quarter') {
+    for (let i = 7; i >= 0; i--) {
+      const currentQuarter = Math.floor(now.getMonth() / 3);
+      const qOffset = ((currentQuarter - i % 4) + 4) % 4;
+      const yearOffset = Math.floor((currentQuarter - i) / 4);
+      const targetYear = now.getFullYear() + yearOffset;
+      const label = `Q${qOffset + 1} ${targetYear}`;
+      const baseSeed = targetYear * 100 + qOffset + branchSeed + 200;
+      const durian = seededRand(baseSeed, 960000, 240000);
+      const cadmium = seededRand(baseSeed + 7, 750000, 180000);
+      const pesticide = seededRand(baseSeed + 13, 540000, 120000);
+      points.push({ label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+    }
+  } else if (granularity === 'year') {
+    for (let i = 4; i >= 0; i--) {
+      const targetYear = now.getFullYear() - i;
+      const label = `${targetYear}`;
+      const baseSeed = targetYear * 100 + branchSeed + 400;
+      const durian = seededRand(baseSeed, 3840000, 960000);
+      const cadmium = seededRand(baseSeed + 7, 3000000, 720000);
+      const pesticide = seededRand(baseSeed + 13, 2160000, 480000);
+      points.push({ label, durian, cadmium, pesticide, total: durian + cadmium + pesticide });
+    }
+  }
+
+  return points;
+}
+
+
+const mockNames = [
+  'Somchai Saetang', 'Somsri Rakthai', 'Wichai Meesuk', 'Malee Boonmee', 
+  'Prasert Somsak', 'Nipa Jaroenkrung', 'Anan Panyarachun', 'Chalerm Yubamrung',
+  'Damrong Rajanubhab', 'Ekkachai Srivichai', 'Fah Sai', 'Gumpol Tansajja'
+];
+const mockApprovers = [
+  'Dr. Kasem Wattanachai', 'Prof. Prawase Wasi', 'Dr. Sumet Tantivejkul',
+  'Ms. Jirayong Anuman-Rajadhon', 'Mr. Montri Rawanchaikul'
+];
+const mockMethods: Record<string, string[]> = {
+  durian_check: ['Near-Infrared (NIR)', 'Acoustic Sensing', 'Digital Brix Refractometer'],
+  cadmium: ['ICP-MS Analysis', 'Atomic Absorption Spectroscopy', 'Anodic Stripping Voltammetry'],
+  pesticide_fruits: ['Gas Chromatography (GC)', 'Liquid Chromatography (LC-MS/MS)', 'Thin Layer Chromatography'],
+};
+const mockSampleTypes: Record<string, string[]> = {
+  durian_check: ['Whole Fruit', 'Pulp Extract', 'Shell Tissue'],
+  cadmium: ['Soil Sample', 'Water Runoff', 'Leaf Tissue'],
+  pesticide_fruits: ['Surface Wash', 'Homogenized Peel', 'Fruit Flesh'],
+};
+const mockPriorities = ['Normal', 'High', 'Urgent'] as const;
 const mockServices = ['durian_check', 'cadmium', 'pesticide_fruits'] as const;
-const mockBranches = ['Bangkok Branch', 'Chiang Mai Branch', 'Chonburi Branch', 'Khon Kaen Branch', 'Hat Yai Branch'];
+const mockBranches = [
+  'Bangkok Branch',
+  'Chiang Mai Branch',
+  'Chonburi Branch',
+  'Khon Kaen Branch',
+  'Hat Yai Branch',
+];
 const mockStatuses = ['pending', 'approved', 'rejected', 'processing'] as const;
 
-export async function getMockCentralLabList(filter: CentralLabFilter): Promise<{ data: CentralLabRecord[]; total: number; page: number; pageSize: number }> {
+export async function getMockCentralLabList(
+  filter: CentralLabFilter
+): Promise<{ data: CentralLabRecord[]; total: number; page: number; pageSize: number }> {
   await fakeDelay(300);
   const total = 145; // Fixed total mock data
   const page = filter.page ?? 1;
   const pageSize = filter.pageSize ?? 10;
-  
+
   const records: CentralLabRecord[] = Array.from({ length: pageSize }, (_, i) => {
     const globalIndex = (page - 1) * pageSize + i;
     const seed = globalIndex * 123;
+
+    const status = mockStatuses[seededRand(seed, 3)];
+    const createdDateObj = new Date(Date.now() - seededRand(seed, 30) * 86400000);
+    const isApproved = status === 'approved';
+    const service = mockServices[seededRand(seed, 2)];
     
+    // Approved date is roughly 1-3 days after creation if applicable
+    const approvedDateObj = isApproved 
+      ? new Date(createdDateObj.getTime() + seededRand(seed, 3, 1) * 86400000) 
+      : null;
+
     return {
       id: `app-cl-${globalIndex + 1}`,
       applicationId: `APP-CL-${String(globalIndex + 1000).padStart(4, '0')}`,
-      service: mockServices[seededRand(seed, 2)],
-      farmerName: mockNames[seededRand(seed, 5)],
+      service: service,
+      farmerName: mockNames[seededRand(seed, mockNames.length - 1)],
       phoneNumber: `08${seededRand(seed, 99999999, 10000000)}`,
-      createdDate: new Date(Date.now() - seededRand(seed, 30) * 86400000).toISOString(),
+      createdDate: createdDateObj.toISOString(),
       branch: mockBranches[seededRand(seed, 4)],
       amount: `฿ ${seededRand(seed, 5000, 500).toLocaleString()}`,
-      approvedDate: null,
-      approvedBy: null,
+      approvedDate: approvedDateObj?.toISOString() ?? null,
+      approvedBy: isApproved ? mockApprovers[seededRand(seed, mockApprovers.length - 1)] : null,
       receiptPaymentUrl: null,
-      status: mockStatuses[seededRand(seed, 3)],
+      status: status,
+      method: mockMethods[service][seededRand(seed, 2)],
+      sampleType: mockSampleTypes[service][seededRand(seed, 2)],
+      priority: mockPriorities[seededRand(seed, 2)],
     };
   });
 

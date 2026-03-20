@@ -6,7 +6,6 @@ import {
   ReportContentServer,
   ReportContentSkeleton,
 } from './_components/report-content-server';
-import { ReportFilters } from './_components/report-filters';
 import ReportHeader from './_components/report-header';
 import { ReportPageProps } from './_lib/type';
 import {
@@ -42,9 +41,6 @@ export default async function ReportPage({ searchParams }: ReportPageProps) {
   return (
     <div className='flex flex-col h-full gap-4'>
       <ReportHeader />
-
-      <ReportFilters />
-
       <Suspense fallback={<ReportContentSkeleton />}>
         <ReportContentServer apiParams={apiParams} query={query} />
       </Suspense>

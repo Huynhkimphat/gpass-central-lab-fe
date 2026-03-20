@@ -15,15 +15,36 @@ export interface MonthlyTrendPoint {
   completed: number;
 }
 
-export interface RevenueItem {
+export interface TurnaroundTrendPoint {
   month: string;
-  revenue: number;
+  days: number;
+}
+
+export interface ServiceDistributionItem {
+  name: string;
+  value: number;
+  fill: string;
 }
 
 export interface CompletionRateItem {
-  status: string;
-  count: number;
-  fill: string;
+  label: string;
+  [key: string]: string | number;
+}
+
+export interface VolumePoint {
+  month: string;       // e.g. "Jan 2024"
+  durian: number;
+  cadmium: number;
+  pesticide: number;
+  total: number;
+}
+
+export interface RevenuePoint {
+  label: string;
+  durian: number;
+  cadmium: number;
+  pesticide: number;
+  total: number;
 }
 
 export type CentralLabService = 'durian_check' | 'cadmium' | 'pesticide_fruits';
@@ -64,6 +85,9 @@ export interface CentralLabRecord {
   approvedBy: string | null;
   receiptPaymentUrl: string | null;
   status: CentralLabStatus;
+  method?: string;
+  sampleType?: string;
+  priority?: 'Normal' | 'High' | 'Urgent';
 }
 
 export interface CentralLabFilter {
@@ -80,6 +104,9 @@ export interface CentralLabFilter {
 export interface ReportApiRequestParam {
   from_date: number; // unix timestamp
   to_date: number; // unix timestamp
+  granularity?: 'day' | 'week' | 'month' | 'year';
+  service?: string;
+  branch?: string;
 }
 
 export interface ReportSearchParams {
