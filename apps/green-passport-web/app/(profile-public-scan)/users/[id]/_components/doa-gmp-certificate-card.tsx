@@ -110,7 +110,7 @@ export const DoaGmpCertificateCard = () => {
         certificateImage='/profile-public-scan/doa-badge.png'
       />
 
-      <Separator className='bg-border w-full h-[1px]' orientation='horizontal' />
+      <Separator className='bg-border w-full h-px' orientation='horizontal' />
 
       {/* GMP Section */}
       <CertificateSection

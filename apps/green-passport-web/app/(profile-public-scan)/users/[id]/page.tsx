@@ -15,9 +15,10 @@ import { ProductTypeCard } from './_components/product-type-card';
 import { ProfileHeader } from './_components/profile-header';
 import { QrCodeCard } from './_components/qr-code-card';
 
-type UserRole = 'farmer' | 'packing_house';
+export type UserRole = 'farmer' | 'packing_house';
 
-const USER_ROLE: UserRole = 'packing_house';
+// const USER_ROLE: UserRole = 'packing_house';
+const USER_ROLE: UserRole = 'farmer';
 
 export default function UserDetailPage() {
   return (
@@ -34,9 +35,9 @@ export default function UserDetailPage() {
             <FarmTransparencyCard />
             <LabTestCard />
             <GapCertificateCard />
-            <FarmBioCard />
-            <ContactInfoCard />
-            <CustomerFeedbackCard />
+            <FarmBioCard role='farmer' />
+            <ContactInfoCard role='farmer' />
+            <CustomerFeedbackCard role='farmer' />
             <QrCodeCard />
           </>
         ) : (
@@ -45,9 +46,9 @@ export default function UserDetailPage() {
             <BusinessInfoCard />
             <ProductTypeCard />
             <DoaGmpCertificateCard />
-            <FarmBioCard />
-            <CustomerFeedbackCard />
-            <ContactInfoCard />
+            <FarmBioCard role='packing_house' />
+            <CustomerFeedbackCard role='packing_house' />
+            <ContactInfoCard role='packing_house' />
             <QrCodeCard />
           </>
         )}

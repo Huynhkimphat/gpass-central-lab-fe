@@ -17,12 +17,18 @@ const ContactRow = ({ icon, label, value }: ContactRowProps) => (
     </div>
     <div className='flex flex-col'>
       <span className='text-muted-foreground leading-tight'>{label}</span>
-      <span className='font-medium text-foreground truncate max-w-[200px]'>{value}</span>
+      <span className='font-medium text-foreground truncate'>{value}</span>
     </div>
   </div>
 );
 
-export const ContactInfoCard = () => {
+export const ContactInfoCard = ({
+  role = 'farmer',
+}: {
+  role?: 'farmer' | 'packing_house';
+}) => {
+  const isPackingHouse = role === 'packing_house';
+
   return (
     <SectionCard className='flex flex-col gap-4'>
       <div className='flex flex-col gap-4'>
@@ -33,17 +39,19 @@ export const ContactInfoCard = () => {
         <ContactRow
           icon={<Phone className='w-4 h-4 text-[#6B7280]' />}
           label='Business phone no.'
-          value='+86 0897917748'
+          value={isPackingHouse ? '+66 0897917748' : '+86 0897917748'}
         />
         <ContactRow
           icon={<Mail className='w-4 h-4 text-[#6B7280]' />}
           label='Email'
-          value='haven.orchard@gmail.com'
+          value={
+            isPackingHouse ? 'contact@durianharvests.com' : 'haven.orchard@gmail.com'
+          }
         />
         <ContactRow
           icon={<MessageSquare className='w-4 h-4 text-[#6B7280]' />}
           label='LINE'
-          value='jayson_de'
+          value={isPackingHouse ? 'durian_harvests_co' : 'jayson_de'}
         />
       </div>
     </SectionCard>

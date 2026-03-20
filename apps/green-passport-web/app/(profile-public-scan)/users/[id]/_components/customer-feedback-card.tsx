@@ -45,11 +45,13 @@ const FeedbackItem = ({ name, time, rating, comment }: FeedbackItemProps) => (
   </div>
 );
 
-export const CustomerFeedbackCard = () => {
+export const CustomerFeedbackCard = ({ role = 'farmer' }: { role?: 'farmer' | 'packing_house' }) => {
+  const isPackingHouse = role === 'packing_house';
+
   return (
     <SectionCard className='flex flex-col gap-4'>
       <div className='flex items-center justify-between'>
-        <h2 className='text-lg font-medium text-foreground'>Customer feedback</h2>
+        <h2 className='text-lg font-medium text-foreground'>Review</h2>
         <div className='flex items-center gap-1.5'>
           <StarIcon className='w-4 h-4 text-[#FBBF24]' />
           <span className='text-sm font-medium text-foreground'>4.9</span>
@@ -63,14 +65,22 @@ export const CustomerFeedbackCard = () => {
           name='ThaiFruit Global Co.'
           time='8 days ago'
           rating={5}
-          comment='Explore the vibrant world of farming, where lush fields and hardworking hands come together to create bountiful harvests.'
+          comment={
+            isPackingHouse
+              ? 'Excellent quality and consistent supply. Highly recommend for bulk orders.'
+              : 'Explore the vibrant world of farming, where lush fields and hardworking hands come together to create bountiful harvests.'
+          }
         />
         <Separator className='bg-[#F3F4F6]' />
         <FeedbackItem
           name='ThaiFruit Global Co.'
           time='12 days ago'
           rating={4}
-          comment='Explore the vibrant world of farming, where lush fields and hardworking hands come together to create bountiful harvests.'
+          comment={
+            isPackingHouse
+              ? 'Great service and reliable delivery. The produce is top-notch.'
+              : 'Explore the vibrant world of farming, where lush fields and hardworking hands come together to create bountiful harvests.'
+          }
         />
       </div>
 
