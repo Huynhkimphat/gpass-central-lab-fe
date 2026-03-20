@@ -38,13 +38,24 @@ export const FarmTransparencyCard = () => {
       <div className='flex flex-col gap-3'>
         <h2 className='text-lg font-medium text-[#1A1A1A]'>Farm record transparency</h2>
 
-        <div className='flex flex-col gap-2'>
-          <Badge className='w-fit bg-[#ECFDF5] border-[#D1FAE5] text-[#059669] rounded-lg px-3 py-1'>
-            Great!
-          </Badge>
-          <p className='text-sm text-[#6B7280] italic'>
-            This evaluation depends on how often the farmer records.
-          </p>
+        <div className='flex items-center gap-4'>
+          <Image
+            quality={100}
+            unoptimized
+            src='/profile-public-scan/farm-status-trusted.png'
+            alt='Great'
+            width={110}
+            height={110}
+            className='object-cover'
+          />
+          <div className='flex flex-col gap-2'>
+            <Badge className='bg-[#ECFDF5] border-[#D1FAE5] text-[#059669] rounded-lg px-3 py-3'>
+              Trusted
+            </Badge>
+            <p className='text-sm text-muted-foreground font-light italic leading-relaxed tracking-wide'>
+              This evaluation depends on how often the farmer records.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -55,6 +66,8 @@ export const FarmTransparencyCard = () => {
           <RecordItem
             icon={
               <Image
+                quality={100}
+                unoptimized
                 src='/profile-public-scan/icon-soil.png'
                 alt='Soil management'
                 width={40}
@@ -68,6 +81,8 @@ export const FarmTransparencyCard = () => {
           <RecordItem
             icon={
               <Image
+                quality={100}
+                unoptimized
                 src='/profile-public-scan/icon-origin.png'
                 alt='Soil management'
                 width={40}
@@ -81,6 +96,8 @@ export const FarmTransparencyCard = () => {
           <RecordItem
             icon={
               <Image
+                quality={100}
+                unoptimized
                 src='/profile-public-scan/icon-pest.png'
                 alt='Soil management'
                 width={40}
@@ -94,6 +111,8 @@ export const FarmTransparencyCard = () => {
           <RecordItem
             icon={
               <Image
+                quality={100}
+                unoptimized
                 src='/profile-public-scan/icon-fertilizing.png'
                 alt='Soil management'
                 width={40}
@@ -107,6 +126,8 @@ export const FarmTransparencyCard = () => {
           <RecordItem
             icon={
               <Image
+                quality={100}
+                unoptimized
                 src='/profile-public-scan/icon-management.png'
                 alt='Soil management'
                 width={40}
@@ -120,6 +141,8 @@ export const FarmTransparencyCard = () => {
           <RecordItem
             icon={
               <Image
+                quality={100}
+                unoptimized
                 src='/profile-public-scan/icon-harvest.png'
                 alt='Soil management'
                 width={40}

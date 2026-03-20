@@ -5,6 +5,8 @@ export const ProfileHeader = () => {
   return (
     <div className='absolute top-0 left-0 w-full h-[450px] pointer-events-none overflow-hidden'>
       <Image
+        quality={100}
+        unoptimized
         src='/profile-public-scan/profile-background.png'
         alt='Profile Background'
         fill

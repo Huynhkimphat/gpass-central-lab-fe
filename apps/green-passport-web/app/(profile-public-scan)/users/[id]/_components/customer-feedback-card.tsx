@@ -1,12 +1,13 @@
 import React from 'react';
 
-import { ChevronRight, Star } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 
 import { SectionCard } from './section-card';
+import { StarIcon } from './star-icon';
 
 interface FeedbackItemProps {
   avatar?: string;
@@ -33,9 +34,9 @@ const FeedbackItem = ({ name, time, rating, comment }: FeedbackItemProps) => (
 
     <div className='flex items-center gap-0.5'>
       {[...Array(5)].map((_, i) => (
-        <Star
+        <StarIcon
           key={i}
-          className={`w-3.5 h-3.5 ${i < rating ? 'fill-[#F59E0B] text-[#F59E0B]' : 'text-[#D1D5DB]'}`}
+          className={`w-3.5 h-3.5 ${i < rating ? 'text-[#FBBF24]' : 'text-[#D1D5DB]'}`}
         />
       ))}
     </div>
@@ -50,7 +51,7 @@ export const CustomerFeedbackCard = () => {
       <div className='flex items-center justify-between'>
         <h2 className='text-lg font-medium text-foreground'>Customer feedback</h2>
         <div className='flex items-center gap-1.5'>
-          <Star className='w-4 h-4 fill-[#F59E0B] text-[#F59E0B]' />
+          <StarIcon className='w-4 h-4 text-[#FBBF24]' />
           <span className='text-sm font-medium text-foreground'>4.9</span>
           <Separator orientation='vertical' className='h-3 bg-[#D1D5DB]' />
           <span className='text-sm text-muted-foreground'>20 reviews</span>
@@ -68,7 +69,7 @@ export const CustomerFeedbackCard = () => {
         <FeedbackItem
           name='ThaiFruit Global Co.'
           time='12 days ago'
-          rating={5}
+          rating={4}
           comment='Explore the vibrant world of farming, where lush fields and hardworking hands come together to create bountiful harvests.'
         />
       </div>

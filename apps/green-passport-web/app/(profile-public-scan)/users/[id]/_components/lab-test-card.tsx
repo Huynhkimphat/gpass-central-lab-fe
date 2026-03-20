@@ -43,7 +43,7 @@ const LabTestItem = ({ icon, title, subtitle, date }: LabTestItemProps) => (
         <Button
           variant='outline'
           size='xs'
-          className='rounded-full h-7 text-sm font-semibold border-[#E5E7EB] hover:bg-[#F3F4F6]'
+          className='rounded-full h-7 text-sm font-semibold bg-transparent border-none text-[#0083DC] hover:bg-[#0083DC]/10 hover:text-[#0083DC]/80'
         >
           See result
           <ChevronRight className='w-3 h-3 ml-0.5' />
