@@ -20,7 +20,13 @@ import { cn } from '@/lib/utils/tw';
 import { useI18n } from '@/providers/locale-context';
 
 import { GA_EVENT } from '../../../_libs/constants/ga-event';
-import { MIN_TOP_PX, navigationItems } from './config';
+import {
+  HOME_PATH,
+  MIN_TOP_PX,
+  getNavigationHref,
+  isHomePath,
+  navigationItems,
+} from './config';
 
 export const PCHeader = () => {
   const { messages, locale, changeLocale } = useI18n();
@@ -31,8 +37,10 @@ export const PCHeader = () => {
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [hovering, setHovering] = useState(false);
+  const getStartedButtonClassName =
+    'get-started-button bg-primary !text-white hover:!text-white hover:bg-blue-400';
 
-  const isHomePage = pathname === '/';
+  const isHomePage = isHomePath(pathname);
   const onGetStarted = () => {};
 
   const toggleLocale = async () => {
@@ -102,20 +110,25 @@ export const PCHeader = () => {
       >
         <MotionNav {...navAnimation} className='h-full px-(--px-pc) cursor-pointer z-10'>
           <div className='h-full container flex justify-between items-center'>
-            <Link href={isHomePage ? '#hero' : ('/' as any)} prefetch>
+            <Link href={isHomePage ? '#hero' : (HOME_PATH as any)} prefetch>
               <div className='flex items-center gap-1 mb-7'>
-                <Image src='/logo.png' alt='Gpass Logo' width={37.24} height={39.28} />
+                <Image
+                  src='/green-passport/logo-ico.png'
+                  alt='Gpass Logo'
+                  width={37.24}
+                  height={39.28}
+                />
                 <MotionDiv
                   {...logoAnimation}
                   className='overflow-hidden flex items-center'
                 >
                   <Image
-                    src='/gpass.png'
+                    src='/green-passport/logo-text.png'
                     alt='Gpass Logo'
                     width={88.71}
                     height={57.56}
                     style={{
-                      marginTop: '18px',
+                      marginTop: '4px',
                     }}
                   />
                 </MotionDiv>
@@ -128,7 +141,7 @@ export const PCHeader = () => {
                 return (
                   <li key={item.key} className='relative'>
                     <Link
-                      href={isHomePage ? item.link : (`/${item.link}` as any)}
+                      href={getNavigationHref(pathname, item.link) as any}
                       prefetch
                       className={cn(
                         'transition-colors duration-200 inline-block px-3 py-2 rounded-lg hover:bg-neutral-100',
@@ -156,8 +169,9 @@ export const PCHeader = () => {
                 href={`${appConfigs.getStartedDomain}?lang=${locale}` as any}
                 prefetch
                 target='_blank'
+                className='inline-flex hover:!text-white'
               >
-                <Button className='get-started-button bg-primary' onClick={onGetStarted}>
+                <Button className={getStartedButtonClassName} onClick={onGetStarted}>
                   {navigationDict.getStarted}
                   <ArrowRight className='w-[22px] h-[22px] font-bold' />
                 </Button>

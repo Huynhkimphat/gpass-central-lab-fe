@@ -22,7 +22,14 @@ import { cn } from '@/lib/utils/tw';
 import { useI18n } from '@/providers/locale-context';
 
 import { GA_EVENT } from '../../../_libs/constants/ga-event';
-import { MIN_TOP_PX, localeItems, navigationItems } from './config';
+import {
+  HOME_PATH,
+  MIN_TOP_PX,
+  getNavigationHref,
+  isHomePath,
+  localeItems,
+  navigationItems,
+} from './config';
 
 export const MobileHeader: FC = () => {
   const { messages, locale, changeLocale } = useI18n();
@@ -32,6 +39,8 @@ export const MobileHeader: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const getStartedButtonClassName =
+    'bg-primary !text-white hover:!text-white hover:bg-blue-400';
 
   const onOpen = () => setIsOpen(true);
   const onClose = () => setIsOpen(false);
@@ -41,7 +50,7 @@ export const MobileHeader: FC = () => {
   };
 
   const pathname = usePathname();
-  const isHomePage = pathname === '/';
+  const isHomePage = isHomePath(pathname);
 
   const handleChangeLocale = async (locale: string) => {
     await changeLocale(locale as Locale);
@@ -130,9 +139,9 @@ export const MobileHeader: FC = () => {
           {...navAnimation}
           className='w-full h-full flex justify-between items-center px-[var(--px-mobile)] py-3 cursor-pointer z-10'
         >
-          <Link href={isHomePage ? '#hero' : ('/' as any)}>
+          <Link href={isHomePage ? '#hero' : (HOME_PATH as any)}>
             <Image
-              src='/common/gpass-logo.png'
+              src='/green-passport/logo.png'
               width={127}
               height={66}
               alt='Gpass Logo'
@@ -177,7 +186,7 @@ export const MobileHeader: FC = () => {
                     className='text-white text-[32px] text-4xl leading-10'
                   >
                     <Link
-                      href={isHomePage ? item.link : (`/${item.link}` as any)}
+                      href={getNavigationHref(pathname, item.link) as any}
                       prefetch
                       onClick={() => onClose()}
                       className='px-1 pb-2'
@@ -209,7 +218,7 @@ export const MobileHeader: FC = () => {
                   ))}
                 </li>
                 <li>
-                  <Button onClick={onGetStarted}>
+                  <Button className={getStartedButtonClassName} onClick={onGetStarted}>
                     {navDict.getStarted}
                     <ArrowRight className='w-[22px] h-[22px] font-bold' />
                   </Button>

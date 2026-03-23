@@ -21,6 +21,8 @@ export const navigationItems = [
   },
 ];
 
+export const HOME_PATH = '/home';
+
 export const localeItems = [
   {
     key: 'en',
@@ -33,3 +35,9 @@ export const localeItems = [
 ];
 
 export const MIN_TOP_PX = 20;
+
+export const isHomePath = (pathname: string) =>
+  pathname === '/' || pathname === HOME_PATH;
+
+export const getNavigationHref = (pathname: string, hash: string) =>
+  isHomePath(pathname) ? hash : `${HOME_PATH}${hash}`;

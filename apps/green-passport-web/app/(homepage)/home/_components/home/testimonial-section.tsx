@@ -24,7 +24,7 @@ const MobileTestimonialSection = async () => {
     <section className='w-full md:hidden bg-gradient-to-b from-transparent to-white/55 to-100% via-[#EFF6FF] mb-24 mt-6'>
       <div className='container px-(--section-px-mobile) flex flex-col items-center gap-6 text-center'>
         <Image
-          src='/common/gpass-logo.png'
+          src='/green-passport/logo.png'
           alt='Gpass Logo'
           width={127}
           height={66}
@@ -63,7 +63,7 @@ const PCTestimonialSection = async () => {
     <section className='hidden py-24 md:block bg-gradient-to-b from-transparent to-white/55 to-100% via-[#EFF6FF]'>
       <div className='container px-(--section-px-pc) flex flex-col items-center gap-6 text-center'>
         <Image
-          src='/common/gpass-logo.png'
+          src='/green-passport/logo.png'
           alt='Gpass Logo'
           width={127}
           height={66}

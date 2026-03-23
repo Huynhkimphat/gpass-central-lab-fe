@@ -3,6 +3,8 @@
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ReactNode } from 'react';
 
+import { HashScrollHandler } from './hash-scroll-handler';
+
 interface LayoutClientProps {
   children: ReactNode;
   header: ReactNode;
@@ -27,6 +29,7 @@ export default function LayoutClient({ children, header, footer }: LayoutClientP
 
   return (
     <main className='min-h-screen w-full flex flex-col'>
+      <HashScrollHandler />
       {header}
       <div className='flex-1 main'>{children}</div>
       {footer}

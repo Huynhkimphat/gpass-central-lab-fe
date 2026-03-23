@@ -28,6 +28,8 @@ interface PCHeroClientProps {
 export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const actionButtonClassName =
+    'mt-2 w-fit gpass-teaser-trigger bg-primary !text-white hover:!text-white hover:bg-blue-400';
 
   const handleOpenVideo = () => {
     setIsVideoOpen(true);
@@ -92,7 +94,7 @@ export const PCHeroClient = ({ dict, locale }: PCHeroClientProps) => {
               className='mt-2 !text-xl leading-[140%] text-gray-600'
             />
 
-            <Button onClick={handleOpenVideo} className='mt-2 w-fit gpass-teaser-trigger'>
+            <Button onClick={handleOpenVideo} className={actionButtonClassName}>
               <Image src='/icons/icon-play.svg' width={24} height={24} alt='Play icon' />
               {dict['button-action']}
             </Button>

@@ -7,6 +7,7 @@ import { FC } from 'react';
 
 import { useI18n } from '@/providers/locale-context';
 
+import { HOME_PATH, getNavigationHref } from '../header/config';
 import SocialItems from './social-items';
 
 export const quickLinkItems = [
@@ -35,19 +36,16 @@ export const supportItems = [
   },
 ];
 
-const line = '@propass-support';
-
 export const Footer: FC = () => {
   const { messages } = useI18n();
   const footerDict = messages.footer;
   const navigationDict = messages.navigation;
   const pathname = usePathname();
-  const isHomePage = pathname === '/';
   return (
     <footer className='px-(--px-mobile) md:px(--px-pc) pt-[64px] pb-[48px] bg-neutral-50 mb-20 md:mb-0'>
       <section className='container flex flex-col gap-10 xl:flex-row'>
         <div className='flex-1'>
-          <Link href={'/' as any}>
+          <Link href={HOME_PATH as any}>
             <Image
               priority
               unoptimized
@@ -57,7 +55,7 @@ export const Footer: FC = () => {
                 objectFit: 'contain',
                 cursor: 'pointer',
               }}
-              src='/logo-mobile.png'
+              src='/green-passport/logo.png'
               alt='DOA Logo'
             />
           </Link>
@@ -75,7 +73,7 @@ export const Footer: FC = () => {
               <li key={item.key} className='not-last:mb-3'>
                 {item?.link ? (
                   <Link
-                    href={isHomePage ? item.link : (`/${item.link}` as any)}
+                    href={getNavigationHref(pathname, item.link) as any}
                     prefetch
                     className='text-neutral-600'
                   >
@@ -97,7 +95,7 @@ export const Footer: FC = () => {
               <li key={item.key} className='not-last:mb-3'>
                 {item?.link ? (
                   <Link
-                    href={isHomePage ? item.link : (`/${item.link}` as any)}
+                    href={getNavigationHref(pathname, item.link) as any}
                     prefetch
                     className='text-neutral-600'
                   >

@@ -15,6 +15,8 @@ export const MobileGetStartedButton = () => {
   const stickyRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [isSticky, setIsSticky] = useState(false);
+  const getStartedButtonClassName =
+    'get-started-button bg-primary !text-white hover:!text-white hover:bg-blue-400';
 
   const handleGetStarted = () => {
     window.open(`${appConfigs.getStartedDomain}?lang=${locale}`, '_blank');
@@ -75,7 +77,10 @@ export const MobileGetStartedButton = () => {
             <Button
               onClick={handleGetStarted}
               size='lg'
-              className='w-full transition-all duration-300 rounded-xl get-started-button'
+              className={cn(
+                'w-full transition-all duration-300 rounded-xl',
+                getStartedButtonClassName
+              )}
               aria-label={navDict.getStarted}
             >
               {navDict.getStarted}
@@ -94,7 +99,7 @@ export const MobileGetStartedButton = () => {
       >
         <Button
           onClick={handleGetStarted}
-          className='w-full mx-auto rounded-xl py-2 get-started-button'
+          className={cn('w-full mx-auto rounded-xl py-2', getStartedButtonClassName)}
           aria-label={navDict.getStarted}
         >
           {navDict.getStarted}
