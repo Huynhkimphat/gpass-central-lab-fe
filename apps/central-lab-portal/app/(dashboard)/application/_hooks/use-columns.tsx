@@ -234,7 +234,7 @@ export function useColumns() {
           );
         }
 
-        // Default: waiting, processing, new, accepted → view button
+        // Default: waiting_for_payment, payment_submitted, payment_rejected, new, waiting_for_sample, sample_received → view button
         return (
           <div className='flex justify-center'>
             <Button

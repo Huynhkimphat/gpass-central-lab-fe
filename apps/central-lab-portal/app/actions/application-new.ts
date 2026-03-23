@@ -6,6 +6,7 @@ import {
   type CentralLabApplicationData,
   centralLabApplicationSchema,
 } from '@/app/(form)/application/new/_lib/schema';
+import { ApplicationStatus } from '../(dashboard)/application/_lib/type';
 import { getConfig } from '@/lib/config';
 import { toCamel, toSnake } from '@/utils/transform';
 
@@ -35,7 +36,7 @@ export async function submitCentralLabApplication(data: CentralLabApplicationDat
     const payload = {
       content: validatedData,
       contactLineId: validatedData.step2ApplicantInformation.contactPersonLineId || '',
-      status: 'waiting_for_payment',
+      status: ApplicationStatus.WAITING_FOR_PAYMENT,
     };
 
     const response = await fetch(`${apiUrl}/v1/p/applications`, {

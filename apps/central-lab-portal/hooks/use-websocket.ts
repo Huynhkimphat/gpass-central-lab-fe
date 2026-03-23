@@ -77,7 +77,7 @@ export function useWebSocket(url: string | null, options: UseWebSocketOptions = 
 
           // Dispatch to subscribers
           if (data && typeof data === 'object') {
-            const action = data.action || data.type;
+            const action = data.event || data.action || data.type;
             if (action && subscriptionsRef.current[action]) {
               subscriptionsRef.current[action].forEach((callback) => callback(data));
             }

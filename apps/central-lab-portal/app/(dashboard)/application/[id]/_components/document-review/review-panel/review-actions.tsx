@@ -59,8 +59,7 @@ export function ReviewActions({
   // Reviewed state — polished Alert banner
   if (isReviewed) {
     const isApproved =
-      document.status === ApplicationStatus.COMPLETED ||
-      document.status === ApplicationStatus.ACCEPTED;
+      document.status === ApplicationStatus.COMPLETED;
 
     const reviewMessage = isApproved ? note : reason;
 

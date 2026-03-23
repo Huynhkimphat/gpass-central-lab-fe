@@ -31,7 +31,6 @@ async function getApplicationDetailByIdCached(id: string, ctx: CookieContext) {
   if (!response) {
     throw new Error('Failed to fetch application details');
   }
-
   console.log({ response });
 
   return response;

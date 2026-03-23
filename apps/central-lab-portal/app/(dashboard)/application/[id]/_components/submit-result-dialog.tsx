@@ -8,8 +8,10 @@ import { toast } from 'sonner';
 
 import {
   submitTestResult,
+  updateApplicationStatus,
   uploadCommentFile,
 } from '@/app/(dashboard)/application/[id]/_lib/actions';
+import { ApplicationStatus } from '@/app/(dashboard)/application/_lib/type';
 import type { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
 import { Button } from '@/components/ui/button';
 import {
@@ -95,6 +97,7 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
       try {
         const fileIds = await uploadAttachments();
         await submitTestResult(application.id, fileIds, notes || undefined);
+        await updateApplicationStatus(application.id, ApplicationStatus.COMPLETED);
         toast.success('Result submitted successfully');
         handleOpenChange(false);
       } catch {

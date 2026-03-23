@@ -61,7 +61,7 @@ export function SampleReceiveContent({ application }: SampleReceiveContentProps)
   const statusInfo = getStatusConfig(application.status);
   const isAlreadyReceived =
     application.status === ApplicationStatus.SAMPLE_RECEIVED ||
-    application.status === ApplicationStatus.PROCESSING;
+    application.status === ApplicationStatus.COMPLETED;
   const handleReceive = () => {
     startTransition(async () => {
       try {

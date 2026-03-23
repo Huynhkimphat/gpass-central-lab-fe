@@ -5,7 +5,7 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline' https://maps.googleapis.com;
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data: https://directus-egap-asset.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com https://www.google.com https://*.googleapis.com https://*.gstatic.com https://*.ggpht.com;
+    img-src 'self' blob: data: https://directus-egap-asset.dt-dev.vnsilicon.cloud https://community-cdn.dt-dev.vnsilicon.cloud https://directus-egap-asset.dt-staging.bks.com https://www.google.com https://*.googleapis.com https://*.gstatic.com https://*.ggpht.com;
     font-src 'self' https://fonts.gstatic.com;
     object-src 'none';
     base-uri 'self';
@@ -49,6 +49,11 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'https://egap.dt-staging.bks.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'community-cdn.dt-dev.vnsilicon.cloud',
         pathname: '/**',
       },
     ],

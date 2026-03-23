@@ -7,7 +7,6 @@ import {
   IconChevronDown,
   IconFileSpark,
   IconPackages,
-  IconProgress,
   IconTimelineEventText,
   IconTir,
   IconWallet,
@@ -39,11 +38,18 @@ import { SampleReceived } from './timeline-details/sample-received';
 // TODO: Replace with actual data when API is ready
 const data = [
   {
-    status: ApplicationStatus.WAITING,
+    status: ApplicationStatus.WAITING_FOR_PAYMENT,
     title: 'Waiting for payment',
     date: '2025-03-01',
     time: '10:15 AM',
     icon: IconWallet,
+  },
+  {
+    status: ApplicationStatus.PAYMENT_SUBMITTED,
+    title: 'Payment submitted',
+    date: '2025-03-01',
+    time: '11:20 AM',
+    icon: IconTimelineEventText,
     hasDetails: true,
     detailType: 'payment' as const,
   },
@@ -55,14 +61,7 @@ const data = [
     icon: IconFileSpark,
   },
   {
-    status: ApplicationStatus.PROCESSING,
-    title: 'Processing',
-    date: '2025-04-01',
-    time: '09:58 AM',
-    icon: IconProgress,
-  },
-  {
-    status: ApplicationStatus.PROCESSING,
+    status: ApplicationStatus.WAITING_FOR_SAMPLE,
     title: 'Waiting for sample',
     date: '2025-04-01',
     time: '09:58 AM',
@@ -71,7 +70,7 @@ const data = [
     detailType: 'delivery' as const,
   },
   {
-    status: ApplicationStatus.PROCESSING,
+    status: ApplicationStatus.SAMPLE_RECEIVED,
     title: 'Sample received',
     date: '2025-10-01',
     time: '04:43 PM',
@@ -91,17 +90,14 @@ const data = [
 ];
 
 const STATUS_TO_COMPLETED_STEP_INDEX: Record<ApplicationStatus, number> = {
-  [ApplicationStatus.WAITING]: 0,
   [ApplicationStatus.WAITING_FOR_PAYMENT]: 0,
+  [ApplicationStatus.PAYMENT_SUBMITTED]: 1,
   [ApplicationStatus.PAYMENT_REJECTED]: 0,
-  [ApplicationStatus.WAITING_FOR_SAMPLE]: 1,
-  [ApplicationStatus.NEW]: 1,
-  [ApplicationStatus.PROCESSING]: 4,
+  [ApplicationStatus.NEW]: 2,
+  [ApplicationStatus.WAITING_FOR_SAMPLE]: 3,
+  [ApplicationStatus.SAMPLE_RECEIVED]: 4,
   [ApplicationStatus.COMPLETED]: 5,
   [ApplicationStatus.CANCELED]: -1,
-  [ApplicationStatus.ACCEPTED]: 5,
-  [ApplicationStatus.REJECTED]: 5,
-  [ApplicationStatus.SAMPLE_RECEIVED]: 4,
 };
 
 function TimelineNode({
@@ -239,16 +235,8 @@ export function ApplicationTimeline({ application }: { application: ApplicationD
       <CardContent>
         <div className='relative'>
           {data.map((item, index) => {
-            const isPaymentStep = index === 0;
-            const isWaitingForPayment =
-              application.status === ApplicationStatus.WAITING_FOR_PAYMENT ||
-              application.status === ApplicationStatus.PAYMENT_REJECTED;
-
-            const completed = index <= currentStepIndex || (isPaymentStep && isWaitingForPayment);
-            const hasDetails =
-              index < currentStepIndex ||
-              currentStepIndex === data.length - 1 ||
-              (isPaymentStep && isWaitingForPayment);
+            const completed = index <= currentStepIndex;
+            const hasDetails = item.hasDetails && completed;
 
             return (
               <TimelineNode
@@ -257,7 +245,7 @@ export function ApplicationTimeline({ application }: { application: ApplicationD
                 isLast={index === data.length - 1}
                 hasNextCompleted={index + 1 <= currentStepIndex}
                 completed={completed}
-                hasDetails={item.hasDetails && hasDetails}
+                hasDetails={hasDetails}
                 application={application}
               />
             );

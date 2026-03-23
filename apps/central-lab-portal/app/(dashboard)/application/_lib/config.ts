@@ -9,15 +9,12 @@ export const APPLICATION_LIST_CACHE_TAG = 'application-list';
 export const REVIEWED_STATUSES: ApplicationStatus[] = [
   ApplicationStatus.COMPLETED,
   ApplicationStatus.CANCELED,
-  ApplicationStatus.ACCEPTED,
-  ApplicationStatus.REJECTED,
 ];
 
 /** Statuses that allow review actions */
 export const REVIEWABLE_STATUSES: ApplicationStatus[] = [
   ApplicationStatus.NEW,
-  ApplicationStatus.WAITING,
-  ApplicationStatus.PROCESSING,
+  ApplicationStatus.SAMPLE_RECEIVED,
 ];
 
 export const AppTypeConfig = {
@@ -26,11 +23,12 @@ export const AppTypeConfig = {
 } as const;
 
 export const AppStatusConfig = {
-  [ApplicationStatus.NEW]: 'New',
   [ApplicationStatus.WAITING_FOR_PAYMENT]: 'Waiting for payment',
+  [ApplicationStatus.PAYMENT_SUBMITTED]: 'Payment submitted',
+  [ApplicationStatus.PAYMENT_REJECTED]: 'Payment rejected',
+  [ApplicationStatus.NEW]: 'New',
   [ApplicationStatus.WAITING_FOR_SAMPLE]: 'Waiting for sample',
   [ApplicationStatus.SAMPLE_RECEIVED]: 'Sample received',
-  [ApplicationStatus.PROCESSING]: 'Processing',
   [ApplicationStatus.COMPLETED]: 'Completed',
   [ApplicationStatus.CANCELED]: 'Canceled',
 } as const;
@@ -89,17 +87,21 @@ export const serviceConfigWithVariant: Record<LabService, ServiceConfig> = {
 };
 
 export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = {
-  [ApplicationStatus.NEW]: {
-    label: 'New',
-    variant: 'secondary',
-  },
-  [ApplicationStatus.WAITING]: {
-    label: 'Waiting',
-    variant: 'warning',
-  },
   [ApplicationStatus.WAITING_FOR_PAYMENT]: {
     label: 'Waiting for payment',
     variant: 'outline',
+  },
+  [ApplicationStatus.PAYMENT_SUBMITTED]: {
+    label: 'Payment submitted',
+    variant: 'blue',
+  },
+  [ApplicationStatus.PAYMENT_REJECTED]: {
+    label: 'Payment rejected',
+    variant: 'destructive',
+  },
+  [ApplicationStatus.NEW]: {
+    label: 'New',
+    variant: 'secondary',
   },
   [ApplicationStatus.WAITING_FOR_SAMPLE]: {
     label: 'Waiting for sample',
@@ -109,24 +111,12 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     label: 'Sample received',
     variant: 'blue',
   },
-  [ApplicationStatus.PROCESSING]: {
-    label: 'Processing',
-    variant: 'warning',
-  },
   [ApplicationStatus.COMPLETED]: {
     label: 'Completed',
     variant: 'success',
   },
   [ApplicationStatus.CANCELED]: {
     label: 'Canceled',
-    variant: 'destructive',
-  },
-  [ApplicationStatus.ACCEPTED]: {
-    label: 'Accepted',
-    variant: 'success',
-  },
-  [ApplicationStatus.REJECTED]: {
-    label: 'Rejected',
     variant: 'destructive',
   },
 };

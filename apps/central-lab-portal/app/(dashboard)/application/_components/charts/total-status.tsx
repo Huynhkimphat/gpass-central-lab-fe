@@ -30,29 +30,33 @@ const chartConfig = {
   count: {
     label: 'Applications',
   },
-  [ApplicationStatus.NEW]: {
-    label: AppStatusConfig[ApplicationStatus.NEW],
-    color: 'var(--chart-1)',
-  },
   [ApplicationStatus.WAITING_FOR_PAYMENT]: {
     label: AppStatusConfig[ApplicationStatus.WAITING_FOR_PAYMENT],
+    color: 'var(--chart-1)',
+  },
+  [ApplicationStatus.PAYMENT_SUBMITTED]: {
+    label: AppStatusConfig[ApplicationStatus.PAYMENT_SUBMITTED],
     color: 'var(--chart-2)',
+  },
+  [ApplicationStatus.PAYMENT_REJECTED]: {
+    label: AppStatusConfig[ApplicationStatus.PAYMENT_REJECTED],
+    color: 'var(--chart-5)',
+  },
+  [ApplicationStatus.NEW]: {
+    label: AppStatusConfig[ApplicationStatus.NEW],
+    color: 'var(--chart-3)',
   },
   [ApplicationStatus.WAITING_FOR_SAMPLE]: {
     label: AppStatusConfig[ApplicationStatus.WAITING_FOR_SAMPLE],
-    color: 'var(--chart-3)',
+    color: 'var(--chart-4)',
   },
   [ApplicationStatus.SAMPLE_RECEIVED]: {
     label: AppStatusConfig[ApplicationStatus.SAMPLE_RECEIVED],
-    color: 'var(--chart-4)',
-  },
-  [ApplicationStatus.PROCESSING]: {
-    label: AppStatusConfig[ApplicationStatus.PROCESSING],
-    color: 'var(--chart-3)',
+    color: 'var(--chart-2)',
   },
   [ApplicationStatus.COMPLETED]: {
     label: AppStatusConfig[ApplicationStatus.COMPLETED],
-    color: 'var(--chart-4)',
+    color: 'var(--chart-2)',
   },
   [ApplicationStatus.CANCELED]: {
     label: AppStatusConfig[ApplicationStatus.CANCELED],

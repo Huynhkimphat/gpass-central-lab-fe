@@ -16,17 +16,14 @@ export enum ApplicationType {
 }
 
 export enum ApplicationStatus {
-  WAITING = 'waiting',
   WAITING_FOR_PAYMENT = 'waiting_for_payment',
+  PAYMENT_SUBMITTED = 'payment_submitted',
   PAYMENT_REJECTED = 'payment_rejected',
-  WAITING_FOR_SAMPLE = 'waiting_for_sample',
   NEW = 'new',
-  PROCESSING = 'processing',
+  WAITING_FOR_SAMPLE = 'waiting_for_sample',
+  SAMPLE_RECEIVED = 'sample_received',
   COMPLETED = 'completed',
   CANCELED = 'canceled',
-  ACCEPTED = 'accepted',
-  REJECTED = 'rejected',
-  SAMPLE_RECEIVED = 'sample_received',
 }
 
 export interface TestResultItem {
@@ -87,7 +84,12 @@ export interface ApplicationData {
   paymentId: string;
   note?: string;
   rejectReason?: string;
-  paymentImage?: string;
+  invoice: {
+    id: string;
+    sizeInBytes: number;
+    host: string;
+    path: string;
+  };
 }
 
 export interface ApplicationTableResponse {
