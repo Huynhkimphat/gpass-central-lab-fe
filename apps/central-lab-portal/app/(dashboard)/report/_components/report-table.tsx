@@ -1,19 +1,14 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { 
-  IconActivity, 
-  IconShieldCheck, 
-  IconTestPipe, 
-  IconUser 
-} from '@tabler/icons-react';
+
 
 import { Row, SortingState } from '@tanstack/react-table';
 import { jsPDF } from 'jspdf';
-import { Download, FileText } from 'lucide-react';
-import { useState } from 'react';
+import { Download, FileText, ShieldCheck, Phone, User } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
-import { Badge } from '@/components/ui/badge';
+
 import { DataTable } from '@/components/data-table/data-table';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,7 +18,8 @@ import {
 } from '@/components/ui/dialog';
 import useFormatDate from '@/hooks/use-format-date';
 import { useNavigation } from '@/hooks/use-navigation';
-import { cn } from '@/lib/utils';
+import { useTranslation } from '@/providers/locale-context';
+
 
 
 import { useColumns } from '../_hooks/use-columns';
@@ -71,7 +67,7 @@ function ReceiptDialog({ row }: { row: CentralLabRecord }) {
     
     y += 10;
     doc.setFont('helvetica', 'bold');
-    doc.text('FARMER:', leftCol, y);
+    doc.text('FARM NAME:', leftCol, y);
     doc.setFont('helvetica', 'normal');
     doc.text(row.farmerName, leftCol + 30, y);
     
@@ -139,7 +135,7 @@ function ReceiptDialog({ row }: { row: CentralLabRecord }) {
         <div className='p-10 space-y-8 bg-white dark:bg-zinc-950 font-sans'>
            <div className='grid grid-cols-2 gap-10'>
               <div className='space-y-1'>
-                 <span className='text-[9px] font-bold text-muted-foreground uppercase tracking-widest'>Client Name</span>
+                 <span className='text-[9px] font-bold text-muted-foreground uppercase tracking-widest'>Farm Name</span>
                  <p className='text-lg font-black text-foreground'>{row.farmerName}</p>
               </div>
               <div className='space-y-1 text-right'>
@@ -206,6 +202,23 @@ export function ReportTable({ data, total, page, pageSize }: ReportTableProps) {
   const searchParams = useSearchParams();
   const { columns } = useColumns();
   const { navigate } = useNavigation();
+  const { t } = useTranslation();
+  const { formatDate } = useFormatDate();
+
+  const [isFakingLoading, setIsFakingLoading] = useState(false);
+
+  useEffect(() => {
+    const handleStart = () => setIsFakingLoading(true);
+    window.addEventListener('table-loading-start', handleStart);
+    return () => window.removeEventListener('table-loading-start', handleStart);
+  }, []);
+
+  const [prevData, setPrevData] = useState(data);
+
+  if (prevData !== data) {
+    setPrevData(data);
+    setIsFakingLoading(false);
+  }
 
   // Calculate pagination for server-side
   const pageIndex = page - 1; // Convert to 0-based index
@@ -232,130 +245,82 @@ export function ReportTable({ data, total, page, pageSize }: ReportTableProps) {
     navigate(`?${params.toString()}`, { scroll: false });
   };
 
-  const { formatDate } = useFormatDate();
+
 
   return (
-    <DataTable
-      columns={columns}
+    <div className={`transition-all duration-300 ${isFakingLoading ? 'opacity-50 pointer-events-none filter blur-[1px]' : ''}`}>
+      <DataTable
+        columns={columns}
       data={data}
       serverSide
-      renderSubComponent={({ row }: { row: Row<CentralLabRecord> }) => (
-        <div className='flex flex-col w-full p-8 space-y-6 border-l-8 border-primary bg-zinc-50/50 dark:bg-zinc-950/40 rounded-r-2xl shadow-inner'>
-          <div className='flex items-center justify-between border-b border-primary/10 pb-4'>
-            <div className='flex items-center gap-3'>
-              <div className='p-2 bg-primary/10 rounded-lg'>
-                <FileText className='size-5 text-primary' />
+      renderSubComponent={({ row }: { row: Row<CentralLabRecord> }) => {
+        return (
+          <div className='w-full overflow-hidden bg-zinc-50/50 dark:bg-zinc-950/20 border-b border-primary/10 shadow-[inset_0_4px_12px_rgba(0,0,0,0.02)]'>
+            <div className='flex flex-col lg:flex-row items-start lg:items-center justify-end p-4 px-6 gap-6 lg:gap-8 relative'>
+              {/* Soft background decor */}
+              <div className='absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10 -translate-y-1/2 translate-x-1/3 pointer-events-none' />
+              
+              <div className='flex flex-wrap items-center justify-end gap-4 lg:gap-8 relative z-10 w-full lg:w-auto'>                
+                {/* Farmer Information Block */}
+                <div className='flex items-center gap-3 w-48 group cursor-default'>
+                   <div className='flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-zinc-800 shadow-sm border border-zinc-200 dark:border-zinc-700 group-hover:border-primary/50 transition-colors shrink-0'>
+                      <User className='w-4 h-4 text-emerald-600 dark:text-emerald-400 opacity-80' />
+                   </div>
+                   <div className='flex flex-col overflow-hidden'>
+                      <span className='text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5 truncate' title={row.original.farmerName}>
+                        {row.original.farmerName || t('features.report_table.unknown')}
+                      </span>
+                      <span className='text-[11px] font-medium text-muted-foreground flex items-center gap-1 mt-0.5 truncate'>
+                        <Phone className='w-3 h-3 shrink-0' />
+                        {row.original.phoneNumber || '--'}
+                      </span>
+                   </div>
+                </div>
+
+                <div className='hidden lg:block w-px h-10 bg-border opacity-70' />
+
+                {/* Approve Date */}
+                <div className='flex flex-col justify-center space-y-1.5'>
+                  <span className='text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-80'>{t('features.report_table.approve_date')}</span>
+                  <div className='flex items-center gap-2'>
+                    <span className='text-sm font-semibold text-foreground/90'>
+                      {row.original.approvedDate ? formatDate(row.original.approvedDate) : '--'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className='hidden lg:block w-px h-10 bg-border opacity-70' />
+
+                {/* Approve By */}
+                <div className='flex flex-col justify-center space-y-1.5'>
+                  <span className='text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-80'>{t('features.report_table.approved_by')}</span>
+                  <div className='flex items-center gap-2'>
+                    {row.original.approvedBy ? (
+                      <>
+                        <ShieldCheck className='w-4 h-4 text-emerald-500 drop-shadow-sm shrink-0' />
+                        <span className='text-sm font-bold text-foreground'>{row.original.approvedBy}</span>
+                      </>
+                    ) : (
+                      <span className='text-sm font-medium text-muted-foreground'>--</span>
+                    )}
+                  </div>
+                </div>
               </div>
-              <h3 className='text-lg font-bold tracking-tight'>Certificate of Analysis (Draft)</h3>
-            </div>
-            <div className='flex items-center gap-3'>
-               <span className='text-[10px] uppercase font-bold text-muted-foreground tracking-widest'>Application ID:</span>
-               <code className='px-2 py-0.5 bg-zinc-200 dark:bg-zinc-800 rounded font-mono text-xs'>{row.original.applicationId}</code>
+
+              {/* Right side Amount and Action */}
+              <div className='flex items-center justify-between lg:justify-end gap-6 w-full lg:w-auto shrink-0 lg:border-l lg:border-border/60 lg:pl-8'>
+                 <div className='flex flex-col items-start lg:items-end flex-grow lg:flex-grow-0'>
+                    <span className='text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1 opacity-80'>{t('features.report_table.total_amount')}</span>
+                    <span className='text-xl font-black text-primary drop-shadow-sm tracking-tight'>
+                      {row.original.amount || '--'}
+                    </span>
+                 </div>
+                 <ReceiptDialog row={row.original} />
+              </div>
             </div>
           </div>
-
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full'>
-            {/* Farmer & Transaction Card */}
-            <div className='flex flex-col bg-white dark:bg-zinc-900 shadow-sm border rounded-xl overflow-hidden'>
-               <div className='bg-zinc-100/80 dark:bg-white/5 px-4 py-2 border-b flex items-center gap-2'>
-                  <IconUser className='size-3.5 text-muted-foreground' />
-                  <span className='text-[10px] font-black uppercase text-muted-foreground tracking-wider'>Identity & Payment</span>
-               </div>
-               <div className='p-5 space-y-4'>
-                  <div className='flex flex-col'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Farmer Contact</span>
-                    <span className='text-sm font-bold text-foreground'>{row.original.phoneNumber || '--'}</span>
-                  </div>
-                  <div className='flex flex-col'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Service Fee</span>
-                    <span className='text-lg font-black text-primary'>{row.original.amount || '--'}</span>
-                  </div>
-                  <div className='pt-1'>
-                    <Badge variant={row.original.priority === 'Normal' ? 'outline' : row.original.priority === 'High' ? 'default' : 'destructive'} className='px-3 rounded-full text-[10px] font-bold'>
-                      {row.original.priority || 'Normal'} PRIORITY
-                    </Badge>
-                  </div>
-               </div>
-            </div>
-
-            {/* lab analysis Card */}
-            <div className='flex flex-col bg-white dark:bg-zinc-900 shadow-sm border rounded-xl overflow-hidden'>
-               <div className='bg-zinc-100/80 dark:bg-white/5 px-4 py-2 border-b flex items-center gap-2'>
-                  <IconActivity className='size-3.5 text-muted-foreground' />
-                  <span className='text-[10px] font-black uppercase text-muted-foreground tracking-wider'>Laboratory Method</span>
-               </div>
-               <div className='p-5 space-y-4 font-sans'>
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Current Protocol</span>
-                    <span className='text-sm font-bold text-zinc-700 dark:text-zinc-300 leading-tight'>{row.original.method || '--'}</span>
-                  </div>
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Biomass Type</span>
-                    <span className='text-sm font-semibold'>{row.original.sampleType || '--'}</span>
-                  </div>
-               </div>
-            </div>
-
-            {/* Scientific Results Card */}
-            <div className='flex flex-col bg-white dark:bg-zinc-900 shadow-sm border rounded-xl overflow-hidden ring-2 ring-primary/5 ring-offset-0'>
-               <div className='bg-primary/5 px-4 py-2 border-b flex items-center gap-2'>
-                  <IconTestPipe className='size-3.5 text-primary' />
-                  <span className='text-[10px] font-black uppercase text-primary tracking-wider'>Chemical Results</span>
-               </div>
-               <div className='p-5 space-y-4'>
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Analyzed Parameter</span>
-                    <span className='text-sm font-extrabold text-foreground'>{row.original.testParameters || '--'}</span>
-                  </div>
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Measured Concentration</span>
-                    <span className='text-xl font-black text-primary'>
-                      {row.original.resultValue} <span className='text-sm font-medium'>{row.original.unit}</span>
-                    </span>
-                  </div>
-                  <div className='pt-1'>
-                    <span className={cn(
-                      'px-3 py-1 rounded-full text-[10px] font-black uppercase border',
-                      row.original.complianceStatus === 'Exceeds MRL' || row.original.complianceStatus === 'Critical'
-                        ? 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/40 dark:text-red-300 dark:border-red-800'
-                        : 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/40 dark:text-green-300 dark:border-green-800'
-                    )}>
-                      {row.original.complianceStatus || 'Stable'}
-                    </span>
-                  </div>
-               </div>
-            </div>
-
-            {/* Approval Card */}
-            <div className='flex flex-col bg-white dark:bg-zinc-900 shadow-sm border rounded-xl overflow-hidden'>
-               <div className='bg-zinc-100/80 dark:bg-white/5 px-4 py-2 border-b flex items-center gap-2'>
-                  <IconShieldCheck className='size-3.5 text-muted-foreground' />
-                  <span className='text-[10px] font-black uppercase text-muted-foreground tracking-wider'>Quality Assurance</span>
-               </div>
-               <div className='p-5 space-y-4'>
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Senior Reviewer</span>
-                    <span className='text-sm font-bold truncate' title={row.original.approvedBy as string}>{row.original.approvedBy || '--'}</span>
-                  </div>
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-[10px] font-medium text-muted-foreground uppercase'>Audit Date</span>
-                    <span className='text-sm font-semibold'>
-                      {row.original.approvedDate ? formatDate(row.original.approvedDate as string) : '--'}
-                    </span>
-                  </div>
-                  <div className='pt-2'>
-                    <ReceiptDialog row={row.original} />
-                  </div>
-               </div>
-            </div>
-          </div>
-          
-          <div className='flex items-center justify-between text-[10px] text-muted-foreground font-medium pt-2 italic px-2'>
-             <span>System generated analysis for Thai Agricultural Standards compliance. Original documents archived at Central Lab HQ.</span>
-             <span className='uppercase font-black tracking-widest text-primary/40'>End of Report</span>
-          </div>
-        </div>
-      )}
+        );
+      }}
 
       pagination={{
         pageIndex,
@@ -365,5 +330,6 @@ export function ReportTable({ data, total, page, pageSize }: ReportTableProps) {
       onPaginationChange={handlePaginationChange}
       onSortingChange={handleSortingChange}
     />
+    </div>
   );
 }

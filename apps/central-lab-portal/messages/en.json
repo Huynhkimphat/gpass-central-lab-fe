@@ -37,6 +37,43 @@
     }
   },
   "features": {
+    "report_table": {
+      "status": "Status",
+      "created_by": "Created By",
+      "approved_by": "Approved By",
+      "total_amount": "Total Amount",
+      "system": "System",
+      "unknown": "Unknown",
+      "date_created": "Date Created",
+      "approve_date": "Approve Date",
+      "reject_by": "Rejected By",
+      "reject_date": "Reject Date",
+      "reject_reason": "Reject Reason"
+    },
+    "report_charts": {
+      "service_distribution_title": "Service Distribution",
+      "service_distribution_subtitle": "Breakdown by lab service category",
+      "completion_status_title": "Completion Status",
+      "completion_status_subtitle": "Breakdown by application status",
+      "details": "Details",
+      "status_details": "Status Details",
+      "total_applications": "Total Applications",
+      "market_share": "Market Share",
+      "performance_metrics": "Performance Metrics",
+      "average_turnaround": "Average Turnaround",
+      "compliance_rate": "Compliance Rate",
+      "pending_queue": "Pending Queue",
+      "count": "Count",
+      "percentage": "Percentage",
+      "status_overview": "Status Overview",
+      "ai_insight": "AI Insight",
+      "ai_revenue_analysis": "AI Revenue Analysis",
+      "ai_insight_desc_1": "Revenue dips in July & August correspond to the ",
+      "ai_insight_desc_bold": "monsoon off-season",
+      "ai_insight_desc_2": ", which historically reduces testing volume operations by ~40%. Despite this expected seasonal fluctuation, the overall growth trend remains highly positive year-over-year.",
+      "ai_service_analysis": "Service Health Analysis",
+      "ai_service_health_desc": "Durian Check remains your strongest revenue driver (52% share), while Cadmium testing shows a slight seasonal decline—recommend focusing resources on Pesticide Fruits expansion for the next quarter."
+    },
     "application": {
       "all_type": "All Types",
       "all_status": "All Status",

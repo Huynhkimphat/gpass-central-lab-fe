@@ -83,6 +83,9 @@ export interface CentralLabRecord {
   amount: string; // e.g. "฿ 1,200"
   approvedDate: string | null;
   approvedBy: string | null;
+  rejectedDate?: string | null;
+  rejectedBy?: string | null;
+  rejectReason?: string | null;
   receiptPaymentUrl: string | null;
   status: CentralLabStatus;
   method?: string;

@@ -33,24 +33,19 @@ export async function ReportContentServer({ apiParams, query }: ReportContentSer
   return (
     <div className='flex flex-col gap-4 flex-1 min-h-0 pb-2'>
 
-      {/* KPI Summary Cards */}
-      <ReportSummaryCards summary={summary} />
-
-      {/* Grid for charts */}
-      <div className='flex flex-col gap-4'>
-        <div className='w-full'>
-          <RevenueChart data={revenueData} serviceFilter={apiParams.service} />
+      {/* Top Section: KPI Summary Cards & Charts */}
+        <div id="kpi-cards" className='border-none shadow-none'>
+          <ReportSummaryCards summary={summary} />
         </div>
 
-        <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
+        <div id="charts" className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
           <ServiceDistributionChart data={serviceData} />
           <CompletionRatePieChart data={summary} />
         </div>
 
-        {/* Row 3: Monthly Trend (Full width) */}
-        {/* <div className='w-full'>
-          <MonthlyTrendChart data={trendData} />
-        </div> */}
+      {/* Revenue Chart Full Width */}
+      <div className='w-full'>
+        <RevenueChart data={revenueData} serviceFilter={apiParams.service} />
       </div>
 
       {/* Filters */}
@@ -71,37 +66,42 @@ export function ReportContentSkeleton() {
   return (
     <div className='flex flex-col gap-4'>
       <ReportHeader />
-      {/* KPI Cards skeleton */}
-      <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
-        {[...Array(3)].map((_, i) => (
-          <div key={i} className='rounded-xl border bg-card p-6 space-y-3'>
-            <div className='flex justify-between'>
-              <div className='h-4 w-32 bg-muted animate-pulse rounded-xl' />
-              <div className='h-7 w-7 bg-muted animate-pulse rounded-md' />
+      {/* Top Section Skeletons */}
+      <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
+        {/* KPI Cards skeleton */}
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 h-full'>
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className='rounded-xl border bg-card p-6 flex flex-col justify-between'>
+              <div className='space-y-3'>
+                <div className='flex justify-between'>
+                  <div className='h-4 w-32 bg-muted animate-pulse rounded-xl' />
+                  <div className='h-7 w-7 bg-muted animate-pulse rounded-md' />
+                </div>
+                <div className='h-8 w-24 bg-muted animate-pulse rounded-xl' />
+                <div className='h-3 w-40 bg-muted animate-pulse rounded-xl' />
+                <div className='h-3 w-28 bg-muted animate-pulse rounded-xl' />
+              </div>
             </div>
-            <div className='h-9 w-20 bg-muted animate-pulse rounded-xl' />
-            <div className='h-3 w-40 bg-muted animate-pulse rounded-xl' />
-            <div className='h-3 w-24 bg-muted animate-pulse rounded-xl' />
-          </div>
-        ))}
+          ))}
+        </div>
+
+        {/* Two chart skeletons vertically stacked */}
+        <div className='flex flex-col gap-4'>
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className='rounded-xl border bg-card p-6'>
+              <div className='h-5 w-36 bg-muted animate-pulse rounded-xl mb-2' />
+              <div className='h-3 w-52 bg-muted animate-pulse rounded-xl mb-6' />
+              <div className='h-[140px] w-full bg-muted/50 animate-pulse rounded-xl' />
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Wide chart skeleton */}
-      <div className='rounded-xl border bg-card p-6'>
+      <div className='rounded-xl border bg-card p-6 w-full'>
         <div className='h-5 w-40 bg-muted animate-pulse rounded-xl mb-2' />
         <div className='h-3 w-64 bg-muted animate-pulse rounded-xl mb-6' />
         <div className='h-[220px] w-full bg-muted/50 animate-pulse rounded-xl' />
-      </div>
-
-      {/* Two chart skeletons */}
-      <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-        {[...Array(2)].map((_, i) => (
-          <div key={i} className='rounded-xl border bg-card p-6'>
-            <div className='h-5 w-36 bg-muted animate-pulse rounded-xl mb-2' />
-            <div className='h-3 w-52 bg-muted animate-pulse rounded-xl mb-6' />
-            <div className='h-[220px] w-full bg-muted/50 animate-pulse rounded-xl' />
-          </div>
-        ))}
       </div>
     </div>
   );

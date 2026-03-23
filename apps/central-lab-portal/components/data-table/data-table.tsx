@@ -163,10 +163,18 @@ export function DataTable<TData, TValue>({
                       </TableCell>
                     ))}
                   </TableRow>
-                  {row.getIsExpanded() && renderSubComponent && (
-                    <TableRow>
-                      <TableCell colSpan={columns.length} className="p-0 border-b">
-                        {renderSubComponent({ row })}
+                  {renderSubComponent && (
+                    <TableRow className="border-0 hover:bg-transparent">
+                      <TableCell colSpan={columns.length} className="p-0 border-0">
+                        <div 
+                           className={`grid transition-all duration-300 ease-in-out ${
+                             row.getIsExpanded() ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                           }`}
+                        >
+                           <div className="overflow-hidden">
+                             {renderSubComponent({ row })}
+                           </div>
+                        </div>
                       </TableCell>
                     </TableRow>
                   )}

@@ -1,9 +1,10 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useCallback, useState, useRef, useEffect } from 'react';
 
 import { IconFilter, IconSearch, IconX } from '@tabler/icons-react';
+import { useNavigation } from '@/hooks/use-navigation';
 import { format, parse } from 'date-fns';
 import { DateRange } from 'react-day-picker';
 import { useDebouncedCallback } from 'use-debounce';
@@ -39,7 +40,7 @@ export const SERVICE_COLORS: Record<string, string> = {
 
 export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {
 
-  const router = useRouter();
+  const { navigate } = useNavigation();
   const searchParams = useSearchParams();
 
   // Read current URL state
@@ -49,38 +50,77 @@ export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {
   const serviceStr = searchParams.get('service');
   const branchStr = searchParams.get('branch');
 
-  const selectedServices = serviceStr ? serviceStr.split(',') : [];
-  const selectedBranches = branchStr ? branchStr.split(',') : [];
+  // Optmistic local state for instant UI updates
+  const [prevServiceStr, setPrevServiceStr] = useState(serviceStr);
+  const [selectedServices, setSelectedServices] = useState<string[]>(serviceStr ? serviceStr.split(',') : []);
+
+  if (serviceStr !== prevServiceStr) {
+    setPrevServiceStr(serviceStr);
+    setSelectedServices(serviceStr ? serviceStr.split(',') : []);
+  }
+
+  const [prevBranchStr, setPrevBranchStr] = useState(branchStr);
+  const [selectedBranches, setSelectedBranches] = useState<string[]>(branchStr ? branchStr.split(',') : []);
+
+  if (branchStr !== prevBranchStr) {
+    setPrevBranchStr(branchStr);
+    setSelectedBranches(branchStr ? branchStr.split(',') : []);
+  }
+
+  const parseDateRange = useCallback(() => fromDateStr || toDateStr
+    ? {
+        from: fromDateStr ? parse(fromDateStr, 'yyyy-MM-dd', new Date()) : undefined,
+        to: toDateStr ? parse(toDateStr, 'yyyy-MM-dd', new Date()) : undefined,
+      }
+    : undefined, [fromDateStr, toDateStr]);
+
+  const [prevDateStr, setPrevDateStr] = useState(`${fromDateStr}-${toDateStr}`);
+  const [dateRangeValue, setDateRangeValue] = useState<DateRange | undefined>(parseDateRange());
+
+  if (`${fromDateStr}-${toDateStr}` !== prevDateStr) {
+    setPrevDateStr(`${fromDateStr}-${toDateStr}`);
+    setDateRangeValue(parseDateRange());
+  }
+
+  const pendingUpdates = useRef<Record<string, string | null>>({});
+
+  const executeNavigate = useDebouncedCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(pendingUpdates.current).forEach(([k, v]) => {
+      if (v) params.set(k, v);
+      else params.delete(k);
+    });
+    // Reset to page 1 always when filters change
+    params.set('page', '1');
+    
+    // Dispatch event to show fake loading in the table immediately
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('table-loading-start'));
+    }
+    
+    navigate(`?${params.toString()}`, { scroll: false });
+    pendingUpdates.current = {};
+  }, 300);
 
   const updateParams = useCallback(
     (updates: Record<string, string | null>) => {
-      const params = new URLSearchParams(searchParams.toString());
-      Object.entries(updates).forEach(([k, v]) => {
-        if (v) params.set(k, v);
-        else params.delete(k);
-      });
-      // Reset to page 1 always when filters change
-      params.set('page', '1');
-      router.push(`/report?${params.toString()}`, { scroll: false });
+      Object.assign(pendingUpdates.current, updates);
+      executeNavigate();
     },
-    [router, searchParams]
+    [executeNavigate]
   );
 
   // Search state
   // Sync search state if URL changes externally
   const [searchValue, setSearchValue] = useState(qStr);
 
-  if (qStr !== searchValue && !searchParams.has('q') && searchValue !== '') {
-    // If the URL cleared but we still have a local value, clear it (e.g. going from /report?q=123 to /report)
-    setSearchValue('');
-  } else if (qStr !== '' && qStr !== searchValue) {
-    // If the URL has a different query than our state, update state
+  useEffect(() => {
     setSearchValue(qStr);
-  }
+  }, [qStr]);
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
     updateParams({ q: value || null });
-  }, 300);
+  }, 500);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -90,21 +130,13 @@ export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {
 
   const handleClearSearch = () => {
     setSearchValue('');
-    debouncedSearch.cancel();
     updateParams({ q: null });
   };
 
   // Date Range state
-  const dateRangeValue: DateRange | undefined =
-    fromDateStr || toDateStr
-      ? {
-          from: fromDateStr ? parse(fromDateStr, 'yyyy-MM-dd', new Date()) : undefined,
-          to: toDateStr ? parse(toDateStr, 'yyyy-MM-dd', new Date()) : undefined,
-        }
-      : undefined;
-
   const handleDateChange = useCallback(
     (dateRange: DateRange | undefined) => {
+      setDateRangeValue(dateRange);
       updateParams({
         fromDate: dateRange?.from ? format(dateRange.from, 'yyyy-MM-dd') : null,
         toDate: dateRange?.to ? format(dateRange.to, 'yyyy-MM-dd') : null,
@@ -119,6 +151,7 @@ export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {
       ? selectedServices.filter((s) => s !== service)
       : [...selectedServices, service];
 
+    setSelectedServices(newServices);
     updateParams({ service: newServices.length > 0 ? newServices.join(',') : null });
   };
 
@@ -128,13 +161,16 @@ export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {
       ? selectedBranches.filter((b) => b !== branch)
       : [...selectedBranches, branch];
 
+    setSelectedBranches(newBranches);
     updateParams({ branch: newBranches.length > 0 ? newBranches.join(',') : null });
   };
 
   // Clear all
   const handleClearAll = () => {
     setSearchValue('');
-    debouncedSearch.cancel();
+    setSelectedServices([]);
+    setSelectedBranches([]);
+    setDateRangeValue(undefined);
     updateParams({ q: null, service: null, branch: null, fromDate: null, toDate: null });
   };
 

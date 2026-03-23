@@ -199,7 +199,7 @@ export async function getMockTestVolume(branch?: string): Promise<VolumePoint[]>
 }
 
 export async function getMockRevenueData(
-  granularity: 'month' | 'quarter' | 'year',
+  granularity: 'day' | 'week' | 'month' | 'quarter' | 'year',
   branch?: string
 ): Promise<RevenuePoint[]> {
   await fakeDelay(350);
@@ -208,7 +208,41 @@ export async function getMockRevenueData(
   const now = new Date();
   const branchSeed = (branch?.length ?? 0) * 17;
 
-  if (granularity === 'month') {
+  if (granularity === 'day') {
+    for (let i = 14; i >= 0; i--) {
+      const d = new Date(now);
+      d.setDate(d.getDate() - i);
+      const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const baseSeed = d.getFullYear() * 1000 + d.getMonth() * 32 + d.getDate() + branchSeed;
+      const durian = seededRand(baseSeed, 15000, 2000);
+      const cadmium = seededRand(baseSeed + 7, 12000, 1500);
+      const pesticide = seededRand(baseSeed + 13, 8000, 1000);
+      points.push({
+        label,
+        durian,
+        cadmium,
+        pesticide,
+        total: durian + cadmium + pesticide,
+      });
+    }
+  } else if (granularity === 'week') {
+    for (let i = 11; i >= 0; i--) {
+      const d = new Date(now);
+      d.setDate(d.getDate() - i * 7);
+      const label = `W${12 - i} (${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`;
+      const baseSeed = d.getFullYear() * 100 + i + branchSeed + 100;
+      const durian = seededRand(baseSeed, 85000, 15000);
+      const cadmium = seededRand(baseSeed + 7, 65000, 12000);
+      const pesticide = seededRand(baseSeed + 13, 45000, 9000);
+      points.push({
+        label,
+        durian,
+        cadmium,
+        pesticide,
+        total: durian + cadmium + pesticide,
+      });
+    }
+  } else if (granularity === 'month') {
     for (let i = 11; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const label = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
@@ -325,31 +359,25 @@ const mockBranches = [
 ];
 const mockStatuses = ['pending', 'approved', 'rejected', 'processing'] as const;
 
-export async function getMockCentralLabList(
-  filter: CentralLabFilter
-): Promise<{ data: CentralLabRecord[]; total: number; page: number; pageSize: number }> {
-  await fakeDelay(300);
-  const total = 145; // Fixed total mock data
-  const page = filter.page ?? 1;
-  const pageSize = filter.pageSize ?? 10;
-
-  const records: CentralLabRecord[] = Array.from({ length: pageSize }, (_, i) => {
-    const globalIndex = (page - 1) * pageSize + i;
-    const seed = globalIndex * 123;
+let cachedRecords: CentralLabRecord[] | null = null;
+function getAllMockRecords(): CentralLabRecord[] {
+  if (cachedRecords) return cachedRecords;
+  
+  cachedRecords = Array.from({ length: 145 }, (_, i) => {
+    const seed = i * 123;
 
     const status = mockStatuses[seededRand(seed, 3)];
     const createdDateObj = new Date(Date.now() - seededRand(seed, 30) * 86400000);
     const isApproved = status === 'approved';
     const service = mockServices[seededRand(seed, 2)];
 
-    // Approved date is roughly 1-3 days after creation if applicable
     const approvedDateObj = isApproved
       ? new Date(createdDateObj.getTime() + seededRand(seed, 3, 1) * 86400000)
       : null;
 
     return {
-      id: `app-cl-${globalIndex + 1}`,
-      applicationId: `APP-CL-${String(globalIndex + 1000).padStart(4, '0')}`,
+      id: `app-cl-${i + 1}`,
+      applicationId: `APP-CL-${String(i + 1000).padStart(4, '0')}`,
       service: service,
       farmerName: mockNames[seededRand(seed, mockNames.length - 1)],
       phoneNumber: `08${seededRand(seed, 99999999, 10000000)}`,
@@ -371,6 +399,58 @@ export async function getMockCentralLabList(
       complianceStatus: mockCompliance[seededRand(seed, 3)],
     };
   });
+  
+  return cachedRecords;
+}
 
-  return { data: records, total, page, pageSize };
+export async function getMockCentralLabList(
+  filter: CentralLabFilter
+): Promise<{ data: CentralLabRecord[]; total: number; page: number; pageSize: number }> {
+  await fakeDelay(300);
+  
+  let records = getAllMockRecords();
+
+  if (filter.q) {
+    const q = filter.q.toLowerCase();
+    records = records.filter(
+      (r) =>
+        r.farmerName.toLowerCase().includes(q) ||
+        r.applicationId.toLowerCase().includes(q) ||
+        r.phoneNumber.includes(q)
+    );
+  }
+
+  if (filter.service) { // e.g., 'cadmium' or 'cadmium,durian_check'
+    const services = filter.service.split(',');
+    records = records.filter((r) => services.includes(r.service));
+  }
+
+  if (filter.branch) { // e.g., 'Bangkok Branch'
+    const branches = filter.branch.split(',');
+    records = records.filter((r) => branches.includes(r.branch));
+  }
+
+  if (filter.fromDate) {
+    const fromTime = new Date(filter.fromDate).getTime();
+    if (!isNaN(fromTime)) {
+      records = records.filter((r) => new Date(r.createdDate).getTime() >= fromTime);
+    }
+  }
+
+  if (filter.toDate) {
+    const toTime = new Date(filter.toDate).getTime();
+    if (!isNaN(toTime)) {
+      // Add 1 day to make the 'toDate' inclusive
+      records = records.filter((r) => new Date(r.createdDate).getTime() <= toTime + 86400000);
+    }
+  }
+
+  const total = records.length;
+  const page = filter.page ?? 1;
+  const pageSize = filter.pageSize ?? 10;
+
+  const start = (page - 1) * pageSize;
+  const paginatedRecords = records.slice(start, start + pageSize);
+
+  return { data: paginatedRecords, total, page, pageSize };
 }

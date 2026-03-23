@@ -35,7 +35,7 @@ export function ExportReportButton({
         'Branch',
         'Amount',
         'Status',
-        'Date Added',
+        'Date Created',
         'Approver',
         'Approve Day',
         'Method',

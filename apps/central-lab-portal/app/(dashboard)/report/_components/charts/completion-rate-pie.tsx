@@ -24,6 +24,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 
+import { useTranslation } from '@/providers/locale-context';
 import { ReportSummary } from '../../_lib/type';
 
 const chartConfig = {
@@ -34,8 +35,10 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function CompletionRatePieChart({ data }: { data: ReportSummary }) {
+  const { t } = useTranslation();
   const [activeItem, setActiveItem] = useState<{ name: string; value: number; fill: string } | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [hiddenSeries, setHiddenSeries] = useState<string[]>([]);
 
   const chartData = [
     { name: 'Completed', value: data.completedApplications, fill: '#10b981' },
@@ -43,94 +46,106 @@ export function CompletionRatePieChart({ data }: { data: ReportSummary }) {
     { name: 'Canceled', value: data.canceledApplications, fill: '#ef4444' },
   ];
 
-  const total = data.totalApplications;
-  const activeLabel = activeItem?.name || 'Completed';
-  const activeValue = activeItem?.value ?? data.completedApplications;
+  const visibleData = chartData.filter(item => !hiddenSeries.includes(item.name));
+
+  const total = visibleData.reduce((sum, item) => sum + item.value, 0);
+  const activeLabel = activeItem?.name || (visibleData[0]?.name ?? 'Completed');
+  const activeValue = activeItem?.value ?? (visibleData[0]?.value ?? 0);
   const activeRate = total > 0 ? Math.round((activeValue / total) * 100) : 0;
 
+  const handleLegendClick = (payload: any) => {
+    const { value } = payload;
+    setHiddenSeries(prev => 
+      prev.includes(value) ? prev.filter(s => s !== value) : [...prev, value]
+    );
+  };
+
   return (
-    <Card size='sm' className='flex flex-col'>
-      <CardHeader className='pb-2'>
-        <CardTitle className='text-sm font-medium'>Completion Status</CardTitle>
-        <CardDescription>Breakdown by application status</CardDescription>
+    <Card size='sm' className='flex flex-col h-full shadow-sm'>
+      <CardHeader className='pb-0 pt-4 px-4'>
+        <CardTitle className='text-sm font-medium'>{t('features.report_charts.completion_status_title')}</CardTitle>
+        <CardDescription className='text-xs'>{t('features.report_charts.completion_status_subtitle')}</CardDescription>
       </CardHeader>
-      <CardContent className='pt-0'>
-        <ChartContainer config={chartConfig} className='h-[220px] mx-auto aspect-auto'>
-          <PieChart>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <Pie
-              data={chartData}
-              dataKey='value'
-              nameKey='name'
-              innerRadius='55%'
-              outerRadius='80%'
-              cornerRadius='6'
-              paddingAngle={5}
-              strokeWidth={0}
-              onMouseEnter={(_, index) => setActiveItem(chartData[index])}
-              onMouseLeave={() => setActiveItem(null)}
-              onClick={(segment) => {
-                setActiveItem(segment.payload);
-                setIsDialogOpen(true);
-              }}
-              activeShape={(props: {
-                cx?: number;
-                cy?: number;
-                innerRadius?: number;
-                outerRadius?: number;
-                startAngle?: number;
-                endAngle?: number;
-                fill?: string;
-              }) => {
-                const { cx = 0, cy = 0, innerRadius = 0, outerRadius = 0, startAngle = 0, endAngle = 0, fill = '#10b981' } = props;
-                return (
-                  <g style={{ cursor: 'pointer' }}>
-                    <Sector
-                      cx={cx}
-                      cy={cy}
-                      innerRadius={innerRadius}
-                      outerRadius={outerRadius + 6}
-                      startAngle={startAngle}
-                      endAngle={endAngle}
-                      fill={fill}
-                      cornerRadius={6}
-                    />
-                  </g>
-                );
-              }}
-            >
-              <Label
-                content={({ viewBox }) => {
-                  if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
+      <CardContent className='flex-1 flex flex-col items-center pt-2 pb-4 px-4'>
+        <div className="flex flex-col w-full flex-1 gap-2">
+          <div className="relative h-[180px] w-full mt-2">
+            <ChartContainer config={chartConfig} className='h-full w-full'>
+              <PieChart>
+                <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+                <Pie
+                  data={visibleData}
+                  dataKey='value'
+                  nameKey='name'
+                  innerRadius='60%'
+                  outerRadius='80%'
+                  cornerRadius={6}
+                  paddingAngle={5}
+                  strokeWidth={0}
+                  onMouseEnter={(_, index) => setActiveItem(visibleData[index])}
+                  onMouseLeave={() => setActiveItem(null)}
+                  onClick={(segment) => {
+                    setActiveItem(segment.payload);
+                    setIsDialogOpen(true);
+                  }}
+                  activeShape={(props: any) => {
+                    const { cx = 0, cy = 0, innerRadius = 0, outerRadius = 0, startAngle = 0, endAngle = 0, fill = '#10b981' } = props;
                     return (
-                      <text
-                        x={viewBox.cx}
-                        y={viewBox.cy}
-                        textAnchor='middle'
-                        dominantBaseline='middle'
-                      >
-                        <tspan
-                          x={viewBox.cx}
-                          y={(viewBox.cy ?? 0) - 8}
-                          className='fill-foreground text-2xl font-bold'
-                        >
-                          {activeRate}%
-                        </tspan>
-                        <tspan
-                          x={viewBox.cx}
-                          y={(viewBox.cy ?? 0) + 12}
-                          className='fill-muted-foreground text-[10px] uppercase tracking-wider font-semibold'
-                        >
-                          {activeLabel}
-                        </tspan>
-                      </text>
+                      <g style={{ cursor: 'pointer' }}>
+                        <Sector
+                          cx={cx}
+                          cy={cy}
+                          innerRadius={innerRadius}
+                          outerRadius={outerRadius + 4}
+                          startAngle={startAngle}
+                          endAngle={endAngle}
+                          fill={fill}
+                          cornerRadius={6}
+                        />
+                      </g>
                     );
-                  }
-                }}
-              />
-            </Pie>
-          </PieChart>
-        </ChartContainer>
+                  }}
+                >
+                  <Label
+                    content={({ viewBox }) => {
+                      if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
+                        return (
+                          <text x={viewBox.cx} y={viewBox.cy} textAnchor='middle' dominantBaseline='middle'>
+                            <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) - 4} className='fill-foreground text-2xl font-bold'>
+                              {activeRate}%
+                            </tspan>
+                            <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 14} className='fill-muted-foreground text-[9px] uppercase tracking-widest font-bold'>
+                              {activeLabel}
+                            </tspan>
+                          </text>
+                        );
+                      }
+                    }}
+                  />
+                </Pie>
+              </PieChart>
+            </ChartContainer>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 w-full pt-4">
+            {chartData.map((item) => {
+              const isHidden = hiddenSeries.includes(item.name);
+              return (
+                <div
+                  key={item.name}
+                  onClick={() => handleLegendClick({ value: item.name })}
+                  className={`flex items-center gap-2 cursor-pointer transition-all duration-200 hover:opacity-80 select-none ${
+                    isHidden ? 'opacity-30 grayscale saturate-0' : 'opacity-100'
+                  }`}
+                >
+                  <div className="h-1.5 w-3 rounded-[2px] shrink-0 shadow-sm" style={{ backgroundColor: item.fill }} />
+                  <span className="text-[10px] font-black uppercase tracking-tight text-neutral-800 dark:text-neutral-200 leading-none whitespace-nowrap">
+                    {item.name}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogContent className='sm:max-w-md'>
@@ -140,7 +155,7 @@ export function CompletionRatePieChart({ data }: { data: ReportSummary }) {
                   className='size-3 rounded-full' 
                   style={{ backgroundColor: activeItem?.fill }} 
                 />
-                {activeItem?.name} Status Details
+                {activeItem?.name} {t('features.report_charts.status_details')}
               </DialogTitle>
               <DialogDescription>
                 Detailed statistics for applications in &apos;{activeItem?.name}&apos; status.
@@ -149,11 +164,11 @@ export function CompletionRatePieChart({ data }: { data: ReportSummary }) {
             <div className='grid gap-4 py-4'>
               <div className='grid grid-cols-2 gap-4'>
                 <div className='rounded-xl bg-muted/50 p-4 border border-border'>
-                  <div className='text-xs text-muted-foreground font-medium mb-1'>Count</div>
+                  <div className='text-xs text-muted-foreground font-medium mb-1'>{t('features.report_charts.count')}</div>
                   <div className='text-2xl font-semibold'>{activeItem?.value}</div>
                 </div>
                 <div className='rounded-xl bg-muted/50 p-4 border border-border'>
-                  <div className='text-xs text-muted-foreground font-medium mb-1'>Percentage</div>
+                  <div className='text-xs text-muted-foreground font-medium mb-1'>{t('features.report_charts.percentage')}</div>
                   <div className='text-2xl font-semibold text-primary'>
                     {activeItem && total > 0 ? Math.round((activeItem.value / total) * 100) : 0}%
                   </div>
@@ -161,7 +176,7 @@ export function CompletionRatePieChart({ data }: { data: ReportSummary }) {
               </div>
               
               <div className='space-y-3'>
-                <h4 className='text-sm font-medium'>Status Overview</h4>
+                <h4 className='text-sm font-medium'>{t('features.report_charts.status_overview')}</h4>
                 <div className='p-3 rounded-lg bg-primary/5 text-sm text-muted-foreground/80 leading-relaxed'>
                   {activeItem?.name === 'Completed' && "High efficiency in final processing. Most applications are meeting the 5-day SLA."}
                   {activeItem?.name === 'In Progress' && "Active monitoring required. 15% of these items are approaching the SLA limit."}
