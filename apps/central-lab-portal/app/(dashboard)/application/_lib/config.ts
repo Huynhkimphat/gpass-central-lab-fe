@@ -9,15 +9,12 @@ export const APPLICATION_LIST_CACHE_TAG = 'application-list';
 export const REVIEWED_STATUSES: ApplicationStatus[] = [
   ApplicationStatus.COMPLETED,
   ApplicationStatus.CANCELED,
-  ApplicationStatus.ACCEPTED,
-  ApplicationStatus.REJECTED,
 ];
 
 /** Statuses that allow review actions */
 export const REVIEWABLE_STATUSES: ApplicationStatus[] = [
   ApplicationStatus.NEW,
-  ApplicationStatus.WAITING,
-  ApplicationStatus.PROCESSING,
+  ApplicationStatus.SAMPLE_RECEIVED,
 ];
 
 export const AppTypeConfig = {
@@ -26,9 +23,12 @@ export const AppTypeConfig = {
 } as const;
 
 export const AppStatusConfig = {
+  [ApplicationStatus.WAITING_FOR_PAYMENT]: 'Waiting for payment',
+  [ApplicationStatus.PAYMENT_SUBMITTED]: 'Payment submitted',
+  [ApplicationStatus.PAYMENT_REJECTED]: 'Payment rejected',
   [ApplicationStatus.NEW]: 'New',
-  [ApplicationStatus.WAITING]: 'Waiting for payment',
-  [ApplicationStatus.PROCESSING]: 'Processing',
+  [ApplicationStatus.WAITING_FOR_SAMPLE]: 'Waiting for sample',
+  [ApplicationStatus.SAMPLE_RECEIVED]: 'Sample received',
   [ApplicationStatus.COMPLETED]: 'Completed',
   [ApplicationStatus.CANCELED]: 'Canceled',
 } as const;
@@ -87,17 +87,29 @@ export const serviceConfigWithVariant: Record<LabService, ServiceConfig> = {
 };
 
 export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = {
+  [ApplicationStatus.WAITING_FOR_PAYMENT]: {
+    label: 'Waiting for payment',
+    variant: 'outline',
+  },
+  [ApplicationStatus.PAYMENT_SUBMITTED]: {
+    label: 'Payment submitted',
+    variant: 'blue',
+  },
+  [ApplicationStatus.PAYMENT_REJECTED]: {
+    label: 'Payment rejected',
+    variant: 'destructive',
+  },
   [ApplicationStatus.NEW]: {
     label: 'New',
     variant: 'secondary',
   },
-  [ApplicationStatus.WAITING]: {
-    label: 'Waiting for payment',
+  [ApplicationStatus.WAITING_FOR_SAMPLE]: {
+    label: 'Waiting for sample',
     variant: 'outline',
   },
-  [ApplicationStatus.PROCESSING]: {
-    label: 'Processing',
-    variant: 'warning',
+  [ApplicationStatus.SAMPLE_RECEIVED]: {
+    label: 'Sample received',
+    variant: 'blue',
   },
   [ApplicationStatus.COMPLETED]: {
     label: 'Completed',
@@ -107,18 +119,6 @@ export const statusConfigWithVariant: Record<ApplicationStatus, StatusConfig> = 
     label: 'Canceled',
     variant: 'destructive',
   },
-  [ApplicationStatus.ACCEPTED]: {
-    label: 'Accepted',
-    variant: 'success',
-  },
-  [ApplicationStatus.REJECTED]: {
-    label: 'Rejected',
-    variant: 'destructive',
-  },
-  [ApplicationStatus.SAMPLE_RECEIVED]: {
-    label: 'Sample Received',
-    variant: 'blue',
-  },
 };
 
 export function getTypeConfig(type: ApplicationType): TypeConfig {
@@ -127,7 +127,8 @@ export function getTypeConfig(type: ApplicationType): TypeConfig {
 
 export function getStatusConfig(status: ApplicationStatus): StatusConfig {
   return (
-    statusConfigWithVariant[status] || statusConfigWithVariant[ApplicationStatus.WAITING]
+    statusConfigWithVariant[status] ||
+    statusConfigWithVariant[ApplicationStatus.WAITING_FOR_PAYMENT]
   );
 }
 

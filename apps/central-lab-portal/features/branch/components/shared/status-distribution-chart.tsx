@@ -2,7 +2,13 @@
 
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 
 import { StatusDistribution } from '../../type';
@@ -14,6 +20,8 @@ interface StatusDistributionChartProps {
 }
 
 const STATUS_COLORS: Record<string, string> = {
+  waiting_for_payment: 'var(--chart-2)',
+  sample_received: 'var(--chart-4)',
   completed: 'var(--chart-3)',
   pending: 'var(--chart-5)',
   processing: 'var(--chart-1)',
@@ -22,6 +30,8 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 const STATUS_LABELS: Record<string, string> = {
+  waiting_for_payment: 'Waiting for payment',
+  sample_received: 'Sample received',
   completed: 'Completed',
   pending: 'Pending',
   processing: 'Processing',
@@ -58,6 +68,14 @@ export function StatusDistributionChart({
       label: 'Cancelled',
       color: STATUS_COLORS.cancelled,
     },
+    waiting_for_payment: {
+      label: 'Waiting for payment',
+      color: STATUS_COLORS.waiting_for_payment,
+    },
+    sample_received: {
+      label: 'Sample received',
+      color: STATUS_COLORS.sample_received,
+    },
   };
 
   const chartData = data.map((item) => ({
@@ -87,7 +105,9 @@ export function StatusDistributionChart({
                 outerRadius={100}
                 paddingAngle={2}
                 dataKey='value'
-                label={({ percentage }) => `${percentage.toFixed(1)}%`}
+                label={({ payload }) =>
+                  `${(payload as { percentage: number }).percentage.toFixed(1)}%`
+                }
                 labelLine={false}
               >
                 {chartData.map((entry) => (

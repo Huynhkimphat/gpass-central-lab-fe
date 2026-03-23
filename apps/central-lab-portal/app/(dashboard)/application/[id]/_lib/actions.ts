@@ -6,12 +6,13 @@ import { getConfig } from '@/lib/config';
 import { apiCentralLab } from '@/utils/api.config';
 import { fetchApi, getCookieContext } from '@/utils/fetch-api';
 
+import { ApplicationStatus } from '../../_lib/type';
 import {
   APPLICATION_DETAIL_CACHE_TAG,
   COMMENT_CACHE_TAG,
   DOCUMENT_REVIEW_CACHE_TAG,
 } from './config';
-import type {
+import {
   Comment,
   CommentApiItem,
   CreateCommentApiResponse,
@@ -91,12 +92,13 @@ export async function revalidateComments(applicationId: string) {
  */
 export async function uploadCommentFile(formData: FormData): Promise<string> {
   const config = await getConfig();
-  const url = `${config.publicDomain}/files`;
+  const url = `${config.uploadFileUrl}/files`;
+  const ctx = await getCookieContext();
 
   const response = await fetchApi<UploadFileApiResponse>(url, {
     method: 'POST',
     body: formData,
-    accessToken: config.token, // TODO: update real token instead dummy token
+    accessToken: ctx?.accessToken, // TODO: update real token instead dummy token
     transformRequest: false,
     logLabel: 'UploadCommentFile',
   });
@@ -220,4 +222,45 @@ export async function requestRetest(applicationId: string, reason: string) {
   revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${applicationId}`, { expire: 0 });
 
   return response;
+}
+
+/**
+ * Update application status (generic)
+ * @param applicationId - The application ID to update status
+ * @param status - The new application status
+ */
+export async function updateApplicationStatus(
+  applicationId: string,
+  status: ApplicationStatus
+) {
+  const ctx = await getCookieContext();
+  const url = apiCentralLab(`/applications/${applicationId}`, 'v1');
+
+  const response = await fetchApi(url, {
+    method: 'PATCH',
+    body: { status },
+    accessToken: ctx?.accessToken,
+    logLabel: 'UpdateApplicationStatus',
+  });
+
+  if (!response) {
+    throw new Error(`Failed to update application status to ${status}`);
+  }
+
+  // Revalidate caches
+  revalidateTag(`${APPLICATION_DETAIL_CACHE_TAG}-${applicationId}`, { expire: 0 });
+
+  return response;
+}
+
+/**
+ * Update application payment status
+ * @param applicationId - The application ID to update status
+ * @param status - The new application status
+ */
+export async function updatePaymentStatus(
+  applicationId: string,
+  status: ApplicationStatus.NEW | ApplicationStatus.PAYMENT_REJECTED
+) {
+  return updateApplicationStatus(applicationId, status);
 }

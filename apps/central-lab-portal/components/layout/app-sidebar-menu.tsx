@@ -305,6 +305,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                             <TooltipTrigger
                               render={
                                 <Button
+                                  nativeButton={false}
                                   variant={isActive ? 'outline' : 'ghost'}
                                   size='icon'
                                   className={cn(
@@ -337,6 +338,7 @@ export function AppSidebarMenu({ user }: { user?: User }) {
                     return (
                       <Button
                         key={item.href}
+                        nativeButton={false}
                         variant={isActive ? 'outline' : 'ghost'}
                         className={cn(
                           'w-full justify-start gap-2',
@@ -394,6 +396,7 @@ function NewApplicationItem({ isCollapsed }: { isCollapsed: boolean }) {
                 <TooltipTrigger
                   render={
                     <Button
+                      nativeButton={false}
                       variant='outline'
                       size='icon'
                       className='size-10 rounded-lg border-dashed hover:border-solid hover:bg-accent/50'
@@ -408,6 +411,7 @@ function NewApplicationItem({ isCollapsed }: { isCollapsed: boolean }) {
             </div>
           ) : (
             <Button
+              nativeButton={false}
               variant='outline'
               className='w-full justify-start gap-2 border-dashed hover:border-solid hover:bg-accent/50'
               render={<Link href={'/application/new' as Route} />}
