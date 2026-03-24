@@ -75,4 +75,6 @@ jobs:
       mono_repo_service_name: ${{ matrix.service }}
       dockerfile_path: ./apps/${{ matrix.service }}/Dockerfile
       version: ${{ needs.Determine-Service.outputs.version }}
+      platforms: linux/amd64,linux/arm64
+      trivy_platforms: linux/arm64
     secrets: inherit
