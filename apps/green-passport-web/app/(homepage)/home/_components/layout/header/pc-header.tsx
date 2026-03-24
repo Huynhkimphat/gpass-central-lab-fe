@@ -41,7 +41,9 @@ export const PCHeader = () => {
     'get-started-button bg-primary !text-white hover:!text-white hover:bg-blue-400';
 
   const isHomePage = isHomePath(pathname);
-  const onGetStarted = () => {};
+  const onGetStarted = () => {
+    alert('Coming soon!');
+  };
 
   const handleHeroClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!isHomePage) {
@@ -185,17 +187,17 @@ export const PCHeader = () => {
                 <Image src='/lang.svg' width={16} height={16} alt='Switch lang' />
                 {localeConfig[locale].abbr}
               </Button>
-              <Link
+              {/* <Link
                 href={`${appConfigs.getStartedDomain}?lang=${locale}` as any}
                 prefetch
                 target='_blank'
                 className='inline-flex hover:!text-white'
-              >
-                <Button className={getStartedButtonClassName} onClick={onGetStarted}>
-                  {navigationDict.getStarted}
-                  <ArrowRight className='w-[22px] h-[22px] font-bold' />
-                </Button>
-              </Link>
+              > */}
+              <Button className={getStartedButtonClassName} onClick={onGetStarted}>
+                {navigationDict.getStarted}
+                <ArrowRight className='w-[22px] h-[22px] font-bold' />
+              </Button>
+              {/* </Link> */}
             </div>
           </div>
         </MotionNav>

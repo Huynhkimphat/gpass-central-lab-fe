@@ -46,7 +46,8 @@ export const MobileHeader: FC = () => {
   const onClose = () => setIsOpen(false);
 
   const onGetStarted = () => {
-    window.open(`${appConfigs.getStartedDomain}?lang=${locale}`, '_blank');
+    alert('Coming soon!');
+    // window.open(`${appConfigs.getStartedDomain}?lang=${locale}`, '_blank');
   };
 
   const pathname = usePathname();
@@ -154,7 +155,10 @@ export const MobileHeader: FC = () => {
           {...navAnimation}
           className='w-full h-full flex justify-between items-center px-[var(--px-mobile)] py-3 cursor-pointer z-10'
         >
-          <Link href={isHomePage ? '#hero' : (HOME_PATH as any)} onClick={handleHeroClick}>
+          <Link
+            href={isHomePage ? '#hero' : (HOME_PATH as any)}
+            onClick={handleHeroClick}
+          >
             <Image
               src='/green-passport/logo.png'
               width={127}

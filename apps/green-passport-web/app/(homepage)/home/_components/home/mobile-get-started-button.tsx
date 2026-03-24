@@ -19,7 +19,8 @@ export const MobileGetStartedButton = () => {
     'get-started-button bg-primary !text-white hover:!text-white hover:bg-blue-400';
 
   const handleGetStarted = () => {
-    window.open(`${appConfigs.getStartedDomain}?lang=${locale}`, '_blank');
+    alert('Coming soon!');
+    // window.open(`${appConfigs.getStartedDomain}?lang=${locale}`, '_blank');
   };
 
   useEffect(() => {
