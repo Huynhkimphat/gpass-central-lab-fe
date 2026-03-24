@@ -76,5 +76,5 @@ jobs:
       dockerfile_path: ./apps/${{ matrix.service }}/Dockerfile
       version: ${{ needs.Determine-Service.outputs.version }}
       platforms: linux/amd64,linux/arm64
-      trivy_platforms: linux/arm64
+      trivy_platform: linux/arm64
     secrets: inherit
