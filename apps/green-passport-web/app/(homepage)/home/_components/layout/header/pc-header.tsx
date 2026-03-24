@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { startTransition, useEffect, useState } from 'react';
+import { type MouseEvent, startTransition, useEffect, useState } from 'react';
 
 import { Button } from '@dt/base-ui/components/button';
 import { sendGTMEvent } from '@next/third-parties/google';
@@ -42,6 +42,21 @@ export const PCHeader = () => {
 
   const isHomePage = isHomePath(pathname);
   const onGetStarted = () => {};
+
+  const handleHeroClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isHomePage) {
+      return;
+    }
+
+    event.preventDefault();
+    const url = new URL(window.location.href);
+    url.hash = 'hero';
+    window.history.replaceState(window.history.state, '', url);
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
 
   const toggleLocale = async () => {
     const newLocale = locale === 'en' ? 'th' : 'en';
@@ -110,8 +125,13 @@ export const PCHeader = () => {
       >
         <MotionNav {...navAnimation} className='h-full px-(--px-pc) cursor-pointer z-10'>
           <div className='h-full container flex justify-between items-center'>
-            <Link href={isHomePage ? '#hero' : (HOME_PATH as any)} prefetch>
-              <div className='flex items-center gap-1 mb-7'>
+            <Link
+              href={isHomePage ? '#hero' : (HOME_PATH as any)}
+              prefetch
+              onClick={handleHeroClick}
+              className='flex h-full items-center shrink-0'
+            >
+              <div className='flex items-center gap-1'>
                 <Image
                   src='/green-passport/logo-ico.png'
                   alt='Gpass Logo'

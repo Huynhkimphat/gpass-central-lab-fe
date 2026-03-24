@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FC, startTransition, useEffect, useState } from 'react';
+import { FC, type MouseEvent, startTransition, useEffect, useState } from 'react';
 
 import { Button } from '@dt/base-ui/components/button';
 import { sendGTMEvent } from '@next/third-parties/google';
@@ -51,6 +51,21 @@ export const MobileHeader: FC = () => {
 
   const pathname = usePathname();
   const isHomePage = isHomePath(pathname);
+
+  const handleHeroClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isHomePage) {
+      return;
+    }
+
+    event.preventDefault();
+    const url = new URL(window.location.href);
+    url.hash = 'hero';
+    window.history.replaceState(window.history.state, '', url);
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
 
   const handleChangeLocale = async (locale: string) => {
     await changeLocale(locale as Locale);
@@ -139,7 +154,7 @@ export const MobileHeader: FC = () => {
           {...navAnimation}
           className='w-full h-full flex justify-between items-center px-[var(--px-mobile)] py-3 cursor-pointer z-10'
         >
-          <Link href={isHomePage ? '#hero' : (HOME_PATH as any)}>
+          <Link href={isHomePage ? '#hero' : (HOME_PATH as any)} onClick={handleHeroClick}>
             <Image
               src='/green-passport/logo.png'
               width={127}

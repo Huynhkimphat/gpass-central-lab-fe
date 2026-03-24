@@ -23,6 +23,16 @@ const scrollToHash = (hash: string) => {
   }
 
   const targetId = decodeURIComponent(hash.slice(1));
+
+  if (targetId === 'hero') {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+
+    return true;
+  }
+
   const element = document.getElementById(targetId);
 
   if (!element) {
