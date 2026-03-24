@@ -97,7 +97,6 @@ export function SubmitResultDialog({ application }: SubmitResultDialogProps) {
       try {
         const fileIds = await uploadAttachments();
         await submitTestResult(application.id, fileIds, notes || undefined);
-        await updateApplicationStatus(application.id, ApplicationStatus.COMPLETED);
         toast.success('Result submitted successfully');
         handleOpenChange(false);
       } catch {

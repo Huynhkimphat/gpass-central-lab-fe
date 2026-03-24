@@ -28,6 +28,9 @@ export async function getConfig() {
     featureFlags: {
       experimental: toBool(process.env.FEATURE_EXPERIMENTAL),
     },
+    fileUploadUrl: process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN
+      ? `${process.env.GPASS_CENTRAL_LAB_PUBLIC_DOMAIN.replace('central-lab', 'files')}`
+      : '',
     uploadFileUrl: process.env.GPASS_CENTRAL_LAB_API_DOMAIN || '',
     googleMapsApiKey: String(process.env.GOOGLE_MAPS_API_KEY || ''),
     isLocalDev: toBool(process.env.GPASS_IS_LOCAL_DEV),
