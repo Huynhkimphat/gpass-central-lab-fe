@@ -11,6 +11,7 @@ import ApplicationDetailLoading from './loading';
 
 async function ApplicationDetailLoader({ id }: { id: string }) {
   const application = await getApplicationById(id);
+  console.log('rs application', application.data?.content);
 
   if (!application?.data) {
     return null;

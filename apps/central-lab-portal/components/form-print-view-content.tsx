@@ -116,14 +116,22 @@ export default function FormPrintViewContent({
                 />
                 <div className='flex flex-col gap-1'>
                   <DisplayCheckboxField
-                    isSelected={step3?.testReportTransfer === TestReportTransfer.OTHER}
+                    isSelected={
+                      step3?.testReportTransfer === TestReportTransfer.OTHER ||
+                      !Object.values(TestReportTransfer).includes(
+                        step3?.testReportTransfer as TestReportTransfer
+                      )
+                    }
                     label='ตามที่อยู่อื่นๆ (ระบุหมายเหตุ)'
                   />
-                  {step3?.testReportTransfer === TestReportTransfer.OTHER && (
-                    <div className='pdf-text-underline text-[10px] ml-6'>
-                      {step3?.byPostAddress}
-                    </div>
-                  )}
+                  {step3?.testReportTransfer === TestReportTransfer.OTHER ||
+                    (!Object.values(TestReportTransfer).includes(
+                      step3?.testReportTransfer as TestReportTransfer
+                    ) && (
+                      <div className='pdf-text-underline text-[10px] ml-6'>
+                        {step3?.byPostAddress || step3?.testReportTransfer}
+                      </div>
+                    ))}
                 </div>
               </div>
             </div>

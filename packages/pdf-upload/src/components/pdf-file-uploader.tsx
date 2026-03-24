@@ -4,14 +4,14 @@ import { useCallback, useRef, useState } from 'react';
 
 import { FileText, Upload, X } from 'lucide-react';
 
-import { cn, formatFileSize } from '../lib/utils';
-import type { PdfFileUploaderProps, PendingPdfFile } from '../types';
 import {
   ACCEPTED_PDF_EXTENSIONS,
   ACCEPTED_PDF_TYPES,
   MAX_PDF_FILES,
   MAX_PDF_SIZE,
 } from '../lib/config';
+import { cn, formatFileSize } from '../lib/utils';
+import type { PdfFileUploaderProps, PendingPdfFile } from '../types';
 
 function createPendingFile(file: File): PendingPdfFile {
   return {
@@ -146,7 +146,9 @@ export function PdfFileUploader({
   const browseText = dropzoneText?.browse ?? 'browse';
   const subtitleText =
     dropzoneText?.subtitle ??
-    (allowMultiple ? `Max ${maxFiles} files, up to ${maxSizeMB}MB each` : `Max ${maxSizeMB}MB`);
+    (allowMultiple
+      ? `Max ${maxFiles} files, up to ${maxSizeMB}MB each`
+      : `Max ${maxSizeMB}MB`);
 
   return (
     <div className={cn('w-full space-y-3 overflow-hidden', className)}>
@@ -176,7 +178,9 @@ export function PdfFileUploader({
         <Upload className='mb-2 size-8 text-muted-foreground' />
         <p className='text-sm font-medium'>
           {titleText}{' '}
-          <span className='text-primary underline-offset-2 hover:underline'>{browseText}</span>
+          <span className='text-primary underline-offset-2 hover:underline'>
+            {browseText}
+          </span>
         </p>
         <p className='mt-1 text-xs text-muted-foreground'>{subtitleText}</p>
       </div>

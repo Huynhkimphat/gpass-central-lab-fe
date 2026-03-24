@@ -50,8 +50,6 @@ const data = [
     date: '2025-03-01',
     time: '11:20 AM',
     icon: IconTimelineEventText,
-    hasDetails: true,
-    detailType: 'payment' as const,
   },
   {
     status: ApplicationStatus.NEW,

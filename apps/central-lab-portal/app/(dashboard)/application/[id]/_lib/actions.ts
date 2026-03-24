@@ -92,13 +92,12 @@ export async function revalidateComments(applicationId: string) {
  */
 export async function uploadCommentFile(formData: FormData): Promise<string> {
   const config = await getConfig();
-  const url = `${config.uploadFileUrl}/files`;
-  const ctx = await getCookieContext();
+  const url = config.fileUploadUrl;
 
   const response = await fetchApi<UploadFileApiResponse>(url, {
     method: 'POST',
     body: formData,
-    accessToken: ctx?.accessToken, // TODO: update real token instead dummy token
+    accessToken: config.token, // TODO: update real token instead dummy token
     transformRequest: false,
     logLabel: 'UploadCommentFile',
   });
@@ -126,7 +125,7 @@ export async function submitTestResult(
 
   const response = await fetchApi(url, {
     method: 'PATCH',
-    body: { files: fileIds, note },
+    body: { files: fileIds, status: ApplicationStatus.COMPLETED, note },
     accessToken: ctx?.accessToken,
     logLabel: 'SubmitTestResult',
   });
