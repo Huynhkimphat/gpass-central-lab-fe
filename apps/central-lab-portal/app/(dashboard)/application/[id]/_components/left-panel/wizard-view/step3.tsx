@@ -154,7 +154,10 @@ export function Step3({ data, sectionProps }: Step3Props) {
               <InfoItem
                 label='Test Report Transfer'
                 value={getDisplayNameFromOptions(
-                  testReportTransferOptions,
+                  [
+                    { value: 'farm', label: 'Use Report Address' },
+                    ...testReportTransferOptions,
+                  ],
                   data.testReportTransfer
                 )}
               />
