@@ -134,7 +134,7 @@ function TimelineNode({
       case 'sample':
         return <SampleReceived />;
       case 'completed':
-        return <Completed />;
+        return <Completed application={application} />;
       default:
         return null;
     }
