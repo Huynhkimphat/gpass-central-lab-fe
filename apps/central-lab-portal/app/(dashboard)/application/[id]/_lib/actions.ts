@@ -121,11 +121,11 @@ export async function submitTestResult(
   note?: string
 ) {
   const ctx = await getCookieContext();
-  const url = apiCentralLab(`/applications/${applicationId}/submit`, 'v1');
+  const url = apiCentralLab(`/applications/${applicationId}/lab-result`, 'v1');
 
   const response = await fetchApi(url, {
-    method: 'PATCH',
-    body: { files: fileIds, status: ApplicationStatus.COMPLETED, note },
+    method: 'POST',
+    body: { document: fileIds[0], status: ApplicationStatus.COMPLETED, note },
     accessToken: ctx?.accessToken,
     logLabel: 'SubmitTestResult',
   });

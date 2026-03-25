@@ -35,7 +35,7 @@ export const centralLabApplicationDefaultValues: CentralLabApplicationData = {
     labService: LabService.DURIAN_CHECK,
     subPlans: ['basic-yellow-2', 'cadmium'],
     serviceTotalPrice: 0,
-    sampleName: 'Durian Monthong',
+    sampleName: 'Durian',
     sampleQuantity: 5,
     gapNumber: '',
     centralLabBranch: CentralLabBranch.BANGKOK,

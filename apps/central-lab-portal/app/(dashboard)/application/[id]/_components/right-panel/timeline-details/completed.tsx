@@ -1,17 +1,25 @@
+'use client';
+
 import Image from 'next/image';
+
+import { ApplicationData } from '@/app/(dashboard)/application/_lib/type';
+import { useConfig } from '@/providers/config-context';
 
 import { DetailList } from './detail-list';
 
-export function Completed() {
+export function Completed({ application }: { application: ApplicationData }) {
   // Placeholder images - replace with actual report/completion images
-
-  const resultMedias = [
-    {
-      thumbnail:
-        'https://directus-egap-asset.dt-dev.vnsilicon.cloud/7fe8ffcb-8c8a-4bd9-b0e0-3c001ba11bae.png',
-      url: 'https://directus-egap-asset.dt-dev.vnsilicon.cloud/81c629f8-5057-4b65-a351-0510242d742b.pdf',
-    },
-  ];
+  const config = useConfig();
+  const firstDocument = application.documents?.[0];
+  const resultMedias = firstDocument
+    ? [
+        {
+          thumbnail:
+            'https://directus-egap-asset.dt-dev.vnsilicon.cloud/7fe8ffcb-8c8a-4bd9-b0e0-3c001ba11bae.png',
+          url: `${config.assetDomain}/${firstDocument.filenameDisk}`,
+        },
+      ]
+    : [];
 
   return (
     <div className='ml-11 p-4 bg-muted/30 rounded-lg border-l-2 border-primary space-y-4'>
