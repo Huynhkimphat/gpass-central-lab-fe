@@ -72,7 +72,6 @@ export function useWebSocket(url: string | null, options: UseWebSocketOptions = 
             const text = await event.data.text();
             data = JSON.parse(text);
           }
-          console.log('WebSocket message:', data);
           setLastMessage(data);
 
           // Dispatch to subscribers

@@ -54,6 +54,7 @@ interface AppSidebarFooterProps {
 }
 
 export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
+
   const { state } = useSidebar();
   const { locale, t } = useTranslation();
   const { setTheme, resolvedTheme, theme } = useTheme();
@@ -81,6 +82,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
       <SidebarMenu>
         <SidebarMenuItem className={cn(isCollapsed && 'flex justify-center')}>
           <DropdownMenu>
+           
             <div className='flex justify-between items-center'>
               <DropdownMenuTrigger
                 render={
@@ -106,6 +108,7 @@ export function AppSidebarFooter({ user }: AppSidebarFooterProps) {
               <div className={isCollapsed ? 'hidden' : 'block'}>
                 <Notifications />
               </div>
+
             </div>
             <DropdownMenuContent
               className='w-[--radix-dropdown-menu-trigger-width] border min-w-64 rounded-lg'

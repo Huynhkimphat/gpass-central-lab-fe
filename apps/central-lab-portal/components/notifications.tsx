@@ -1,5 +1,6 @@
 'use client';
 
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { formatDistanceToNow } from 'date-fns';
@@ -9,91 +10,25 @@ import {
   CheckCircle2,
   FileText,
   Info,
+  Loader2,
   Package,
   UserPlus,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useNavigation } from '@/hooks/use-navigation';
 import { cn } from '@/lib/utils';
 
-// Notification types
-export type NotificationType =
-  | 'success'
-  | 'warning'
-  | 'info'
-  | 'user'
-  | 'document'
-  | 'shipment';
+import {
+  fetchNotificationsServerAction,
+  fetchUnreadCountServerAction,
+  markAllAsReadServerAction,
+  markAsReadServerAction,
+} from '@/features/notifications/actions';
+import type { NotificationType } from '@/features/notifications/types';
 
-export interface Notification {
-  id: string;
-  type: NotificationType;
-  title: string;
-  description: string;
-  timestamp: Date;
-  userName: string;
-  isRead: boolean;
-}
-
-// Dummy notification data
-const initialNotifications: Notification[] = [
-  {
-    id: '1',
-    type: 'success',
-    title: 'Sample Analysis Completed',
-    description: 'Lab test results are now available for review',
-    timestamp: new Date(Date.now() - 1000 * 60 * 5), // 5 minutes ago
-    userName: 'Dr. Sarah Chen',
-    isRead: false,
-  },
-  {
-    id: '2',
-    type: 'warning',
-    title: 'Quality Control Alert',
-    description: 'Temperature deviation detected in storage unit B-12',
-    timestamp: new Date(Date.now() - 1000 * 60 * 30), // 30 minutes ago
-    userName: 'System Alert',
-    isRead: false,
-  },
-  {
-    id: '3',
-    type: 'user',
-    title: 'New Team Member Added',
-    description: 'John Smith has been added to your research team',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2), // 2 hours ago
-    userName: 'Admin',
-    isRead: true,
-  },
-  {
-    id: '4',
-    type: 'document',
-    title: 'Report Submitted',
-    description: 'Monthly compliance report has been submitted for approval',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5), // 5 hours ago
-    userName: 'Maria Garcia',
-    isRead: false,
-  },
-  {
-    id: '5',
-    type: 'shipment',
-    title: 'Sample Shipment Arrived',
-    description: 'Batch #2024-0156 has been received and logged',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24), // 1 day ago
-    userName: 'Logistics Team',
-    isRead: true,
-  },
-  {
-    id: '6',
-    type: 'info',
-    title: 'System Maintenance Scheduled',
-    description: 'Planned maintenance window: Saturday 2:00 AM - 6:00 AM',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2), // 2 days ago
-    userName: 'IT Department',
-    isRead: true,
-  },
-];
 
 // Icon mapping for notification types
 const notificationIcons: Record<NotificationType, React.ElementType> = {
@@ -117,26 +52,65 @@ const notificationColors: Record<NotificationType, string> = {
 
 export function Notifications() {
   const { navigate } = useNavigation();
+  const queryClient = useQueryClient();
 
-  const [notifications, setNotifications] =
-    useState<Notification[]>(initialNotifications);
   const [isOpen, setIsOpen] = useState(false);
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const { data: serverUnreadCount = 0 } = useQuery({
+    queryKey: ['notifications', 'unread-count'],
+    queryFn: fetchUnreadCountServerAction,
+    staleTime: 10 * 60 * 1000,
+  });
+
+  const { 
+    data: notificationPages,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading
+  } = useInfiniteQuery({
+    queryKey: ['notifications', 'list'],
+    queryFn: ({ pageParam }) => fetchNotificationsServerAction(pageParam as string | undefined),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (lastPage) => lastPage.hasMore ? lastPage.nextCursor : undefined,
+    enabled: isOpen,
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
+  });
+
+  const notifications = notificationPages?.pages.flatMap((page) => page.items) || [];
+
+  // Use local state count if we have data, fallback to initial server count for the badge
+  const unreadCount = serverUnreadCount;
+
+  const markAsReadMutation = useMutation({
+    mutationFn: (id: string) => markAsReadServerAction(id),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['notifications', 'list'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications', 'unread-count'] });
+    },
+  });
+
+    const markAllAsReadMutation = useMutation({
+    mutationFn: () => markAllAsReadServerAction(),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ['notifications', 'list'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications', 'unread-count'] });
+    },
+  });
 
   const markAsRead = (id: string) => {
-    setNotifications((prev) =>
-      prev.map((notification) =>
-        notification.id === id ? { ...notification, isRead: true } : notification
-      )
-    );
+    markAsReadMutation.mutate(id);
   };
 
   const markAllAsRead = () => {
-    setNotifications((prev) =>
-      prev.map((notification) => ({ ...notification, isRead: true }))
-    );
+    markAllAsReadMutation.mutate();
   };
+
+  const navigateToApplicationDetail = (applicationId: string) => {
+    setIsOpen(false);
+    navigate(`/application/${applicationId}`);
+  }
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -154,7 +128,6 @@ export function Notifications() {
       <PopoverContent className='w-[380px] border p-0' align='end'>
         <div className='flex items-center justify-between border-b px-4 py-3'>
           <h3 className='font-semibold text-base'>Notifications</h3>
-          {unreadCount > 0 && (
             <Button
               variant='ghost'
               size='sm'
@@ -163,10 +136,37 @@ export function Notifications() {
             >
               Mark all as read
             </Button>
-          )}
         </div>
-        <div className='max-h-[400px] overflow-y-auto'>
-          {notifications.length === 0 ? (
+        <div 
+          className='max-h-[400px] overflow-y-auto'
+          onScroll={(e) => {
+            const target = e.currentTarget;
+            if (
+              target.scrollHeight - target.scrollTop <= target.clientHeight + 50 &&
+              hasNextPage &&
+              !isFetchingNextPage
+            ) {
+              fetchNextPage();
+            }
+          }}
+        >
+          {isLoading ? (
+            <div className='divide-y'>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div key={i} className='w-full px-4 py-3 flex gap-3'>
+                  <Skeleton className='mt-0.5 h-5 w-5 rounded-full shrink-0' />
+                  <div className='flex-1 space-y-2 py-1 min-w-0'>
+                    <Skeleton className='h-4 w-3/4' />
+                    <div className='space-y-1.5'>
+                      <Skeleton className='h-3 w-full' />
+                      <Skeleton className='h-3 w-4/5' />
+                    </div>
+                    <Skeleton className='h-3 w-1/2' />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : notifications.length === 0 ? (
             <div className='flex flex-col items-center justify-center py-8 text-center'>
               <Bell className='h-12 w-12 text-muted-foreground/50 mb-2' />
               <p className='text-base text-muted-foreground'>No notifications yet</p>
@@ -180,9 +180,12 @@ export function Notifications() {
                 return (
                   <button
                     key={notification.id}
-                    onClick={() => markAsRead(notification.id)}
+                    onClick={() => {
+                      navigateToApplicationDetail(notification.applicationId)
+                      markAsRead(notification.id);
+                    }}
                     className={cn(
-                      'w-full px-4 py-3 text-left transition-colors hover:bg-muted/50',
+                      'w-full px-4 py-3 text-left cursor-pointer transition-colors hover:bg-muted/50',
                       !notification.isRead && 'bg-muted/30'
                     )}
                   >
@@ -203,7 +206,7 @@ export function Notifications() {
                           {notification.description}
                         </p>
                         <p className='text-sm text-muted-foreground/80 leading-tight'>
-                          {formatDistanceToNow(notification.timestamp, {
+                          {formatDistanceToNow(new Date(notification.timestamp), {
                             addSuffix: true,
                           })}{' '}
                           • {notification.userName}
@@ -218,23 +221,15 @@ export function Notifications() {
                   </button>
                 );
               })}
+              {isFetchingNextPage && (
+                <div className='flex items-center justify-center p-4 text-xs text-muted-foreground'>
+                  <Loader2 className='mr-2 h-4 w-4 animate-spin' />
+                  ...
+                </div>
+              )}
             </div>
           )}
         </div>
-        {notifications.length > 0 && (
-          <div className='border-t p-2'>
-            <Button
-              variant='ghost'
-              className='w-full text-sm text-muted-foreground hover:text-foreground'
-              onClick={() => {
-                setIsOpen(false);
-                navigate('/settings/notifications');
-              }}
-            >
-              View all notifications
-            </Button>
-          </div>
-        )}
       </PopoverContent>
     </Popover>
   );

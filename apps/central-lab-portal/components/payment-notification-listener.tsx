@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { updateApplicationStatus } from '@/app/(dashboard)/application/[id]/_lib/actions';
 import { ApplicationStatus } from '@/app/(dashboard)/application/_lib/type';
 import { useWebSocketEvent } from '@/providers/websocket-provider';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface NewInvoiceData {
   event: string;
@@ -21,11 +22,14 @@ interface NewInvoiceData {
 
 export function PaymentNotificationListener() {
   const router = useRouter();
-
+const queryClient = useQueryClient();
   useWebSocketEvent('application.new_invoice', (data: NewInvoiceData) => {
     const applicationId = data?.data?.application_id;
     const number = data?.data?.number;
     if (!applicationId) return;
+
+    queryClient.invalidateQueries({ queryKey: ['notifications', 'list'] });
+    queryClient.invalidateQueries({ queryKey: ['notifications', 'unread-count'] });
 
     // Automatically update status to payment_submitted when notification is received
     updateApplicationStatus(applicationId, ApplicationStatus.PAYMENT_SUBMITTED).catch(

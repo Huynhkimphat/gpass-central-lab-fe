@@ -6,8 +6,9 @@ import {
   type Organization,
 } from '@/components/layout/app-sidebar-header';
 import { AppSidebarMenu } from '@/components/layout/app-sidebar-menu';
-import { Sidebar } from '@/components/ui/sidebar';
+import { Sidebar, useSidebar } from '@/components/ui/sidebar';
 import { User } from '@/types/user';
+import { Notifications } from '../notifications';
 
 interface AppSidebarProps {
   user?: User;
@@ -24,6 +25,11 @@ export function AppSidebar({
   currentOrganization,
   onOrganizationChange,
 }: AppSidebarProps) {
+
+    const { state } = useSidebar();
+
+  const isExpanded = state === 'expanded';
+
   return (
     <Sidebar variant='inset' collapsible='icon'>
       <AppSidebarHeader
@@ -34,6 +40,9 @@ export function AppSidebar({
         onOrganizationChange={onOrganizationChange}
       />
       <AppSidebarMenu user={user} />
+      <div className={isExpanded ? 'hidden' : 'flex justify-center'}>
+        <Notifications />
+      </div>
       <AppSidebarFooter user={user} />
     </Sidebar>
   );
