@@ -68,7 +68,7 @@ export default function ApplicationDetailView({
               },
               {
                 label: 'Created By',
-                value: user?.firstName,
+                value: application?.content?.step4SummaryAndSubmit?.sendBy,
               },
               {
                 label: 'Assigned Agent',
