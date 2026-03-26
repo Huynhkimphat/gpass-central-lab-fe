@@ -8,9 +8,11 @@ export async function proxy(request: NextRequest) {
     request.headers.get('accept-language')?.split(',')[0].split('-')[0] ||
     'en';
 
+  const expiredTokenError =
+    request.nextUrl.searchParams.get('error') === 'session_expired';
   const response = NextResponse.next();
   response.headers.set('x-locale', locale);
-  const hasLogin = request.cookies.has(TOKEN_COOKIE_NAME);
+  const hasLogin = request.cookies.has(TOKEN_COOKIE_NAME) && !expiredTokenError;
 
   const path = request.nextUrl.pathname;
 
