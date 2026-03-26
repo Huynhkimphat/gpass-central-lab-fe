@@ -8,6 +8,10 @@ export async function proxy(request: NextRequest) {
     request.headers.get('accept-language')?.split(',')[0].split('-')[0] ||
     'en';
 
+  const response = NextResponse.next();
+  response.headers.set('x-locale', locale);
+  const hasLogin = request.cookies.has(TOKEN_COOKIE_NAME);
+
   const path = request.nextUrl.pathname;
 
   const userAgent = request.headers.get('user-agent') || '';
@@ -16,16 +20,34 @@ export async function proxy(request: NextRequest) {
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobi|Tablet/i.test(
       userAgent
     );
-  const hasLogin = request.cookies.has(TOKEN_COOKIE_NAME);
 
-  if (isMobileOrTablet && hasLogin && !path.startsWith('/sample-receive')) {
+  const isLoginPage = path.includes('/auth/login');
+
+  // 1. Unauthenticated users must log in
+  if (!hasLogin) {
+    if (!isLoginPage) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/auth/login';
+      return NextResponse.redirect(url);
+    }
+    return response;
+  }
+
+  // 2. Authenticated users should not be on the login page
+  if (isLoginPage) {
+    const url = request.nextUrl.clone();
+    url.pathname = isMobileOrTablet ? '/sample-receive' : '/';
+    return NextResponse.redirect(url);
+  }
+
+  // 3. Authenticated mobile/tablet users are restricted to /sample-receive
+  if (isMobileOrTablet && !path.startsWith('/sample-receive')) {
     const url = request.nextUrl.clone();
     url.pathname = '/sample-receive';
     return NextResponse.redirect(url);
   }
 
-  const response = NextResponse.next();
-  response.headers.set('x-locale', locale);
+  // 4. All other authenticated requests proceed normally
   return response;
 }
 
