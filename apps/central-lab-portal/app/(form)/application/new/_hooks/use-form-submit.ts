@@ -13,7 +13,6 @@ import {
   centralLabApplicationSchema,
 } from '../_lib/schema';
 import { useFormStep } from './use-form-step';
-import { useFormStorage } from './use-form-storage';
 
 /**
  * Strips the AUTO_FILLED suffix from all string fields in an object
@@ -54,7 +53,6 @@ export const useFormSubmit = () => {
     isFirstStep,
     isLastStep,
   } = useFormStep();
-  const { formData, updateFormData, clearStorage } = useFormStorage();
 
   const [submissions, setSubmissions] = useState<CentralLabApplicationData[]>([]);
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
@@ -73,18 +71,10 @@ export const useFormSubmit = () => {
   const methods = useForm<CentralLabApplicationData>({
     resolver: zodResolver(centralLabApplicationSchema),
     mode: 'onChange',
-    defaultValues: { ...centralLabApplicationDefaultValues, ...formData },
+    defaultValues: { ...centralLabApplicationDefaultValues },
   });
 
   const { reset, trigger, getValues, handleSubmit } = methods;
-
-  /**
-   * Handle form change - saves data to storage on user interaction
-   */
-  const handleFormChange = () => {
-    const currentData = getValues();
-    updateFormData(currentData);
-  };
 
   /**
    * Handle Next button click - validates current step before proceeding
@@ -103,7 +93,6 @@ export const useFormSubmit = () => {
     const isValid = await trigger(fieldsToValidate);
 
     if (isValid) {
-      handleFormChange();
       nextStep();
     } else {
       setTimeout(() => {
@@ -115,7 +104,6 @@ export const useFormSubmit = () => {
 
   const cleanupAfterSubmission = (applicationId?: string) => {
     startTransition(() => {
-      clearStorage();
       reset();
       goToStep(1);
       toast.success('Application submitted successfully', {
@@ -165,7 +153,6 @@ export const useFormSubmit = () => {
     methods,
     optimisticSubmissions,
     handleNext,
-    handleFormChange,
     isSubmitting: isPending || methods.formState.isSubmitting,
     onSubmit: handleSubmit(onSubmit),
     isPaymentDialogOpen,

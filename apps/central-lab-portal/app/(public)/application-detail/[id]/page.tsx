@@ -1,5 +1,6 @@
 import { ApplicationContent } from '@/app/(form)/application/new/_lib/type';
 import ScalableFormContainer from '@/components/application-detail/scalable-form-container';
+import ViewPdfButton from '@/components/application-detail/view-pdf-button';
 import FormPrintViewContent from '@/components/form-print-view-content';
 import { Card } from '@/components/ui/card';
 
@@ -31,6 +32,7 @@ export default async function PublicApplicationDetailPage({ params }: PageProps)
             Reference Number:{' '}
             <span className='font-semibold text-primary'>{application.number}</span>
           </p>
+          <ViewPdfButton />
         </div>
 
         {/* Main Content Card */}
