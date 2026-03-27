@@ -2,11 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { NEXT_LOCALE, TOKEN_COOKIE_NAME } from './lib/constants';
 
+const PUBLIC_PATHS = ['/application-detail', '/application/new'];
+
 export async function proxy(request: NextRequest) {
   const locale =
     request.cookies.get(NEXT_LOCALE)?.value ||
     request.headers.get('accept-language')?.split(',')[0].split('-')[0] ||
     'en';
+
+  const isPublicPath = PUBLIC_PATHS.some((path) =>
+    request.nextUrl.pathname.includes(path)
+  );
+
+  if (isPublicPath) {
+    return NextResponse.next();
+  }
 
   const expiredTokenError =
     request.nextUrl.searchParams.get('error') === 'session_expired';
