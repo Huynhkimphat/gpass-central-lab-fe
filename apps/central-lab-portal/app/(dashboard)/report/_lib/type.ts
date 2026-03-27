@@ -47,12 +47,17 @@ export interface RevenuePoint {
   total: number;
 }
 
-export type CentralLabService = 'durian_check' | 'cadmium' | 'pesticide_fruits';
+export type CentralLabService =
+  | 'durian-check'
+  | 'cadmium'
+  | 'pesticide-fruits'
+  | 'general-fruits';
 
 export const CentralLabServiceLabel: Record<CentralLabService, string> = {
-  durian_check: 'Durian Check',
+  'durian-check': 'Durian Check',
+  'pesticide-fruits': 'Pesticide Fruits',
   cadmium: 'Cadmium',
-  pesticide_fruits: 'Pesticide Fruits',
+  'general-fruits': 'General Fruits',
 };
 
 export const CentralLabBranches = [
@@ -95,6 +100,7 @@ export interface CentralLabRecord {
   resultValue?: string;
   unit?: string;
   complianceStatus?: 'Stable' | 'Critical' | 'Within MRL' | 'Exceeds MRL';
+  farmName: string;
 }
 
 export interface CentralLabFilter {

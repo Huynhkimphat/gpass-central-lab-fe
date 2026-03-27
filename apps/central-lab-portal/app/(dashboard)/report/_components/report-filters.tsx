@@ -30,12 +30,14 @@ import { ExportReportButton } from './export-report-button';
 
 // Define explicit colors for the service badges
 export const SERVICE_COLORS: Record<string, string> = {
-  durian_check:
+  'durian-check':
     'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-400',
-  cadmium:
-    'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-900/30 dark:text-orange-400',
-  pesticide_fruits:
+  'pesticide-fruits':
     'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/30 dark:text-purple-400',
+  'cadmium':
+    'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-900/30 dark:text-orange-400',
+  'general-fruits':
+    'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-400',
 };
 
 export function ReportFilters({ data = [] }: { data?: CentralLabRecord[] }) {

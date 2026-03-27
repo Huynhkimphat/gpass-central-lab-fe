@@ -111,6 +111,7 @@ export interface ApplicationApiRequestParam {
   sort_dir: Sort['direction'];
   from_date: number;
   to_date: number;
+  with_content?: boolean;
 }
 
 export interface ApplicationPageProps extends PageProps<'/application'> {

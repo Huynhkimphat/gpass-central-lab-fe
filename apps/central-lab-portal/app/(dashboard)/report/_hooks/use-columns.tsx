@@ -59,12 +59,12 @@ export function useColumns() {
     },
 
     {
-      accessorKey: 'farmerName',
+      accessorKey: 'farmName',
       header: ({ column }) => <DataTableColumnHeader column={column} title='Farm Name' />,
       cell: ({ row }) => (
         <div className='flex items-center gap-2 font-medium'>
           <Sprout className='w-4 h-4 text-emerald-600 dark:text-emerald-400 opacity-80' />
-          {row.getValue('farmerName')}
+          {row.getValue('farmName')}
         </div>
       ),
       enableSorting: false,

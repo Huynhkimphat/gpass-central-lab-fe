@@ -1,10 +1,14 @@
+import { get } from 'radash';
+
+import { formatNumber } from '@/utils/number';
+import { getApplicationList } from '../../application/_lib/queries';
+import { ApplicationStatus } from '../../application/_lib/type';
 import {
-  getCentralLabList,
   getReportSummary,
   getRevenueData,
   getServiceDistribution
 } from '../_lib/queries';
-import { ReportApiRequestParam, ReportSearchParams } from '../_lib/type';
+import { CentralLabRecord, CentralLabService, ReportApiRequestParam, ReportSearchParams } from '../_lib/type';
 import { CompletionRatePieChart } from './charts/completion-rate-pie';
 import { RevenueChart } from './charts/revenue';
 import { ServiceDistributionChart } from './charts/service-distribution';
@@ -18,17 +22,50 @@ interface ReportContentServerProps {
   query: Partial<ReportSearchParams>;
 }
 
-export async function ReportContentServer({ apiParams, query }: ReportContentServerProps) {
-  const [summary, revenueData, serviceData, listResponse] = await Promise.all([
+export async function ReportContentServer({ apiParams }: ReportContentServerProps) {
+
+  const response = await getApplicationList({...apiParams, status: ApplicationStatus.COMPLETED, with_content: true});
+
+  const reportData = response.data
+
+  console.log('data', reportData);
+
+  const [summary, revenueData, serviceData] = await Promise.all([
     getReportSummary(apiParams),
     getRevenueData('month', apiParams.branch),
     getServiceDistribution(apiParams),
-    getCentralLabList({
-      ...query,
-      page: Number(query.page || 1),
-      pageSize: Number(query.size || 10),
-    }),
   ]);
+
+    console.log('randomAmount', reportData);
+
+
+  const formattedData: CentralLabRecord[] = (reportData || []).map((app) => {
+    const applicant = app.content?.step2ApplicantInformation || {};
+    const testResult = app.content?.testResults?.[0] || {};
+    const serviceSelection = app.content?.step1ServiceSelection || {};
+
+    const serviceType = get(app, 'content.step1ServiceSelection.labService', '--');
+    
+    return {
+      id: app.id,
+      applicationId: app.number,
+      service: serviceType as CentralLabService,
+      farmerName: applicant.contactPersonName || applicant.companyNameTh || '--',
+      phoneNumber: applicant.contactPersonMobile || applicant.contactPersonTel || '--',
+      createdDate: app.createdAt,
+      branch: app.labBranch || '--',
+      amount: serviceSelection.serviceTotalPrice ? `฿ ${formatNumber(Number(serviceSelection.serviceTotalPrice))}` : '--',
+      approvedDate: app.updatedAt,
+      approvedBy: 'Admin',
+      receiptPaymentUrl: app.invoice ? `${app.invoice.host}/${app.invoice.path}` : null,
+      status: 'approved',
+      method: testResult.method || '--',
+      testParameters: testResult.testItem || '--',
+      resultValue: testResult.result || '--',
+      unit: testResult.unit || '--',
+      farmName: applicant.companyNameTh || '--',
+    } as CentralLabRecord;
+  });
 
   return (
     <div className='flex flex-col gap-4 flex-1 min-h-0 pb-2'>
@@ -49,14 +86,14 @@ export async function ReportContentServer({ apiParams, query }: ReportContentSer
       </div>
 
       {/* Filters */}
-      <ReportFilters data={listResponse.data} />
+      <ReportFilters data={formattedData} />
 
       {/* Applications Table */}
       <ReportTable 
-        data={listResponse.data}
-        total={listResponse.total}
-        page={listResponse.page}
-        pageSize={listResponse.pageSize}
+        data={formattedData}
+        total={response.pagination?.total || 0}
+        page={response.pagination?.page || 1}
+        pageSize={response.pagination?.pageSize || 10}
       />
     </div>
   );

@@ -50,7 +50,7 @@ export function ExportReportButton({
         record.farmerName,
         record.phoneNumber,
         record.branch,
-        record.amount.replace('฿ ', ''), // Remove currency symbol for easier math in Excel
+        (record.amount || '').replace('฿ ', ''), // Remove currency symbol for easier math in Excel
         CentralLabStatusLabel[record.status] || record.status,
         formatDate(record.createdDate),
         record.approvedBy || '--',
