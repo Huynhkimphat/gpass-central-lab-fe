@@ -29,7 +29,6 @@ export default function FormMain() {
     handleNext,
     prevStep,
     goToStep,
-    handleFormChange,
     onSubmit,
     isSubmitting,
     isPaymentDialogOpen,
@@ -54,7 +53,6 @@ export default function FormMain() {
                 handleNext();
               }
         }
-        onChange={handleFormChange}
         currentStep={currentStep}
         totalSteps={totalSteps}
         isFirstStep={isFirstStep}

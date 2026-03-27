@@ -6,9 +6,10 @@ import {
   type CentralLabApplicationData,
   centralLabApplicationSchema,
 } from '@/app/(form)/application/new/_lib/schema';
-import { ApplicationStatus } from '../(dashboard)/application/_lib/type';
 import { getConfig } from '@/lib/config';
 import { toCamel, toSnake } from '@/utils/transform';
+
+import { ApplicationStatus } from '../(dashboard)/application/_lib/type';
 
 export interface CentralLabApplicationResponse {
   success: boolean;
