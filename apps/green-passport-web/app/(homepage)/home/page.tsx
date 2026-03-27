@@ -23,7 +23,7 @@ export default function HomePage() {
       <AllInOneBenefitSection />
       <StakeHolderBenefitSection />
       <HowGpassWorksSection />
-      <FAQSection />
+      {/* <FAQSection /> */}
       <FollowSection />
     </LayoutWrapper>
   );
